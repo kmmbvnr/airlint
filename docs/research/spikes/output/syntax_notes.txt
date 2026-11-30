@@ -1,0 +1,11 @@
+Директор, который вчера подписал приказ, уехал в командировку.
+   Директор/nsubj->7 ,/punct->4 который/nsubj->4 вчера/advmod->4 подписал/acl:relcl->0 приказ/obj->4 ,/punct->0 уехал/ROOT->7 в/case->9 командировку/obl->7 ./punct->7
+   subject 'Директор' -> 'уехал': head distance 7 tokens, left-edge distance 7 tokens (left edge 'Директор')
+   subject 'который' -> 'подписал': head distance 2 tokens, left-edge distance 2 tokens (left edge 'который')
+Он сказал, что придёт завтра, если не будет дождя.
+   Он/nsubj->1 сказал/ROOT->1 ,/punct->4 что/mark->4 придёт/ccomp->1 завтра/advmod->4 ,/punct->9 если/mark->9 не/advmod->9 будет/advcl->4 дождя/nsubj->9 ./punct->1
+   subject 'Он' -> 'сказал': head distance 1 tokens, left-edge distance 1 tokens (left edge 'Он')
+   subject 'дождя' -> 'будет': head distance 1 tokens, left-edge distance -1 tokens (left edge 'дождя')
+Подготовленный специалистами по информационной безопасности отчёт, содержащий рекомендации, был представлен руководству.
+   Подготовленный/acl->5 специалистами/obl:agent->0 по/case->4 информационной/amod->4 безопасности/nmod->1 отчёт/nsubj:pass->11 ,/punct->7 содержащий/acl->5 рекомендации/obj->7 ,/punct->7 был/aux:pass->11 представлен/ROOT->11 руководству/iobj->11 ./punct->11
+   subject 'отчёт' -> 'представлен': head distance 6 tokens, left-edge distance 11 tokens (left edge 'Подготовленный')

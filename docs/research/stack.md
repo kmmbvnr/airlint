@@ -1,7 +1,6 @@
 # Russian NLP and TTS stack for airlint
 
-Status: **DRAFT** (issue #2, last updated 2026-11-30). Stages marked *pending* are not tested
-yet. Do not treat them as decisions. Every measured number comes from a script in
+Status: **final for review** (issue #2, 2026-11-30). Every measured number comes from a script in
 [`spikes/`](spikes/), run on macOS arm64 (M-series), Python 3.11, 1 CPU thread unless noted.
 
 ## Summary (current recommendation)
@@ -10,7 +9,7 @@ yet. Do not treat them as decisions. Every measured number comes from a script i
 |---|---|---|---|
 | Sentence/token segmentation | **razdel** 0.5 (MIT) | stanza tokenizer | **measured** |
 | Stress + ё restoration | **silero-stress** (MIT code + weights) | RUAccent `tiny2.1` + dictionary (MIT) | **measured** |
-| G2P / phonemes | own rule-based G2P, stress-driven, outputs espeak-ng IPA symbols | espeak-ng **as a subprocess** | pending |
+| G2P / phonemes | **russian_g2p `Grapheme2Phoneme`** (MIT, pure Python, ~500 lines), vendored, fed our stress, called per word | espeak-ng as a subprocess, only for cross-checks (ignores our stress) | **measured** |
 | Dependency parsing + POS | **spaCy `ru_core_news_sm` 3.8** (MIT), fed razdel tokens | stanza 1.15 (Apache-2.0) as an opt-in accurate mode | **measured** |
 | TTS durations + pitch (level 2, PRO001) | **Silero `v5_cis_base`** (MIT), `dur_predictor` + `pitch_predictor` only, our stress marks | Piper ONNX `ru_RU-denis-medium` (CC0 data), durations only, no torch | **proven** |
 
@@ -89,6 +88,48 @@ character offsets, and comes from the same author family as slovnet/natasha. Mis
 after `г.` are harmless for airlint, because the next sentence just starts without a pause.
 False splits after `табл.`/`рис.` insert a fake full stop. Add a small abbreviation
 post-filter (`рис.`, `табл.`, `с.`, `ст.`, `г.` followed by a digit) in #5.
+
+## Stage: G2P (measured)
+
+Script: [`spikes/g2p_spike.py`](spikes/g2p_spike.py). Output:
+[`spikes/output/g2p_spike.txt`](spikes/output/g2p_spike.txt). It runs the check set plus all
+1 217 sentences of the UD Taiga test set for the symbol inventory.
+
+| Candidate | Takes our stress? | Reduction, devoicing, assimilation | License | Verdict |
+|---|---|---|---|---|
+| espeak-ng 1.52 (CLI) | **no**: `+` is read as «плюс», `ˈ` is spelled out, `'` is ignored; stress always comes from espeak's own dictionary (замок → zamˈok in every context) | yes | GPL-3.0 | cross-check only |
+| phonemizer | same engine as espeak | yes | GPL-3.0 | no |
+| Epitran 1.35 `rus-Cyrl` | no stress at all | **no reduction** («замок» → zamok) | MIT | no |
+| **russian_g2p 1.1 `Grapheme2Phoneme`** ([repo](https://github.com/nsu-ai/russian_g2p), last push 2022) | **yes**, `+` *after* the stressed vowel | yes: «процесс» → P R A TS E0 S, «производства» → …TS T V…, «сч» → SH0, final devoicing, iotation (ещё → J0 I SH0 O0) | MIT (© 2018 NSU-AI) | **chosen** |
+
+Results with silero-stress → russian_g2p, per word:
+- **836 sentences/s** for stress and G2P together. With spaCy sm (~450/s), the estimated
+  whole pipeline is ~290 sentences/s, above the #5 target of 200. The developer should
+  measure it.
+- **Inventory: 53 symbols.** Vowels A E I O U Y; `0` = stressed on a vowel, palatalized on a
+  consonant. Consonants: B D G P T K F S SH KH V Z ZH GH M N L R J, affricates TS TSH DZ DZH,
+  SH0 = щ. All 53 map to the #5 classes (see `CLASSES` in the script).
+- **38 of 11 601 words (0.3%) raise an error.** All are normalization cases for #5:
+  numbers with suffixes («10-й», «3-го», «30-е»), emoji glued to words, Latin, and words that
+  already carry a combining acute accent U+0301 («хо́луй»). Normalize these before G2P:
+  expand numbers, drop emoji, turn U+0301 into stress.
+- Calling it per word keeps offsets but loses cross-word effects. Per-word and phrase-level
+  output differ in 628 of 1 217 sentences, mostly voicing assimilation at word joins and clitic
+  merging. Rules ART001/ART002 (clusters at word boundaries) need the junction. Apply a small
+  voicing-assimilation pass across word boundaries in airlint, or run
+  `phrase_to_phonemes` per phrase and align by word.
+- Unstressed vowels come out as A, I, U and Y. The output does not distinguish the 1st
+  pre-stressed position ([ʌ], longer) from the 2nd and later ones ([ə], shorter). airlint can
+  derive the position from the distance to the stressed vowel. #1 gives the duration ratios.
+- The project is unmaintained (last push 2022). Vendor the two modules
+  (`Grapheme2Phoneme.py`, `RulesForGraphemes.py`, plus `modes/` and
+  `data/Phonetic_Exclusions.txt`) and keep the MIT notice.
+
+Offsets (for #5). Run razdel on the **original** text. Run silero-stress on the whole
+sentence. Its output differs from the input only by inserted `+` signs and е→ё swaps of
+the same length. Map offsets by counting `+`. Two cases break this, and the spike handles both:
+- razdel splits `зам+ок` at the `+`, so never tokenize the stressed text;
+- a literal `+` in the input («C++») must be swapped for a placeholder (`＋`) before stressing.
 
 ## Stage: dependency parsing (measured)
 
@@ -181,15 +222,53 @@ Script: [`spikes/piper_durations.py`](spikes/piper_durations.py). Outputs:
   = irina 592 ms, denis 186 ms, dmitri 116 ms. Use them as relative cues, not absolute truth.
 - **No F0 or energy predictor** in VITS. PRO001 uses Silero (above).
 
-Plan for #10: generate the phoneme input with our own G2P in espeak's IPA inventory, using the
-stress from silero-stress. Then Piper gets our stress instead of espeak's dictionary stress,
-and alignment to character offsets is ours by construction.
+If Piper is used, its input must be espeak-style IPA. Our G2P (russian_g2p) emits its own
+symbols, so a russian_g2p → espeak-IPA mapping table would be needed. That table is not done.
+The alternative is espeak-ng itself, which brings back espeak's context-free stress. This is
+one more reason to prefer Silero, which takes letters and our stress marks.
 
-## Pending in this issue
+## Other candidates checked and excluded
 
-- G2P: espeak-ng output vs a rule-based G2P vs `russian_g2p` (MIT, last push 2022) vs Epitran.
-- Dependency parsing: UDPipe 2 is not tested (MPL-2.0; its models are CC BY-NC-SA, so
-  probably excluded). Check the tight-comma cases («что», «который») on the parsed trees.
-- Quick license scan of FastSpeech2/FastPitch Russian models (ESPnet, Coqui, NeMo) to confirm
-  that none beats Silero `v5_cis_base`.
-- English support per stage.
+- **UDPipe 2**: code is MPL-2.0, but the trained models are CC BY-NC-SA per the
+  [README](https://github.com/ufal/udpipe). Excluded.
+- **Other Russian acoustic models on Hugging Face** (searched 2026-11-30 for fastspeech2, fastpitch,
+  matcha, vits and tts with ru/russian): `bene-ges/tts_ru_ipa_fastpitch_ruslan` is CC BY-NC 4.0,
+  `matreek/matcha-tts-ru-100m` is CC BY-NC-SA 4.0, and most F5-TTS Russian checkpoints are
+  CC BY-NC. F5-TTS also has no per-symbol duration predictor by design (not checked on
+  these checkpoints). Nothing beats Silero `v5_cis_base`.
+- **Silero TTS v3–v5 `ru` main models**: CC BY-NC. **Piper ruslan / irina**: NC / unknown data license.
+
+## Notes for #8 (syntax-aware breathing)
+
+Checked on three sentences with spaCy `ru_core_news_sm`. Script: [`spikes/syntax_notes.py`](spikes/syntax_notes.py), output: [`spikes/output/syntax_notes.txt`](spikes/output/syntax_notes.txt).
+- «…, что придёт» → `что` = `mark` on a `ccomp`. «Директор, который …,» → `который` =
+  `nsubj` of an `acl:relcl` clause. Tight commas can be identified from the tree: a comma
+  directly before a `mark` of `ccomp`, or before the start of an `acl:relcl` subtree.
+- «Подготовленный … отчёт, содержащий …, был представлен»: the subject head «отчёт» is only 6
+  tokens from the predicate. The stuffy part is the participial phrase *inside the subject's
+  left subtree*. AIR002 should measure the speech time from the **left edge of the subject
+  subtree** (`token.left_edge`) to the predicate, not from the subject head. On this sentence that is 11 tokens
+  instead of 6. Only count subjects that precede their predicate: in «не будет дождя» the
+  subject follows the verb, and the distance comes out negative.
+
+## English (later)
+
+Not evaluated in this issue. The language-specific stages are segmentation, stress, G2P and the
+TTS voice. The parser stays spaCy (`en_core_web_sm`, MIT). The Russian choices with no
+English counterpart (razdel, silero-stress, russian_g2p, Silero `v5_cis_base` ru speakers) must
+sit behind interfaces, as #5 already requires. English candidates are left for a separate
+issue and are unverified here.
+
+## Install footprint of the recommended stack
+
+| Component | Size | Needs network at runtime? |
+|---|---|---|
+| razdel | < 1 MB | no |
+| spaCy + `ru_core_news_sm` | ~50 MB + spaCy | no (model installed as a wheel) |
+| silero-stress (+ torch CPU) | 54 MB model + torch (~600 MB on macOS arm64; Linux CPU wheels are smaller) | no (model ships in the wheel) |
+| russian_g2p (vendored) | ~50 KB code + exclusions list | no |
+| Silero `v5_cis_base` (level 2, optional) | 92 MB | download once with `airlint models download` |
+| Piper `denis` (alternative, optional) | 60 MB (26 MB after cut) + onnxruntime | download once |
+
+No stage needs a GPU. Torch is the heaviest dependency. A "slim" install without torch can use
+RUAccent `tiny2.1` for stress and Piper for durations, and loses PRO001.

@@ -46,4 +46,6 @@ once to check the 12.5 ms frame.
 |---|---|---|
 | `stress_compare.py` | silero-stress vs RUAccent, accuracy and speed | `checkset.tsv` |
 | `segment_compare.py` | razdel vs stanza vs spaCy sentence splitting | built-in cases |
+| `g2p_spike.py` | silero-stress → russian_g2p per word, offsets, phoneme classes, inventory | `checkset.tsv` + UD Taiga test |
+| `syntax_notes.py` | spaCy parses of tight commas and suspended predicates (notes for #8) | built-in sentences |
 | `parser_compare.py` | stanza / spaCy sm, lg / slovnet: UAS, LAS, nsubj→head, speed | UD test `.conllu`, downloaded separately |
