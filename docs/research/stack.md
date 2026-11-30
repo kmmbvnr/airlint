@@ -8,10 +8,19 @@ Status: **final for review** (issue #2, 2026-11-30). Every measured number comes
 | Stage | Choice | Fallback | Status |
 |---|---|---|---|
 | Sentence/token segmentation | **razdel** 0.5 (MIT) | stanza tokenizer | **measured** |
-| Stress + ё restoration | **silero-stress** (MIT code + weights) | RUAccent `tiny2.1` + dictionary (MIT) | **measured** |
+| Stress + ё restoration | base install: **RUAccent `tiny2.1` + dictionary** (MIT, onnxruntime); with `airlint[neural]`: **silero-stress** (MIT, torch). `stress_backend: auto` = silero if the extra is installed, else ruaccent | the other one | **measured** |
 | G2P / phonemes | **russian_g2p `Grapheme2Phoneme`** (MIT, pure Python, ~500 lines), vendored, fed our stress, called per word | espeak-ng as a subprocess, only for cross-checks (ignores our stress) | **measured** |
 | Dependency parsing + POS | **spaCy `ru_core_news_sm` 3.8** (MIT), fed razdel tokens | stanza 1.15 (Apache-2.0) as an opt-in accurate mode | **measured** |
-| TTS durations + pitch (level 2, PRO001) | **Silero `v5_cis_base`** (MIT), `dur_predictor` + `pitch_predictor` only, our stress marks | Piper ONNX `ru_RU-denis-medium` (CC0 data), durations only, no torch | **proven** |
+| TTS durations + pitch (level 2, PRO001) | **Silero `v5_cis_base`** (MIT), `dur_predictor` + `pitch_predictor` only, our stress marks; ships in the `airlint[neural]` extra | Piper ONNX `ru_RU-denis-medium` (CC0 data): documented alternative, **not implemented in the MVP** | **proven** |
+
+**Packaging** (PM decision on [#5](https://github.com/kmmbvnr/airlint/issues/5#issuecomment-7277594999), which wins if this file differs):
+- **Base install** (`pip install airlint`): razdel, spaCy `ru_core_news_sm`, RUAccent `tiny2.1` +
+  dictionary (onnxruntime), vendored russian_g2p. **No torch.** CI runs this path.
+- **Extra `airlint[neural]`**: torch, silero-stress, and Silero TTS `v5_cis_base` for level 2 (#10).
+- Config `stress_backend: auto | ruaccent | silero`. `auto` = silero if the extra is installed,
+  otherwise ruaccent.
+- **Performance budget:** ≥ 100 sentences/s for the full level-1 pipeline, **including the spaCy
+  parse**, on the base install. Report both stress paths.
 
 ## Licensing constraints (affect several stages)
 
@@ -53,15 +62,18 @@ Errors:
   «му́ка» and «белки́» (squirrels).
 - ё restoration (её, ещё, ждёт, ушёл, придёт, партнёрами) is correct in both.
 
-**Decision: silero-stress.** It is the most accurate, about 7× faster, and single-threaded. #5
-requires ≥ 200 sentences/s for the *whole* phonetic pipeline. RUAccent turbo3.1 alone is at
-110 sentences/s, which fails that. The cost of silero-stress is a torch dependency. Keep stress
-behind an interface. RUAccent `tiny2.1` + dictionary is the fallback when torch is not
-wanted, for example a slim install.
+**Decision (see Packaging above).** Base install: **RUAccent `tiny2.1` + dictionary**. It needs
+no torch, scores 102/107 and runs at 294 sentences/s. With `airlint[neural]`: **silero-stress**.
+It is the most accurate here (104/107) and about 2.5× faster than tiny2.1 (739 sentences/s,
+single-threaded), at the cost of torch. Both sit behind one stress interface. RUAccent
+`turbo3.1` is not used: it is barely more accurate than `tiny2.1` (103/107) and runs at
+110 sentences/s. The 2-word gap between tiny2.1 and silero is too small a sample to judge.
+#19 measures it on a ≥ 300-word hard set.
 
 Integration notes for #5:
 - silero marks stress on clitics (`н+а`, `+и`, `н+е`). Strip it from the clitic list as #5
-  specifies.
+  specifies. RUAccent leaves most one-vowel words unmarked. Treat an unmarked one-vowel word
+  as stressed unless it is a clitic.
 - Both tools leave numbers (`2024`, `18:30`) and Latin (`Python`, `CI`) untouched. Normalize
   them (num2words ru, spelling of acronyms) **before** stress placement, so the expanded
   words get stress.
@@ -103,9 +115,9 @@ Script: [`spikes/g2p_spike.py`](spikes/g2p_spike.py). Output:
 | **russian_g2p 1.1 `Grapheme2Phoneme`** ([repo](https://github.com/nsu-ai/russian_g2p), last push 2022) | **yes**, `+` *after* the stressed vowel | yes: «процесс» → P R A TS E0 S, «производства» → …TS T V…, «сч» → SH0, final devoicing, iotation (ещё → J0 I SH0 O0) | MIT (© 2018 NSU-AI) | **chosen** |
 
 Results with silero-stress → russian_g2p, per word:
-- **836 sentences/s** for stress and G2P together. With spaCy sm (~450/s), the estimated
-  whole pipeline is ~290 sentences/s, above the #5 target of 200. The developer should
-  measure it.
+- **836 sentences/s** for stress and G2P together, with silero. The base path (RUAccent tiny2.1
+  at 294/s) plus spaCy sm (~450/s) gives an estimated **~150 sentences/s** for level 1. That is
+  above the ≥ 100 budget, but an estimate. The developer measures it in #5.
 - **Inventory: 53 symbols.** Vowels A E I O U Y; `0` = stressed on a vowel, palatalized on a
   consonant. Consonants: B D G P T K F S SH KH V Z ZH GH M N L R J, affricates TS TSH DZ DZH,
   SH0 = щ. All 53 map to the #5 classes (see `CLASSES` in the script).
@@ -125,9 +137,10 @@ Results with silero-stress → russian_g2p, per word:
   (`Grapheme2Phoneme.py`, `RulesForGraphemes.py`, plus `modes/` and
   `data/Phonetic_Exclusions.txt`) and keep the MIT notice.
 
-Offsets (for #5). Run razdel on the **original** text. Run silero-stress on the whole
+Offsets (for #5). Run razdel on the **original** text. Run the stresser on the whole
 sentence. Its output differs from the input only by inserted `+` signs and е→ё swaps of
-the same length. Map offsets by counting `+`. Two cases break this, and the spike handles both:
+the same length. This was verified for both backends on all 1 217 UD Taiga test sentences:
+silero-stress and RUAccent `tiny2.1` + dictionary made 0 other edits once a literal `+` was masked. Map offsets by counting `+`. Two cases break this, and the spike handles both:
 - razdel splits `зам+ок` at the `+`, so never tokenize the stressed text;
 - a literal `+` in the input («C++») must be swapped for a placeholder (`＋`) before stressing.
 
@@ -153,8 +166,8 @@ web, fiction, social media, **out of domain for all parsers**) and
 | natasha/slovnet 0.6 | 69.2 / 62.9 | 69.6 | 83.5 / 80.2 | 84.1 | ~2 000 | ~30 MB | MIT |
 
 **Decision: spaCy `ru_core_news_sm`.** stanza is clearly the most accurate, by about 4 points
-on nsubj→head out of domain, but at 12–17 sentences/s it alone breaks the #5 budget of
-≥ 200 sentences/s. spaCy sm is 30× faster, small, MIT, and `lg` gives nothing over `sm`
+on nsubj→head out of domain, but at 12–17 sentences/s it alone breaks the level-1 budget of
+≥ 100 sentences/s. spaCy sm is 30× faster, small, MIT, and `lg` gives nothing over `sm`
 here. slovnet is fastest but loses about 11 points on subjects. Feed razdel tokens into spaCy
 as a pre-tokenized `Doc` (as the spike does), so offsets stay razdel's.
 Offer stanza as an opt-in `--parser stanza` for users who want accuracy over speed.
@@ -193,12 +206,13 @@ Script: [`spikes/silero_dur_pitch.py`](spikes/silero_dur_pitch.py). Outputs:
 - **Speed: ~440 sentences/s** for both predictors, 1 thread, 55 symbols.
 - Cost: requires torch, which silero-stress already pulls in.
 
-**Decision for #10: Silero `v5_cis_base` as the level-2 backend.** It is the only candidate
-found so far with an MIT license, a pitch predictor and character-level input. Keep Piper as
-the "no torch" alternative for durations only. Not checked yet: FastSpeech2/FastPitch Russian
-models in ESPnet, Coqui or NeMo, which are likely to have research-only data licenses.
+**Decision for #10 (accepted by the PM): Silero `v5_cis_base` as the level-2 backend**, shipped in
+`airlint[neural]`. It is the only candidate found with an MIT license, a pitch predictor and
+character-level input. Piper is a **documented alternative, not implemented in the MVP**. The
+Hugging Face scan of other Russian acoustic models is under "Other candidates checked and
+excluded" below.
 
-## Stage: TTS durations without a vocoder, Piper (proven, alternative)
+## Stage: TTS durations without a vocoder, Piper (proven; documented alternative, not implemented in the MVP)
 
 Script: [`spikes/piper_durations.py`](spikes/piper_durations.py). Outputs:
 [`spikes/output/`](spikes/output/).
@@ -265,10 +279,11 @@ issue and are unverified here.
 |---|---|---|
 | razdel | < 1 MB | no |
 | spaCy + `ru_core_news_sm` | ~50 MB + spaCy | no (model installed as a wheel) |
-| silero-stress (+ torch CPU) | 54 MB model + torch (~600 MB on macOS arm64; Linux CPU wheels are smaller) | no (model ships in the wheel) |
+| RUAccent `tiny2.1` + dictionary (base) | onnxruntime (~80 MB) + transformers tokenizer (~60 MB) + models from HF | download once (cache), then offline |
+| silero-stress + torch CPU (`[neural]`) | 54 MB model + torch (~600 MB on macOS arm64; Linux CPU wheels are smaller) | no (model ships in the wheel) |
 | russian_g2p (vendored) | ~50 KB code + exclusions list | no |
 | Silero `v5_cis_base` (level 2, optional) | 92 MB | download once with `airlint models download` |
-| Piper `denis` (alternative, optional) | 60 MB (26 MB after cut) + onnxruntime | download once |
+| Piper `denis` (documented alternative, not in the MVP) | 60 MB (26 MB after cut) + onnxruntime | download once |
 
-No stage needs a GPU. Torch is the heaviest dependency. A "slim" install without torch can use
-RUAccent `tiny2.1` for stress and Piper for durations, and loses PRO001.
+No stage needs a GPU. Torch is the heaviest dependency, and only `airlint[neural]` pulls it in.
+The base install has level 1 only. Level 2 and PRO001 need the extra.
