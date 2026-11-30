@@ -8,10 +8,10 @@ yet. Do not treat them as decisions. Every measured number comes from a script i
 
 | Stage | Choice | Fallback | Status |
 |---|---|---|---|
-| Sentence/token segmentation | razdel (MIT) | stanza tokenizer | provisional, test pending |
+| Sentence/token segmentation | **razdel** 0.5 (MIT) | stanza tokenizer | **measured** |
 | Stress + ё restoration | **silero-stress** (MIT code + weights) | RUAccent `tiny2.1` + dictionary (MIT) | **measured** |
 | G2P / phonemes | own rule-based G2P, stress-driven, outputs espeak-ng IPA symbols | espeak-ng **as a subprocess** | pending |
-| Dependency parsing | pending: stanza / spaCy / slovnet | | pending |
+| Dependency parsing + POS | **spaCy `ru_core_news_sm` 3.8** (MIT), fed razdel tokens | stanza 1.15 (Apache-2.0) as an opt-in accurate mode | **measured** |
 | TTS durations (level 2) | **Piper ONNX `ru_RU-denis-medium`** (CC0 data), graph cut at the duration predictor | `ru_RU-dmitri-medium` (CC0) | **proven** |
 | TTS F0 / energy (PRO001) | open: Piper has no F0 predictor | | pending |
 
@@ -69,6 +69,60 @@ Integration notes for #5:
   words get stress.
 - Both tools mark stress with `+` before the vowel. `ё` carries its own stress.
 
+## Stage: sentence segmentation (measured)
+
+Script: [`spikes/segment_compare.py`](spikes/segment_compare.py). Output:
+[`spikes/output/segment_compare.txt`](spikes/output/segment_compare.txt). 12 tricky paragraphs:
+`т. е.`, initials, dialogue dashes and quotes, telegraph style, versions, `г.`, quotes spanning
+a sentence end, `...`, `см. рис.`, `?!`, a missing space after `!`.
+
+| Splitter | Exact cases | Speed (paragraphs/s) | Offsets | License |
+|---|---|---|---|---|
+| **razdel 0.5** | 10/12 | **65 000** | yes (`start`, `stop`) | MIT |
+| stanza 1.15 tokenizer | 11/12 | 620 | yes | Apache-2.0 |
+| spaCy `ru_core_news_sm` (parser-based) | 9/12 | 840 | yes | MIT |
+
+razdel fails on `2024 г. … Это` (no split) and on `табл. 2` (false split). stanza fails only
+on `табл. 2`. spaCy also breaks `т. е.` and `См. рис.`.
+
+**Decision: razdel** for sentences and tokens. It is 100× faster than the rest, MIT, gives
+character offsets, and comes from the same author family as slovnet/natasha. Missed splits
+after `г.` are harmless for airlint, because the next sentence just starts without a pause.
+False splits after `табл.`/`рис.` insert a fake full stop. Add a small abbreviation
+post-filter (`рис.`, `табл.`, `с.`, `ст.`, `г.` followed by a digit) in #5.
+
+## Stage: dependency parsing (measured)
+
+Script: [`spikes/parser_compare.py`](spikes/parser_compare.py). Output:
+[`spikes/output/parser_compare.txt`](spikes/output/parser_compare.txt). Gold tokens from UD
+test sets go in, and the parsers produce tags and trees. The first 300 sentences of each set
+were used. The UD files are downloaded for evaluation only and are not committed:
+[UD_Russian-Taiga](https://github.com/UniversalDependencies/UD_Russian-Taiga) (CC BY-SA 4.0;
+web, fiction, social media, **out of domain for all parsers**) and
+[UD_Russian-SynTagRus](https://github.com/UniversalDependencies/UD_Russian-SynTagRus)
+(CC BY-NC-SA 4.0; **in domain for stanza**, whose default ru processors are `syntagrus_*` per its `resources.json`).
+
+`nsubj→head` = share of gold subjects attached to the correct head. This is the link AIR002
+(suspended predicate) depends on. LAS compares universal relations without subtypes.
+
+| Parser | Taiga UAS / LAS | Taiga nsubj→head | SynTagRus UAS / LAS | SynTagRus nsubj→head | sent/s (1 thread) | Size | License |
+|---|---|---|---|---|---|---|---|
+| stanza 1.15 (default ru) | **82.4 / 76.3** | **84.6** | 94.8 / 93.0 | 96.4 | 12–17 | 324 MB models + torch | Apache-2.0 |
+| **spaCy `ru_core_news_sm` 3.8** | 75.9 / 68.5 | 80.6 | 89.9 / 85.9 | 92.3 | **390–520** | 44 MB | MIT (trained on Nerus) |
+| spaCy `ru_core_news_lg` 3.8 | 75.2 / 68.2 | 77.9 | 89.6 / 86.1 | 93.1 | 370–480 | 644 MB | MIT |
+| natasha/slovnet 0.6 | 69.2 / 62.9 | 69.6 | 83.5 / 80.2 | 84.1 | ~2 000 | ~30 MB | MIT |
+
+**Decision: spaCy `ru_core_news_sm`.** stanza is clearly the most accurate, by about 4 points
+on nsubj→head out of domain, but at 12–17 sentences/s it alone breaks the #5 budget of
+≥ 200 sentences/s. spaCy sm is 30× faster, small, MIT, and `lg` gives nothing over `sm`
+here. slovnet is fastest but loses about 11 points on subjects. Feed razdel tokens into spaCy
+as a pre-tokenized `Doc` (as the spike does), so offsets stay razdel's.
+Offer stanza as an opt-in `--parser stanza` for users who want accuracy over speed.
+
+Caveat: nsubj→head at about 81% out of domain means about 1 in 5 subjects is attached wrongly.
+AIR002 should require a confident pattern, for example a nominative noun subject plus a
+finite verb head, and stay a warning, not an error.
+
 ## Stage: TTS durations without a vocoder (proven)
 
 Script: [`spikes/piper_durations.py`](spikes/piper_durations.py). Outputs:
@@ -99,10 +153,9 @@ and alignment to character offsets is ours by construction.
 
 ## Pending in this issue
 
-- Segmentation: razdel vs stanza vs spaCy on the check set (quotes, dialogue dashes, `т. е.`, `18:30`).
 - G2P: espeak-ng output vs a rule-based G2P vs `russian_g2p` (MIT, last push 2022) vs Epitran.
-- Dependency parsing: stanza, spaCy `ru_core_news_*`, natasha/slovnet, UDPipe 2. Check
-  accuracy on subject→predicate distance and on the commas before «что»/«который».
+- Dependency parsing: UDPipe 2 is not tested (MPL-2.0; its models are CC BY-NC-SA, so
+  probably excluded). Check the tight-comma cases («что», «который») on the parsed trees.
 - F0: Silero `v5_cis_base` `ru_*` (MIT): do durations or pitch come out? FastSpeech2-type
   Russian models with pitch/energy predictors (ESPnet, Coqui, NeMo). The fallback is
   synthesizing audio and running a pitch tracker.
