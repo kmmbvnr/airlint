@@ -43,10 +43,15 @@ rebuild the context from the issue alone, without the chat that produced the wor
   - **approved**: PM merges (squash) and the issue closes.
   - **changes requested**: PM comments, sets the issue back to `status:in-progress`.
     The executor fixes it in the same PR.
-- Developer PRs that change behaviour also need a QA pass: QA comments `QA: pass` or files a bug.
+- Developer PRs need a QA pass. For every developer PR the PM opens a concrete QA issue
+  "[qa] Test PR #N …" with a checklist. QA posts `QA: pass` / `QA: fail` on the PR, then closes that issue.
 - Questions to the PM: comment on the issue and add label `question`. The PM answers there.
 
 ## Rules
+
+- Every issue is concrete and closeable: one result, a checklist, a clear "done when".
+  No open-ended or "ongoing" issues. When you finish one, take the next from your queue.
+  The PM keeps every queue filled.
 
 - Never push to `main` directly. Never force-push someone else's branch.
 - Keep PRs small: one issue, one PR.
