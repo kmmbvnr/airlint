@@ -1,0 +1,185 @@
+"""Stress placement and ё restoration behind a :class:`StressBackend` interface.
+
+Backends (#5, PM decision):
+- ``ruaccent``: RUAccent ``tiny2.1`` + dictionary (onnxruntime). Base install, no torch.
+- ``silero``: silero-stress (torch). Installed with the extra ``airlint[neural]``.
+- ``auto``: silero when importable, otherwise ruaccent.
+
+Both mark stress with "+" before the vowel and restore ё. We feed them whole sentences
+(context resolves homographs such as замок/замок), then map the marks back onto tokens.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import os
+import warnings
+from typing import Protocol
+
+from airlint.config import STRESS_BACKENDS
+from airlint.lang.ru.normalize import CYRILLIC_VOWELS
+from airlint.lang.ru.segment import CLITICS
+from airlint.phonetics import Pause, PauseKind, Sentence, Text, Token
+
+
+class StressBackend(Protocol):
+    name: str
+
+    def accentuate(self, text: str) -> str:
+        """Return ``text`` with "+" before each stressed vowel (ё may be restored)."""
+        ...
+
+
+class RuAccentStress:
+    name = "ruaccent"
+
+    def __init__(self, model: str = "tiny2.1") -> None:
+        os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+        from ruaccent import RUAccent
+
+        self._acc = RUAccent()
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            self._acc.load(omograph_model_size=model, use_dictionary=True)
+
+    def accentuate(self, text: str) -> str:
+        return self._acc.process_all(text)
+
+
+class SileroStress:
+    name = "silero"
+
+    def __init__(self) -> None:
+        from silero_stress import load_accentor
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            self._acc = load_accentor("ru")
+
+    def accentuate(self, text: str) -> str:
+        return self._acc(text)
+
+
+class StressBackendError(Exception):
+    pass
+
+
+def silero_available() -> bool:
+    return importlib.util.find_spec("silero_stress") is not None
+
+
+def load_stress_backend(name: str = "auto") -> StressBackend:
+    if name not in STRESS_BACKENDS:
+        raise StressBackendError(
+            f"unknown stress backend {name!r} (choose from {', '.join(STRESS_BACKENDS)})"
+        )
+    if name == "silero" or (name == "auto" and silero_available()):
+        try:
+            return SileroStress()
+        except ImportError as exc:
+            raise StressBackendError(
+                "stress_backend 'silero' needs the extra: pip install 'airlint[neural]'"
+            ) from exc
+    return RuAccentStress()
+
+
+# --- mapping model output back onto tokens ---------------------------------------------
+
+
+def _same_letter(a: str, b: str) -> bool:
+    a, b = a.lower(), b.lower()
+    return a == b or {a, b} == {"е", "ё"}
+
+
+def align_marks(source: str, marked: str) -> tuple[str, set[int]] | None:
+    """Strip "+" from ``marked`` and check it spells ``source``.
+
+    Returns (restored text, indices into ``source`` of vowels marked as stressed), or None
+    if the model changed the text in some other way.
+    """
+    restored: list[str] = []
+    stressed: set[int] = set()
+    i = 0
+    pending = False
+    for ch in marked:
+        if ch == "+":
+            pending = True
+            continue
+        if i >= len(source) or not _same_letter(ch, source[i]):
+            return None
+        if pending:
+            stressed.add(i)
+            pending = False
+        restored.append(ch if ch.lower() == "ё" and source[i].lower() == "е" else source[i])
+        i += 1
+    if i != len(source):
+        return None
+    return "".join(restored), stressed
+
+
+def fallback_stress(norm: str) -> int | None:
+    """Stress for a word the model left unmarked: ё, else the only vowel, else penultimate."""
+    if "ё" in norm:
+        return norm.rindex("ё")
+    vowels = [i for i, ch in enumerate(norm) if ch in CYRILLIC_VOWELS]
+    if not vowels:
+        return None
+    return vowels[-2] if len(vowels) > 1 else vowels[0]
+
+
+def _finish_token(token: Token, piece: str, marks: set[int]) -> None:
+    if token.expanded and token.stress is not None:
+        return  # stress fixed at segmentation (spelled acronyms)
+    norm = piece.lower()
+    if len(norm) == len(token.norm):  # only ё restoration / case may differ
+        token.norm = norm
+    vowels_marked = [i for i in marks if i < len(token.norm) and token.norm[i] in CYRILLIC_VOWELS]
+    if token.norm in CLITICS and not token.expanded:
+        token.stress = None
+    elif vowels_marked:
+        token.stress = max(vowels_marked)  # compounds: the last stress is the primary one
+    else:
+        token.stress = fallback_stress(token.norm)
+
+
+def _sentence_input(text: Text, sentence: Sentence) -> tuple[str, list[tuple[Token, int, int]]]:
+    parts: list[str] = []
+    spans: list[tuple[Token, int, int]] = []
+    pos = 0
+    for item in sentence.items:
+        if isinstance(item, Pause):
+            if item.kind is PauseKind.PARAGRAPH:
+                continue
+            piece = text.text[item.start : item.end]
+        else:
+            piece = item.norm if item.expanded else item.text
+        if parts:
+            pos += 1  # the joining space
+        if isinstance(item, Token):
+            spans.append((item, pos, pos + len(piece)))
+        parts.append(piece)
+        pos += len(piece)
+    return " ".join(parts), spans
+
+
+def stress_sentence(text: Text, sentence: Sentence, backend: StressBackend) -> None:
+    source, spans = _sentence_input(text, sentence)
+    if not spans:
+        return
+    aligned = align_marks(source, backend.accentuate(source)) if source.strip() else None
+    if aligned is not None:
+        restored, marks = aligned
+        for token, a, b in spans:
+            _finish_token(token, restored[a:b], {m - a for m in marks if a <= m < b})
+        return
+    for token, a, b in spans:  # the model rewrote the sentence: do it word by word
+        piece = source[a:b]
+        word = align_marks(piece, backend.accentuate(piece))
+        restored, marks = word if word is not None else (piece, set())
+        _finish_token(token, restored, marks)
+
+
+def apply_stress(text: Text, backend: StressBackend) -> Text:
+    for sentence in text.sentences:
+        stress_sentence(text, sentence, backend)
+    return text

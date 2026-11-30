@@ -67,7 +67,7 @@ def lint(source: SourceText, config: Config) -> LintResult:
     ctx = LintContext(
         source=source,
         config=config,
-        backend=get_backend(config.lang),
+        backend=get_backend(config.lang, stress_backend=config.stress_backend),
         index=LineIndex(source.text),
         summary={},
     )

@@ -118,6 +118,13 @@ def _expanded(raw_text: str, start: int, end: int, words: list[str]) -> list[Tok
     return [_word(raw_text, start, end, w.lower(), expanded=True) for w in words if w]
 
 
+def _spelled(raw_text: str, start: int, end: int, spelled: str) -> Token:
+    """A spelled acronym is one word stressed on its last letter name: «эмгэ+у», «сиа+й»."""
+    token = _word(raw_text, start, end, spelled, expanded=True)
+    token.stress = max(i for i, ch in enumerate(spelled) if ch in nz.CYRILLIC_VOWELS)
+    return token
+
+
 def _match_abbreviation(raws: list[_Raw], i: int) -> tuple[int, str] | None:
     """Longest abbreviation starting at ``raws[i]``: (number of raw tokens, expansion)."""
     for n in (4, 3, 2, 1):
@@ -163,13 +170,16 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
     if nz.CYRILLIC_WORD.fullmatch(t):
         spelled = nz.expand_cyrillic_acronym(t)
         if spelled is not None:
-            return _expanded(t, start, end, [spelled])
+            return [_spelled(t, start, end, spelled)]
         return [_word(t, start, end)]
     if nz.LATIN_WORD.fullmatch(t):
         roman = nz.roman_value(t) if len(t) >= 2 else None
         if roman is not None:
             return _expanded(t, start, end, nz.number_words(str(roman)))
-        return _expanded(t, start, end, [nz.expand_latin(t)])
+        reading = nz.expand_latin(t)
+        if nz.is_acronym(t) and reading == nz.spell(t):
+            return [_spelled(t, start, end, reading)]
+        return _expanded(t, start, end, [reading])
     numeric = nz.expand_number(t)
     if numeric is not None:
         return _expanded(t, start, end, numeric)
