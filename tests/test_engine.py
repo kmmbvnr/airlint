@@ -1,0 +1,281 @@
+"""Air-tank engine (#6): refill rules, breath groups, durations, AIR001."""
+
+import pytest
+
+import airlint
+from airlint.config import load_config
+from airlint.engine import EngineConfig, phoneme_duration, simulate
+from airlint.phonetics import (
+    Paragraph,
+    Pause,
+    PauseKind,
+    Phoneme,
+    Sentence,
+    Syllable,
+    Text,
+    Token,
+)
+from airlint.phonetics import PhonemeClass as C
+from airlint.rules import REGISTRY
+
+# Round numbers so expectations are easy to compute by hand: every phoneme lasts 0.1 s and
+# costs 0.1 s of air; the tank holds 1 s.
+CFG = EngineConfig(
+    tank_seconds=1.0,
+    durations=dict.fromkeys((c.value for c in C), 0.1),
+    airflow=dict.fromkeys((c.value for c in C), 1.0),
+    stressed_vowel_factor=1.0,
+    long_consonant_factor=1.0,
+    final_lengthening=1.0,
+    pauses={
+        k.value: {"duration": 0.2, "refill": r}
+        for k, r in {
+            PauseKind.COMMA: 0.0,
+            PauseKind.SEMICOLON: 0.5,
+            PauseKind.COLON: 0.5,
+            PauseKind.DASH: 0.5,
+            PauseKind.ELLIPSIS: 0.5,
+            PauseKind.FULL_STOP: 1.0,
+            PauseKind.QUESTION: 1.0,
+            PauseKind.EXCLAMATION: 1.0,
+            PauseKind.PARAGRAPH: 1.0,
+            PauseKind.QUOTE: 0.0,
+            PauseKind.BRACKET: 0.0,
+        }.items()
+    },
+)
+DEFAULT_REFILL = {
+    "comma": 0.0, "semicolon": 0.5, "colon": 0.5, "dash": 0.5, "ellipsis": 0.5,
+    "full_stop": 1.0, "question": 1.0, "exclamation": 1.0, "paragraph": 1.0,
+    "quote": 0.0, "bracket": 0.0,
+}  # fmt: skip
+
+
+class Builder:
+    """Builds a phonetic Text from tokens of N vowel phonemes and pauses."""
+
+    def __init__(self):
+        self.items = []
+        self.pos = 0
+
+    def word(self, n, stressed=False):
+        start = self.pos
+        phonemes = [Phoneme("a", C.VOWEL, start + i, start + i + 1) for i in range(n)]
+        if stressed:
+            phonemes[0].stressed = True
+        syllables = [Syllable([p], p.stressed, p.start, p.end) for p in phonemes]
+        self.items.append(
+            Token(
+                "x" * n,
+                "x" * n,
+                start,
+                start + n,
+                stress=0 if stressed else None,
+                syllables=syllables,
+            )
+        )
+        self.pos += n + 1
+        return self
+
+    def pause(self, kind):
+        self.items.append(Pause(kind, self.pos, self.pos + 1))
+        self.pos += 2
+        return self
+
+    def build(self):
+        text = "x" * self.pos
+        return Text(text, [Paragraph([Sentence(self.items, 0, self.pos)], 0, self.pos)])
+
+
+@pytest.mark.parametrize("kind", list(PauseKind))
+def test_refill_rule_for_every_pause_kind(kind):
+    reading = simulate(Builder().word(6).pause(kind).word(2).build(), CFG)
+    refill = CFG.pauses[kind.value]["refill"]
+    if refill > 0:
+        first, second = reading.breath_groups
+        assert first.reset == kind.value and first.ends_in_inhale
+        assert second.air_at_start == pytest.approx(min(1.0, 0.4 + refill))
+        assert second.reset is None and not second.ends_in_inhale
+    else:
+        (group,) = reading.breath_groups
+        assert group.air_used == pytest.approx(0.8)
+        assert group.duration == pytest.approx(0.8 + 0.2)  # the micro-pause is inside
+
+
+def test_default_config_covers_every_pause_kind():
+    engine = load_config(known_rules=set(REGISTRY)).engine
+    assert set(engine["pauses"]) == {k.value for k in PauseKind}
+    assert {k: v["refill"] for k, v in engine["pauses"].items()} == DEFAULT_REFILL
+    assert engine["tank_seconds"] == 6.0
+
+
+def test_partial_refills_accumulate_but_cap_at_full():
+    reading = simulate(
+        Builder().word(9).pause(PauseKind.SEMICOLON).word(1).pause(PauseKind.DASH).word(1).build(),
+        CFG,
+    )
+    starts = [g.air_at_start for g in reading.breath_groups]
+    assert starts == pytest.approx([1.0, 0.6, 1.0])  # 0.1+0.5, then 0.5+0.5 capped at 1.0
+
+
+def test_overflow_offset_and_min_air():
+    reading = simulate(Builder().word(4).word(8).build(), CFG)
+    (group,) = reading.breath_groups
+    assert group.air_used == pytest.approx(1.2)
+    assert group.min_air == pytest.approx(-0.2)
+    assert group.overflow_at == 5 + 6  # 11th phoneme: second word starts at offset 5
+    assert group.overflow_token == (5, 13)
+
+
+def test_refill_after_overflow_starts_from_empty():
+    reading = simulate(Builder().word(15).pause(PauseKind.SEMICOLON).word(1).build(), CFG)
+    assert reading.breath_groups[1].air_at_start == pytest.approx(0.5)
+
+
+def test_group_offsets_end_after_the_inhale_pause():
+    b = Builder().word(2).pause(PauseKind.FULL_STOP).word(3)
+    reading = simulate(b.build(), CFG)
+    first, second = reading.breath_groups
+    assert (first.start, first.end) == (0, 4)  # word 0..2, pause 3..4
+    assert (second.start, second.end) == (5, 8)
+
+
+def test_duty_cycle_and_totals():
+    reading = simulate(Builder().word(8).pause(PauseKind.FULL_STOP).build(), CFG)
+    assert reading.speech_seconds == pytest.approx(0.8)
+    assert reading.pause_seconds == pytest.approx(0.2)
+    assert reading.duty_cycle == pytest.approx(0.2)
+    summary = reading.summary()
+    assert summary["duty_cycle"] == pytest.approx(0.2)
+    assert summary["breath_groups"][0]["reset"] == "full_stop"
+
+
+def test_duration_factors():
+    cfg = EngineConfig(
+        tank_seconds=1.0, durations=CFG.durations, airflow=CFG.airflow,
+        stressed_vowel_factor=2.0, long_consonant_factor=1.5, final_lengthening=1.25,
+        pauses=CFG.pauses,
+    )  # fmt: skip
+    vowel = Phoneme("a", C.VOWEL, 0, 1)
+    stressed = Phoneme("a", C.VOWEL, 0, 1, stressed=True)
+    long_s = Phoneme("sː", C.VOICELESS_FRICATIVE, 0, 1)
+    assert phoneme_duration(vowel, cfg, final=False) == pytest.approx(0.1)
+    assert phoneme_duration(stressed, cfg, final=False) == pytest.approx(0.2)
+    assert phoneme_duration(long_s, cfg, final=False) == pytest.approx(0.15)
+    assert phoneme_duration(stressed, cfg, final=True) == pytest.approx(0.25)
+
+
+def test_final_lengthening_only_before_a_pause():
+    cfg = EngineConfig(
+        tank_seconds=1.0, durations=CFG.durations, airflow=CFG.airflow,
+        stressed_vowel_factor=1.0, long_consonant_factor=1.0, final_lengthening=2.0,
+        pauses=CFG.pauses,
+    )  # fmt: skip
+    plain = simulate(Builder().word(2, stressed=True).word(2, stressed=True).build(), cfg)
+    paused = simulate(
+        Builder().word(2, stressed=True).pause(PauseKind.COMMA).word(2, stressed=True).build(),
+        cfg,
+    )
+    # Last word of the text is always phrase-final: +0.2 s; a comma makes the first one final too.
+    assert plain.speech_seconds == pytest.approx(0.4 + 0.2)
+    assert paused.speech_seconds == pytest.approx(0.4 + 0.2 + 0.2)
+
+
+def test_airflow_coefficient():
+    cfg = EngineConfig(
+        tank_seconds=1.0, durations=CFG.durations,
+        airflow={**CFG.airflow, "vowel": 2.0},
+        stressed_vowel_factor=1.0, long_consonant_factor=1.0, final_lengthening=1.0,
+        pauses=CFG.pauses,
+    )  # fmt: skip
+    (group,) = simulate(Builder().word(3).build(), cfg).breath_groups
+    assert group.air_used == pytest.approx(0.6)
+    assert group.duration == pytest.approx(0.3)
+
+
+# --- acceptance with the real Russian pipeline -------------------------------------------
+
+# Short words on purpose: 20 average Russian words (~2.7 syllables) last ~10 s, beyond any
+# single breath, so «split into three sentences» can only pass with ~25 syllables each.
+THIRDS = [
+    "Мы шли по лесу весь день и к ночи вышли к дому где жил дед с бабкой и их кот",
+    "Дед дал нам чай и хлеб а кот лёг у печи и спал до утра пока мы ели и пили",
+    "Утром мы снова пошли в путь через луг к реке где нас ждал друг с лодкой и с ней пёс",
+]
+SIXTY_WORDS = " ".join(t[0].lower() + t[1:] if i else t for i, t in enumerate(THIRDS)) + "."
+SPLIT = " ".join(t + "." for t in THIRDS)
+BUREAUCRATIC = (
+    "В соответствии с решением общего собрания участников общества с ограниченной "
+    "ответственностью принятым в связи с необходимостью приведения учредительных документов "
+    "в соответствие с требованиями действующего законодательства генеральному директору "
+    "поручается обеспечить подготовку документов."
+)
+
+
+def test_sixty_words_without_punctuation_fire_air001():
+    assert len(SIXTY_WORDS.split()) == 60
+    (diag,) = [d for d in airlint.check_text(SIXTY_WORDS) if d.rule_id == "AIR001"]
+    assert "air runs out at «" in diag.message
+    assert (diag.start, diag.end) == (0, len(SIXTY_WORDS))
+
+
+def test_same_sixty_words_in_three_sentences_do_not_fire():
+    assert [d for d in airlint.check_text(SPLIT) if d.rule_id == "AIR001"] == []
+    analysis = airlint.analyze_text(SPLIT)
+    assert [g.reset for g in analysis.breath_groups] == ["full_stop"] * 3
+    assert all(g.ends_in_inhale for g in analysis.breath_groups)
+    assert all(g.air_used < 1.0 for g in analysis.breath_groups)
+
+
+def test_bureaucratic_sentence_is_an_error():
+    (diag,) = airlint.check_text(BUREAUCRATIC)
+    assert diag.severity == "error"
+
+
+def test_paragraph_break_resets_without_full_stop():
+    text = "Как мы переехали в другой город\n\nМы собрали вещи за два дня и уехали рано утром."
+    groups = airlint.analyze_text(text).breath_groups
+    assert groups[0].reset == "paragraph"
+    assert text[: groups[0].end].rstrip().endswith("город")
+
+
+def test_comma_does_not_end_a_breath_group():
+    groups = airlint.analyze_text("Я точно знаю, что он придёт завтра утром.").breath_groups
+    assert len(groups) == 1
+
+
+def test_warning_below_error_ratio_and_pinned_severity():
+    text = "Он долго шёл по пустой дороге мимо старых домов и заброшенных садов к реке."
+    cfg = load_config(known_rules=set(REGISTRY))
+    (group,) = airlint.analyze_text(text).breath_groups
+    air_seconds = group.air_used * cfg.engine["tank_seconds"]
+    # A tank that holds 1/1.2 of what the phrase needs: overflow, but below error_air_ratio.
+    tank = cfg.with_overrides(
+        {"engine": {"tank_seconds": air_seconds / 1.2}}, known_rules=set(REGISTRY)
+    )
+    (diag,) = airlint.check_text(text, config=tank)
+    assert diag.severity == "warning"
+    tiny = tank.with_overrides(
+        {"engine": {"tank_seconds": air_seconds / 2}}, known_rules=set(REGISTRY)
+    )
+    assert airlint.check_text(text, config=tiny)[0].severity == "error"
+    pinned = tiny.with_overrides(
+        {"rules": {"AIR001": {"severity": "info"}}}, known_rules=set(REGISTRY)
+    )
+    assert airlint.check_text(text, config=pinned)[0].severity == "info"
+
+
+def test_max_breath_seconds_fires_even_with_air_left():
+    text = "Он вошёл в комнату и сел."
+    cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+        {"rules": {"AIR001": {"params": {"max_breath_seconds": 0.5}}}}, known_rules=set(REGISTRY)
+    )
+    (diag,) = airlint.check_text(text, config=cfg)
+    assert "longer than 0.5 s" in diag.message
+
+
+def test_json_summary_has_breath_groups():
+    summary = airlint.analyze_text(SPLIT).summary
+    assert len(summary["breath_groups"]) == 3
+    assert 0 < summary["duty_cycle"] < 0.5
+    assert summary["speech_seconds"] > summary["pause_seconds"] > 0
