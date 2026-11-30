@@ -43,10 +43,11 @@ max_breath_seconds:
 
 pause_comma_s:
   value: 0.175
-  range: [0.15, 0.2]
+  range: [0.15, 0.34]
   unit: s
-  confidence: assumption
-  source: CONCEPT
+  confidence: derived
+  source: campione2002b (weak punctuation 336 ms when a pause occurs; 46% of weak marks have no pause), campione2002a (brief-pause peak ~150 ms)
+  note: "expected value 0.54 x 336 ms = 181 ms, which matches the CONCEPT value. Better model: pause in 54% of commas (outside tight-comma contexts), 336 ms when present"
   config_path: engine.pauses.comma.duration
 refill_comma:
   value: 0.0
@@ -59,22 +60,22 @@ pause_semicolon_s:
   value: 0.35
   range: [0.3, 0.4]
   unit: s
-  confidence: assumption
-  source: CONCEPT
+  confidence: derived
+  source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean)
   config_path: engine.pauses.semicolon.duration
 pause_colon_s:
   value: 0.35
   range: [0.3, 0.4]
   unit: s
-  confidence: assumption
-  source: CONCEPT
+  confidence: derived
+  source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean)
   config_path: engine.pauses.colon.duration
 pause_dash_s:
   value: 0.35
   range: [0.3, 0.4]
   unit: s
-  confidence: assumption
-  source: CONCEPT
+  confidence: derived
+  source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean) ; dash not measured there
   config_path: engine.pauses.dash.duration
 refill_partial:
   value: 0.5
@@ -84,10 +85,11 @@ refill_partial:
   config_path: engine.pauses.{semicolon,colon,dash}.refill
 
 pause_full_stop_s:
-  value: 0.55
+  value: 0.6
+  range: [0.5, 0.6]
   unit: s
-  confidence: assumption
-  source: CONCEPT (">= 550 ms")
+  confidence: source
+  source: campione2002b (strong punctuation 598 ms, read speech, 5 languages); zhemerova2009 citing Bondarko (514 ms mean pause in read Russian, secondary)
   config_path: engine.pauses.full_stop.duration
 pause_paragraph_s:
   value: 0.8
@@ -198,3 +200,21 @@ pretonic2_to_stressed_vowel_ratio:
   unit: ratio of durations
   confidence: source
   source: balsaityte (/a/ 90/220, /o/ 41/115); Bondarko 1998 (50/200, secondary)
+
+pause_no_punctuation_s:
+  value: 0.29
+  unit: s
+  confidence: source
+  source: campione2002b (289 ms geometric mean)
+  note: duration for predicted syntactic pauses without punctuation (#8 inhale allowance)
+pause_share_outside_punctuation:
+  value: 0.157
+  range: [0.075, 0.337]
+  unit: share of all pauses
+  confidence: source
+  source: campione2002b
+comma_pause_realisation_rate:
+  value: 0.54
+  unit: share of commas read with a pause
+  confidence: source
+  source: campione2002b (46% of weak punctuation without pause, nearly all commas)
