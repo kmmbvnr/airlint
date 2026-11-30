@@ -37,6 +37,10 @@ class Config:
     def rule(self, rule_id: str) -> RuleConfig:
         return self.rules[rule_id]
 
+    def with_overrides(self, overrides: dict[str, Any], *, known_rules: set[str]) -> Config:
+        """A new validated config with ``overrides`` merged over this one."""
+        return build(merge(self.raw, overrides), known_rules)
+
 
 def load_defaults() -> dict[str, Any]:
     text = resources.files("airlint").joinpath("defaults.yaml").read_text(encoding="utf-8")

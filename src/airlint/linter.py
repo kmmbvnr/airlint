@@ -37,7 +37,8 @@ class LintContext:
         self, start: int, end: int, message: str, metrics: dict[str, Any] | None = None
     ) -> Diagnostic:
         """Build a diagnostic for the current rule; line/column are computed here."""
-        assert self.rule is not None and self.rule_config is not None
+        if self.rule is None or self.rule_config is None:
+            raise RuntimeError("LintContext.diagnostic() called outside a rule check")
         line, column = self.index.position(start)
         end_line, end_column = self.index.position(end)
         return Diagnostic(

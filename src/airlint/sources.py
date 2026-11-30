@@ -1,13 +1,14 @@
 """Reading input texts.
 
 A :class:`SourceText` keeps the original text (offsets and line/column refer to it) and a
-``lint_text`` of the same length where non-prose regions are blanked out. Markdown code
-blocks and YAML front matter are replaced by spaces, line breaks kept, so every offset in
-``lint_text`` is valid in ``text`` too.
+``lint_text`` of the same length where non-prose regions are blanked out. In Markdown, code
+blocks, code spans, HTML comments and YAML front matter are replaced by spaces, line breaks
+kept, so every offset in ``lint_text`` is valid in ``text`` too.
 """
 
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -34,20 +35,50 @@ class SourceText:
     kind: str  # "text" | "markdown"
 
 
+# Inline spans to blank inside paragraphs and headings: an HTML comment, or a code span
+# (a run of N backticks closed by exactly N backticks, CommonMark 6.1). The alternation
+# makes the leftmost construct win, as in CommonMark. A backslash-escaped backtick does
+# not open a span.
+_INLINE_SKIP = re.compile(
+    r"<!--.*?-->"
+    r"|(?<![`\\])(?P<ticks>`+)(?!`).+?(?<!`)(?P=ticks)(?!`)",
+    re.DOTALL,
+)
+# Same line breaks as markdown-it (it normalises \r\n and \r to \n before parsing).
+_LINE_START = re.compile(r"\r\n|\r|\n")
+
+
+def _blank(chars: list[str], start: int, end: int) -> None:
+    for i in range(start, end):
+        if chars[i] not in "\r\n":
+            chars[i] = " "
+
+
 def mask_markdown(text: str) -> str:
-    """Blank out code blocks and front matter, keeping length and line breaks."""
+    """Blank out non-prose Markdown, keeping length and line breaks.
+
+    Whole lines: fenced and indented code blocks, YAML front matter, HTML comment blocks.
+    Inline: code spans and HTML comments inside paragraphs and headings.
+    """
     md = MarkdownIt("commonmark").use(front_matter_plugin)
-    lines = text.splitlines(keepends=True)
-    skipped: set[int] = set()
+    starts = [0] + [m.end() for m in _LINE_START.finditer(text)] + [len(text)]
+
+    def line_span(first: int, last: int) -> tuple[int, int]:
+        return starts[min(first, len(starts) - 1)], starts[min(last, len(starts) - 1)]
+
+    chars = list(text)
     for token in md.parse(text):
-        if token.type in _SKIPPED_MARKDOWN_TOKENS and token.map:
-            skipped.update(range(*token.map))
-    for i in skipped:
-        if i < len(lines):
-            line = lines[i]
-            body = line.rstrip("\r\n")
-            lines[i] = " " * len(body) + line[len(body) :]
-    return "".join(lines)
+        if not token.map:
+            continue
+        start, end = line_span(*token.map)
+        if token.type in _SKIPPED_MARKDOWN_TOKENS or (
+            token.type == "html_block" and token.content.lstrip().startswith("<!--")
+        ):
+            _blank(chars, start, end)
+        elif token.type == "inline":
+            for m in _INLINE_SKIP.finditer(text, start, end):
+                _blank(chars, m.start(), m.end())
+    return "".join(chars)
 
 
 def _decode(data: bytes, name: str) -> str:

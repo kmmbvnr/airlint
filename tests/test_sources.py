@@ -84,3 +84,39 @@ def test_expand_paths(tmp_path):
     (tmp_path / "skip.py").write_text("x")
     found = expand_paths([str(tmp_path), "-"])
     assert found == [str(tmp_path / "b.md"), str(tmp_path / "sub" / "a.txt"), "-"]
+
+
+def test_inline_code_and_html_comment_blanked():
+    text = "Текст `код` и <!-- комментарий -->."
+    assert mask_markdown(text) == "Текст       и                     ."
+
+
+def test_double_backtick_code_span_with_inner_backtick():
+    assert mask_markdown("a ``x ` y`` b") == "a           b"
+
+
+def test_escaped_or_unmatched_backticks_are_prose():
+    for text in ["esc \\`не код\\` да", "один ` апостроф\n\nвторой ` абзац"]:
+        assert mask_markdown(text) == text
+
+
+def test_code_span_across_lines_in_one_paragraph():
+    text = "Начало `кода\nи конец` тут.\n"
+    assert mask_markdown(text) == "Начало      \n         тут.\n"
+
+
+def test_inline_code_in_heading_and_list():
+    text = "# Заголовок `x`\n\n- пункт `y` текст\n"
+    assert mask_markdown(text) == "# Заголовок    \n\n- пункт     текст\n"
+
+
+def test_html_comment_block_blanked_other_html_kept():
+    text = "<!-- блок\nкомментария -->\n\n<div>проза</div>\n"
+    assert mask_markdown(text) == "         \n               \n\n<div>проза</div>\n"
+
+
+def test_form_feed_does_not_shift_lines():
+    text = "Абзац\x0cс разрывом.\n\n```\nкод\n```\nКонец.\n"
+    masked = mask_markdown(text)
+    assert "код" not in masked
+    assert masked.startswith("Абзац\x0cс разрывом.") and masked.endswith("Конец.\n")
