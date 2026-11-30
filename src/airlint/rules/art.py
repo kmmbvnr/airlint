@@ -63,10 +63,14 @@ def _vowelless(token: Token) -> bool:
 
 
 def phrases(sentence: Sentence) -> Iterator[list[Token]]:
-    """Runs of tokens with no pause between them."""
+    """Runs of tokens with no pause between them.
+
+    Expanded tokens (numbers, dates, Latin, symbols) also break a run: their spoken form is a
+    guess (no case agreement), and the writer cannot fix how «22.12» sounds anyway.
+    """
     run: list[Token] = []
     for item in sentence.items:
-        if isinstance(item, Token):
+        if isinstance(item, Token) and not item.expanded:
             if item.phonemes:
                 run.append(item)
         elif run:
@@ -188,7 +192,8 @@ def check_consonant_cluster(ctx: LintContext) -> Iterator[Diagnostic]:
 
 
 def _onset(word: PWord) -> str | None:
-    first = word.phonemes[0] if word.phonemes else None
+    """Onset of the host word: «в удобное» starts with a vowel, «с вашей» with /v/."""
+    first = word.head.phonemes[0] if word.head.phonemes else None
     if first is None or first.is_vowel or first.cls is PhonemeClass.GLIDE:
         return None
     return base_symbol(first)
@@ -207,14 +212,16 @@ def _merge(spans: list[tuple[int, int]]) -> list[tuple[int, int]]:
 def _onset_repeats(ctx: LintContext, sentence: Sentence) -> Iterator[Diagnostic]:
     """Consecutive content words with the same onset: «процесс производства продуктов».
 
-    Function words in between (на, и, для) neither count nor break the run.
+    Function words in between (на, и, для) neither count nor break the run; a pause does.
     """
+    for phrase in phrases(sentence):
+        yield from _onset_run(ctx, phrase)
+
+
+def _onset_run(ctx: LintContext, phrase: list[Token]) -> Iterator[Diagnostic]:
     need = int(ctx.params["min_onset_run"])
     words = [
-        w
-        for phrase in phrases(sentence)
-        for w in phonological_words(phrase)
-        if not w.head.is_function_word and w.head.syllables
+        w for w in phonological_words(phrase) if not w.head.is_function_word and w.head.syllables
     ]
     run: list[PWord] = []
     for w in [*words, None]:
