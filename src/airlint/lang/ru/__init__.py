@@ -34,7 +34,3 @@ class RussianBackend(LanguageBackend):
 
     def parse(self, segmented: Any) -> Any:
         raise NotImplementedError("Russian dependency parsing lands in #8")
-
-    def analyze(self, text: str) -> Text:
-        """Segment, stress and phonemize in one call."""
-        return self.phonemize(self.stress(self.segment(text)))

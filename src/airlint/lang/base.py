@@ -31,3 +31,7 @@ class LanguageBackend(ABC):
     @abstractmethod
     def parse(self, segmented: Any) -> Any:
         """Dependency-parse each sentence (used by syntax-aware rules)."""
+
+    def analyze(self, text: str) -> Any:
+        """Segment, stress and phonemize in one call."""
+        return self.phonemize(self.stress(self.segment(text)))

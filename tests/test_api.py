@@ -21,9 +21,9 @@ def test_check_text_unknown_mode_raises():
         airlint.check_text("Текст.", mode="poetry")
 
 
-def test_reserved_rules_are_not_implemented():
-    assert REGISTRY["AIR001"].implemented is False
-    assert all(not r.implemented for r in REGISTRY.values())
+def test_implemented_flags():
+    assert REGISTRY["AIR001"].implemented is True
+    assert all(not r.implemented for rid, r in REGISTRY.items() if rid != "AIR001")
 
 
 def test_top_level_exports():

@@ -29,13 +29,21 @@ def run(capsys, *argv):
     return code, out, err
 
 
-def test_readme_json_is_valid_and_clean(capsys, monkeypatch):
+def test_readme_json_is_valid(capsys, monkeypatch):
     monkeypatch.chdir(ROOT)
     code, out, _ = run(capsys, "README.md", "--format", "json")
-    assert code == 0
+    assert code in (0, 1)  # README is English; lang=ru may find long phrases
     data = json.loads(out)
-    assert data["diagnostics"] == []
-    assert data["texts"] == [{"path": "README.md", "summary": {}}]
+    (text,) = data["texts"]
+    assert text["path"] == "README.md"
+    keys = {"breath_groups", "speech_seconds", "pause_seconds", "duty_cycle"}
+    assert keys <= set(text["summary"])
+
+
+def test_clean_russian_text_exits_0(capsys, tmp_path):
+    p = tmp_path / "a.txt"
+    p.write_text("Он вошёл в комнату. За окном шёл дождь.", encoding="utf-8")
+    assert run(capsys, str(p))[0] == 0
 
 
 def test_findings_exit_1_text_format(capsys, tmp_path, fake_rule):
