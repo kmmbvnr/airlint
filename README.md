@@ -61,12 +61,12 @@ UTF-8 BOM removed. Lines and columns are 1-based.
 
 ```python
 import airlint
+from airlint.rules import REGISTRY
 
 diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[airlint.Diagnostic]
 for d in diags:
     print(d.rule_id, d.severity, d.start, d.end, d.message, d.metrics)
 
-from airlint.rules import REGISTRY
 REGISTRY["AIR001"].implemented  # False while the rule is still a reserved no-op
 ```
 
