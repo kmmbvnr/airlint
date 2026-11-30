@@ -3,9 +3,10 @@ text: "Вот мой дом."
 mode: prose
 expect_not: [ART003]
 disputed: [ART003]
-source: "#9 ART003: two stressed syllables adjacent across a word boundary"
+source: "Decisions log D4: stress clash fires on chains of ≥ 3 adjacent stressed syllables"
 qa_note: >-
-  QA position. By #9's definition any two adjacent stressed monosyllables are a clash, so «Вот мой
-  дом» fires. Russian has no stress shift and clashes between monosyllables are everywhere; read
-  aloud this is perfectly normal. Suggest firing only on a chain (≥ 3–4 stresses in a row, as in
-  art003-stress-clash-chain), or only when both words are long content words.
+  New question after D4. If every monosyllable gets a stress, «Вот мой дом» is itself a chain of 3
+  and fires. Read aloud it is perfectly normal: «вот» and «мой» lean on «дом» and carry at most a
+  weak stress. I suggest that particles, pronouns and possessives (вот, мой, твой, наш, тот, всё…)
+  do not start or extend a chain, while content-word monosyllables do (art003-stress-clash-chain
+  still fires). Kept as QA's position until the PM answers on #11.

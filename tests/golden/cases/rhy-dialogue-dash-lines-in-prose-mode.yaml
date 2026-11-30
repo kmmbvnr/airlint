@@ -8,10 +8,5 @@ text: |-
   — Сейчас приеду.
 mode: prose
 expect_not: [RHY001, RHY002, RHY003]
-disputed: [RHY001, RHY002, RHY003]
-source: "CONCEPT.md, dialogue relaxation; #7 (in Markdown, quoted dialogue lines switch mode automatically)"
-qa_note: >-
-  QA position. Fiction mixes narration and dialogue in one text, and Russian dialogue lines start
-  with «—». #7 only auto-switches mode for Markdown quotes/lists. A writer checking a story chapter
-  in the default prose mode will get RHY001-RHY003 on every dialogue. I suggest detecting
-  «— » line starts as dialogue automatically, like Markdown quotes.
+source: "Decisions log D7: lines starting with «—» or «–» switch to dialogue mode automatically, in .txt and .md"
+qa_note: "Narration plus em-dash dialogue in the default prose mode."

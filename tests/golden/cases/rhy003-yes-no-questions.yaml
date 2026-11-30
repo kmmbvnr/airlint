@@ -2,10 +2,5 @@ id: rhy003-yes-no-questions
 text: "Ты правда придёшь? Сегодня? Одна? Без машины? А если опоздаешь?"
 mode: prose
 expect_not: [RHY003]
-disputed: [RHY003]
-source: "#7 RHY003 counts terminal falls as . ! ? and paragraph"
-qa_note: >-
-  QA position. #7 counts every «?» as a terminal fall. Russian yes/no questions are spoken with a
-  rise on the focus word (IK-3), not a final fall, so this run has no "hammering nails" at all.
-  It is choppy, and RHY001/RHY002 may catch that, but RHY003 is about pitch falls. Suggest: only
-  «.», «!», and wh-questions (with «кто/что/где/когда/почему…») count as falls.
+source: "Decisions log D5: «?» is a terminal fall only with a question word; yes/no questions rise (ИК-3)"
+qa_note: "No question words, so no falls. The run is still choppy; RHY001/RHY002 may catch that, which is fine."

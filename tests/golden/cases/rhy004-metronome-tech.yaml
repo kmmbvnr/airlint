@@ -1,13 +1,13 @@
 id: rhy004-metronome-tech
-text: "Современные технологии меняют нашу жизнь. Искусственный интеллект помогает ставить диагнозы. Умные устройства управляют светом и теплом. Онлайн-сервисы экономят время на покупках. Эти изменения делают жизнь удобнее."
+text: "Современные технологии быстро меняют нашу повседневную жизнь. Искусственный интеллект помогает врачам ставить точные диагнозы. Умные домашние устройства сами управляют светом и отоплением. Удобные онлайн-сервисы экономят время на покупках и платежах. Все эти изменения делают нашу жизнь заметно удобнее и проще."
 mode: prose
 expect:
   - rule: RHY004
-    span_overlaps: "Умные устройства"
+    span_overlaps: "Умные домашние устройства"
 expect_not: [RHY001]
-source: "CONCEPT.md, table 'Mode': neural metronome (50–70% tank, spread ≈ 0); robotic drone"
+source: "CONCEPT.md, table 'Mode': neural metronome (spread ≈ 0); Decisions log D10 (band 0.6–0.8 of the tank) and D11 (tank 6 s)"
 qa_note: >-
-  15-18 syllables per sentence, ~3 s each. Read aloud: lulling, textbook LLM paragraph. Note an
-  inconsistency in the concept: the metronome row says "50–70% (steady 3–4 s)", but with a 5 s tank
-  3–4 s is 60–80%. A paragraph of steady 3.8 s sentences would fall outside the 50–70% band and not
-  fire. I kept the sentences at ~3 s so the case is unambiguous; the band needs a PM/research decision.
+  23/22/24/23/24 syllables, so ~4.0–4.4 s each at ~5.5 syll/s: ≈ 0.7 of a 6 s tank, coefficient of
+  variation ≈ 0.03. Read aloud: lulling, a textbook model-written paragraph. Rewritten after D10/D11;
+  the first version had ~3 s sentences, which fall below the new band. Note: this case depends on the
+  tank size and speech rate. If research (#1) moves them, the sentence lengths have to follow.

@@ -4,10 +4,8 @@ mode: prose
 expect:
   - rule: ART001
     span_overlaps: "встреч с шестью"
-source: "CONCEPT.md, tongue twists example: «встреч с шестью» → /tʃ s ʃ/; #9 ART001"
+source: "CONCEPT.md, tongue twists example: «встреч с шестью» → /tʃ s ʃ/; Decisions log D1; #9 ART001"
 qa_note: >-
-  Agree it is hard to say (an affricate followed by sibilants at two different places). But by
-  phoneme count the junction is only 3 consonants, /tʃ s ʃ/, and with с→ш assimilation it is
-  /tʃ ʃː/, which is 2. #9's ART001 threshold is max_cluster = 4, so a count-based rule will miss the
-  concept's own flagship example. Either weight affricates and sibilants in ART001, or move this
-  example to ART002 (sibilant runs). Expectation kept as in the concept.
+  Hard to say: an affricate followed by sibilants at changing places. By raw count the junction is
+  only 3 consonants (2 after с→ш assimilation), below a count threshold of 4. D1 replaces the raw
+  count with a weighted junction difficulty score, so this must fire.
