@@ -1,0 +1,178 @@
+# airlint model parameters: research draft for #1.
+#
+# Flat keys. Each entry has:
+#   value        default to use (number, or [low, high] for a range)
+#   unit
+#   confidence   source | derived | assumption
+#                  source     = a verified source states this value (see literature.md)
+#                  derived    = computed from sourced values (the formula is in `note`)
+#                  assumption = no source yet; taken from CONCEPT.md / the PM decisions log
+#   source       literature.md entry id(s), or "CONCEPT" / "D<n>" for the decisions log
+#   config_path  where the value goes in src/airlint/defaults.yaml (#4/#6), if it maps 1:1
+#
+# STATUS: DRAFT. Values are the CONCEPT.md defaults until a source upgrades them.
+
+# --- speaking rate and the air tank -------------------------------------------------------
+
+speaking_rate_read_syl_per_s:
+  value: 5.5
+  unit: syllables/s
+  confidence: assumption
+  source: "#11 QA read-aloud review (PM comment on #1)"
+  note: articulation rate of read Russian prose, pauses excluded
+
+tank_seconds:
+  value: 6.0
+  unit: s
+  confidence: assumption
+  source: D11
+  config_path: engine.tank_seconds
+  note: air = 1.0 lasts this long in neutral speech
+
+max_breath_seconds:
+  value: 6.0
+  unit: s
+  confidence: assumption
+  source: CONCEPT (5-6 s), D11
+  config_path: rules.AIR001.params.max_breath_seconds
+
+# --- pauses by boundary ------------------------------------------------------------------
+
+pause_comma_s:
+  value: 0.175
+  range: [0.15, 0.2]
+  unit: s
+  confidence: assumption
+  source: CONCEPT
+  config_path: engine.pauses.comma.duration
+refill_comma:
+  value: 0.0
+  unit: share of tank
+  confidence: assumption
+  source: CONCEPT
+  config_path: engine.pauses.comma.refill
+
+pause_semicolon_s:
+  value: 0.35
+  range: [0.3, 0.4]
+  unit: s
+  confidence: assumption
+  source: CONCEPT
+  config_path: engine.pauses.semicolon.duration
+pause_colon_s:
+  value: 0.35
+  range: [0.3, 0.4]
+  unit: s
+  confidence: assumption
+  source: CONCEPT
+  config_path: engine.pauses.colon.duration
+pause_dash_s:
+  value: 0.35
+  range: [0.3, 0.4]
+  unit: s
+  confidence: assumption
+  source: CONCEPT
+  config_path: engine.pauses.dash.duration
+refill_partial:
+  value: 0.5
+  unit: share of tank
+  confidence: assumption
+  source: CONCEPT ("partial refill"; 0.5 from defaults.yaml)
+  config_path: engine.pauses.{semicolon,colon,dash}.refill
+
+pause_full_stop_s:
+  value: 0.55
+  unit: s
+  confidence: assumption
+  source: CONCEPT (">= 550 ms")
+  config_path: engine.pauses.full_stop.duration
+pause_paragraph_s:
+  value: 0.8
+  unit: s
+  confidence: assumption
+  source: defaults.yaml placeholder
+  config_path: engine.pauses.paragraph.duration
+
+inhale_min_pause_s:
+  value: null
+  unit: s
+  confidence: assumption
+  source: none yet
+  note: shortest silent pause that can contain an inhale. To be sourced.
+
+pause_share_natural:
+  value: [0.15, 0.25]
+  unit: share of total time
+  confidence: assumption
+  source: CONCEPT
+pause_share_max:
+  value: 0.35
+  range: [0.35, 0.5]
+  unit: share of total time
+  confidence: assumption
+  source: CONCEPT
+  config_path: rules.RHY002.params.max_duty_cycle
+
+# --- rhythm rules ------------------------------------------------------------------------
+
+idle_reset_air:
+  value: 0.75
+  range: [0.75, 0.8]
+  unit: share of tank left at a full stop
+  confidence: assumption
+  source: CONCEPT
+  config_path: rules.RHY001.params.idle_reset_air
+telegraph_run:
+  value: 4
+  unit: consecutive breath groups
+  confidence: assumption
+  source: D6
+  config_path: rules.RHY001.params.min_run
+max_falls_per_10s:
+  value: 4
+  range: [4, 5]
+  unit: terminal falls per 10 s of speech
+  confidence: assumption
+  source: CONCEPT
+  config_path: rules.RHY003.params.max_falls_per_10s
+metronome_band:
+  value: [0.6, 0.8]
+  unit: share of tank per breath group
+  confidence: assumption
+  source: D10
+metronome_window:
+  value: 5
+  range: [4, 5]
+  unit: breath groups
+  confidence: assumption
+  source: CONCEPT
+  config_path: rules.RHY004.params.window
+
+# --- phoneme durations and air cost ------------------------------------------------------
+
+stressed_to_unstressed_vowel_ratio:
+  value: 1.75
+  range: [1.5, 2.0]
+  unit: ratio
+  confidence: assumption
+  source: CONCEPT
+  note: to be split into 1st pre-stressed and other unstressed positions
+
+max_unstressed_run:
+  value: 6
+  unit: syllables
+  confidence: assumption
+  source: D4
+  config_path: rules.ART003.params.max_unstressed_run
+stress_clash_chain:
+  value: 3
+  unit: adjacent stressed syllables
+  confidence: assumption
+  source: D4
+
+airflow_voiceless_fricative_vs_vowel:
+  value: null
+  unit: ratio of airflow
+  confidence: assumption
+  source: none yet
+  note: CONCEPT says voiceless fricatives and affricates leak air faster. Magnitude to be sourced.
