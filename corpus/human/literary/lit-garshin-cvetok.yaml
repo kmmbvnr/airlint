@@ -1,0 +1,13 @@
+id: lit-garshin-cvetok
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%B9_%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%BA_%28%D0%93%D0%B0%D1%80%D1%88%D0%B8%D0%BD%29"
+source_title: "Красный цветок (Гаршин)"
+revision: 5628434
+paragraphs_from: 2
+license: "public domain (author died 1888; Wikisource transcription of a public-domain text)"
+author_or_model: "Гаршин В. М."
+date: "1883"
+prompt: null
+words: 292
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

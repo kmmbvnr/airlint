@@ -1,0 +1,13 @@
+id: lit-chekhov-futlyar
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%A7%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA_%D0%B2_%D1%84%D1%83%D1%82%D0%BB%D1%8F%D1%80%D0%B5_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F_2"
+source_title: "Человек в футляре (Чехов)/Версия 2"
+revision: 5596425
+paragraphs_from: 2
+license: "public domain (author died 1904; Wikisource transcription of a public-domain text)"
+author_or_model: "Чехов А. П."
+date: "1898"
+prompt: null
+words: 171
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"
