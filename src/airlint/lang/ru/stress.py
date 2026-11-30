@@ -22,6 +22,20 @@ from airlint.lang.ru.segment import CLITICS
 from airlint.phonetics import Pause, PauseKind, Sentence, Text, Token
 
 
+def quiet_third_party() -> None:
+    """Keep stderr for airlint: no progress bars or advisories from Hugging Face libraries
+    (e.g. transformers' "PyTorch was not found" on the base install)."""
+    os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+    os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+    os.environ.setdefault("TRANSFORMERS_NO_ADVISORY_WARNINGS", "1")
+    try:
+        from transformers.utils import logging as hf_logging
+    except ImportError:
+        return
+    hf_logging.set_verbosity_error()
+    hf_logging.disable_progress_bar()
+
+
 class StressBackend(Protocol):
     name: str
 
@@ -34,7 +48,7 @@ class RuAccentStress:
     name = "ruaccent"
 
     def __init__(self, model: str = "tiny2.1") -> None:
-        os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+        quiet_third_party()
         from ruaccent import RUAccent
 
         self._acc = RUAccent()
@@ -50,6 +64,7 @@ class SileroStress:
     name = "silero"
 
     def __init__(self) -> None:
+        quiet_third_party()
         from silero_stress import load_accentor
 
         with warnings.catch_warnings():

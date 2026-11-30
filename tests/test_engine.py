@@ -244,25 +244,65 @@ def test_comma_does_not_end_a_breath_group():
     assert len(groups) == 1
 
 
-def test_warning_below_error_ratio_and_pinned_severity():
+def air001(text, **kw):
+    return [d for d in airlint.check_text(text, **kw) if d.rule_id == "AIR001"]
+
+
+def test_warning_then_error_by_stretch_length_and_pinned_severity():
     text = "Он долго шёл по пустой дороге мимо старых домов и заброшенных садов к реке."
     cfg = load_config(known_rules=set(REGISTRY))
     (group,) = airlint.analyze_text(text).breath_groups
+    assert group.duration < cfg.rule("AIR001").params["error_breath_seconds"]
     air_seconds = group.air_used * cfg.engine["tank_seconds"]
-    # A tank that holds 1/1.2 of what the phrase needs: overflow, but below error_air_ratio.
+    # A tank that holds 1/1.2 of what the phrase needs: overflow in a short group -> warning.
     tank = cfg.with_overrides(
         {"engine": {"tank_seconds": air_seconds / 1.2}}, known_rules=set(REGISTRY)
     )
-    (diag,) = airlint.check_text(text, config=tank)
+    (diag,) = air001(text, config=tank)
     assert diag.severity == "warning"
-    tiny = tank.with_overrides(
-        {"engine": {"tank_seconds": air_seconds / 2}}, known_rules=set(REGISTRY)
+    short_error = tank.with_overrides(
+        {"rules": {"AIR001": {"params": {"error_breath_seconds": group.duration - 0.1}}}},
+        known_rules=set(REGISTRY),
     )
-    assert airlint.check_text(text, config=tiny)[0].severity == "error"
-    pinned = tiny.with_overrides(
+    assert air001(text, config=short_error)[0].severity == "error"
+    pinned = short_error.with_overrides(
         {"rules": {"AIR001": {"severity": "info"}}}, known_rules=set(REGISTRY)
     )
-    assert airlint.check_text(text, config=pinned)[0].severity == "info"
+    assert air001(text, config=pinned)[0].severity == "info"
+
+
+PARTIAL = (
+    "Первое предложение тут было длинным и спокойным, без особой спешки; потом шло второе, "
+    "тоже немаленькое и неторопливое, полное подробностей о погоде, о деревьях, о пятнах на "
+    "стене и о красном пятне."
+)
+
+
+def test_partial_air_message_points_at_the_last_full_breath():
+    (diag,) = air001(PARTIAL)
+    assert diag.message.startswith("Air runs out at «")
+    assert "after the semicolon at «спешки»" in diag.message
+    assert "no full breath since «Первое предложение тут»" in diag.message
+    assert diag.start == 0  # the span covers the stretch since the last full breath
+    assert diag.end == len(PARTIAL)
+    assert diag.metrics["seconds_since_full_breath"] > diag.metrics["duration"]
+
+
+def test_full_breath_tracking():
+    text = PARTIAL + " Потом всё стихло."
+    first, second, third = airlint.analyze_text(text).breath_groups
+    assert first.full_breath_start == second.full_breath_start == 0
+    assert second.after_pause == "semicolon" and second.air_at_start < 1.0
+    assert second.seconds_since_full_breath > second.duration
+    # The full stop refills completely: the next group starts a new stretch.
+    assert third.full_breath_start == text.index("Потом")
+    assert third.after_pause is None and third.air_at_start == 1.0
+
+
+def test_partial_refill_that_tops_up_counts_as_full_breath():
+    # Short clauses: half a tank after «;» is enough to be full again.
+    groups = airlint.analyze_text("Он пришёл; сел.").breath_groups
+    assert [g.full_breath_start for g in groups] == [0, 11]
 
 
 def test_max_breath_seconds_fires_even_with_air_left():
@@ -270,7 +310,7 @@ def test_max_breath_seconds_fires_even_with_air_left():
     cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
         {"rules": {"AIR001": {"params": {"max_breath_seconds": 0.5}}}}, known_rules=set(REGISTRY)
     )
-    (diag,) = airlint.check_text(text, config=cfg)
+    (diag,) = air001(text, config=cfg)
     assert "longer than 0.5 s" in diag.message
 
 

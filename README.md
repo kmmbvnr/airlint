@@ -137,7 +137,9 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    affricates spend most). The tank holds `tank_seconds` (6 s) of neutral speech. Pauses refill
    it: a comma refills nothing, a semicolon, colon, dash or ellipsis half of it, a full stop
    or paragraph break all of it. A **breath group** is the speech between two refills.
-   AIR001 fires when a group empties the tank (an error when it needs 1.5 tanks or more).
+   AIR001 fires when a group empties the tank or lasts over 6 s (an error from 8 s without a
+   full breath). When a group starts on partial air, the message says where the last full
+   breath was.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

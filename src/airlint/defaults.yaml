@@ -12,11 +12,12 @@ mode: prose   # prose | dialogue | list
 # auto = silero when installed, otherwise ruaccent.
 stress_backend: auto
 
-# Reading-aloud engine (#6). Until research #1 lands sourced values, base durations are
-# calibrated to QA's read-aloud timings in the golden cases (rhy-living-rhythm,
-# air001-semicolon-partial-refill): about 5.5-6 syllables per second of speech.
+# Reading-aloud engine (#6). Values cite docs/research/parameters.yaml (#1) as [key].
+# Base phoneme durations are calibrated to QA's read-aloud timings in tests/golden
+# (rhy-living-rhythm, air001-semicolon-partial-refill): ~5.5-6 syllables/s of speech,
+# consistent with [speaking_rate_read_syl_per_s] = 5.5.
 engine:
-  tank_seconds: 6.0              # air = 1.0 lasts this long in neutral speech (decision D11)
+  tank_seconds: 6.0              # [tank_seconds]: air = 1.0 lasts this long in neutral speech
   durations:                     # base phoneme duration (s) by class; vowels are unstressed
     vowel: 0.066
     voiced_stop: 0.057
@@ -27,29 +28,33 @@ engine:
     nasal: 0.057
     liquid: 0.048
     glide: 0.044
-  stressed_vowel_factor: 1.7     # a stressed vowel lasts 1.5-2x a reduced one (CONCEPT.md)
-  long_consonant_factor: 1.5     # geminates: «класс», «касса»
-  final_lengthening: 1.3         # last word before a pause, from its stressed syllable on
-  airflow:                       # air cost per second of each class, relative to a vowel
-    vowel: 1.0
-    voiced_stop: 0.9
-    voiceless_stop: 1.1
-    voiced_fricative: 1.1
-    voiceless_fricative: 1.5     # с ш щ ф х leak air fastest (CONCEPT.md)
-    affricate: 1.4               # ц ч
-    nasal: 0.9
-    liquid: 0.9
-    glide: 0.9
+  stressed_vowel_factor: 1.75    # [stressed_to_unstressed_vowel_ratio]
+  long_consonant_factor: 1.5     # geminates: «класс», «касса» (assumption)
+  final_lengthening: 1.3         # last word before a pause, from its stressed syllable on (assumption)
+  # Air cost per second by class. Ratios follow [airflow_voiceless_fricative_vs_vowel] = 2.0
+  # and [airflow_voiceless_vs_voiced_consonant] = 2.7 (per consonant, i.e. 2.3 per second after
+  # the duration difference); the scale is set so that ordinary prose (the golden cases) costs
+  # 1.0 per second, which keeps [tank_seconds] meaning "seconds of neutral speech".
+  airflow:
+    vowel: 0.78
+    voiced_stop: 0.78
+    voiced_fricative: 0.78
+    nasal: 0.78
+    liquid: 0.78
+    glide: 0.78
+    voiceless_stop: 1.79
+    voiceless_fricative: 1.56    # с ш щ ф х
+    affricate: 1.56              # ц ч
   pauses:                        # pause duration (s) and the share of the tank it refills
-    comma:       {duration: 0.175, refill: 0.0}   # micro-pause, no inhale
-    semicolon:   {duration: 0.35,  refill: 0.5}   # partial refill
-    colon:       {duration: 0.35,  refill: 0.5}
-    dash:        {duration: 0.35,  refill: 0.5}
-    ellipsis:    {duration: 0.45,  refill: 0.5}
-    full_stop:   {duration: 0.55,  refill: 1.0}   # full reset
-    question:    {duration: 0.55,  refill: 1.0}
-    exclamation: {duration: 0.55,  refill: 1.0}
-    paragraph:   {duration: 0.8,   refill: 1.0}
+    comma:       {duration: 0.175, refill: 0.0}   # [pause_comma_s], [refill_comma]: no inhale
+    semicolon:   {duration: 0.35,  refill: 0.5}   # [pause_semicolon_s], [refill_partial]
+    colon:       {duration: 0.35,  refill: 0.5}   # [pause_colon_s], [refill_partial]
+    dash:        {duration: 0.35,  refill: 0.5}   # [pause_dash_s], [refill_partial]
+    ellipsis:    {duration: 0.45,  refill: 0.5}   # assumption: between weak and strong
+    full_stop:   {duration: 0.6,   refill: 1.0}   # [pause_full_stop_s]: full reset
+    question:    {duration: 0.6,   refill: 1.0}   # strong punctuation, as [pause_full_stop_s]
+    exclamation: {duration: 0.6,   refill: 1.0}   # strong punctuation, as [pause_full_stop_s]
+    paragraph:   {duration: 0.8,   refill: 1.0}   # [pause_paragraph_s]
     quote:       {duration: 0.0,   refill: 0.0}   # quotes and brackets are not pauses by
     bracket:     {duration: 0.12,  refill: 0.0}   # themselves; punctuation next to them is
 
@@ -59,8 +64,8 @@ rules:
   AIR001:   # breath-overflow (#6): fires when the tank runs dry inside a breath group
     enabled: true
     params:
-      max_breath_seconds: 8.0    # also fire on a group longer than this, whatever the air
-      error_air_ratio: 1.5       # error instead of warning when the group needs >= 1.5 tanks
+      max_breath_seconds: 6.0    # [max_breath_seconds]: warn on a group longer than this
+      error_breath_seconds: 8.0  # [max_breath_seconds] note: error from ~8 s (95th percentile)
   AIR002:   # suspended-predicate (#8)
     enabled: true
     params: {}

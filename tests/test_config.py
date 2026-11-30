@@ -21,7 +21,7 @@ def test_defaults_load():
     cfg = load_config(known_rules=RULES)
     assert cfg.lang == "ru" and cfg.mode == "prose"
     assert cfg.rule("AIR001").enabled
-    assert cfg.rule("AIR001").params["max_breath_seconds"] == 8.0
+    assert cfg.rule("AIR001").params["max_breath_seconds"] == 6.0  # parameters.yaml
     assert cfg.engine["tank_seconds"] == 6.0  # decision D11
 
 

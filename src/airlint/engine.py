@@ -66,6 +66,10 @@ class BreathGroup:
     ends_in_inhale: bool = False
     overflow_at: int | None = None  # offset where air first drops below 0
     overflow_token: tuple[int, int] | None = None  # span of the token where it happens
+    after_pause: str | None = None  # kind of the partial-refill pause that opened the group
+    after_pause_at: int | None = None  # its offset
+    full_breath_start: int = 0  # where speech resumed after the last full breath
+    seconds_since_full_breath: float = 0.0  # at the overflow point, else at the group end
     text: str = ""
 
     def to_dict(self) -> dict[str, Any]:
@@ -132,6 +136,9 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
     reading = Reading()
     air = 1.0
     group: BreathGroup | None = None
+    full_start: int | None = None  # first speech offset after the last full breath
+    since_full = 0.0  # seconds (speech + pauses) since then
+    last_pause: Pause | None = None
 
     def close(end: int, reset: PauseKind | None, inhale: bool) -> None:
         nonlocal group
@@ -147,19 +154,36 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
         if isinstance(item, Pause):
             duration, refill = cfg.pause(item.kind)
             reading.pause_seconds += duration
+            since_full += duration
             if group is not None and refill <= 0:
                 group.duration += duration  # a micro-pause belongs to the exhale
             if refill > 0:
+                if group is not None and group.overflow_at is None:
+                    group.seconds_since_full_breath = since_full
                 close(item.end, item.kind, inhale=True)
                 # A reader who ran dry has already gasped mid-phrase: refill from empty.
                 air = min(1.0, max(air, 0.0) + refill)
+                last_pause = item
+                if air >= 1.0:
+                    full_start, since_full = None, 0.0
             continue
+        if full_start is None:
+            full_start = item.start
         if group is None:
-            group = BreathGroup(start=item.start, end=item.end, air_at_start=air, min_air=air)
+            group = BreathGroup(
+                start=item.start,
+                end=item.end,
+                air_at_start=air,
+                min_air=air,
+                full_breath_start=full_start,
+            )
+            if air < 1.0 and last_pause is not None:
+                group.after_pause, group.after_pause_at = last_pause.kind.value, last_pause.start
         for p in item.phonemes:
             d = phoneme_duration(p, cfg, id(p) in lengthened)
             cost = d * cfg.airflow[p.cls.value] / cfg.tank_seconds
             air -= cost
+            since_full += d
             group.duration += d
             group.air_used += cost
             reading.speech_seconds += d
@@ -168,7 +192,10 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             if air < 0 and group.overflow_at is None:
                 group.overflow_at = p.start
                 group.overflow_token = (item.start, item.end)
+                group.seconds_since_full_breath = since_full
         group.end = item.end
     if group is not None:
+        if group.overflow_at is None:
+            group.seconds_since_full_breath = since_full
         close(group.end, None, inhale=False)
     return reading
