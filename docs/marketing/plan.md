@@ -214,7 +214,7 @@ Posts without a link can start before the gate.
 |---|---|---|---|
 | Week of 12-01 | Origin thread | [thread-origin-ru.md](drafts/thread-origin-ru.md) | Owner's X / Telegram |
 | Week of 12-01 | Telegram post | [telegram-post-ru.md](drafts/telegram-post-ru.md) | Owner's channel |
-| Week of 12-08 | Habr research article «TTS без голоса…» (Tue–Thu morning MSK) | [habr-outline-ru.md](drafts/habr-outline-ru.md) | Habr NLP + Python hubs |
+| Week of 12-08 | Habr research article «TTS без голоса…» (weekday morning MSK: common advice, not measured) | [habr-outline-ru.md](drafts/habr-outline-ru.md) | Habr NLP + Python hubs |
 | Same week | X posts RU 2–3, EN 3 | [x-posts-ru.md](drafts/x-posts-ru.md), [x-posts-en.md](drafts/x-posts-en.md) | Owner's X |
 | After the article | Send the link to «Что почитать редактору»; suggest it as a Радио-Т topic; share in the speech chat | — | §3.1 |
 | Any time | Useful reports to maintainers: razdel edge cases (issue), Silero predictor note (discussion) | — | GitHub |
@@ -250,7 +250,7 @@ hard to "try now" for HN readers. Otherwise it waits for phase 2.
 
 ### Phase 2: English (after English support; no date until there is an issue for it)
 
-**Gate:** English pipeline (stress-free G2P, parser, voice) behind the existing interfaces (P9);
+**Gate:** English pipeline (G2P with stress, parser, duration source) behind the existing interfaces (P9);
 English demo texts; QA run on English; the playground has English.
 
 Order: Show HN ([show-hn-en.md](drafts/show-hn-en.md)) → EN thread
