@@ -16,25 +16,28 @@
 
 speaking_rate_read_syl_per_s:
   value: 5.5
+  range: [4.8, 6.7]
   unit: syllables/s
-  confidence: assumption
-  source: "#11 QA read-aloud review (PM comment on #1)"
+  confidence: source
+  source: zhemerova2009 citing Krivnova 2007 (150-210 ms per syllable, secondary); moroz2024 citing Stepanova 2011 (5.31)
   note: articulation rate of read Russian prose, pauses excluded
 
 tank_seconds:
   value: 6.0
   unit: s
-  confidence: assumption
-  source: D11
+  confidence: derived
+  source: wang2010, D11
   config_path: engine.tank_seconds
+  note: "read-speech breath groups average 4.05 s (SD 1.5), so 6 s is about mean + 1.3 SD. English data; no Russian breath-group durations found yet"
   note: air = 1.0 lasts this long in neutral speech
 
 max_breath_seconds:
   value: 6.0
   unit: s
-  confidence: assumption
-  source: CONCEPT (5-6 s), D11
+  confidence: derived
+  source: wang2010 (reading max 9.36 s), szekely2020 (95th pct 7.9 s, podcast)
   config_path: rules.AIR001.params.max_breath_seconds
+  note: "warning at 6 s; an error level around 8 s fits the 95th percentile"
 
 # --- pauses by boundary ------------------------------------------------------------------
 
@@ -94,11 +97,10 @@ pause_paragraph_s:
   config_path: engine.pauses.paragraph.duration
 
 inhale_min_pause_s:
-  value: null
+  value: 0.25
   unit: s
-  confidence: assumption
-  source: none yet
-  note: shortest silent pause that can contain an inhale. To be sourced.
+  confidence: source
+  source: wang2010 (minimum inter-breath pause 0.25 s in reading); kallay2019 (intakes 0.30-0.35 s)
 
 pause_share_natural:
   value: [0.15, 0.25]
@@ -176,3 +178,23 @@ airflow_voiceless_fricative_vs_vowel:
   confidence: assumption
   source: none yet
   note: CONCEPT says voiceless fricatives and affricates leak air faster. Magnitude to be sourced.
+
+inhale_probability_by_boundary:
+  value: {paragraph: 1.0, sentence: 0.94, clause: 0.65, within_clause: 0.34}
+  unit: share of boundaries with an inhale
+  confidence: source
+  source: krivnova2010 (10 Russian readers)
+  note: candidate basis for refill amounts per boundary type
+
+pretonic1_to_stressed_vowel_ratio:
+  value: 0.47
+  range: [0.45, 0.5]
+  unit: ratio of durations
+  confidence: source
+  source: balsaityte (native /a/ 100/220 ms, /o/ 56/115 ms); Bondarko 1998 via balsaityte (100/200, secondary)
+pretonic2_to_stressed_vowel_ratio:
+  value: 0.36
+  range: [0.25, 0.41]
+  unit: ratio of durations
+  confidence: source
+  source: balsaityte (/a/ 90/220, /o/ 41/115); Bondarko 1998 (50/200, secondary)
