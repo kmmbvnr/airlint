@@ -12,8 +12,7 @@ yet. Do not treat them as decisions. Every measured number comes from a script i
 | Stress + ё restoration | **silero-stress** (MIT code + weights) | RUAccent `tiny2.1` + dictionary (MIT) | **measured** |
 | G2P / phonemes | own rule-based G2P, stress-driven, outputs espeak-ng IPA symbols | espeak-ng **as a subprocess** | pending |
 | Dependency parsing + POS | **spaCy `ru_core_news_sm` 3.8** (MIT), fed razdel tokens | stanza 1.15 (Apache-2.0) as an opt-in accurate mode | **measured** |
-| TTS durations (level 2) | **Piper ONNX `ru_RU-denis-medium`** (CC0 data), graph cut at the duration predictor | `ru_RU-dmitri-medium` (CC0) | **proven** |
-| TTS F0 / energy (PRO001) | open: Piper has no F0 predictor | | pending |
+| TTS durations + pitch (level 2, PRO001) | **Silero `v5_cis_base`** (MIT), `dur_predictor` + `pitch_predictor` only, our stress marks | Piper ONNX `ru_RU-denis-medium` (CC0 data), durations only, no torch | **proven** |
 
 ## Licensing constraints (affect several stages)
 
@@ -123,7 +122,42 @@ Caveat: nsubj→head at about 81% out of domain means about 1 in 5 subjects is a
 AIR002 should require a confident pattern, for example a nominative noun subject plus a
 finite verb head, and stay a warning, not an error.
 
-## Stage: TTS durations without a vocoder (proven)
+## Stage: TTS durations and pitch, Silero v5_cis_base (proven, recommended)
+
+Script: [`spikes/silero_dur_pitch.py`](spikes/silero_dur_pitch.py). Outputs:
+[`spikes/output/silero_dur_pitch_*.txt`](spikes/output/).
+
+- Package: `https://models.silero.ai/models/tts/ru/v5_cis_base.pt` (92 MB, torch.package).
+  Listed in [`models.yml`](https://github.com/snakers4/silero-models/blob/master/models.yml) as `v5_cis_base`.
+  License **MIT** per the README section "V5 CIS Base Models" and
+  [LICENSE_CIS](https://github.com/snakers4/silero-models/blob/master/LICENSE_CIS). 29 `ru_*` speakers.
+  The other Silero TTS models are CC BY-NC and must not be used.
+- The model is FastPitch-like. The TorchScript module has the children `tacotron` (encoder +
+  mel decoder), `vocoder`, `dur_predictor` and `pitch_predictor`. `tacotron.forward` *takes*
+  durations and pitch as inputs, so both predictors can be called without the decoder or the
+  vocoder.
+- **Input is letters plus a `+` stress symbol**, one ID per character (`pk.symbol_to_id`), not
+  phonemes. Mapping back to character offsets is therefore trivial, and **our stresser
+  decides the stress**: the model has no built-in stresser, so we pass silero-stress output.
+- Duration in frames = `max(0, round(exp(log_dur) − 1))`. This is the same formula as the model's
+  forward(), which also caps the first symbol at 5 frames.
+- **Frame = 600 samples at 48 kHz = 12.5 ms.** Every synthesized length is an exact multiple of
+  600 (40 200, 166 800, 515 400 samples). The predictor total runs 4–9 frames above the
+  synthesized length because forward() adjusts pauses and trims the end. Treat that as a known
+  bias of ~1–6% per sentence.
+- **Pitch**: one value per symbol in normalized units, not Hz. On the test sentence it peaks on
+  stressed vowels (+0.64, +0.77) and declines to −0.84 at the clause end. That is what PRO001
+  needs: compare contour shape and range per breath group, where normalized units are fine.
+- Pauses: the comma symbol gets 288 ms and the full stop 250 ms (speaker `ru_dmitriy`).
+- **Speed: ~440 sentences/s** for both predictors, 1 thread, 55 symbols.
+- Cost: requires torch, which silero-stress already pulls in.
+
+**Decision for #10: Silero `v5_cis_base` as the level-2 backend.** It is the only candidate
+found so far with an MIT license, a pitch predictor and character-level input. Keep Piper as
+the "no torch" alternative for durations only. Not checked yet: FastSpeech2/FastPitch Russian
+models in ESPnet, Coqui or NeMo, which are likely to have research-only data licenses.
+
+## Stage: TTS durations without a vocoder, Piper (proven, alternative)
 
 Script: [`spikes/piper_durations.py`](spikes/piper_durations.py). Outputs:
 [`spikes/output/`](spikes/output/).
@@ -145,7 +179,7 @@ Script: [`spikes/piper_durations.py`](spikes/piper_durations.py). Outputs:
   into the previous symbol.
 - **Pause predictions are voice-specific.** For the same comma («сломан, и мы»), comma + space
   = irina 592 ms, denis 186 ms, dmitri 116 ms. Use them as relative cues, not absolute truth.
-- **No F0 or energy predictor** in VITS. PRO001 needs another source (pending).
+- **No F0 or energy predictor** in VITS. PRO001 uses Silero (above).
 
 Plan for #10: generate the phoneme input with our own G2P in espeak's IPA inventory, using the
 stress from silero-stress. Then Piper gets our stress instead of espeak's dictionary stress,
@@ -156,7 +190,6 @@ and alignment to character offsets is ours by construction.
 - G2P: espeak-ng output vs a rule-based G2P vs `russian_g2p` (MIT, last push 2022) vs Epitran.
 - Dependency parsing: UDPipe 2 is not tested (MPL-2.0; its models are CC BY-NC-SA, so
   probably excluded). Check the tight-comma cases («что», «который») on the parsed trees.
-- F0: Silero `v5_cis_base` `ru_*` (MIT): do durations or pitch come out? FastSpeech2-type
-  Russian models with pitch/energy predictors (ESPnet, Coqui, NeMo). The fallback is
-  synthesizing audio and running a pitch tracker.
+- Quick license scan of FastSpeech2/FastPitch Russian models (ESPnet, Coqui, NeMo) to confirm
+  that none beats Silero `v5_cis_base`.
 - English support per stage.
