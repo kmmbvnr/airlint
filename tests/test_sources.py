@@ -120,3 +120,23 @@ def test_form_feed_does_not_shift_lines():
     masked = mask_markdown(text)
     assert "код" not in masked
     assert masked.startswith("Абзац\x0cс разрывом.") and masked.endswith("Конец.\n")
+
+
+def test_expand_paths_skips_tooling_dirs(tmp_path):
+    (tmp_path / "text.md").write_text("x")
+    for d in [".venv/lib", ".git", ".pytest_cache", "node_modules/pkg", "__pycache__", "venv"]:
+        (tmp_path / d).mkdir(parents=True)
+        (tmp_path / d / "LICENSE.txt").write_text("x")
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "a.txt").write_text("x")
+    assert expand_paths([str(tmp_path)]) == [
+        str(tmp_path / "docs" / "a.txt"),
+        str(tmp_path / "text.md"),
+    ]
+
+
+def test_explicit_hidden_dir_is_still_searched(tmp_path):
+    hidden = tmp_path / ".notes"
+    hidden.mkdir()
+    (hidden / "a.md").write_text("x")
+    assert expand_paths([str(hidden)]) == [str(hidden / "a.md")]

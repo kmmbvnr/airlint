@@ -26,7 +26,8 @@ uv sync
 uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list]
 ```
 
-- `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`),
+- `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`, skipping
+  dot-directories such as `.git`/`.venv` and `node_modules`, `__pycache__`, `venv`),
   or `-` for stdin (read as plain text).
 - In Markdown, code blocks, inline code spans, HTML comments and YAML front matter are
   skipped. Offsets, lines and columns still refer to the original file.

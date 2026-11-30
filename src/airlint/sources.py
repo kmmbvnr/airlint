@@ -8,6 +8,7 @@ kept, so every offset in ``lint_text`` is valid in ``text`` too.
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -109,18 +110,33 @@ def read_source(path: str) -> SourceText:
     return make_source(path, _decode(data, path), kind)
 
 
+# Directories never searched when a PATH is a directory (they hold tooling, not prose).
+# Any directory whose name starts with "." (.git, .venv, .pytest_cache, ...) is skipped too.
+SKIPPED_DIRS = frozenset({"node_modules", "__pycache__", "venv"})
+
+
+def _skip_dir(name: str) -> bool:
+    return name.startswith(".") or name in SKIPPED_DIRS
+
+
 def expand_paths(paths: list[str]) -> list[str]:
-    """Expand directories into the supported files they contain, sorted."""
+    """Expand directories into the supported files they contain, sorted.
+
+    Inside a directory, dot-directories and :data:`SKIPPED_DIRS` are not entered. A path
+    given explicitly is always used, even if it is or sits in such a directory.
+    """
     result: list[str] = []
     for path in paths:
-        p = Path(path)
-        if path != STDIN and p.is_dir():
-            found = sorted(
-                str(f)
-                for f in p.rglob("*")
-                if f.is_file() and f.suffix.lower() in SUPPORTED_SUFFIXES
-            )
-            result.extend(found)
+        if path != STDIN and Path(path).is_dir():
+            found: list[str] = []
+            for root, dirs, files in os.walk(path):
+                dirs[:] = [d for d in dirs if not _skip_dir(d)]
+                found.extend(
+                    os.path.join(root, f)
+                    for f in files
+                    if Path(f).suffix.lower() in SUPPORTED_SUFFIXES
+                )
+            result.extend(sorted(found))
         else:
             result.append(path)
     return result
