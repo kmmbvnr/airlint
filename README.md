@@ -28,8 +28,8 @@ uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [-
 
 - `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`),
   or `-` for stdin (read as plain text).
-- In Markdown, fenced and indented code blocks and YAML front matter are skipped.
-  Offsets, lines and columns still refer to the original file.
+- In Markdown, code blocks, inline code spans, HTML comments and YAML front matter are
+  skipped. Offsets, lines and columns still refer to the original file.
 - `--mode dialogue` / `--mode list` relaxes the rhythm rules for dialogue and short lists.
 
 Exit codes: `0` no findings, `1` findings, `2` error (bad config, unreadable file, usage).
@@ -56,6 +56,22 @@ JSON output (`--format json`):
 
 `start`/`end` are character offsets (Unicode code points) into the file as read, with a
 UTF-8 BOM removed. Lines and columns are 1-based.
+
+## Python API
+
+```python
+import airlint
+
+diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[airlint.Diagnostic]
+for d in diags:
+    print(d.rule_id, d.severity, d.start, d.end, d.message, d.metrics)
+
+from airlint.rules import REGISTRY
+REGISTRY["AIR001"].implemented  # False while the rule is still a reserved no-op
+```
+
+`check_text` also takes `config=airlint.load_config("airlint.yaml", known_rules=set(REGISTRY))`;
+`lang` and `mode` are applied over it.
 
 ## Rules
 
