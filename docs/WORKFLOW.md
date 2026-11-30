@@ -6,7 +6,7 @@ session reviews their work and creates new issues.
 | Role | Label | Owns |
 |---|---|---|
 | Developer | `role:dev` | `src/`, `tests/` (unit), CI, packaging |
-| Tester (QA) | `role:qa` | `tests/golden/`, `qa/`, bug reports, evaluation reports |
+| Tester (QA) | `role:qa` | Uses airlint as an end user on real texts and judges the output: are findings right, useful, clearly worded? `tests/golden/`, `qa/`, evaluation reports, bug and tuning issues |
 | Researcher | `role:research` | `docs/research/`, `corpus/`, parameter tables |
 | PM | — | issues, reviews, merges, `docs/` top level |
 
@@ -43,9 +43,18 @@ rebuild the context from the issue alone, without the chat that produced the wor
   - **approved**: PM merges (squash) and the issue closes.
   - **changes requested**: PM comments, sets the issue back to `status:in-progress`.
     The executor fixes it in the same PR.
-- Developer PRs need a QA pass. For every developer PR the PM opens a concrete QA issue
-  "[qa] Test PR #N …" with a checklist. QA posts `QA: pass` / `QA: fail` on the PR, then closes that issue.
+- Developer PRs are merged by the PM on code review + green CI + the issue's acceptance tests.
+  QA does **not** gate merges.
 - Questions to the PM: comment on the issue and add label `question`. The PM answers there.
+
+## QA = the end user
+
+QA's job is to answer "how well does the linter work for a writer?", not "does the PR pass".
+After each user-visible feature lands on `main`, the PM opens a concrete QA issue
+"[qa] Evaluate <feature> on real texts" with a checklist. QA runs the released `main` on real
+texts, reads every finding aloud, and rates it with the rubric in `qa/RUBRIC.md` (useful / false
+positive / right place but bad message / missed). Results go into `qa/reports/` plus `bug`
+(role:dev) and tuning (role:research) issues with the exact text and expected behaviour.
 
 ## Rules
 
