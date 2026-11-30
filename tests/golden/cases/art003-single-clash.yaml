@@ -2,11 +2,7 @@ id: art003-single-clash
 text: "Вот мой дом."
 mode: prose
 expect_not: [ART003]
-disputed: [ART003]
-source: "Decisions log D4: stress clash fires on chains of ≥ 3 adjacent stressed syllables"
+source: "Decisions log D4 + refinement on PR #15: particles, pronouns and possessives (вот, мой, твой, свой, наш, ваш, их, его, её, же, ли, бы, не, ни) don't start or extend a stress chain"
 qa_note: >-
-  New question after D4. If every monosyllable gets a stress, «Вот мой дом» is itself a chain of 3
-  and fires. Read aloud it is perfectly normal: «вот» and «мой» lean on «дом» and carry at most a
-  weak stress. I suggest that particles, pronouns and possessives (вот, мой, твой, наш, тот, всё…)
-  do not start or extend a chain, while content-word monosyllables do (art003-stress-clash-chain
-  still fires). Kept as QA's position until the PM answers on #11.
+  Read aloud this is plain speech: «вот» and «мой» lean on «дом». Only one content-word stress, so
+  there's no chain. Compare art003-stress-clash-chain, where content-word monosyllables drum.

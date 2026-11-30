@@ -2,10 +2,8 @@ id: rhy002-news-paragraph
 text: "Городская администрация объявила о ремонте центральной набережной. Работы начнутся в апреле и продлятся до конца лета. На это время прогулочную зону частично закроют. Велосипедистам предложат объездной маршрут по соседней улице."
 mode: prose
 expect_not: [RHY001, RHY002, RHY003, RHY004]
-disputed: [RHY004]
-source: "CONCEPT.md, duty cycle: natural speech ≈ 15–25% pauses; Decisions log D10"
+source: "CONCEPT.md, duty cycle: natural speech ≈ 15–25% pauses; Decisions log D10; RHY004 default min_cv = 0.08 (PM on PR #15)"
 qa_note: >-
-  Plain news prose. Duty cycle ~15–20%, so no RHY001–003. RHY004 is QA's position: the sentences are
-  24/18/17/21 syllables (~3.1–4.4 s), mean ≈ 0.6 of a 6 s tank (inside the D10 band), coefficient of
-  variation ≈ 0.15. Read aloud it's ordinary news reading, not a drone. So `min_cv` must sit below
-  ~0.15. The metronome cases are at 0.03–0.04. Open question for #7: what `min_cv` default?
+  Plain news prose: sentences of 24/18/17/21 syllables (~3.1–4.4 s), mean ≈ 0.6 of a 6 s tank, inside
+  the D10 band, but coefficient of variation ≈ 0.15, above min_cv = 0.08. Read aloud it's ordinary
+  news reading, not a drone. The metronome positives sit at CV 0.03–0.04.
