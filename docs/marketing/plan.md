@@ -63,3 +63,78 @@ Notes:
 - A5 is the best audience **now**, because it can be served by research findings alone.
 - Audiences that are a poor fit: students wanting to "humanize" AI essays to pass detectors.
   Don't target them; the angle invites the wrong expectations.
+
+## 3. Channels
+
+Checked on **2026-11-30**. "Active" means a post within the last 30 days (Telegram channels:
+last post date in the public `t.me/s/<name>` preview; chats show only member and online counts).
+Sizes are what the page showed that day. Reddit blocks automated reads, so Reddit rules come
+from mirrors and third-party guides: **re-read the sidebar before posting**.
+
+Timing columns: **Now** = build-in-public / research phase (before any rule fires).
+**MVP** = RU launch, after the prerequisites in section 7. **EN** = after English support.
+
+### 3.1 Russian
+
+| Channel | Link | Size / activity (2026-11-30) | Self-promo rules | Best format | When |
+|---|---|---|---|---|---|
+| **Habr**: hubs «Natural Language Processing», «Python», «Подготовка технической документации» | [NLP hub](https://habr.com/ru/hubs/natural_language_processing/articles/), [tech writing hub](https://habr.com/ru/hubs/technical_writing/articles/) | NLP hub: 128K+ reach / 30 days, new articles daily. Tech-writing hub: 32K+ reach | [Rules](https://habr.com/ru/docs/help/rules/): promotion only in company blogs or **once** in «Я пиарюсь» (that hub is not indexed, not in "Best"). A technical article whose aim is to share knowledge, with a relevant GitHub link, is fine in normal hubs | A long technical article: the model, the measurements, the failures. No "try our product" | **Now**: research article (stack, licenses, Silero without vocoder). **MVP**: "how it works + demo" article |
+| **vc.ru** | [rules](https://vc.ru/rules) (dated 2019-10-18) | Large business audience | Links to own non-commercial projects allowed "while in the community's interest"; commercial promo banned; ad-only blogs get restricted | A story post: "why AI drafts read flat and what an editor does about it", with before/after | MVP |
+| **Telegram, editing / copywriting channels** (via the owner's outreach, not ads) | [Главред](https://t.me/glvrdru) 69K, [Молянов](https://t.me/molyanov_blog) 31.5K, [Это работа для редактора](https://t.me/glvrd_job) 23K, [Миша, давай по новой](https://t.me/misha_davai_po_novoi) 19.2K (AI for authors), [Что почитать редактору](https://t.me/redaktoru) 14.9K (daily digest), [Плавучая редакция](https://t.me/editboat) 12.5K, [Сарычева](https://t.me/svarila_kompotique) 11.2K, [Марфицин](https://t.me/writingtools) 8.3K, [Канал Иры Моториной](https://t.me/redachredach) 8.2K, [Света редачит](https://t.me/duchaks) 5K | All posted within 30 days | Channels, not chats: the author decides. Many sell ads; we don't buy | A short personal note to the author with one before/after example (drafts/outreach-editor-ru.md) | MVP. «Что почитать редактору» can pick up the Habr article **now** |
+| **Telegram, tech-writing chats** | [Технические писатели](https://t.me/technicalwriters) 5 232 members, [DocOps-сообщество](https://t.me/docsascode) 1 232 members | 1 741 / 470 online | Chat rules are pinned inside (read after joining). Norm: a question beats an announcement | Ask for feedback: "would you run this in CI next to Vale?" | MVP |
+| **Telegram, NLP / speech** | [Natural Language Processing chat](https://t.me/natural_language_processing) 6 542, [Распознавание и синтез речи chat](https://t.me/speech_recognition_ru) 4 064, [Speech Technology](https://t.me/speechtech) 1.75K, [Silero News](https://t.me/silero_news) 1.44K, [Душный NLP](https://t.me/stuffyNLP) 6.7K (Yandex), [gonzo-обзоры ML статей](https://t.me/gonzo_ML) 24.8K, [Data Science by ODS.ai](https://t.me/opendatascience) 37.8K | Channels posted within 30 days; chats active (1–2.7K online) | Chats: share as a question or finding. Channels: author's choice | "We use Silero `v5_cis_base` durations and pitch without the vocoder to give writers feedback" + numbers | **Now** (speech chat, research findings). MVP for the rest |
+| **Telegram, Python chats** | [ru_python](https://t.me/ru_python) 17 614 | 3.5K online | Usually no ads; show code, ask questions | "Show your project" only if the chat allows it | MVP, low priority |
+| **Telegram, own channel** (owner's) | — | — | Ours | Build-in-public notes: one finding per post | **Now**, if the owner wants a channel. Otherwise post to his existing accounts |
+| **Podcasts: Радио-Т** | [radio-t.com](https://radio-t.com/) | Episode 1040 on 2026-11-28 (weekly) | Listeners suggest topics on the episode's prep page ("Предложить тему", collection opens Wednesday) | One link to the Habr article | After the Habr article (Now/MVP) |
+| **Podcasts: Podlodka** | [chat](https://t.me/podlodka) 3 965 members | Active chat | Guests are invited | Pitch only after MVP, with a demo | Later |
+| **Dzen** | dzen.ru | Not checked in depth | — | Cross-post of the vc.ru story | Skip for now: low fit for a CLI tool; revisit after a web playground exists |
+| **Pikabu** | [Лига писателей](https://pikabu.ru/community/) (≈3.7K subscribers per a snapshot, date unknown) | No copywriting/editing community found | Community rules vary | Humorous before/after | **Skip**: weak fit, moderation risk |
+
+### 3.2 English (mostly after English support; NLP/speech posts can come earlier)
+
+| Channel | Link | Size / activity | Self-promo rules | Best format | When |
+|---|---|---|---|---|---|
+| **Hacker News, Show HN** | [Show HN rules](https://news.ycombinator.com/showhn.html) | — | Must be something people **can try now**, without signup. Not for landing pages, blog posts, or "can't try yet". Don't ask for upvotes | Title `Show HN: airlint – …`, a first comment from the author: why, how, limits | **MVP + public repo + one-command install**. Russian-only is OK if the demo shows Russian with an English gloss; better after a web playground |
+| **Hacker News, regular post** | news.ycombinator.com | — | Articles are normal submissions | The method write-up in English | After the EN method post |
+| **Reddit r/LanguageTechnology** | reddit.com/r/LanguageTechnology | ≈67K (directory, unverified) | Practical NLP; recent rule against ChatGPT-generated speculation (via mirror) | Method + numbers, link to code | MVP (method post in English) |
+| **Reddit r/MachineLearning** | reddit.com/r/MachineLearning | Very large | `[P]` project posts are common; there is a recurring self-promotion thread | `[P]` with the TTS-predictor angle, or the self-promo thread | EN method post |
+| **Reddit r/Python** | reddit.com/r/Python | Very large | "Showcase" flair; must link to source and describe the project (mod posts, 2024) | Showcase: what it does, target audience, comparison (Vale, proselint) | MVP (PyPI release required) |
+| **Reddit r/writing** | reddit.com/r/writing | Very large | **No self-promotion** outside the weekly self-promotion thread; product posts are removed (wiki via mirror) | Weekly thread only | EN |
+| **Reddit r/editors** | reddit.com/r/editors | ≈110K | **Wrong audience**: it is for video / post-production editors | — | **Skip** |
+| **Reddit r/opensource** | reddit.com/r/opensource | — | Since 2026-10-24 bans projects that are "made with AI, use AI or are for AI", needs ≥ 1 year age and several contributors ([Help Net Security](https://helpnetsecurity.com/2026/10/26/reddit-r-opensource-ai-ban)) | — | **Skip**. airlint is built with AI agents and uses neural models |
+| **Lobsters** | [about](https://lobste.rs/about) | — | Invite-only; self-promo < 25% of activity; new users can't post self-promo for 70 days, can't use `show` | — | Only if the owner already has an account with history |
+| **Product Hunt** | producthunt.com | — | Don't ask for votes; repeat launches within 6 months may be reviewed (secondary sources) | Needs a web playground and visuals | **Later** (EN + playground). Low value for a CLI |
+| **dev.to** | dev.to | — | Posts need real content; single-project promo → `#showdev` (2020 tag guideline) | Cross-post of the EN method article with `#showdev #python #nlp` | EN |
+| **X / Bluesky / Mastodon / LinkedIn** | owner's own accounts | — | Own feed | Short posts and the origin thread (drafts/) | RU posts now on owner's accounts; EN after MVP |
+| **Mastodon: fosstodon.org** | fosstodon.org | Page did not render for the checker | FOSS-focused instance | Hashtags `#nlp #python #writing` | EN |
+| **Newsletter: PyCoder's Weekly** | [submit](https://pycoders.com/submit) | Weekly | Submit form for projects and articles; no guarantee | One link to the repo or article | MVP (after PyPI) |
+| **Newsletter: Write the Docs** | [newsletter](https://www.writethedocs.org/newsletter/) | Monthly (2026 issues seen) | Built from their Slack discussions | Start a thread in their Slack (testing-docs / linting channels) | EN |
+| **Newsletter: NLP News (S. Ruder)** | [newsletter.ruder.io](https://newsletter.ruder.io/) | Latest archived posts 2024; feed built 2026-06 | Curated by the author | — | **Skip**: no visible 2025–2026 issues |
+
+### 3.3 GitHub and package indexes
+
+| Place | Link | Status (2026-11-30) | How to get in | When |
+|---|---|---|---|---|
+| **Repo topics** | github.com/topics | `prose-linter` 57 repos, `writing-tool` 823, `russian-nlp` 73, `linter` 6 823, `readability` 963, `text-to-speech` 14 393 | Set on the repo: `prose-linter`, `linter`, `writing-tool`, `readability`, `russian`, `russian-nlp`, `prosody`, `text-to-speech`, `nlp`, `python`, `cli` | When the repo goes public |
+| **keon/awesome-nlp** | [repo](https://github.com/keon/awesome-nlp) | ★19.2K, pushed 2026-11-20 | PR to "NLP per Language" (it has no Russian subsection yet) or "Speech and Text" | MVP |
+| **vinta/awesome-python** | [repo](https://github.com/vinta/awesome-python) | ★338K, pushed 2026-11-28 | Strict quality bar; PR to "Natural Language Processing" | Later (needs users and stars) |
+| **testthedocs/awesome-docs** | [repo](https://github.com/testthedocs/awesome-docs) | ★906, pushed 2026-11-28 | PR to the linters section | MVP |
+| **yowainwright/awesome-writing-tools** | [repo](https://github.com/yowainwright/awesome-writing-tools) | ★167, pushed 2026-11-06 | PR | MVP |
+| **writing-resources/awesome-scientific-writing** | [repo](https://github.com/writing-resources/awesome-scientific-writing) | ★1K, pushed 2026-09-15 | PR (linters section) | EN |
+| **caramelomartins/awesome-linters** | [repo](https://github.com/caramelomartins/awesome-linters) | ★1.1K, last push **2024-08** | PR may sit unmerged | Low priority |
+| awesome-russian-nlp | — | **No such list found** on GitHub search | — | — |
+| **PyPI** | pypi.org | No `airlint` release yet | Release from CI | Prerequisite for MVP |
+| **Hugging Face Space** | huggingface.co/spaces | — | A Gradio playground (base install, no torch) | MVP+ (see section 6) |
+
+### 3.4 What we learned and how it changes the plan
+
+1. **The repo is private.** Every channel above needs a public link. Making it public (with a
+   clear "early, rules landing" note) is the first prerequisite.
+2. **Show HN needs "try it now".** No Show HN before rules fire and install is one command.
+3. **AI-made projects are unwelcome in some communities** (r/opensource ban, Codeberg policy
+   reported in the same news). Be open that the project is built with AI agents if asked; don't
+   pick fights; skip those venues.
+4. **Habr punishes ads, rewards knowledge.** The first Habr article must be a research piece
+   that is useful even to someone who never installs airlint.
+5. **The owner has a dev audience already** (Viewflow, ★2.9K on GitHub). Use it for
+   credibility in the Habr bio and the Show HN comment.
