@@ -194,3 +194,115 @@ Priority: **P1** = contact in the phase shown; **P2** = only with something to s
 | PyCon Russia | [pycon.ru](https://pycon.ru/) | Python audience | Talk "A linter that breathes". 2027 conference: 24 July, Moscow. No CFP posted yet | When the CFP opens |
 | Write the Docs | [writethedocs.org](https://www.writethedocs.org/) | Docs-as-code people who already lint prose | A Slack thread after EN support | EN |
 | Радио-Т | [radio-t.com](https://radio-t.com/) | Weekly RU tech podcast that takes listener topics | Suggest the Habr article as a topic | After the Habr article |
+
+## 5. Launch sequence
+
+Dates are proposals from 2026-11-30. Phases 1 and 2 move with the gates, not with the calendar.
+Russian New Year holidays (1–11 January) are a dead zone for RU channels: nothing big then.
+
+### Phase 0: build in public (2026-12-01 → 2026-12-25)
+
+**Gate (must be true before the first post with a link):**
+- [ ] The repo is public, with the README "Status: early" note kept ([P1](#7-proposed-prerequisite-issues-for-devqa)).
+- [ ] Repo description and topics set (§3.3). Social preview image (P11).
+- [ ] The PyPI name `airlint` is reserved (free on 2026-11-30; a similar name, `airflint`, is
+      an Airflow linter, so keep "prose linter" next to the name everywhere).
+
+Posts without a link can start before the gate.
+
+| When (proposed) | What | Draft | Channel |
+|---|---|---|---|
+| Week of 12-01 | Origin thread | [thread-origin-ru.md](drafts/thread-origin-ru.md) | Owner's X / Telegram |
+| Week of 12-01 | Telegram post | [telegram-post-ru.md](drafts/telegram-post-ru.md) | Owner's channel |
+| Week of 12-08 | Habr research article «TTS без голоса…» (Tue–Thu morning MSK) | [habr-outline-ru.md](drafts/habr-outline-ru.md) | Habr NLP + Python hubs |
+| Same week | X posts RU 2–3, EN 3 | [x-posts-ru.md](drafts/x-posts-ru.md), [x-posts-en.md](drafts/x-posts-en.md) | Owner's X |
+| After the article | Send the link to «Что почитать редактору»; suggest it as a Радио-Т topic; share in the speech chat | — | §3.1 |
+| Any time | Useful reports to maintainers: razdel edge cases (issue), Silero predictor note (discussion) | — | GitHub |
+
+Success signal for phase 0: Habr article rating and comments; repo stars; 2–3 people who say
+"I'd try this on my texts". Write the numbers into the phase-1 issue.
+
+### Phase 1: MVP and Russian launch (proposed window 2027-01-19 → 2027-02-28)
+
+**Gate:**
+- [ ] AIR001 (#6) and RHY001–RHY004 (#7) fire on `main`; AIR002 (#8) and ART001–003 (#9) are a plus.
+- [ ] QA has evaluated them on real texts (#12) and the false-positive rate on the demo
+      texts is known and stated.
+- [ ] `pip install airlint` / `uvx airlint check file.md` works from PyPI (P2).
+- [ ] A before/after example in the README, with real output (P3).
+- [ ] A breath-map picture or GIF (P4, P5).
+- [ ] Every claim in the phase-1 drafts re-checked against real output (P7).
+- [ ] Nice to have: the web playground (P6).
+
+| When | What | Draft | Channel |
+|---|---|---|---|
+| Launch day (Tue/Wed) | Habr demo article (title 4) | habr-outline-ru.md, last section | Habr + tech-writing hub |
+| Same week | vc.ru story with before/after | adapt telegram-post-ru.md | vc.ru |
+| Same week | Outreach to 3–5 editors (§4.1 P1) | [outreach-editor-ru.md](drafts/outreach-editor-ru.md) | Public contact routes |
+| Week 2 | Tech-writing chats: "would you run it next to Vale in CI?" | — | t.me/technicalwriters, t.me/docsascode |
+| Week 2 | awesome-nlp, awesome-docs, awesome-writing-tools PRs | — | GitHub |
+| Week 2–3 | Researchers (§4.2 P1) | [outreach-researcher-en.md](drafts/outreach-researcher-en.md) | Institutional contact |
+| Week 3 | r/Python Showcase; PyCoder's Weekly submission | — | §3.2 |
+| When CFPs open | Dialogue 2027 short paper; PyCon Russia (24 July 2027) talk | — | §4.4 |
+
+Show HN can come at the end of phase 1 **if** the playground exists, because a Russian-only CLI is
+hard to "try now" for HN readers. Otherwise it waits for phase 2.
+
+### Phase 2: English (after English support; no date until there is an issue for it)
+
+**Gate:** English pipeline (stress-free G2P, parser, voice) behind the existing interfaces (P9);
+English demo texts; QA run on English; the playground has English.
+
+Order: Show HN ([show-hn-en.md](drafts/show-hn-en.md)) → EN thread
+([thread-origin-en.md](drafts/thread-origin-en.md)) → r/LanguageTechnology / r/MachineLearning
+`[P]` method post → dev.to `#showdev` → Write the Docs Slack → Product Hunt only with the playground.
+
+## 6. Other PR ideas
+
+| Idea | What it is | Why it helps | Cost / owner | When |
+|---|---|---|---|---|
+| **Breath map** | A picture of a paragraph: one bar per breath group, height = seconds, red where the tank runs dry | One image explains the product; works in every channel, no language needed | dev (P4) | MVP |
+| **Before/after on a flat AI draft** | A paragraph from an LLM, airlint output, the human edit, output after | The core demo, honest because the human does the fix | qa + marketing (P3) | MVP |
+| **Web playground** | Paste text, get the breath map. Hugging Face Space or a static page | Lets editors try it without Python; required for Product Hunt, helps Show HN | dev (P6) | MVP+ |
+| **"Rhythm profiles" article** | Distributions of breath-group length in human-edited vs raw AI texts from the corpus (#3), with caveats | Shareable chart. **Must not claim detection** (PM decision): frame it as "what flat looks like", not "how to tell AI" | research (P8) | After #3 and #12 |
+| **Read it aloud yourself** | A 60-second video: the owner reads a flat paragraph and runs out of air where airlint says | Proof that the model matches a human | owner | MVP |
+| **Editor plugin** | VS Code extension or an LSP server using the JSON output | Where writers and tech writers work | dev (P10) | After MVP |
+| **Vale-compatible output** | Output format that Vale users can plug into CI | Docs teams adopt it without a new workflow | dev (P10) | After MVP |
+| **Talks** | Dialogue (method paper), PyCon Russia 2027 (24 July), ODS meetups | Credibility with NLP people; content for Habr | owner | CFPs in 2027 |
+| **Collaborations** | Главред-style tools (complementary layer), lucid-lint (EN/FR neighbour), Silero (unusual use of their model) | Cross-links from established audiences | owner | MVP |
+| **Habr "license traps" spin-off** | A short article on GPL/NC traps in Russian TTS (from stack.md) | Useful to every Russian TTS developer; brings the NLP audience | marketing + research | Phase 0 |
+
+Ideas rejected: an "AI score" or "humanizer" mode (contradicts the PM decision); paid ads in
+Telegram channels (no budget, and authors' own words carry more weight for this audience).
+
+## 7. Proposed prerequisite issues (for dev/QA)
+
+**Not created**: the PM creates them. Ids P1–P11 are used in §5.
+
+| Id | Proposed title | One line | Role | Phase |
+|---|---|---|---|---|
+| P1 | [pm] Make the repository public | Review history for secrets, keep the "early" status note, add CONTRIBUTING and a short "related tools" section, then switch visibility | PM / dev | 0 |
+| P2 | [dev] Publish to PyPI from CI | Reserve `airlint` on PyPI now; add a tag-triggered trusted-publishing workflow so `uvx airlint check` works | dev | 0 (reserve), 1 (release) |
+| P3 | [qa] Before/after demo texts with real output | 3 licensed Russian paragraphs (flat AI draft, telegraph, breathless), their human edits, airlint output before and after, stored in `examples/` and shown in the README | qa | 1 |
+| P4 | [dev] Breath-map visualisation | `airlint check --format svg/html` draws one bar per breath group with tank level and findings, for README and posts | dev | 1 |
+| P5 | [dev] Reproducible terminal demo | A `vhs`/asciinema script that records a demo GIF from `examples/`, regenerated in CI so the GIF never lies | dev | 1 |
+| P6 | [dev] Web playground | A Hugging Face Space (base install, no torch) with a text box and the breath map | dev | 1 (nice to have) / 2 |
+| P7 | [qa] Launch fact-check of marketing drafts | Before each phase, run every example in `docs/marketing/drafts/` through `main` and mark each claim true/false | qa | 1, 2 |
+| P8 | [research] Rhythm profiles of raw vs edited texts | From the corpus (#3), plot breath-group length distributions with caveats; no detection claims | research | after #3, #12 |
+| P9 | [dev] English pipeline behind the language interfaces | English segmentation, G2P with stress, parser and duration source, per stack.md "English (later)" | dev + research | 2 |
+| P10 | [dev] Editor integration | Vale-compatible output or an LSP/VS Code extension on top of `--format json` | dev | after 1 |
+| P11 | [pm] Repo metadata | Description, topics (§3.3), homepage and a social preview image | PM | 0 |
+
+## Drafts index
+
+| File | Language | Phase |
+|---|---|---|
+| [x-posts-ru.md](drafts/x-posts-ru.md) | RU | 0 |
+| [x-posts-en.md](drafts/x-posts-en.md) | EN | #3 in 0; #1–2 in 1 |
+| [thread-origin-ru.md](drafts/thread-origin-ru.md) | RU | 0 |
+| [thread-origin-en.md](drafts/thread-origin-en.md) | EN | 1–2 |
+| [telegram-post-ru.md](drafts/telegram-post-ru.md) | RU | 0 |
+| [habr-outline-ru.md](drafts/habr-outline-ru.md) | RU | 0 (research), 1 (demo) |
+| [show-hn-en.md](drafts/show-hn-en.md) | EN | end of 1 or 2 |
+| [outreach-editor-ru.md](drafts/outreach-editor-ru.md) | RU | 1 |
+| [outreach-researcher-en.md](drafts/outreach-researcher-en.md) | EN | 1 |
