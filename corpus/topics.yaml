@@ -1,0 +1,26 @@
+# Shared topics for human/nonfiction and ai/ (#3): AI texts are generated on exactly these topics.
+# key: corpus topic id; wp: Russian Wikipedia article title; ru: topic phrase used in AI prompts.
+- {key: photosynthesis, wp: "Фотосинтез", ru: "фотосинтез"}
+- {key: black-hole, wp: "Чёрная дыра", ru: "чёрные дыры"}
+- {key: baikal, wp: "Байкал", ru: "озеро Байкал", start: 4}
+- {key: honey-bee, wp: "Медоносная пчела", ru: "медоносная пчела"}
+- {key: sleep, wp: "Сон", ru: "сон человека"}
+- {key: volcano, wp: "Вулкан", ru: "вулканы", start: 9}
+- {key: tea, wp: "Чай", ru: "чай"}
+- {key: chess, wp: "Шахматы", ru: "шахматы", start: 0}
+- {key: moscow-metro, wp: "Московский метрополитен", ru: "Московский метрополитен"}
+- {key: internet, wp: "Интернет", ru: "интернет"}
+- {key: antibiotics, wp: "Антибиотики", ru: "антибиотики"}
+- {key: moon, wp: "Луна", ru: "Луна"}
+- {key: coffee, wp: "Кофе", ru: "кофе"}
+- {key: bicycle, wp: "Велосипед", ru: "велосипед"}
+- {key: thunderstorm, wp: "Гроза", ru: "гроза"}
+- {key: dinosaurs, wp: "Динозавры", ru: "динозавры"}
+- {key: neuron, wp: "Нейрон", ru: "нейроны"}
+- {key: aurora, wp: "Полярное сияние", ru: "полярное сияние"}
+- {key: bread, wp: "Хлеб", ru: "хлеб"}
+- {key: solar-power, wp: "Солнечная энергетика", ru: "солнечная энергетика"}
+- {key: tunguska, wp: "Тунгусский метеорит", ru: "Тунгусский метеорит", start: 3}
+- {key: printing, wp: "Книгопечатание", ru: "книгопечатание"}
+- {key: glacier, wp: "Ледник", ru: "ледники"}
+- {key: vaccine, wp: "Вакцина", ru: "вакцины"}

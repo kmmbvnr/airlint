@@ -1,0 +1,15 @@
+id: nf-internet
+section: human/nonfiction
+topic: internet
+source: "https://ru.wikipedia.org/wiki/%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82"
+source_title: "Интернет"
+revision: 156380291
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=156380291"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 180
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

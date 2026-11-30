@@ -1,0 +1,15 @@
+id: nf-antibiotics
+section: human/nonfiction
+topic: antibiotics
+source: "https://ru.wikipedia.org/wiki/%D0%90%D0%BD%D1%82%D0%B8%D0%B1%D0%B8%D0%BE%D1%82%D0%B8%D0%BA%D0%B8"
+source_title: "Антибиотики"
+revision: 154214798
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=154214798"
+paragraphs_from: 1
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 211
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

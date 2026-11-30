@@ -1,0 +1,15 @@
+id: nf-glacier
+section: human/nonfiction
+topic: glacier
+source: "https://ru.wikipedia.org/wiki/%D0%9B%D0%B5%D0%B4%D0%BD%D0%B8%D0%BA"
+source_title: "Ледник"
+revision: 153885472
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=153885472"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 269
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

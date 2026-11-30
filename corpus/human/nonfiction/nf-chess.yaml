@@ -1,0 +1,15 @@
+id: nf-chess
+section: human/nonfiction
+topic: chess
+source: "https://ru.wikipedia.org/wiki/%D0%A8%D0%B0%D1%85%D0%BC%D0%B0%D1%82%D1%8B"
+source_title: "Шахматы"
+revision: 155715670
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=155715670"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 276
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"
