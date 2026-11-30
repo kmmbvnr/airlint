@@ -1,0 +1,131 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from airlint import cli
+from airlint.diagnostics import Severity
+from airlint.rules import REGISTRY, Rule
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def fake_rule(monkeypatch):
+    """Temporarily give AIR001 a check that flags every «шш»."""
+
+    def check(ctx):
+        start = ctx.text.find("шш")
+        if start >= 0:
+            yield ctx.diagnostic(start, start + 2, "test finding", {"n": 1})
+
+    rule = Rule("AIR001", "breath-overflow", Severity.WARNING, "test", check)
+    monkeypatch.setitem(REGISTRY, "AIR001", rule)
+
+
+def run(capsys, *argv):
+    code = cli.main(["check", *argv])
+    out, err = capsys.readouterr()
+    return code, out, err
+
+
+def test_readme_json_is_valid_and_clean(capsys, monkeypatch):
+    monkeypatch.chdir(ROOT)
+    code, out, _ = run(capsys, "README.md", "--format", "json")
+    assert code == 0
+    data = json.loads(out)
+    assert data["diagnostics"] == []
+    assert data["texts"] == [{"path": "README.md", "summary": {}}]
+
+
+def test_findings_exit_1_text_format(capsys, tmp_path, fake_rule):
+    p = tmp_path / "a.txt"
+    p.write_text("Первая строка.\nКашшш.\n", encoding="utf-8")
+    code, out, _ = run(capsys, str(p))
+    assert code == 1
+    assert out == f"{p}:2:3: AIR001 test finding\n"
+
+
+def test_findings_json(capsys, tmp_path, fake_rule):
+    p = tmp_path / "a.txt"
+    p.write_text("шш", encoding="utf-8")
+    code, out, _ = run(capsys, str(p), "--format", "json")
+    assert code == 1
+    (diag,) = json.loads(out)["diagnostics"]
+    assert diag == {
+        "rule_id": "AIR001",
+        "severity": "warning",
+        "message": "test finding",
+        "path": str(p),
+        "start": 0,
+        "end": 2,
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 3,
+        "metrics": {"n": 1},
+    }
+
+
+def test_markdown_code_block_is_not_linted(capsys, tmp_path, fake_rule):
+    p = tmp_path / "a.md"
+    p.write_text("```\nшш\n```\nТекст.\n", encoding="utf-8")
+    assert run(capsys, str(p))[0] == 0
+
+
+def test_disabled_rule_and_severity_override(capsys, tmp_path, fake_rule):
+    p = tmp_path / "a.txt"
+    p.write_text("шш", encoding="utf-8")
+    off = tmp_path / "off.yaml"
+    off.write_text("rules: {AIR001: {enabled: false}}\n")
+    assert run(capsys, str(p), "--config", str(off))[0] == 0
+    err = tmp_path / "err.yaml"
+    err.write_text("rules: {AIR001: {severity: error}}\n")
+    _, out, _ = run(capsys, str(p), "--config", str(err), "--format", "json")
+    assert json.loads(out)["diagnostics"][0]["severity"] == "error"
+
+
+def test_stdin(capsys, monkeypatch, fake_rule):
+    import io
+    import sys
+
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO("ашш".encode())))
+    code, out, _ = run(capsys, "-")
+    assert (code, out) == (1, "<stdin>:1:2: AIR001 test finding\n")
+
+
+def test_missing_file_exit_2_but_other_files_reported(capsys, tmp_path, fake_rule):
+    p = tmp_path / "a.txt"
+    p.write_text("шш", encoding="utf-8")
+    code, out, err = run(capsys, str(tmp_path / "missing.txt"), str(p))
+    assert code == 2
+    assert "missing.txt" in err
+    assert "AIR001" in out
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["--lang", "en", "x.txt"],
+        ["--mode", "poetry", "x.txt"],
+        ["--format", "xml", "x.txt"],
+        [],
+    ],
+)
+def test_usage_errors_exit_2(capsys, argv):
+    assert run(capsys, *argv)[0] == 2
+
+
+def test_bad_config_exit_2(capsys, tmp_path):
+    cfg = tmp_path / "c.yaml"
+    cfg.write_text("rules: {NOPE: {}}\n")
+    code, _, err = run(capsys, "x.txt", "--config", str(cfg))
+    assert code == 2 and "NOPE" in err
+
+
+def test_empty_directory_exit_2(capsys, tmp_path):
+    assert run(capsys, str(tmp_path))[0] == 2
+
+
+def test_version(capsys):
+    assert cli.main(["--version"]) == 0

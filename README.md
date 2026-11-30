@@ -6,3 +6,96 @@ an even, machine-like rhythm. Russian first; English later.
 
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
+
+> Status: scaffold. The CLI, config and rule registry work; the rules themselves land in
+> later issues, so `airlint check` reports nothing yet.
+
+## Install
+
+Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+
+```sh
+git clone https://github.com/kmmbvnr/airlint.git
+cd airlint
+uv sync
+```
+
+## Usage
+
+```sh
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list]
+```
+
+- `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`),
+  or `-` for stdin (read as plain text).
+- In Markdown, fenced and indented code blocks and YAML front matter are skipped.
+  Offsets, lines and columns still refer to the original file.
+- `--mode dialogue` / `--mode list` relaxes the rhythm rules for dialogue and short lists.
+
+Exit codes: `0` no findings, `1` findings, `2` error (bad config, unreadable file, usage).
+
+Text output, one finding per line:
+
+```
+story.md:12:5: AIR001 Breath group lasts 7.4 s; air runs out at «…»
+```
+
+JSON output (`--format json`):
+
+```json
+{
+  "version": "0.1.0",
+  "diagnostics": [
+    {"rule_id": "AIR001", "severity": "warning", "message": "…", "path": "story.md",
+     "start": 210, "end": 388, "line": 12, "column": 5, "end_line": 13, "end_column": 40,
+     "metrics": {}}
+  ],
+  "texts": [{"path": "story.md", "summary": {}}]
+}
+```
+
+`start`/`end` are character offsets (Unicode code points) into the file as read, with a
+UTF-8 BOM removed. Lines and columns are 1-based.
+
+## Rules
+
+| Id | Name | What it flags |
+|---|---|---|
+| AIR001 | breath-overflow | Speech unit too long for one breath |
+| AIR002 | suspended-predicate | Long distance from subject to its verb |
+| RHY001 | telegraph | Run of under-used breaths (chopped text) |
+| RHY002 | pause-heavy | Pauses take too large a share of the time |
+| RHY003 | cadence-hammering | Too many terminal pitch falls per 10 s |
+| RHY004 | metronome | Breath groups of near-equal length |
+| ART001 | consonant-cluster | Hard consonant cluster at a word junction |
+| ART002 | consonant-repeat | Repeated same-place consonants |
+| ART003 | stress-rhythm | Long unstressed run or stress clash |
+| PRO001 | pitch-monotony | Flat pitch across sentences (TTS-based) |
+
+## Configuration
+
+Defaults ship in [`src/airlint/defaults.yaml`](src/airlint/defaults.yaml); every numeric
+threshold is there. Pass `--config FILE` with only the keys you want to change:
+
+```yaml
+mode: dialogue
+rules:
+  AIR001:
+    severity: error
+    params: {max_breath_seconds: 7.0}
+  RHY004:
+    enabled: false
+```
+
+Command-line flags override the file. Unknown keys and rule ids are errors.
+
+## Development
+
+```sh
+uv run pytest
+uv run ruff check . && uv run ruff format --check .
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
