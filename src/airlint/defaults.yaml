@@ -93,7 +93,7 @@ rules:
       in_word_threshold: 7.0     # clusters inside one word are normal («взгляд» = 4.25)
       weight_obstruent: 1.0
       weight_sibilant: 1.5       # с з ш ж щ ц ч
-      weight_sonorant: 0.75      # м н л р; glides (й) end a cluster
+      weight_sonorant: 0.5       # м н л р are easy to start a cluster from; glides (й) end it
       place_change: 1.0          # added when adjacent sibilants change place: /tɕ ʂ/, /s ʂ/
       long_factor: 1.5           # geminates
   ART002:   # consonant-repeat (#9): onset alliteration and sibilant runs (decision D3)
