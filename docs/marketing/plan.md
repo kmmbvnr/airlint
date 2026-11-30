@@ -131,8 +131,8 @@ Timing columns: **Now** = build-in-public / research phase (before any rule fire
 1. **The repo is private.** Every channel above needs a public link. Making it public (with a
    clear "early, rules landing" note) is the first prerequisite.
 2. **Show HN needs "try it now".** No Show HN before rules fire and install is one command.
-3. **AI-made projects are unwelcome in some communities** (r/opensource ban, Codeberg policy
-   reported in the same news). Be open that the project is built with AI agents if asked; don't
+3. **AI-made projects are unwelcome in some communities** (the r/opensource ban; [Cybernews](https://cybernews.com/tech/codeberg-bans-vibe-coded-projects/)
+   reports a Codeberg policy against vibe-coded projects, not checked at the source). Be open that the project is built with AI agents if asked; don't
    pick fights; skip those venues.
 4. **Habr punishes ads, rewards knowledge.** The first Habr article must be a research piece
    that is useful even to someone who never installs airlint.
