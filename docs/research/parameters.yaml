@@ -10,7 +10,7 @@
 #   source       literature.md entry id(s), or "CONCEPT" / "D<n>" for the decisions log
 #   config_path  where the value goes in src/airlint/defaults.yaml (#4/#6), if it maps 1:1
 #
-# STATUS: DRAFT. Values are the CONCEPT.md defaults until a source upgrades them.
+# STATUS: for review (#1). See parameters.md for the table and literature.md for sources.
 
 # --- speaking rate and the air tank -------------------------------------------------------
 
@@ -107,8 +107,9 @@ inhale_min_pause_s:
 pause_share_natural:
   value: [0.15, 0.25]
   unit: share of total time
-  confidence: assumption
-  source: CONCEPT
+  confidence: derived
+  source: wang2010, werner2022, campione2002b
+  note: "per breath cycle: breath group 4.05 s + inter-breath pause 0.64 s; plus 0.5 non-breath pause (werner2022 2:1 ratio) x ~0.34 s; pause share = (0.64 + 0.17) / (4.69 + 0.17) = 17%, inside the CONCEPT band"
 pause_share_max:
   value: 0.35
   range: [0.35, 0.5]
@@ -174,12 +175,17 @@ stress_clash_chain:
   confidence: assumption
   source: D4
 
+airflow_voiceless_vs_voiced_consonant:
+  value: 2.7
+  unit: ratio of expelled air volume per consonant
+  confidence: source
+  source: vanhattum (28.9 ml vs 10.8 ml, 30 speakers)
 airflow_voiceless_fricative_vs_vowel:
-  value: null
-  unit: ratio of airflow
+  value: 2.0
+  unit: ratio of airflow rate
   confidence: assumption
-  source: none yet
-  note: CONCEPT says voiceless fricatives and affricates leak air faster. Magnitude to be sourced.
+  source: none opened (an unverified textbook figure gives fricatives ~300 vs vowels ~150 cm3/s)
+  note: use as the air-cost multiplier for voiceless fricatives/affricates; vowels = 1.0
 
 inhale_probability_by_boundary:
   value: {paragraph: 1.0, sentence: 0.94, clause: 0.65, within_clause: 0.34}
