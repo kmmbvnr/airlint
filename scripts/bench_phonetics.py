@@ -18,7 +18,7 @@ from pathlib import Path
 
 from airlint.lang import get_backend
 
-CHECKSET = Path(__file__).resolve().parent.parent / "tests" / "data" / "stress_checkset.tsv"
+CHECKSET = Path(__file__).resolve().parent.parent / "docs" / "research" / "spikes" / "checkset.tsv"
 N_TEXTS = 400
 
 

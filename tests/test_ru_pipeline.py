@@ -14,7 +14,7 @@ from airlint.lang.ru.stress import silero_available
 from airlint.phonetics import PhonemeClass as C
 from airlint.phonetics import Token
 
-CHECKSET = Path(__file__).parent / "data" / "stress_checkset.tsv"
+CHECKSET = Path(__file__).resolve().parent.parent / "docs" / "research" / "spikes" / "checkset.tsv"
 VOWELS = set("аеёиоуыэюя")
 
 BACKENDS = [
