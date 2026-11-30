@@ -1,0 +1,19 @@
+id: air001-06-dogovor
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 246
+  rule: AIR001
+  text: Исполнитель обязуется оказать услуги, которые указаны в спецификации, являющейся неотъемлемой частью настоящего договора, в сроки, которые согласованы сторонами, а заказчик обязуется принять и оплатить услуги, что подтверждается подписанием акта.
+note: contract clause with commas that are all tight (который, что)

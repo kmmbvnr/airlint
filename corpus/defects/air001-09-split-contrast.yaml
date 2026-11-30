@@ -1,0 +1,19 @@
+id: air001-09-split-contrast
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 66
+  end: 273
+  rule: AIR001
+  text: А потом без всякой остановки и без единой передышки пришлось подниматься по крутой тропе через весь сосновый лес до самой вершины холма где стояла старая пожарная вышка и откуда открывался вид на всю долину.
+note: two long groups; the first is fine with a natural pause, the second overruns

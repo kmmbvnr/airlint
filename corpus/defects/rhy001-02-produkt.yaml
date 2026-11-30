@@ -1,0 +1,20 @@
+id: rhy001-02-produkt
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY001
+tempts_rule: null
+also_acceptable:
+- RHY002
+- RHY003
+spans:
+- start: 0
+  end: 74
+  rule: RHY001
+  text: Новый ноутбук. Лёгкий. Тонкий. Мощный. Работает весь день. Без подзарядки.
+note: product page

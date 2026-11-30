@@ -1,0 +1,20 @@
+id: rhy001-10-ai-style
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY001
+tempts_rule: null
+also_acceptable:
+- RHY002
+- RHY003
+spans:
+- start: 96
+  end: 149
+  rule: RHY001
+  text: Это экономия. Это экология. Это будущее. Уже сегодня.
+note: LLM-style closer after a normal paragraph

@@ -1,0 +1,18 @@
+id: art001-08-v-strane
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART001
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 6
+  end: 20
+  rule: ART001
+  text: текст в стране
+note: 'proclitic в joins the next word (D2): /fstr/ in-word + -кст'

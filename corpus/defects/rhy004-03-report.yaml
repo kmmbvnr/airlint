@@ -1,0 +1,19 @@
+id: rhy004-03-report
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 250
+  rule: RHY004
+  text: В первом квартале выручка компании выросла на двенадцать процентов. Во втором квартале прибыль увеличилась на восемь процентов. В третьем квартале расходы сократились на пять процентов. В четвёртом квартале число клиентов выросло на десять процентов.
+note: corporate report, parallel sentences

@@ -1,0 +1,19 @@
+id: air001-01-zakon
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 303
+  rule: AIR001
+  text: В случае неисполнения или ненадлежащего исполнения обязательств по настоящему договору сторона допустившая нарушение обязана возместить другой стороне причинённые таким нарушением убытки в полном объёме включая упущенную выгоду в порядке установленном действующим законодательством Российской Федерации.
+note: legal sentence, no breathing points

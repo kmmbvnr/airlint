@@ -1,0 +1,14 @@
+id: none-10-poem-prose
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- none
+tempts_rule: RHY004
+also_acceptable: []
+spans: []
+note: deliberate parallelism with a varying final line

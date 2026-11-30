@@ -1,0 +1,18 @@
+id: art001-05-kontrast
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART001
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 0
+  end: 15
+  rule: ART001
+  text: Контраст ствола
+note: -нтраст + ств (in-word + junction)

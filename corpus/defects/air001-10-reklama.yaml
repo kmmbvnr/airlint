@@ -1,0 +1,19 @@
+id: air001-10-reklama
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 230
+  rule: AIR001
+  text: Только сейчас и только у нас вы можете приобрести новую модель смартфона с увеличенным экраном и улучшенной камерой по специальной цене со скидкой до тридцати процентов при оформлении заказа на сайте компании до конца этой недели.
+note: advertising run-on
