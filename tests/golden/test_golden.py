@@ -126,7 +126,9 @@ def _implemented_rules() -> frozenset[str]:
         items: Iterable[tuple[Any, Any]] = registry.items()
     else:
         items = ((_field(rule, "id", "rule_id"), rule) for rule in registry)
-    return frozenset(str(rid) for rid, rule in items if _field(rule, "implemented") is True)
+    return frozenset(
+        str(rid) for rid, rule in items if _field(rule, "implemented") is True
+    )
 
 
 IMPLEMENTED = _implemented_rules()
@@ -134,7 +136,9 @@ IMPLEMENTED = _implemented_rules()
 
 def _check_text(case: dict[str, Any]) -> list[Any]:
     return list(
-        AIRLINT.check_text(case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose"))
+        AIRLINT.check_text(
+            case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose")
+        )
     )
 
 
@@ -142,7 +146,9 @@ def _breath_groups(case: dict[str, Any]) -> list[Any] | None:
     analyze = getattr(AIRLINT, "analyze_text", None)
     if analyze is None:
         return None
-    result = analyze(case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose"))
+    result = analyze(
+        case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose")
+    )
     groups = _field(result, "breath_groups")
     if groups is None:
         summary = _field(result, "summary")
@@ -165,7 +171,10 @@ def _matches(expectation: dict[str, Any], diag: Any, text: str) -> bool:
     if _diag_rule(diag) != expectation["rule"]:
         return False
     start, end = _diag_span(diag)
-    if "span_contains" in expectation and expectation["span_contains"] not in text[start:end]:
+    if (
+        "span_contains" in expectation
+        and expectation["span_contains"] not in text[start:end]
+    ):
         return False
     if "span_overlaps" in expectation:
         s = text.index(expectation["span_overlaps"])
@@ -181,7 +190,9 @@ def _describe(diags: list[Any], text: str) -> str:
     lines = []
     for d in diags:
         start, end = _diag_span(d)
-        lines.append(f"  {_diag_rule(d)} [{start}:{end}] «{text[start:end]}»: {_field(d, 'message')}")
+        lines.append(
+            f"  {_diag_rule(d)} [{start}:{end}] «{text[start:end]}»: {_field(d, 'message')}"
+        )
     return "\n".join(lines)
 
 
@@ -212,7 +223,9 @@ def test_golden(case: dict[str, Any]) -> None:
         pytest.xfail("airlint.check_text is not available yet")
     missing_required = sorted(requires - IMPLEMENTED)
     if missing_required:
-        pytest.xfail(f"case requires rules not implemented yet: {', '.join(missing_required)}")
+        pytest.xfail(
+            f"case requires rules not implemented yet: {', '.join(missing_required)}"
+        )
 
     diags = _check_text(case)
     failures: list[tuple[str, str]] = []  # (rule or "breath" or "span", message)
@@ -221,7 +234,9 @@ def test_golden(case: dict[str, Any]) -> None:
     for d in diags:
         start, end = _diag_span(d)
         if not (0 <= start < end <= len(text)):
-            failures.append(("span", f"{_diag_rule(d)} has an invalid span [{start}:{end}]"))
+            failures.append(
+                ("span", f"{_diag_rule(d)} has an invalid span [{start}:{end}]")
+            )
 
     for exp in _expect(case):
         rule = exp["rule"]
@@ -229,7 +244,9 @@ def test_golden(case: dict[str, Any]) -> None:
             pending.add(rule)
         elif not any(_matches(exp, d, text) for d in diags):
             where = {k: v for k, v in exp.items() if k != "rule"}
-            failures.append((rule, f"expected {rule} {where or ''} but it did not fire"))
+            failures.append(
+                (rule, f"expected {rule} {where or ''} but it did not fire")
+            )
 
     for rule in _expect_not(case):
         if rule not in IMPLEMENTED:
@@ -245,16 +262,22 @@ def test_golden(case: dict[str, Any]) -> None:
             boundaries = [int(_field(g, "end")) for g in groups[:-1]]
             for anchor in case.get("expect_inhale_after") or []:
                 if not _inhale_after(text, anchor, boundaries):
-                    failures.append(("breath", f"expected an inhale right after «{anchor}»"))
+                    failures.append(
+                        ("breath", f"expected an inhale right after «{anchor}»")
+                    )
             for anchor in case.get("expect_no_inhale_after") or []:
                 if _inhale_after(text, anchor, boundaries):
-                    failures.append(("breath", f"unexpected inhale right after «{anchor}»"))
+                    failures.append(
+                        ("breath", f"unexpected inhale right after «{anchor}»")
+                    )
 
     if failures:
         report = "\n".join(f"- {msg}" for _, msg in failures)
         report += "\nDiagnostics:\n" + _describe(diags, text)
         if all(kind in disputed for kind, _ in failures):
-            pytest.xfail(f"disputed expectation (see qa_note), pending PM decision:\n{report}")
+            pytest.xfail(
+                f"disputed expectation (see qa_note), pending PM decision:\n{report}"
+            )
         pytest.fail(f"{_case_id(case)}: {case.get('source', '')}\n{report}")
 
     if pending:
@@ -269,26 +292,38 @@ def test_case_schema(case: dict[str, Any]) -> None:
     path: Path = case["_path"]
     keys = set(case) - {"_path"}
     assert REQUIRED_KEYS <= keys, f"missing keys: {REQUIRED_KEYS - keys}"
-    assert keys <= REQUIRED_KEYS | OPTIONAL_KEYS, f"unknown keys: {keys - REQUIRED_KEYS - OPTIONAL_KEYS}"
+    assert keys <= REQUIRED_KEYS | OPTIONAL_KEYS, (
+        f"unknown keys: {keys - REQUIRED_KEYS - OPTIONAL_KEYS}"
+    )
     assert case["id"] == path.stem, "id must equal the file name"
     text = case["text"]
     assert isinstance(text, str) and text.strip()
     assert case.get("mode", "prose") in MODES
-    assert _expect(case) or _expect_not(case) or _has_breath_checks(case), "case checks nothing"
+    assert _expect(case) or _expect_not(case) or _has_breath_checks(case), (
+        "case checks nothing"
+    )
 
     for exp in _expect(case):
         assert set(exp) <= EXPECT_KEYS, f"unknown expect keys: {set(exp) - EXPECT_KEYS}"
         assert exp["rule"] in RULE_IDS, exp["rule"]
         for key in ("span_contains", "span_overlaps"):
             if key in exp:
-                assert text.count(exp[key]) >= 1, f"{key} «{exp[key]}» is not in the text"
+                assert text.count(exp[key]) >= 1, (
+                    f"{key} «{exp[key]}» is not in the text"
+                )
     for rule in _expect_not(case):
         assert rule in RULE_IDS, rule
-    assert not {e["rule"] for e in _expect(case)} & set(_expect_not(case)), "rule both expected and forbidden"
+    assert not {e["rule"] for e in _expect(case)} & set(_expect_not(case)), (
+        "rule both expected and forbidden"
+    )
     for rule in case.get("requires") or []:
         assert rule in RULE_IDS, rule
-    for anchor in (case.get("expect_inhale_after") or []) + (case.get("expect_no_inhale_after") or []):
-        assert text.count(anchor) == 1, f"breath anchor «{anchor}» must occur exactly once"
+    for anchor in (case.get("expect_inhale_after") or []) + (
+        case.get("expect_no_inhale_after") or []
+    ):
+        assert text.count(anchor) == 1, (
+            f"breath anchor «{anchor}» must occur exactly once"
+        )
     disputed = case.get("disputed") or []
     assert set(disputed) <= DISPUTABLE, disputed
     if disputed:
@@ -304,8 +339,15 @@ def test_coverage() -> None:
     """At least MIN_CASES cases; every rule has an undisputed positive and a negative case."""
     assert len(CASES) >= MIN_CASES, f"only {len(CASES)} cases"
     positive = {
-        e["rule"] for c in CASES for e in _expect(c) if e["rule"] not in (c.get("disputed") or [])
+        e["rule"]
+        for c in CASES
+        for e in _expect(c)
+        if e["rule"] not in (c.get("disputed") or [])
     }
     negative = {r for c in CASES for r in _expect_not(c)}
-    assert RULE_IDS - positive == set(), f"rules without a positive case: {sorted(RULE_IDS - positive)}"
-    assert RULE_IDS - negative == set(), f"rules without a negative case: {sorted(RULE_IDS - negative)}"
+    assert RULE_IDS - positive == set(), (
+        f"rules without a positive case: {sorted(RULE_IDS - positive)}"
+    )
+    assert RULE_IDS - negative == set(), (
+        f"rules without a negative case: {sorted(RULE_IDS - negative)}"
+    )
