@@ -10,11 +10,19 @@ requires-python = ">=3.12"
 dependencies = [
     "markdown-it-py>=3.0",
     "mdit-py-plugins>=0.4",
+    "num2words>=0.5.14",
     "pyyaml>=6.0",
+    "razdel>=0.5.0",
+    "ruaccent>=1.6.0",
 ]
 
 [project.scripts]
 airlint = "airlint.cli:main"
+
+[project.optional-dependencies]
+neural = [
+    "silero-stress>=1.5",
+]
 
 [dependency-groups]
 dev = [
@@ -33,7 +41,8 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 # Russian test texts and docstrings are full of Cyrillic letters that look like Latin ones.
-ignore = ["RUF001", "RUF002", "RUF003"]
+# SIM905: word lists read better as "a b c".split() than as list literals.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
