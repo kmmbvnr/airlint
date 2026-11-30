@@ -4,6 +4,7 @@ Public API (agreed in #4; announce changes on #4 and #11)::
 
     import airlint
     diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[Diagnostic]
+    reading = airlint.analyze_text("Текст.")  # .breath_groups, .summary
 
     from airlint.rules import REGISTRY
     REGISTRY["AIR001"].implemented  # False while the rule is a reserved no-op
@@ -16,9 +17,16 @@ __version__ = version("airlint")
 from airlint.config import Config, ConfigError, load_config
 from airlint.diagnostics import Diagnostic, Severity
 from airlint.lang import UnsupportedLanguageError
-from airlint.linter import lint
+from airlint.linter import Analysis, analyze, lint
 from airlint.rules import REGISTRY
 from airlint.sources import make_source
+
+
+def _config(lang: str, mode: str, config: Config | None) -> Config:
+    overrides = {"lang": lang, "mode": mode}
+    if config is None:
+        return load_config(known_rules=set(REGISTRY), overrides=overrides)
+    return config.with_overrides(overrides, known_rules=set(REGISTRY))
 
 
 def check_text(
@@ -30,21 +38,30 @@ def check_text(
     None). Raises :class:`UnsupportedLanguageError` for an unknown ``lang`` and
     :class:`ConfigError` for an unknown ``mode``.
     """
-    overrides = {"lang": lang, "mode": mode}
-    if config is None:
-        config = load_config(known_rules=set(REGISTRY), overrides=overrides)
-    else:
-        config = config.with_overrides(overrides, known_rules=set(REGISTRY))
-    return lint(make_source("<text>", text, "text"), config).diagnostics
+    return lint(make_source("<text>", text, "text"), _config(lang, mode, config)).diagnostics
+
+
+def analyze_text(
+    text: str, lang: str = "ru", mode: str = "prose", config: Config | None = None
+) -> Analysis:
+    """Read a plain-text string aloud: ``.breath_groups`` and ``.summary`` (#6).
+
+    Each breath group has ``start``/``end`` offsets into ``text`` (``end`` is just after the
+    pause where the reader inhales), ``duration`` (s), ``air_used`` (share of the tank),
+    ``reset`` (the pause kind) and ``ends_in_inhale``.
+    """
+    return analyze(text, _config(lang, mode, config))
 
 
 __all__ = [
+    "Analysis",
     "Config",
     "ConfigError",
     "Diagnostic",
     "Severity",
     "UnsupportedLanguageError",
     "__version__",
+    "analyze_text",
     "check_text",
     "load_config",
 ]

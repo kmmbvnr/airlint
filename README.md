@@ -7,8 +7,7 @@ an even, machine-like rhythm. Russian first; English later.
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-> Status: scaffold. The CLI, config and rule registry work; the rules themselves land in
-> later issues, so `airlint check` reports nothing yet.
+> Status: early. AIR001 (breath overflow) works; the other rules land in later issues.
 
 ## Install
 
@@ -26,7 +25,14 @@ Stress models download from Hugging Face on first use (cached in `~/.cache/huggi
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list]
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain]
+```
+
+`--explain` prints the breath-group timeline before the findings: each group with its
+length and how much of the tank it uses (`!` = the reader runs out of air).
+
+```
+[3.1s ▇▇▇▇▇▁▁▁▁▁] Он вошёл в комнату, огляделся и сел у окна; | [1.3s ▇▇▁▁▁▁▁▁▁▁] за окном шёл дождь.
 ```
 
 - `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`, skipping
@@ -71,7 +77,12 @@ diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[ai
 for d in diags:
     print(d.rule_id, d.severity, d.start, d.end, d.message, d.metrics)
 
-REGISTRY["AIR001"].implemented  # False while the rule is still a reserved no-op
+reading = airlint.analyze_text("Он вошёл в комнату; за окном шёл дождь.")
+for g in reading.breath_groups:  # start/end offsets, duration (s), air_used (share of tank)
+    print(g.start, g.end, g.duration, g.air_used, g.reset, g.ends_in_inhale)
+reading.summary  # breath_groups, speech_seconds, pause_seconds, duty_cycle
+
+REGISTRY["AIR001"].implemented  # True; reserved rules are False until implemented
 ```
 
 `check_text` also takes `config=airlint.load_config("airlint.yaml", known_rules=set(REGISTRY))`;
@@ -121,6 +132,14 @@ silero when the `neural` extra is installed, otherwise RUAccent.
 3. **Stress and ё** (RUAccent or silero-stress), with clitics («в», «на», «не») unstressed.
 4. **G2P**: rule-based Russian phonemes in espeak-ng IPA with classes (vowel, voiceless
    fricative, affricate, …), syllables, and offsets back into the original text.
+5. **Air tank** (`engine:` in the config): each phoneme takes time (by class; stressed vowels
+   and the last word before a pause are longer) and spends air (voiceless fricatives and
+   affricates spend most). The tank holds `tank_seconds` (6 s) of neutral speech. Pauses refill
+   it: a comma refills nothing, a semicolon, colon, dash or ellipsis half of it, a full stop
+   or paragraph break all of it. A **breath group** is the speech between two refills.
+   AIR001 fires when a group empties the tank or lasts over 6 s (an error from 8 s without a
+   full breath). When a group starts on partial air, the message says where the last full
+   breath was.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

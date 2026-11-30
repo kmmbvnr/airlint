@@ -12,7 +12,7 @@ from airlint import __version__
 from airlint.config import MODES, ConfigError, load_config
 from airlint.lang import UnsupportedLanguageError, available_languages, get_backend
 from airlint.linter import LintResult, lint
-from airlint.report import format_json, format_text
+from airlint.report import format_explain, format_json, format_text
 from airlint.rules import REGISTRY
 from airlint.sources import SourceError, expand_paths, read_source
 
@@ -29,6 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")
     check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
     check.add_argument("--mode", choices=MODES)
+    check.add_argument(
+        "--explain", action="store_true", help="print the breath-group timeline of each text"
+    )
     return parser
 
 
@@ -62,6 +65,8 @@ def run_check(args: argparse.Namespace) -> int:
             _error(str(exc))
             had_error = True
 
+    if args.explain and args.format == "text":
+        sys.stdout.write(format_explain(results))
     output = format_json(results) if args.format == "json" else format_text(results)
     sys.stdout.write(output)
     if had_error:

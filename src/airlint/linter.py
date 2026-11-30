@@ -7,9 +7,33 @@ from typing import Any
 
 from airlint.config import Config, RuleConfig
 from airlint.diagnostics import Diagnostic, LineIndex
+from airlint.engine import BreathGroup, EngineConfig, Reading, simulate
 from airlint.lang import LanguageBackend, get_backend
+from airlint.phonetics import Text
 from airlint.rules import Rule, all_rules
 from airlint.sources import SourceText
+
+
+@dataclass(slots=True)
+class Analysis:
+    """A text read aloud: its phonetic structure and the simulated breathing."""
+
+    text: Text
+    reading: Reading
+
+    @property
+    def breath_groups(self) -> list[BreathGroup]:
+        return self.reading.breath_groups
+
+    @property
+    def summary(self) -> dict[str, Any]:
+        return self.reading.summary()
+
+
+def analyze(text: str, config: Config, backend: LanguageBackend | None = None) -> Analysis:
+    backend = backend or get_backend(config.lang, stress_backend=config.stress_backend)
+    doc = backend.analyze(text)
+    return Analysis(text=doc, reading=simulate(doc, EngineConfig.from_dict(config.engine)))
 
 
 @dataclass(slots=True)
@@ -23,6 +47,14 @@ class LintContext:
     summary: dict[str, Any]
     rule: Rule | None = None
     rule_config: RuleConfig | None = None
+    _analysis: Analysis | None = None
+
+    @property
+    def analysis(self) -> Analysis:
+        """Phonetics + breathing of the text, computed once on first use."""
+        if self._analysis is None:
+            self._analysis = analyze(self.text, self.config, self.backend)
+        return self._analysis
 
     @property
     def text(self) -> str:
@@ -61,6 +93,7 @@ class LintResult:
     path: str
     diagnostics: list[Diagnostic]
     summary: dict[str, Any] = field(default_factory=dict)
+    analysis: Analysis | None = None
 
 
 def lint(source: SourceText, config: Config) -> LintResult:
@@ -79,4 +112,7 @@ def lint(source: SourceText, config: Config) -> LintResult:
         ctx.rule, ctx.rule_config = rule, rule_config
         diagnostics.extend(rule.check(ctx))
     diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
-    return LintResult(path=source.path, diagnostics=diagnostics, summary=ctx.summary)
+    summary = {**ctx.analysis.summary, **ctx.summary}
+    return LintResult(
+        path=source.path, diagnostics=diagnostics, summary=summary, analysis=ctx.analysis
+    )

@@ -27,5 +27,11 @@ jobs:
         run: uv run ruff format --check .
       - name: Tests
         run: uv run pytest
-      - name: Smoke test
-        run: uv run airlint check README.md --format json
+      - name: Smoke test (valid JSON; exit 0 = clean, 1 = findings, 2 = error fails the step)
+        run: |
+          set +e
+          uv run airlint check README.md docs/ --format json > airlint.json
+          code=$?
+          set -e
+          test "$code" -le 1
+          python -m json.tool airlint.json > /dev/null
