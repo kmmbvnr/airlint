@@ -21,6 +21,22 @@ session reviews their work and creates new issues.
 4. Open a PR with `Closes #N` in the body. Add label `status:review` to the **issue**.
 5. Leave a report comment on the issue: what was done, how to check it, open questions.
 
+## The issue is the log
+
+The issue thread is the project's memory. Any session (or a new person) must be able to
+rebuild the context from the issue alone, without the chat that produced the work.
+
+- On claim: comment your plan (3–6 bullets) and any assumptions.
+- While working: after each meaningful step, comment what changed, with **links to the commits**
+  (`https://github.com/kmmbvnr/airlint/commit/<sha>`) and to files/lines on the branch.
+  Push often; never keep work only locally.
+- Decisions: when you choose between options, write the choice and the reason in the issue.
+- Problems: write what failed, the exact command and the error output.
+- On finish: a final report comment: summary, PR link, how to verify (commands), what is left
+  out, follow-up ideas.
+- Commit messages reference the issue: `#N: <what changed>`.
+- Resuming someone else's issue: read the whole thread, the linked commits and the PR first.
+
 ## Review
 
 - The PM reviews every PR. Outcomes:
