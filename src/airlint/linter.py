@@ -1,0 +1,81 @@
+"""Run the enabled rules over one text."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from airlint.config import Config, RuleConfig
+from airlint.diagnostics import Diagnostic, LineIndex
+from airlint.lang import LanguageBackend, get_backend
+from airlint.rules import Rule, all_rules
+from airlint.sources import SourceText
+
+
+@dataclass(slots=True)
+class LintContext:
+    """What a rule sees: the text, its settings, the language backend and a shared summary."""
+
+    source: SourceText
+    config: Config
+    backend: LanguageBackend
+    index: LineIndex
+    summary: dict[str, Any]
+    rule: Rule | None = None
+    rule_config: RuleConfig | None = None
+
+    @property
+    def text(self) -> str:
+        """Text to analyse: the original with code blocks and front matter blanked out."""
+        return self.source.lint_text
+
+    @property
+    def params(self) -> dict[str, Any]:
+        return self.rule_config.params if self.rule_config else {}
+
+    def diagnostic(
+        self, start: int, end: int, message: str, metrics: dict[str, Any] | None = None
+    ) -> Diagnostic:
+        """Build a diagnostic for the current rule; line/column are computed here."""
+        assert self.rule is not None and self.rule_config is not None
+        line, column = self.index.position(start)
+        end_line, end_column = self.index.position(end)
+        return Diagnostic(
+            rule_id=self.rule.id,
+            severity=self.rule_config.severity or self.rule.default_severity,
+            message=message,
+            path=self.source.path,
+            start=start,
+            end=end,
+            line=line,
+            column=column,
+            end_line=end_line,
+            end_column=end_column,
+            metrics=metrics or {},
+        )
+
+
+@dataclass(slots=True)
+class LintResult:
+    path: str
+    diagnostics: list[Diagnostic]
+    summary: dict[str, Any] = field(default_factory=dict)
+
+
+def lint(source: SourceText, config: Config) -> LintResult:
+    ctx = LintContext(
+        source=source,
+        config=config,
+        backend=get_backend(config.lang),
+        index=LineIndex(source.text),
+        summary={},
+    )
+    diagnostics: list[Diagnostic] = []
+    for rule in all_rules():
+        rule_config = config.rule(rule.id)
+        if not rule_config.enabled or rule.check is None:
+            continue
+        ctx.rule, ctx.rule_config = rule, rule_config
+        diagnostics.extend(rule.check(ctx))
+    diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
+    return LintResult(path=source.path, diagnostics=diagnostics, summary=ctx.summary)

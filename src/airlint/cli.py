@@ -1,0 +1,81 @@
+"""Command line: ``airlint check PATH... [options]``.
+
+Exit codes: 0 = no findings, 1 = findings, 2 = error (bad config, unreadable input, ...).
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from airlint import __version__
+from airlint.config import MODES, ConfigError, load_config
+from airlint.lang import UnsupportedLanguageError, available_languages, get_backend
+from airlint.linter import LintResult, lint
+from airlint.report import format_json, format_text
+from airlint.rules import REGISTRY
+from airlint.sources import SourceError, expand_paths, read_source
+
+EXIT_CLEAN, EXIT_FINDINGS, EXIT_ERROR = 0, 1, 2
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="airlint", description="A prose linter that reads aloud.")
+    parser.add_argument("--version", action="version", version=f"airlint {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check", help="lint .txt/.md files, directories, or stdin (-)")
+    check.add_argument("paths", nargs="+", metavar="PATH")
+    check.add_argument("--format", choices=("text", "json"), default="text")
+    check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")
+    check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
+    check.add_argument("--mode", choices=MODES)
+    return parser
+
+
+def _error(message: str) -> None:
+    print(f"airlint: error: {message}", file=sys.stderr)
+
+
+def run_check(args: argparse.Namespace) -> int:
+    try:
+        config = load_config(
+            args.config,
+            known_rules=set(REGISTRY),
+            overrides={"lang": args.lang, "mode": args.mode},
+        )
+        get_backend(config.lang)
+    except (ConfigError, UnsupportedLanguageError) as exc:
+        _error(str(exc))
+        return EXIT_ERROR
+
+    paths = expand_paths(args.paths)
+    if not paths:
+        _error("no .txt or .md files found")
+        return EXIT_ERROR
+
+    results: list[LintResult] = []
+    had_error = False
+    for path in paths:
+        try:
+            results.append(lint(read_source(path), config))
+        except SourceError as exc:
+            _error(str(exc))
+            had_error = True
+
+    output = format_json(results) if args.format == "json" else format_text(results)
+    sys.stdout.write(output)
+    if had_error:
+        return EXIT_ERROR
+    return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:  # argparse exits 2 on usage errors, 0 on --help/--version
+        return int(exc.code or 0)
+    if args.command == "check":
+        return run_check(args)
+    parser.error(f"unknown command {args.command}")  # pragma: no cover
+    return EXIT_ERROR  # pragma: no cover
