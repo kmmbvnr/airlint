@@ -283,14 +283,21 @@ def check_consonant_repeat(ctx: LintContext) -> Iterator[Diagnostic]:
 # --- ART003 stress-rhythm -----------------------------------------------------------------
 
 
-def _rhythm(phrase: list[Token], weak_function_words: bool) -> list[tuple[Token, bool]]:
-    """(token, stressed) per voiced syllable of a phrase. A monosyllabic function word
-    (как, что, вот) leans on its neighbour and counts as unstressed when
-    ``weak_function_words`` is on."""
+def _rhythm(
+    phrase: list[Token], weak_function_words: bool, chain_weak: frozenset[str] = frozenset()
+) -> list[tuple[Token, bool]]:
+    """(token, stressed) per voiced syllable of a phrase.
+
+    A monosyllabic function word (как, что, вот) leans on its neighbour and counts as
+    unstressed when ``weak_function_words`` is on. Words in ``chain_weak`` (pronouns,
+    possessives, particles; decision D13) count as unstressed too.
+    """
     out: list[tuple[Token, bool]] = []
     for t in phrase:
         voiced = [s for s in t.syllables if any(p.is_vowel for p in s.phonemes)]
-        weak = weak_function_words and t.is_function_word and len(voiced) == 1
+        weak = (weak_function_words and t.is_function_word and len(voiced) == 1) or (
+            t.norm in chain_weak
+        )
         out.extend((t, s.stressed and not weak) for s in voiced)
     return out
 
@@ -299,11 +306,13 @@ def check_stress_rhythm(ctx: LintContext) -> Iterator[Diagnostic]:
     chain_len = int(ctx.params["clash_chain"])
     max_run = int(ctx.params["max_unstressed_run"])
     weak = bool(ctx.params["weak_function_words"])
+    chain_weak = frozenset(ctx.params["chain_weak_words"])
     for sentence in ctx.analysis.text.sentences:
         for phrase in phrases(sentence):
-            syllables = _rhythm(phrase, weak)
-            yield from _runs(ctx, syllables, stressed=True, minimum=chain_len)
-            yield from _runs(ctx, syllables, stressed=False, minimum=max_run)
+            yield from _runs(
+                ctx, _rhythm(phrase, weak, chain_weak), stressed=True, minimum=chain_len
+            )
+            yield from _runs(ctx, _rhythm(phrase, weak), stressed=False, minimum=max_run)
 
 
 def _runs(

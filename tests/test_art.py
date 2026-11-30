@@ -76,14 +76,14 @@ ART003_POSITIVE = [
     "В тот год снег шёл всю ночь.",
     "Эти данные рассматривались исследователями как случайные.",
     "Там жил дед Петр с внуком.",
-    "Вот был сад, там рос дуб.",
-    "Он шёл в лес, где рос гриб.",
+    "Тот кот спал весь день.",
+    "Злой пёс рвал цепь.",
     "Пять лет шёл дождь.",
     "Интернационализация производства продолжалась.",
     "Снег шёл всю ночь.",
     "Кот спал весь день.",
     "Высококвалифицированный специалист пришёл.",
-    "Дед пёк хлеб.",
+    "Сто лет жил дуб.",
 ]
 
 ART003_NEGATIVE = [
@@ -182,15 +182,23 @@ def test_sibilant_run_does_not_cross_a_pause():
     assert not fired("Шла, Саша, по шоссе.", "ART002")
 
 
-def test_d4_clash_chain_and_unstressed_run_messages():
+def test_clash_chain_and_unstressed_run_messages():
     (clash,) = fired("В тот год снег шёл всю ночь.", "ART003")
     assert clash.message.startswith("Stress clash: 6 stressed syllables in a row in «тот год")
     (run,) = fired("Эти данные рассматривались исследователями как случайные.", "ART003")
     assert run.message.startswith("Long unstressed stretch: 7 unstressed syllables in a row")
 
 
-def test_d4_two_stresses_are_not_a_clash():
+def test_d13_three_stresses_are_not_a_clash():
     assert not fired("Сад цвёл.", "ART003")
+    assert not fired("Дед пёк хлеб.", "ART003")  # 3 < clash_chain 4
+    assert fired("Кот спал весь день.", "ART003")  # 4
+
+
+def test_d13_pronouns_and_particles_do_not_extend_a_chain():
+    assert not fired("Вот мой дом.", "ART003")
+    assert not fired("Он шёл в лес, где рос гриб.", "ART003")
+    assert fired("В тот год снег шёл всю ночь.", "ART003")  # тот, всю are not in the list
 
 
 def test_weak_function_words_switch():
