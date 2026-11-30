@@ -1,0 +1,8 @@
+id: rhy002-pause-heavy
+text: "Тишина. Ветер. Где-то лает собака. Скрипит калитка. Темно. Холодно. Никого. Только снег. Он идёт. Медленно. Долго. Без цели."
+mode: prose
+expect:
+  - rule: RHY002
+    span_overlaps: "Темно. Холодно. Никого."
+source: "CONCEPT.md, duty cycle: runs of short sentences push pauses to 35–50% of time; #7 RHY002"
+qa_note: "12 sentences, ~9 s of speech and ~6.5 s of pauses (≈ 42%). Read aloud: stop-start the whole way."

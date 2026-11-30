@@ -1,0 +1,6 @@
+id: rhy-list-mode
+text: "Молоко. Хлеб. Яйца. Сыр. Масло."
+mode: list
+expect_not: [RHY001, RHY002, RHY003]
+source: "CONCEPT.md, 'Relax the detector for dialogue and short lists (mode flag)'"
+qa_note: "A shopping list. Nobody reads it as prose."

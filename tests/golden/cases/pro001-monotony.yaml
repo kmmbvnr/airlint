@@ -1,0 +1,8 @@
+id: pro001-monotony
+text: "Современные технологии меняют нашу жизнь. Искусственный интеллект помогает ставить диагнозы. Умные устройства управляют светом и теплом. Онлайн-сервисы экономят время на покупках. Эти изменения делают жизнь удобнее."
+mode: prose
+expect:
+  - rule: PRO001
+    span_overlaps: "Искусственный интеллект"
+source: "CONCEPT.md, level 2: near-identical pitch spread and unit lengths over 3 sentences = neural monotony"
+qa_note: "Same text as rhy004-metronome-tech: five declaratives with the same shape. Level 2 (#10)."

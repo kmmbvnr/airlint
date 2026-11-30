@@ -1,0 +1,12 @@
+id: art001-preposition-v-strane
+text: "Через неделю мы снова приехали в страну."
+mode: prose
+expect_not: [ART001]
+disputed: [ART001]
+source: "#9 ART001: inside one common word clusters are normal; only cross-boundary clusters fire"
+qa_note: >-
+  QA position. «в страну» is /fstr/: 4 consonants, and by spelling they cross a word boundary, so
+  max_cluster = 4 fires. But a one-consonant preposition (в, с, к) is a clitic, phonetically part of
+  the next word, exactly like in-word «встреча». Read aloud: nothing to stumble on. This pattern is
+  in almost every paragraph («в страну», «с встречи», «к здравому»), so it would be the largest
+  source of false positives. Treat в/с/к + word as one phonetic word.

@@ -1,0 +1,6 @@
+id: rhy002-news-paragraph
+text: "Городская администрация объявила о ремонте центральной набережной. Работы начнутся в апреле и продлятся до конца лета. На это время прогулочную зону частично закроют. Велосипедистам предложат объездной маршрут по соседней улице."
+mode: prose
+expect_not: [RHY001, RHY002, RHY003]
+source: "CONCEPT.md, duty cycle: natural speech ≈ 15–25% pauses"
+qa_note: "Plain news prose, 2.5-4 s sentences. Duty cycle around 15-20%."

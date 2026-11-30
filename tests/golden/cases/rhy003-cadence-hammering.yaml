@@ -1,0 +1,8 @@
+id: rhy003-cadence-hammering
+text: "Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов. Работает везде. Для всех. Прямо сейчас."
+mode: prose
+expect:
+  - rule: RHY003
+    span_overlaps: "Для всех."
+source: "CONCEPT.md, too many terminal cadences (> 4–5 falls per 10 s, 'hammering nails')"
+qa_note: "8 full falls in ~6 s of speech. Read aloud: exactly the 'hammering' the concept describes."

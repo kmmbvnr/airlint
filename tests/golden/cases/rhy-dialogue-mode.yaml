@@ -1,0 +1,11 @@
+id: rhy-dialogue-mode
+text: |-
+  — Ты где?
+  — Дома.
+  — Один?
+  — Да.
+  — Сейчас приеду.
+mode: dialogue
+expect_not: [RHY001, RHY002, RHY003]
+source: "CONCEPT.md, 'Relax the detector for dialogue and short lists (mode flag)'; #7"
+qa_note: "Normal dialogue; short replies are the point."

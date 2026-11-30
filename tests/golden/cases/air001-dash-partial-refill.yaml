@@ -1,0 +1,7 @@
+id: air001-dash-partial-refill
+text: "Главное правило здесь простое — никогда не обещать клиенту сроки, которые ты не контролируешь."
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["простое —"]
+source: "CONCEPT.md, pause table: dash = partial refill"
+qa_note: "~32 syllables. Read aloud: a short breath at the dash, then the rest in one go."

@@ -1,0 +1,9 @@
+id: rhy001-telegraph-concept
+text: "Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов."
+mode: prose
+expect:
+  - rule: RHY001
+    span_contains: "Быстро. Точно."
+expect_not: [AIR001]
+source: "CONCEPT.md, chopped telegraph (the LLM trick example); #11 sample case"
+qa_note: "Read aloud: hammering, marketing-LLM voice. Agree it should fire."

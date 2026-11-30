@@ -1,0 +1,12 @@
+id: art002-dlya-togo-chtoby
+text: "Мы собрались для того чтобы обсудить бюджет."
+mode: prose
+expect_not: [ART002]
+disputed: [ART002]
+source: "CONCEPT.md lists «для того чтобы» as a consonant-repeat example; #9 ART002"
+qa_note: >-
+  QA position, against the concept. Read aloud, «для того чтобы» is fluent: /dlʲə təvo ʂtobɨ/,
+  three different onsets, said as one unit. Its problem is wordiness (replace with «чтобы»), which
+  is a style issue, not articulation. It is one of the most frequent conjunctions in Russian
+  nonfiction, so firing ART002 on it would be the noisiest finding in the tool. Suggest a separate
+  style hint, or drop it from ART002.

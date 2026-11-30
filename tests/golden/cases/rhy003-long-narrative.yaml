@@ -1,0 +1,6 @@
+id: rhy003-long-narrative
+text: "Старый паром ходил через реку дважды в день, утром и вечером, и в остальное время на пристани не было ни души. Мы приехали к полудню и почти три часа просидели на скамейке, глядя на воду."
+mode: prose
+expect_not: [RHY001, RHY002, RHY003]
+source: "CONCEPT.md, terminal cadences: 2 falls in ~10 s is far below the threshold"
+qa_note: "Two long sentences, two falls. Calm narration."

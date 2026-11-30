@@ -1,0 +1,8 @@
+id: air002-adverbial-clause
+text: "Директор, внимательно выслушав все доводы сотрудников, долго взвешивая каждое возражение и советуясь по телефону с юристами из головного офиса, в конце концов согласился."
+mode: prose
+expect:
+  - rule: AIR002
+    span_overlaps: "внимательно выслушав"
+source: "CONCEPT.md, 'Enough air, still suffocating' (adverbial clauses between subject and predicate)"
+qa_note: "Read aloud: three participle phrases, the intonation hangs for ~6 s until «согласился». Positive."

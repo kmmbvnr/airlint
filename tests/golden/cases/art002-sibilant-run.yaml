@@ -1,0 +1,8 @@
+id: art002-sibilant-run
+text: "Шла Саша по шоссе и сосала сушку."
+mode: prose
+expect:
+  - rule: ART002
+    span_overlaps: "Саша по шоссе"
+source: "#9 ART002: sibilant runs (с/ш/щ/ч/ц) are penalised more; a folk tongue twister"
+qa_note: "A classic tongue twister: it exists because it is hard. Must fire."

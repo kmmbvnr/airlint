@@ -1,0 +1,6 @@
+id: art002-chtoby-alone
+text: "Я пришёл, чтобы помочь."
+mode: prose
+expect_not: [ART002, ART001, ART003]
+source: "CONCEPT.md, ART002 negative for «для того чтобы»"
+qa_note: "Short and clean."

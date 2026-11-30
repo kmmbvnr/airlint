@@ -1,0 +1,8 @@
+id: rhy001-veni-vidi-vici-run
+text: "Пришёл. Увидел. Победил. Отчитался. Уехал."
+mode: prose
+expect:
+  - rule: RHY001
+    span_contains: "Увидел. Победил."
+source: "CONCEPT.md, comma vs full stop: «Пришёл. Увидел. Победил.» resets air and pitch three times; #7 (in a run → RHY001)"
+qa_note: "Five one-word sentences in a row. Robotic when read aloud. Agree."

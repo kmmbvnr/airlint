@@ -1,0 +1,13 @@
+id: rhy004-metronome-tech
+text: "Современные технологии меняют нашу жизнь. Искусственный интеллект помогает ставить диагнозы. Умные устройства управляют светом и теплом. Онлайн-сервисы экономят время на покупках. Эти изменения делают жизнь удобнее."
+mode: prose
+expect:
+  - rule: RHY004
+    span_overlaps: "Умные устройства"
+expect_not: [RHY001]
+source: "CONCEPT.md, table 'Mode': neural metronome (50–70% tank, spread ≈ 0); robotic drone"
+qa_note: >-
+  15-18 syllables per sentence, ~3 s each. Read aloud: lulling, textbook LLM paragraph. Note an
+  inconsistency in the concept: the metronome row says "50–70% (steady 3–4 s)", but with a 5 s tank
+  3–4 s is 60–80%. A paragraph of steady 3.8 s sentences would fall outside the 50–70% band and not
+  fire. I kept the sentences at ~3 s so the case is unambiguous; the band needs a PM/research decision.

@@ -1,0 +1,8 @@
+id: air001-bureaucratic-no-punctuation
+text: "В соответствии с решением общего собрания участников общества с ограниченной ответственностью принятым в связи с необходимостью приведения учредительных документов в соответствие с требованиями действующего законодательства генеральному директору поручается в течение тридцати рабочих дней с момента получения настоящего уведомления обеспечить подготовку и представление в регистрирующий орган всех документов для государственной регистрации изменений."
+mode: prose
+expect:
+  - rule: AIR001
+    span_contains: "генеральному директору"
+source: "CONCEPT.md, table 'Reader's feeling': out of breath; table 'Mode': suffocation; #6 acceptance (60-word sentence without punctuation)"
+qa_note: "Read aloud: ~55 words, no punctuation at all. I ran out of air twice. A clear positive."

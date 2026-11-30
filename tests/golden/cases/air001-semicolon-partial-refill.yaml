@@ -1,0 +1,7 @@
+id: air001-semicolon-partial-refill
+text: "Первая часть отчёта посвящена истории вопроса; вторая описывает методику и результаты."
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["истории вопроса;"]
+source: "CONCEPT.md, pause table: semicolon, dash, colon = partial refill"
+qa_note: "~34 syllables, ~6 s in total; the semicolon in the middle gives a partial refill."

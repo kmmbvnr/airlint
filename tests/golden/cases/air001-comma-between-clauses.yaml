@@ -1,0 +1,13 @@
+id: air001-comma-between-clauses
+text: "Первая часть отчёта посвящена истории вопроса, вторая описывает методику и результаты."
+mode: prose
+expect_not: [AIR001]
+disputed: [AIR001]
+source: "CONCEPT.md, pause table: comma inside a construction = micro-pause, no inhale"
+qa_note: >-
+  QA position. Same text as air001-semicolon-partial-refill with a comma instead of the semicolon.
+  The concept's level-1 model treats the comma as a micro-pause with no refill, so ~6 s of speech
+  in one tank may fire AIR001. Read aloud: I either say it in one breath or take a quick breath at
+  this comma, which joins two independent clauses (asyndetic compound sentence). Not a comma
+  "inside a construction". I would not flag it. #8 lists only «и/а/но» coordination as an inhale
+  point; asyndetic clause boundaries should be added.

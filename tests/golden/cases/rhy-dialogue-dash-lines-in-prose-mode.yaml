@@ -1,0 +1,17 @@
+id: rhy-dialogue-dash-lines-in-prose-mode
+text: |-
+  Он позвонил ей поздно вечером, когда уже не надеялся застать её дома.
+  — Ты где?
+  — Дома.
+  — Одна?
+  — Да.
+  — Сейчас приеду.
+mode: prose
+expect_not: [RHY001, RHY002, RHY003]
+disputed: [RHY001, RHY002, RHY003]
+source: "CONCEPT.md, dialogue relaxation; #7 (in Markdown, quoted dialogue lines switch mode automatically)"
+qa_note: >-
+  QA position. Fiction mixes narration and dialogue in one text, and Russian dialogue lines start
+  with «—». #7 only auto-switches mode for Markdown quotes/lists. A writer checking a story chapter
+  in the default prose mode will get RHY001-RHY003 on every dialogue. I suggest detecting
+  «— » line starts as dialogue automatically, like Markdown quotes.

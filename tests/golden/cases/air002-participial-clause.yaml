@@ -1,0 +1,8 @@
+id: air002-participial-clause
+text: "Новый закон, разработанный депутатами профильного комитета ещё прошлой весной и вызвавший бурные споры среди экспертов, юристов и представителей малого бизнеса во многих регионах страны, вступает в силу с первого января."
+mode: prose
+expect:
+  - rule: AIR002
+    span_overlaps: "разработанный депутатами"
+source: "CONCEPT.md, table 'Reader's feeling': stuffy phrase; 'Enough air, still suffocating'; #8 acceptance (20-word participial clause between subject and verb)"
+qa_note: "Read aloud: by «вступает» I had forgotten what the subject was. Clear positive. The message should name «закон» and «вступает»."

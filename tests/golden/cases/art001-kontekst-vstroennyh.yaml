@@ -1,0 +1,8 @@
+id: art001-kontekst-vstroennyh
+text: "Мы изучили контекст встроенных функций."
+mode: prose
+expect:
+  - rule: ART001
+    span_overlaps: "контекст встроенных"
+source: "CONCEPT.md, tongue twists; #9 ART001"
+qa_note: "/kst fstr/: seven consonants across the junction. Positive."

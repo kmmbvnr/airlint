@@ -1,0 +1,13 @@
+id: air001-literary-period-anaphora
+text: "Когда мы наконец добрались до старого дома на краю деревни, где когда-то жила бабушка, где летом пахло яблоками и сеном, где по вечерам скрипели половицы и тикали часы на стене, мы долго стояли у калитки и не решались войти."
+mode: prose
+expect_not: [AIR001]
+requires: [AIR002]
+disputed: [AIR001]
+source: "CONCEPT.md, 'Punctuation lies about pauses' (allow inhale at major syntactic boundaries)"
+qa_note: >-
+  QA position, not the concept's level-1 result. The sentence is ~15 s, commas only. With
+  'comma = no refill' level 1 fires AIR001. Read aloud, I breathe at the «где…, где…» commas and
+  the sentence sounds natural: it is a classic periodic sentence with parallel clauses. Flagging it
+  would be a false positive on literary prose. I expect the syntax-aware model (#8) to allow
+  partial refills between parallel subordinate clauses, hence `requires: [AIR002]`.

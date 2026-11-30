@@ -1,0 +1,6 @@
+id: rhy-punchline-long-long-short-long
+text: "Мы три недели спорили о том, стоит ли переписывать старый модуль с нуля. Каждый новый аргумент только запутывал и без того сложную ситуацию. Потом пришёл Петя. Он молча открыл код и за один вечер удалил половину лишних зависимостей."
+mode: prose
+expect_not: [RHY001, RHY002, RHY003, RHY004]
+source: "CONCEPT.md, contrast punchline [4.3, 3.7, 0.8, 4.1] s is healthy; #7 (no fire on a single short punchline)"
+qa_note: "Estimated ~24/24/6/26 syllables → about [4.3, 4.2, 1.0, 4.5] s. Read aloud: alive, the short sentence lands. Agree."

@@ -1,0 +1,12 @@
+id: rhy001-short-groups-uniform
+text: "Он открыл дверь. В комнате темно. Пахнет пылью. Никто не ждёт."
+mode: prose
+expect:
+  - rule: RHY001
+    span_contains: "Пахнет пылью."
+expect_not: [RHY004]
+source: "CONCEPT.md, contrast punchline paragraph: [1.1, 0.9, 1.2, 0.8] s is flagged (chopped telegraph row: < 25% tank, low spread); #7"
+qa_note: >-
+  Four sentences of 4-5 syllables, ~1 s each. It is flagged as telegraph, not metronome (mean is
+  far below 50% tank). Read aloud: a legitimate suspense opening in fiction. Fine to flag at info
+  level, but expect writers to push back on this one.

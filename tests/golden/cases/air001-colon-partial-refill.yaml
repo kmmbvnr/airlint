@@ -1,0 +1,7 @@
+id: air001-colon-partial-refill
+text: "У этого решения есть только один недостаток: оно требует слишком много памяти на старых устройствах."
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["один недостаток:"]
+source: "CONCEPT.md, pause table: colon = partial refill"
+qa_note: "~33 syllables. The colon is a natural breath point. Agree."

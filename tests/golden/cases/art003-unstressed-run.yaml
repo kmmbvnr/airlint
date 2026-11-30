@@ -1,0 +1,11 @@
+id: art003-unstressed-run
+text: "Эти данные рассматривались исследователями как случайные."
+mode: prose
+expect:
+  - rule: ART003
+    span_overlaps: "рассматривались исследователями"
+source: "CONCEPT.md, rhythm gaps: 5–6 unstressed syllables in a row; #9 ART003"
+qa_note: >-
+  рассма́-три-ва-лись-ис-сле-до-ва́-те-ли: 6 unstressed syllables between the stresses. Read aloud:
+  a long blurry stretch. Positive. But note that runs of 5 are common in normal Russian (clitics plus
+  long verb forms); see art003-four-unstressed and the FP check on the corpus before fixing the default.

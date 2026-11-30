@@ -1,0 +1,11 @@
+id: art003-single-clash
+text: "Вот мой дом."
+mode: prose
+expect_not: [ART003]
+disputed: [ART003]
+source: "#9 ART003: two stressed syllables adjacent across a word boundary"
+qa_note: >-
+  QA position. By #9's definition any two adjacent stressed monosyllables are a clash, so «Вот мой
+  дом» fires. Russian has no stress shift and clashes between monosyllables are everywhere; read
+  aloud this is perfectly normal. Suggest firing only on a chain (≥ 3–4 stresses in a row, as in
+  art003-stress-clash-chain), or only when both words are long content words.

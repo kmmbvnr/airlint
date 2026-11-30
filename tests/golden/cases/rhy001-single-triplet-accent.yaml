@@ -1,0 +1,11 @@
+id: rhy001-single-triplet-accent
+text: "Три года команда спорила, можно ли выйти на этот рынок без крупного партнёра. Новый директор не стал спорить. Пришёл. Увидел. Победил. Уже через полгода продукт продавался в двенадцати странах, а о прежних сомнениях никто не вспоминал."
+mode: prose
+expect_not: [RHY001]
+disputed: [RHY001]
+source: "CONCEPT.md, under-utilisation: 'One is an accent; 3–4 in a row is a telegram'; #7 default telegraph_run = 3"
+qa_note: >-
+  QA position. With telegraph_run = 3 the triplet fires RHY001. Read aloud, it is a single
+  deliberate accent between long sentences, the effect the writer wants: the same thing as the
+  contrast punchline that the concept says not to penalise. I'd require the idle run to be at least
+  4, or not to be framed by long groups on both sides. Keep or drop is a PM call.

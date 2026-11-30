@@ -1,0 +1,7 @@
+id: air001-tight-comma-kotoryi
+text: "Книга, которую ты мне подарил на день рождения, оказалась очень интересной."
+mode: prose
+expect_not: [AIR001]
+expect_no_inhale_after: ["Книга,"]
+source: "CONCEPT.md, 'Punctuation lies about pauses' (no inhale on the comma before «который»)"
+qa_note: "Read aloud: no breath after «Книга,»; the relative clause runs on. Agree."

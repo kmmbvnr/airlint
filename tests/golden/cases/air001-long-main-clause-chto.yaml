@@ -1,0 +1,12 @@
+id: air001-long-main-clause-chto
+text: "Руководство компании в официальном заявлении для журналистов и инвесторов ещё раз подчеркнуло, что сроки запуска нового сервиса останутся прежними."
+mode: prose
+expect_inhale_after: ["для журналистов и инвесторов"]
+expect_no_inhale_after: ["ещё раз подчеркнуло,"]
+requires: [AIR002]
+source: "CONCEPT.md, 'Punctuation lies about pauses': inhale at the major boundary, not at the comma before «что»"
+qa_note: >-
+  I expected to disagree here (long main clause before «что»), but read aloud my breath lands
+  after «инвесторов», before «ещё раз подчеркнуло», and I run through the comma before «что».
+  So the concept holds even for a long main clause. Note there is no punctuation at the real
+  inhale point.
