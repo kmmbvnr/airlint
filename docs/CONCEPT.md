@@ -1,0 +1,110 @@
+# airlint — concept brief
+
+Source: design conversation (Gemini share, 2026-11-28), owner's original idea.
+
+## The idea
+
+An editor's favourite trick is to read a sentence aloud in your head and notice where
+you stumble or run out of air. LLMs cannot do that, which is one reason AI-written
+prose never sounds alive. **airlint** is a prose linter that "reads aloud": it models
+how much air a speaker spends along a phrase and where breathing is possible, and
+flags the places a human reader would choke, stumble, or drone.
+
+There is no existing tool that does this (as of the concept research). The pieces exist
+separately: rhythm analysers (Prosodic v3), cognitive-load linters (lucid-lint),
+breath-group prediction in TTS research, and psycholinguistics of implicit prosody.
+airlint turns TTS-style pause/duration prediction into authoring feedback.
+
+Primary language: **Russian**. English comes later — keep language-specific parts behind
+interfaces.
+
+## What "reading aloud" measures
+
+| Reader's feeling | Physical cause | Linter metric |
+|---|---|---|
+| Out of breath | A speech unit runs > 5–6 s with no reset / inhale | Air-tank simulator over phoneme durations and pause types |
+| Tongue twists | Hard consonant clusters at word junctions, syllable repeats | G2P transcription + penalty for clusters across word boundaries (e.g. «встреч с шестью» → /tʃ s ʃ/) |
+| Robotic drone | Equal phrase lengths, symmetric rhythm (main LLM tell) | Variance of breath-group lengths, autocorrelation of pauses within a paragraph |
+| "Stuffy" phrase | A pause exists but intonation hangs — main verb not yet said | Syntax tree depth + length of the "open" branch before the predicate |
+
+## Architecture: three levels (MVP = levels 1 + 2)
+
+### Level 1 — phonetic "leaky tank" (milliseconds, no GPU)
+
+1. **G2P and stress.** Text → phoneme sequence (espeak-ng / phonemizer), plus a stress
+   placer for Russian (e.g. RUAccent). Without stress, Russian rhythm is blind: a stressed
+   vowel lasts 1.5–2× a reduced one; durations drift 20–30% without it.
+2. **Air tank state machine.** `air = 1.0` ≈ 5 s of comfortable speech.
+   - Each phoneme costs `base_duration × airflow_coefficient`.
+   - Voiceless fricatives and affricates (с, ш, щ, ф, х, ц, ч) leak air faster than vowels
+     and voiced stops.
+   - Pauses by punctuation:
+     - comma inside a construction: ~150–200 ms (micro-pause, no inhale);
+     - semicolon, dash, colon: ~300–400 ms (partial refill);
+     - full stop / paragraph: ≥ 550 ms (full reset to 1.0).
+3. **Articulation rules.** A sliding window of 3–5 phonemes penalises:
+   - clusters of ≥ 4 consonants across a word boundary;
+   - repeats of identical / same-place consonants («для того чтобы», «процесс производства продуктов»);
+   - rhythm gaps: 5–6 unstressed syllables in a row; two stressed syllables clashing at a junction.
+
+### Level 2 — neural TTS without a vocoder
+
+FastSpeech 2, VITS / Piper, Kokoro etc. predict per-phoneme duration, F0 and energy before
+the vocoder. Cut the vocoder and keep the predictor outputs:
+- context-aware slowdown on rare/long words;
+- natural prosodic micro-pauses even without commas;
+- the F0 curve: near-identical pitch spread and unit lengths over 3 sentences = "neural monotony".
+
+### Level 3 — round trip TTS → VAD + ASR (later, not in MVP)
+
+Synthesize → Silero VAD (continuous speech > 6 s = too long) → Whisper tiny/base; low token
+log-probs or mismatches on clean synthetic audio mark phonetic mush.
+
+## Where a naive air counter breaks
+
+1. **Punctuation lies about pauses.** People inhale after a long subject (no comma) and almost
+   never on the mandatory Russian comma before «что» / «который». Use a dependency parser:
+   allow inhale at major syntactic group boundaries, forbid refill on tight function commas.
+2. **Enough air, still suffocating.** Participial/adverbial clauses between subject and
+   predicate keep intonation suspended. Penalise dependency distance measured in *seconds of
+   speech* from subject to its verb.
+3. **Russian rhythm needs stress** (see level 1).
+
+## The opposite problem: chopped "telegraph" text
+
+The same tank model detects it by tracking idle resets and the share of silence:
+
+1. **Under-utilisation.** A full reset (. ! ?) while the tank is still > 75–80% (phrase < 1–1.5 s).
+   One is an accent; 3–4 in a row is a telegram / "infostyle".
+2. **Duty cycle.** Natural speech: pauses ≈ 15–25% of time. Runs of short sentences push it to
+   35–50%.
+3. **Too many terminal cadences.** > 4–5 full pitch falls per 10 s of speech = "hammering nails",
+   the LLM trick: «Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов.»
+4. **Collapsed rhythmic variance.** Evaluate a sliding window of 4–5 breath groups: mean exhale
+   time and spread together.
+
+| Mode | Tank used per group | Spread in window (4–5 groups) | How it sounds |
+|---|---|---|---|
+| Suffocation | > 95–100% (> 5–6 s) | any | Need to take a breath mid-phrase |
+| Chopped telegraph | < 25% (< 1.5 s) | low | Speech stalls on every full stop |
+| Neural metronome | 50–70% (steady 3–4 s) | ≈ 0 | Enough air, but lulling even steps |
+| Living rhythm | mean 45–80% | high | Long exhale alternates with a short punch |
+
+- A contrast punchline is **not** penalised: `[4.3, 3.7, 0.8, 4.1] s` is healthy; `[1.1, 0.9, 1.2, 0.8] s` is flagged.
+- Comma vs full stop: «Пришёл, увидел, победил» is one exhale without pitch drop;
+  «Пришёл. Увидел. Победил.» resets air and pitch three times.
+- Relax the detector for dialogue and short lists (mode flag).
+
+## Prior work to verify (research track)
+
+Tools: Prosodic v3 (quadrismegistus/prosodic), lucid-lint (Rust, EN/FR), CATPAW, burstiness checkers.
+TTS breathing: Székely et al. (Interspeech 2019; ICASSP 2020 "Breathing and Speech Planning in
+Spontaneous Speech Synthesis"); Yang et al. ICASSP 2023 "Duration-Aware Pause Insertion Using
+Pre-Trained Language Model for Multi-Speaker TTS"; Delmonte & Tripodi 2015; O. F. Krivnova (MSU)
+on Russian syntagmatic segmentation and breath pauses (Dialogue conference).
+Psycholinguistics: Implicit Prosody Hypothesis (Fodor 2002; Hwang & Steinhauer 2011);
+Franz, Knoop, Kentner, Menninghaus 2022–2023 "Prosodic Phrasing and Syllable Prominence in
+Spoken Prose"; Redford, Kallay & Mayr 2026 (JML) "Pausing to breathe…"; Naijo, Ito, Nose,
+Interspeech 2021 "Sentence Speakability".
+
+**These citations came from an LLM and must be verified before use.**
