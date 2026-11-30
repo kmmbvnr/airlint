@@ -128,3 +128,10 @@ Decisions made by the PM during the project. They override the text above where 
 | D9 | Clause-boundary commas | A comma between two clauses that each have their own predicate (asyndetic compound, UD `parataxis` / `conj` with own `nsubj` or finite verb) allows a partial refill. So does a comma before a repeated parallel subordinate clause («где…, где…»). The tight-comma rule stays for a single subordinate clause right after its head. | #8 |
 | D10 | Metronome band | Defined as a share of the tank: 0.6–0.8 (= 3–4 s at a 5 s tank). The "50–70%" in the table above is superseded. | #7 |
 | D11 | Tank size | 5 s may be too small: a 31-syllable sentence with commas reads comfortably in one breath. Research (#1) must back the tank size and speaking rate with sources. Until then, the default is `tank_seconds: 6`. | #1, #6 |
+
+### 2026-12-01: first measurements on real texts
+
+| # | Topic | Decision | Evidence | Affects |
+|---|---|---|---|---|
+| D12 | Default tank size | `tank_seconds: 8` (was 6). Re-evaluate after #8 lands comma refills (D9); 7 s may then be enough. Research calibrates airflow vs tank in #43. | QA #39: precision 20% → 52% (81% with debatable), FP 11.0 → 1.2 per 1000 words, all 12 real problems kept. Matches the 95th-percentile breath group of 7.9 s (#1). | #6, #41, #43 |
+| D13 | ART003 stress clash | A chain needs ≥ 4 adjacent stresses (was 3, D4). Particles, pronouns and possessives don't start or extend a chain. | Dev #9: 5.6 → 0 findings per 1000 words on user texts + classic prose; «В тот год снег шёл всю ночь» still fires. | #9 |
