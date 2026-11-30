@@ -86,17 +86,29 @@ rules:
     enabled: true
     params:
       window: 5                  # breath groups per sliding window
-  ART001:   # consonant-cluster (#9)
+  ART001:   # consonant-cluster (#9): weighted junction difficulty (decision D1)
     enabled: true
     params:
-      min_cluster: 4             # consonants across a word boundary
-  ART002:   # consonant-repeat (#9)
-    enabled: true
-    params: {}
-  ART003:   # stress-rhythm (#9)
+      junction_threshold: 5.0    # score of the consonant run across a word boundary
+      in_word_threshold: 7.0     # clusters inside one word are normal («взгляд» = 4.25)
+      weight_obstruent: 1.0
+      weight_sibilant: 1.5       # с з ш ж щ ц ч
+      weight_sonorant: 0.75      # м н л р; glides (й) end a cluster
+      place_change: 1.0          # added when adjacent sibilants change place: /tɕ ʂ/, /s ʂ/
+      long_factor: 1.5           # geminates
+  ART002:   # consonant-repeat (#9): onset alliteration and sibilant runs (decision D3)
     enabled: true
     params:
-      max_unstressed_run: 5
+      min_onset_run: 3           # consecutive content words with the same onset consonant
+      sibilant_window: 6         # syllables, inside one phrase (a pause breaks the run)
+      min_sibilants: 5           # sibilants/affricates in the window
+      min_place_changes: 2       # alternations between /s/-like, /ʂ/-like and /ɕ/-like
+  ART003:   # stress-rhythm (#9, decision D4)
+    enabled: true
+    params:
+      clash_chain: 3             # adjacent stressed syllables
+      max_unstressed_run: 6      # adjacent unstressed syllables (to be tuned on the corpus, #12)
+      weak_function_words: true  # monosyllabic function words (как, что, вот) count as unstressed
   PRO001:   # pitch-monotony, level 2 (#10)
     enabled: true
     params: {}

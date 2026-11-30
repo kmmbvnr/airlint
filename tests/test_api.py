@@ -21,9 +21,11 @@ def test_check_text_unknown_mode_raises():
         airlint.check_text("Текст.", mode="poetry")
 
 
+IMPLEMENTED = {"AIR001", "ART001", "ART002", "ART003"}
+
+
 def test_implemented_flags():
-    assert REGISTRY["AIR001"].implemented is True
-    assert all(not r.implemented for rid, r in REGISTRY.items() if rid != "AIR001")
+    assert {rid for rid, r in REGISTRY.items() if r.implemented} == IMPLEMENTED
 
 
 def test_top_level_exports():
