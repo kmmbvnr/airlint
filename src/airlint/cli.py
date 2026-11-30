@@ -43,7 +43,7 @@ def run_check(args: argparse.Namespace) -> int:
             known_rules=set(REGISTRY),
             overrides={"lang": args.lang, "mode": args.mode},
         )
-        get_backend(config.lang)
+        get_backend(config.lang, stress_backend=config.stress_backend)
     except (ConfigError, UnsupportedLanguageError) as exc:
         _error(str(exc))
         return EXIT_ERROR

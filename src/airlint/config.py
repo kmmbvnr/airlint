@@ -13,6 +13,7 @@ import yaml
 from airlint.diagnostics import Severity
 
 MODES = ("prose", "dialogue", "list")
+STRESS_BACKENDS = ("auto", "ruaccent", "silero")
 
 
 class ConfigError(Exception):
@@ -30,6 +31,7 @@ class RuleConfig:
 class Config:
     lang: str
     mode: str
+    stress_backend: str
     engine: dict[str, Any]
     rules: dict[str, RuleConfig]
     raw: dict[str, Any]
@@ -83,6 +85,11 @@ def build(raw: dict[str, Any], known_rules: set[str]) -> Config:
         raise ConfigError(f"mode must be one of {', '.join(MODES)}, got {raw.get('mode')!r}")
     if not isinstance(raw.get("lang"), str):
         raise ConfigError("lang must be a string")
+    if raw.get("stress_backend") not in STRESS_BACKENDS:
+        raise ConfigError(
+            f"stress_backend must be one of {', '.join(STRESS_BACKENDS)}, "
+            f"got {raw.get('stress_backend')!r}"
+        )
     rules_raw = raw.get("rules") or {}
     unknown = sorted(set(rules_raw) - known_rules)
     if unknown:
@@ -112,6 +119,7 @@ def build(raw: dict[str, Any], known_rules: set[str]) -> Config:
     return Config(
         lang=raw["lang"],
         mode=raw["mode"],
+        stress_backend=raw["stress_backend"],
         engine=raw.get("engine") or {},
         rules=rules,
         raw=raw,

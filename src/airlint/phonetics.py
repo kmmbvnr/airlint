@@ -1,0 +1,130 @@
+"""Language-independent phonetic data model (#5).
+
+``Text → Paragraph → Sentence → (Token | Pause)``, ``Token → Syllable → Phoneme``.
+Every item carries ``start``/``end`` character offsets into the **original** text.
+
+A number or abbreviation that expands into several spoken words becomes several tokens that
+share the offsets of the written source (``expanded=True``). Their phonemes span the whole
+source too, because there is no letter-by-letter mapping for them.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from dataclasses import dataclass, field
+from enum import StrEnum
+
+
+class PhonemeClass(StrEnum):
+    VOWEL = "vowel"
+    VOICED_STOP = "voiced_stop"
+    VOICELESS_STOP = "voiceless_stop"
+    VOICED_FRICATIVE = "voiced_fricative"
+    VOICELESS_FRICATIVE = "voiceless_fricative"
+    AFFRICATE = "affricate"
+    NASAL = "nasal"
+    LIQUID = "liquid"
+    GLIDE = "glide"
+
+
+class PauseKind(StrEnum):
+    COMMA = "comma"
+    SEMICOLON = "semicolon"
+    COLON = "colon"
+    DASH = "dash"
+    ELLIPSIS = "ellipsis"
+    FULL_STOP = "full_stop"
+    QUESTION = "question"
+    EXCLAMATION = "exclamation"
+    PARAGRAPH = "paragraph"
+    QUOTE = "quote"
+    BRACKET = "bracket"
+
+
+@dataclass(slots=True)
+class Phoneme:
+    symbol: str  # IPA, espeak-ng inventory (e.g. "a", "ɐ", "tʲ", "ʂ", "j")
+    cls: PhonemeClass
+    start: int
+    end: int
+    stressed: bool = False  # vowels only
+
+    @property
+    def is_vowel(self) -> bool:
+        return self.cls is PhonemeClass.VOWEL
+
+
+@dataclass(slots=True)
+class Syllable:
+    phonemes: list[Phoneme]
+    stressed: bool
+    start: int
+    end: int
+
+
+@dataclass(slots=True)
+class Token:
+    text: str  # surface form as written (a slice of the original text)
+    norm: str  # normalised spoken word, lower case, with ё restored ("четыре", "её")
+    start: int
+    end: int
+    is_function_word: bool = False
+    expanded: bool = False  # produced by number / abbreviation / Latin expansion
+    stress: int | None = None  # index into ``norm`` of the stressed vowel; None = unstressed
+    pos: str | None = None  # filled by the parser (#8)
+    syllables: list[Syllable] = field(default_factory=list)
+
+    @property
+    def stressed_form(self) -> str:
+        """``norm`` with "+" before the stressed vowel, e.g. "зам+ок"."""
+        if self.stress is None:
+            return self.norm
+        return self.norm[: self.stress] + "+" + self.norm[self.stress :]
+
+    @property
+    def phonemes(self) -> list[Phoneme]:
+        return [p for s in self.syllables for p in s.phonemes]
+
+
+@dataclass(slots=True)
+class Pause:
+    kind: PauseKind
+    start: int
+    end: int
+
+
+Item = Token | Pause
+
+
+@dataclass(slots=True)
+class Sentence:
+    items: list[Item]
+    start: int
+    end: int
+
+    @property
+    def tokens(self) -> list[Token]:
+        return [i for i in self.items if isinstance(i, Token)]
+
+
+@dataclass(slots=True)
+class Paragraph:
+    sentences: list[Sentence]
+    start: int
+    end: int
+
+
+@dataclass(slots=True)
+class Text:
+    text: str
+    paragraphs: list[Paragraph]
+
+    @property
+    def sentences(self) -> Iterator[Sentence]:
+        for p in self.paragraphs:
+            yield from p.sentences
+
+    @property
+    def tokens(self) -> Iterator[Token]:
+        for s in self.sentences:
+            yield from s.tokens

@@ -17,8 +17,11 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 ```sh
 git clone https://github.com/kmmbvnr/airlint.git
 cd airlint
-uv sync
+uv sync                  # base install: RUAccent stress model (onnxruntime, no torch)
+uv sync --extra neural   # optional: silero-stress (torch), more accurate and faster
 ```
+
+Stress models download from Hugging Face on first use (cached in `~/.cache/huggingface`).
 
 ## Usage
 
@@ -105,6 +108,22 @@ rules:
 ```
 
 Command-line flags override the file. Unknown keys and rule ids are errors.
+
+`stress_backend: auto | ruaccent | silero` picks the Russian stress model; `auto` uses
+silero when the `neural` extra is installed, otherwise RUAccent.
+
+## How a text is read (Russian)
+
+1. **Segmentation** ([razdel](https://github.com/natasha/razdel)): paragraphs, sentences,
+   tokens; punctuation becomes pause tokens (comma, dash, full stop, paragraph, …).
+2. **Normalisation**: numbers, times, symbols, abbreviations, acronyms and Latin words become
+   spoken Russian words («18:30» → «восемнадцать тридцать», «CI» → «сиай»).
+3. **Stress and ё** (RUAccent or silero-stress), with clitics («в», «на», «не») unstressed.
+4. **G2P**: rule-based Russian phonemes in espeak-ng IPA with classes (vowel, voiceless
+   fricative, affricate, …), syllables, and offsets back into the original text.
+
+Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
+after emoji.
 
 ## Development
 

@@ -8,6 +8,9 @@
 
 lang: ru      # language backend
 mode: prose   # prose | dialogue | list
+# Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),
+# auto = silero when installed, otherwise ruaccent.
+stress_backend: auto
 
 # Reading-aloud engine (#6).
 engine:

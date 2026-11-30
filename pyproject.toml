@@ -10,11 +10,19 @@ requires-python = ">=3.12"
 dependencies = [
     "markdown-it-py>=3.0",
     "mdit-py-plugins>=0.4",
+    "num2words>=0.5.14",
     "pyyaml>=6.0",
+    "razdel>=0.5.0",
+    "ruaccent>=1.6.0",
 ]
 
 [project.scripts]
 airlint = "airlint.cli:main"
+
+[project.optional-dependencies]
+neural = [
+    "silero-stress>=1.5",
+]
 
 [dependency-groups]
 dev = [
@@ -29,11 +37,14 @@ build-backend = "hatchling.build"
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Research spikes are one-off scripts owned by the research role, not package code.
+extend-exclude = ["docs/research"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 # Russian test texts and docstrings are full of Cyrillic letters that look like Latin ones.
-ignore = ["RUF001", "RUF002", "RUF003"]
+# SIM905: word lists read better as "a b c".split() than as list literals.
+ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
