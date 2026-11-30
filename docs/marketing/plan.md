@@ -138,3 +138,59 @@ Timing columns: **Now** = build-in-public / research phase (before any rule fire
    that is useful even to someone who never installs airlint.
 5. **The owner has a dev audience already** (Viewflow, ★2.9K on GitHub). Use it for
    credibility in the Habr bio and the Show HN comment.
+
+## 4. Contacts
+
+Public professional information only: name or public handle, role, a public page, why they'd
+care, and the angle. **No private emails or phone numbers.** Where a contact route is needed,
+use the public one: a GitHub issue/discussion on their repo, the "contact" line in their channel
+description, or the contact form on their institutional page. Checked 2026-11-30.
+
+Priority: **P1** = contact in the phase shown; **P2** = only with something to show;
+**cite** = mention and link their work, don't write to them.
+
+### 4.1 Editors, writing authors, channels (RU)
+
+| Who | Role | Public page | Why they'd care | Angle | Phase / prio |
+|---|---|---|---|---|---|
+| Максим Ильяхов | Author of «Пиши, сокращай» (with Л. Сарычева) and the Главред text checker | [t.me/glvrdru](https://t.me/glvrdru) (69K), [glvrd.ru](https://glvrd.ru) | Главред flags stop-words; airlint looks at a different layer (breath and rhythm). Complementary, not a competitor | "Your checker finds the words to cut. This finds where the reader runs out of air, and where over-cut text turns into a telegraph" | MVP, P1 |
+| Людмила Сарычева | Co-author of «Пиши, сокращай», editor, teaches dramaturgy of text | [t.me/svarila_kompotique](https://t.me/svarila_kompotique) (11.2K) | Writes about rhythm and dramaturgy of text | The "living rhythm" table: long exhale, then a short punch | MVP, P1 |
+| Александр Марфицин | Editor, UX writing; channel literally named "editor's tools" | [t.me/writingtools](https://t.me/writingtools) (8.3K) | Reviews tools for editors | A new kind of editor's tool; ask for a critical look | MVP, P1 |
+| Игорь Горшеев | Curator of the daily editors' digest «Что почитать редактору» (~120 sources) | [t.me/redaktoru](https://t.me/redaktoru) (14.9K), [redaktoru.ru](http://redaktoru.ru/) | Picks articles, not products | Send the Habr article link through the editorial contact in the channel description | **Now** (after the Habr article), P1 |
+| Михаил Шумовский | Writes on using neural networks in authors' work | [t.me/misha_davai_po_novoi](https://t.me/misha_davai_po_novoi) (19.2K) | His readers edit AI drafts every day | "Why an AI draft reads flat, shown on one paragraph" | MVP, P1 |
+| Павел Молянов | Copywriting and content marketing | [t.me/molyanov_blog](https://t.me/molyanov_blog) (31.5K) | Copywriters fighting flat AI drafts | Before/after on a sales text | MVP, P2 |
+| Светлана Дучак | Editor; guides for editors and chief editors | [t.me/duchaks](https://t.me/duchaks) (5K) | Editorial workflow | "A pre-read check before the editor" | MVP, P2 |
+| Владимир Лалош | UX writing, «Плавучая редакция» | [t.me/editboat](https://t.me/editboat) (12.5K) | Short interface texts: weaker fit (rhythm needs paragraphs) | Only if he asks | P2 |
+
+### 4.2 Researchers (from `docs/research/`, verified in #1)
+
+| Who | Role | Public page | Their work we use | Angle | Phase / prio |
+|---|---|---|---|---|---|
+| Éva Székely | Speech-synthesis researcher, KTH Royal Institute of Technology | [KTH profile](https://www.kth.se/profile/szekely) | Breathing and speech planning in spontaneous TTS (ICASSP 2020); 95th-percentile breath-group 7.9 s backs our tank size | "Your breath-group work, turned around: feedback to the writer instead of breaths in the voice" (drafts/outreach-researcher-en.md) | MVP, P1 |
+| Jürgen Trouvain | Phonetician, Saarland University | [homepage](https://www.coli.uni-saarland.de/~trouvain/) | Werner, Trouvain & Möbius 2022: breath vs non-breath pauses in read speech | Ask whether our refill-by-boundary table matches their data | MVP, P1 |
+| Gerrit Kentner | Linguist, implicit prosody in silent reading (Frankfurt) | [homepage](https://user.uni-frankfurt.de/~kentner/) (timed out on 2026-11-30; his 2012 *Cognition* paper is linked there) | Rhythm guides parsing in silent reading; Kentner et al. 2023 on prosody in spoken prose | "A tool that applies implicit prosody to editing; is the premise sound?" | EN, P2 |
+| Ryan Heuser | Assistant Professor of Digital Humanities, Cambridge; author of Prosodic | [ryanheuser.com](https://ryanheuser.com), [GitHub](https://github.com/quadrismegistus/prosodic) | Prior art: metrical parsing of English/Finnish | Prose rhythm vs verse meter; possible EN collaboration | EN, P2 |
+| Георгий Мороз (George Moroz) | Linguist, HSE Linguistic Convergence Laboratory | [HSE page](https://www.hse.ru/en/org/persons/103489498), [GitHub](https://github.com/agricolamz) | Moroz 2024 on Russian speech rate, used for our syllables/s | Russian speech-rate data; sanity check of the tank in seconds | MVP, P2 |
+| О. Ф. Кривнова | Phonetician (MSU); «Дыхательные паузы в слитной речи», *Речевые технологии* 3/2010 | No current public profile found | Inhale share by boundary type (paragraph 100%, sentence 94%, clause 65%) | Cite in the Habr article | **cite** |
+| Campione & Véronis; Wang et al. 2010 | Pause and breath-group studies | see [literature.md on #24](https://github.com/kmmbvnr/airlint/blob/research/1-literature/docs/research/literature.md) | Pause durations by punctuation; breath groups ≈ 4 s | — | **cite** |
+
+### 4.3 Maintainers of tools we use or sit next to
+
+| Who | Role | Public page | Why they'd care | Angle | Phase / prio |
+|---|---|---|---|---|---|
+| Alexander Veysov | Silero models | [snakers4](https://github.com/snakers4), [t.me/silero_news](https://t.me/silero_news) (1.4K), [t.me/snakers4](https://t.me/snakers4) (2.6K) | We use `v5_cis_base` duration and pitch predictors **without the vocoder**, an unusual use of their MIT model | Share the spike and numbers; ask if the predictor call is stable across versions | **Now**, P1 (as a GitHub discussion or a note, not a pitch) |
+| Alexander Kukushkin | natasha / razdel | [GitHub kuk](https://github.com/kuk), [lab.alexkuk.ru](https://lab.alexkuk.ru) | razdel is our splitter; we found two edge cases (`г.` and `табл.`) | Report the two cases as a razdel issue with examples (useful to him, not promo) | Now, P2 |
+| Den4ikAI | RUAccent maintainer | [GitHub](https://github.com/Den4ikAI/ruaccent), [HF](https://huggingface.co/Den4ikAI) | RUAccent tiny2.1 is our default stresser; our benchmark (#19) measures it | Share the benchmark when #19 lands | After #19, P2 |
+| Nickolay V. Shmyrev | Alpha Cephei (Vosk), Russian speech-tech community | [GitHub](https://github.com/nshmyrev), [alphacephei.com](https://alphacephei.com) | Speech-tech person with a Russian audience | The TTS-predictor angle | MVP, P2 |
+| Joseph Kato | Creator of Vale, the prose linter | [jdkato.io](https://jdkato.io), [vale.sh](https://vale.sh) | Vale is what docs teams run in CI; airlint could sit next to it | Output format compatibility (a Vale-style JSON or a Vale plugin) | EN, P2 |
+| Bastien Gallay | lucid-lint (cognitive-accessibility prose linter, EN/FR) | [repo](https://github.com/bastien-gallay/lucid-lint) | Closest neighbour (★5, pushed 2026-11-23); no breath model | Exchange notes; link each other in "related tools" | MVP, P2 |
+
+### 4.4 Organisations and events
+
+| Org / event | Link | Why | Angle | When |
+|---|---|---|---|---|
+| ODS.ai (Open Data Science) | [t.me/opendatascience](https://t.me/opendatascience) (37.8K) | Largest Russian DS community | A talk or post at their events after the MVP | MVP |
+| Dialogue (computational linguistics conference) | [dialogue-conf.org](https://www.dialogue-conf.org/) | The Russian venue for this research | Short paper on the method + corpus. The 2027 page lists the conference with **dates still blank** (checked 2026-11-30); watch for the CFP | When the CFP opens |
+| PyCon Russia | [pycon.ru](https://pycon.ru/) | Python audience | Talk "A linter that breathes". 2027 conference: 24 July, Moscow. No CFP posted yet | When the CFP opens |
+| Write the Docs | [writethedocs.org](https://www.writethedocs.org/) | Docs-as-code people who already lint prose | A Slack thread after EN support | EN |
+| Радио-Т | [radio-t.com](https://radio-t.com/) | Weekly RU tech podcast that takes listener topics | Suggest the Habr article as a topic | After the Habr article |
