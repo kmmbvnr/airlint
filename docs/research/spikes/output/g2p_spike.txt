@@ -1,0 +1,99 @@
+s01	Зам+ок н+а двер+и б+ыл сл+оман, +а стар+инный з+амок сто+ял н+а холм+е.
+	Зам+ок:Z A M O0 K | н+а:N A0 | двер+и:D V0 I R0 I0 | б+ыл:B Y0 L | сл+оман:S L O0 M A N | +а:A0 | стар+инный:S T A R0 I0 N Y J0 | з+амок:Z A0 M A K | сто+ял:S T A J0 A0 L | н+а:N A0 | холм+е:KH A L M0 E0
+s02	М+ука дл+я пирог+ов к+ончилась, +и +это был+а насто+ящая м+ука.
+	М+ука:M U0 K A | дл+я:D L0 A0 | пирог+ов:P0 I R A G O0 F | к+ончилась:K O0 N0 TSH0 I L A S0 | +и:I0 | +это:E0 T A | был+а:B Y L A0 | насто+ящая:N A S T A J0 A0 SH0 I J0 A | м+ука:M U0 K A
+s03	Вс+е пришл+и в+овремя, +и вс+ё прошл+о хорош+о.
+	Вс+е:F S0 E0 | пришл+и:P R0 I SH L0 I0 | в+овремя:V O0 V R0 I M0 A | +и:I0 | вс+ё:F S0 O0 | прошл+о:P R A SH L O0 | хорош+о:KH A R A SH O0
+s04	Е+ё м+уж ещ+ё н+е верн+улся, +а он+а уж+е жд+ёт ег+о д+ома.
+	Е+ё:J0 I J0 O0 | м+уж:M U0 SH | ещ+ё:J0 I SH0 O0 | н+е:N0 E0 | верн+улся:V0 I R N U0 L S0 A | +а:A0 | он+а:A N A0 | уж+е:U ZH E0 | жд+ёт:ZH D0 O0 T | ег+о:J0 I V O0 | д+ома:D O0 M A
+s05	В 2024 год+у м+ы провел+и 15 встр+еч с шесть+ю партн+ёрами.
+	В:F | год+у:G A D U0 | м+ы:M Y0 | провел+и:P R A V0 I L0 I0 | встр+еч:F S T R0 E0 TSH0 | с:S | шесть+ю:SH Y S0 T0 J0 U0 | партн+ёрами:P A R T N0 O0 R A M0 I
+s06	Докл+ад сд+елал Серг+ей Петр+ович Иван+ов +из МГ+У.
+	Докл+ад:D A K L A0 T | сд+елал:Z0 D0 E0 L A L | Серг+ей:S0 I R G0 E0 J0 | Петр+ович:P0 I T R O0 V0 I TSH0 | Иван+ов:I V A N O0 F | +из:I0 S | МГ+У:M G U0
+s07	М+ы обнов+или Python д+о в+ерсии 3.12 +и перезапуст+или CI.
+	М+ы:M Y0 | обнов+или:A B N A V0 I0 L0 I | д+о:D O0 | в+ерсии:V0 E0 R S0 I | +и:I0 | перезапуст+или:P0 I R0 I Z A P U S0 T0 I0 L0 I
+s08	+Он уш+ёл в 18:30, т. +е. з+а полчас+а д+о конц+а см+ены.
+	+Он:O0 N | уш+ёл:U SH O0 L | в:F | т:T | +е:J0 E0 | з+а:Z A0 | полчас+а:P A L TSH0 I S A0 | д+о:D O0 | конц+а:K A N TS A0 | см+ены:S M0 E0 N Y
+s09	Проц+есс произв+одства прод+уктов пит+ания тр+ебует контр+оля.
+	Проц+есс:P R A TS E0 S | произв+одства:P R A I Z V O0 TS T V A | прод+уктов:P R A D U0 K T A F | пит+ания:P0 I T A0 N0 I J0 A | тр+ебует:T R0 E0 B U J0 I T | контр+оля:K A N T R O0 L0 A
+s10	Дир+ектор, кот+орый вчер+а подпис+ал прик+аз, у+ехал в командир+овку.
+	Дир+ектор:D0 I R0 E0 K T A R | кот+орый:K A T O0 R Y J0 | вчер+а:F TSH0 I R A0 | подпис+ал:P A T P0 I S A0 L | прик+аз:P R0 I K A0 S | у+ехал:U J0 E0 KH A L | в:F | командир+овку:K A M A N0 D0 I R O0 F K U
+s11	+Он сказ+ал, чт+о прид+ёт з+автра, +если н+е б+удет дожд+я.
+	+Он:O0 N | сказ+ал:S K A Z A0 L | чт+о:SH T O0 | прид+ёт:P R0 I D0 O0 T | з+автра:Z A0 F T R A | +если:J0 E0 S L0 I | н+е:N0 E0 | б+удет:B U0 D0 I T | дожд+я:D A ZH D0 A0
+s12	+Атлас м+ира леж+ал н+а стол+е р+ядом с отр+езом +атласа.
+	+Атлас:A0 T L A S | м+ира:M0 I0 R A | леж+ал:L0 I ZH A0 L | н+а:N A0 | стол+е:S T A L0 E0 | р+ядом:R0 A0 D A M | с:S | отр+езом:A T R0 E0 Z A M | +атласа:A0 T L A S A
+s13	Дор+ога был+а дл+инной, +а шосс+е — пуст+ым.
+	Дор+ога:D A R O0 G A | был+а:B Y L A0 | дл+инной:D L0 I0 N A J0 | +а:A0 | шосс+е:SH A S E0 | пуст+ым:P U S T Y0 M
+s14	+Это н+е пр+осто инструм+ент. +Это своб+ода. Б+ыстро. Т+очно.
+	+Это:E0 T A | н+е:N0 E0 | пр+осто:P R O0 S T A | инструм+ент:I N S T R U M0 E0 N T | +Это:E0 T A | своб+ода:S V A B O0 D A | Б+ыстро:B Y0 S T R A | Т+очно:T O0 TSH0 N A
+s15	Приш+ёл, ув+идел, побед+ил.
+	Приш+ёл:P R0 I SH O0 L | ув+идел:U V0 I0 D0 I L | побед+ил:P A B0 I D0 I0 L
+s16	Подгот+овленный специал+истами п+о информаци+онной безоп+асности отч+ёт, содерж+ащий рекоменд+ации, б+ыл предст+авлен руков+одству.
+	Подгот+овленный:P A D G A T O0 V L0 I N Y J0 | специал+истами:S P0 I TS Y A L0 I0 S T A M0 I | п+о:P O0 | информаци+онной:I N F A R M A TS Y O0 N A J0 | безоп+асности:B0 I Z A P A0 S N A S0 T0 I | отч+ёт:A TSH0 O0 T | содерж+ащий:S A D0 I R ZH A0 SH0 I J0 | рекоменд+ации:R0 I K A M0 I N D A0 TS Y I | б+ыл:B Y0 L | предст+авлен:P R0 I TS T A0 V L0 I N | руков+одству:R U K A V O0 TS T V U
+s17	«Т+ы гд+е?» — спрос+ила он+а. — «Д+ома», — отв+етил +он.
+	Т+ы:T Y0 | гд+е:G D0 E0 | спрос+ила:S P R A S0 I0 L A | он+а:A N A0 | Д+ома:D O0 M A | отв+етил:A T V0 E0 T0 I L | +он:O0 N
+s18	Куп+ите: молок+о, хл+еб, +яйца; заодн+о — с+ыр (+если б+удет).
+	Куп+ите:K U P0 I0 T0 I | молок+о:M A L A K O0 | хл+еб:KH L0 E0 P | +яйца:J0 A0 J0 TS A | заодн+о:Z A D N O0 | с+ыр:S Y0 R | +если:J0 E0 S L0 I | б+удет:B U0 D0 I T
+s19	Ст+оит отм+етить, чт+о ст+оит +этот приб+ор нед+орого.
+	Ст+оит:S T O0 I T | отм+етить:A T M0 E0 T0 I T0 | чт+о:SH T O0 | ст+оит:S T O0 I T | +этот:E0 T A T | приб+ор:P R0 I B O0 R | нед+орого:N0 I D O0 R A G A
+s20	Белк+и пр+ыгали п+о в+еткам, +а в +яйцах мн+ого белк+ов.
+	Белк+и:B0 I L K0 I0 | пр+ыгали:P R Y0 G A L0 I | п+о:P O0 | в+еткам:V0 E0 T K A M | +а:A0 | в:F | +яйцах:J0 A0 J0 TS A KH | мн+ого:M N O0 G A | белк+ов:B0 I L K O0 F
+
+## inventory over 1217 sentences, 11601 words: 53 symbols, 38 word errors, 836 sentences/s (stress + g2p)
+sentences where per-word != phrase-level output: 628/1217
+symbol	count	class
+<err:AssertionError>	38	unknown
+A	7342	vowel
+A0	3185	vowel (stressed)
+B	764	voiced_stop
+B0	203	voiced_stop
+D	1168	voiced_stop
+D0	518	voiced_stop
+DZ0	1	affricate
+DZH	4	affricate
+DZH0	1	affricate
+E0	2024	vowel (stressed)
+F	992	voiceless_fricative
+F0	83	voiceless_fricative
+G	622	voiced_stop
+G0	86	voiced_stop
+GH	3	voiced_fricative
+I	5710	vowel
+I0	1799	vowel (stressed)
+J0	2580	glide
+K	2043	voiceless_stop
+K0	419	voiceless_stop
+KH	672	voiceless_fricative
+KH0	41	voiceless_fricative
+L	1296	liquid
+L0	1349	liquid
+M	1507	nasal
+M0	638	nasal
+N	2475	nasal
+N0	1449	nasal
+O0	2681	vowel (stressed)
+P	1530	voiceless_stop
+P0	374	voiceless_stop
+R	2165	liquid
+R0	944	liquid
+S	2187	voiceless_fricative
+S0	917	voiceless_fricative
+SH	648	voiceless_fricative
+SH0	236	voiceless_fricative
+T	2666	voiceless_stop
+T0	1250	voiceless_stop
+TS	476	affricate
+TS0	1	affricate
+TSH	2	affricate
+TSH0	733	affricate
+U	1346	vowel
+U0	766	vowel (stressed)
+V	1636	voiced_fricative
+V0	536	voiced_fricative
+Y	1381	vowel
+Y0	521	vowel (stressed)
+Z	757	voiced_fricative
+Z0	154	voiced_fricative
+ZH	585	voiced_fricative
+unknown: {'<err:AssertionError>': 38}
+words that raised: {'30-е+': 2, 'хо́лу+й': 2, '10-м': 2, '3-го+': 2, '＋ру+с': 1, '2-х': 1, 'б-4': 1, 'ж-1': 1, 'у+-7,5': 1, '✅что+бы': 1, '🎄де+тские': 1, 'пе+сни🎄': 1, 'сно+б_news': 1, '1996-м': 1, 'хо́луя+не': 1, 'хо́лу+йская': 1, 'хо́лу+йском': 1, 'хо́лу+йского': 1, 'хо́луя+н': 1, 'хо́луе+': 1, '10-й': 1, '1-й': 1, '4-й': 1, '7-й': 1, '11-й': 1, '8-м': 1, '9-м': 1, '8-й': 1, '6-м': 1, '3-м': 1, '5-м': 1, '11-м': 1, '4-го+': 1, '3-й': 1}

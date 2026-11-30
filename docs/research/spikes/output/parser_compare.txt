@@ -1,0 +1,12 @@
+ru_taiga-ud-test.conllu: 300 sentences, 3635 tokens
+parser	UAS	LAS	root	nsubj->head	sent/s	load_s
+stanza	82.4	76.3	85.3	84.6	17	2.4
+spacy_sm	75.9	68.5	75.3	80.6	517	0.5
+spacy_lg	75.2	68.2	75.0	77.9	484	0.5
+slovnet	69.2	62.9	65.0	69.6	2384	0.2
+ru_syntagrus-ud-test.conllu: 300 sentences, 5222 tokens
+parser	UAS	LAS	root	nsubj->head	sent/s	load_s
+stanza	94.8	93.0	97.7	96.4	12	2.8
+spacy_sm	89.9	85.9	93.7	92.3	391	0.5
+spacy_lg	89.6	86.1	92.3	93.1	374	0.5
+slovnet	83.5	80.2	86.3	84.1	1945	0.2
