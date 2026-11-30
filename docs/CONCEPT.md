@@ -108,3 +108,23 @@ Spoken Prose"; Redford, Kallay & Mayr 2026 (JML) "Pausing to breathe…"; Naijo,
 Interspeech 2021 "Sentence Speakability".
 
 **These citations came from an LLM and must be verified before use.**
+
+## Decisions log
+
+Decisions made by the PM during the project. They override the text above where they differ.
+
+### 2026-11-30 — QA read-aloud review (#11)
+
+| # | Topic | Decision | Affects |
+|---|---|---|---|
+| D1 | ART001 counts | Use a weighted **junction difficulty score**, not a raw consonant count. Count phonemes after voicing/place assimilation. Weight sibilant/affricate sequences that change place of articulation higher (/tʃ s ʃ/ must fire). | #9 |
+| D2 | One-letter prepositions | в, с, к (and other single-consonant proclitics) belong phonetically to the next word: «в страну» is in-word /fstr/, so the in-word threshold applies. | #9 |
+| D3 | «для того чтобы» | Out of scope for ART002. Wordiness is not an articulation problem. ART002 targets onset alliteration («процесс производства продуктов») and sibilant runs. | #9 |
+| D4 | ART003 stress clash | Fire on chains of ≥ 3 adjacent stressed syllables, not on any 2. The unstressed-run threshold is tuned on the corpus (#12); start at 6. | #9, #12 |
+| D5 | Questions and RHY003 | «?» counts as a terminal fall only when the sentence contains a question word (кто, что, где, когда, куда, откуда, почему, зачем, как, какой, чей, сколько). Yes/no questions rise (ИК-3) and don't count. | #7 |
+| D6 | RHY001 run length | Default `telegraph_run = 4`. A run of 3 fires only when it is not framed by long breath groups (> 60% of the tank) on both sides. One triplet between long sentences is an accent. | #7 |
+| D7 | Dialogue detection | Auto-switch to dialogue mode for lines that start with «—» or «–» (after optional whitespace), in both .txt and .md. | #7 |
+| D8 | AIR002 measurement | Measure the speech time of the **material inserted** between the end of the subject group and the verb (acl, advcl, parentheticals, appositions), not from the subject start. A long plain subject is handled by the inhale allowance (#8). | #8 |
+| D9 | Clause-boundary commas | A comma between two clauses that each have their own predicate (asyndetic compound, UD `parataxis` / `conj` with own `nsubj` or finite verb) allows a partial refill. So does a comma before a repeated parallel subordinate clause («где…, где…»). The tight-comma rule stays for a single subordinate clause right after its head. | #8 |
+| D10 | Metronome band | Defined as a share of the tank: 0.6–0.8 (= 3–4 s at a 5 s tank). The "50–70%" in the table above is superseded. | #7 |
+| D11 | Tank size | 5 s may be too small: a 31-syllable sentence with commas reads comfortably in one breath. Research (#1) must back the tank size and speaking rate with sources. Until then, the default is `tank_seconds: 6`. | #1, #6 |
