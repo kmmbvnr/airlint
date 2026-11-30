@@ -17,10 +17,10 @@ counts below are from the 16 user texts only; probe-only errors are listed separ
 
 | Type | Errors | Per 1000 words | Impact on breath groups | Bug |
 |---|---|---|---|---|
-| Normalisation | 41 | 11.9 | **High**: fake full stops, dropped words, unpronounceable Latin clusters | #B1, #B2, #B3 |
-| Segmentation | 14 | 4.0 | **Medium–high**: merged units (missing pauses), wrong sentence count | #B4 |
-| Stress | 10 | 2.9 | Low for AIR/RHY, medium for ART003 | #B5 |
-| ё | 5 | 1.4 | Low (stress moves in 3 of 5) | #B5 |
+| Normalisation | 41 | 11.9 | **High**: fake full stops, dropped words, unpronounceable Latin clusters | #29, #30, #31 |
+| Segmentation | 14 | 4.0 | **Medium–high**: merged units (missing pauses), wrong sentence count | #32 |
+| Stress | 10 | 2.9 | Low for AIR/RHY, medium for ART003 | #33 |
+| ё | 5 | 1.4 | Low (stress moves in 3 of 5) | #33 |
 | Transcription | 6 | 1.7 | Negligible | none |
 
 The good news: Chekhov's «Хамелеон» (420 words of 19th-century dialogue, ellipses, «Гм!..»,
@@ -160,8 +160,15 @@ cases slightly off).
 
 ## Bugs filed
 
-See the final comment on #27 for the issue numbers (one per type with impact; stress and ё in one
-list).
+| Rank | Issue | Type |
+|---|---|---|
+| 1 | #29 | Normalisation: fake full stops and dropped words (abbreviations, numbered lists, URLs, №, times, pg_dump) |
+| 2 | #30 | Normalisation: Latin words and acronyms spelled letter by letter |
+| 3 | #32 | Segmentation: line breaks give no pause; bold Q&A and inline code before «.» merge sentences |
+| 4 | #31 | Normalisation: number case and dates |
+| 5 | #33 | Stress and ё (one list) |
+
+Transcription: no issue (negligible impact).
 
 ## Notes for the next evaluations
 
