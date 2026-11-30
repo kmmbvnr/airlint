@@ -1,0 +1,8 @@
+id: art003-single-clash
+text: "Вот мой дом."
+mode: prose
+expect_not: [ART003]
+source: "Decisions log D4 + refinement on PR #15: particles, pronouns and possessives (вот, мой, твой, свой, наш, ваш, их, его, её, же, ли, бы, не, ни) don't start or extend a stress chain"
+qa_note: >-
+  Read aloud this is plain speech: «вот» and «мой» lean on «дом». Only one content-word stress, so
+  there's no chain. Compare art003-stress-clash-chain, where content-word monosyllables drum.

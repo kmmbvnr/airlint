@@ -1,0 +1,8 @@
+id: art001-tekst-vstupitelnoi
+text: "Мы ещё раз обсудили текст вступительной речи."
+mode: prose
+expect:
+  - rule: ART001
+    span_overlaps: "текст вступительной"
+source: "CONCEPT.md, tongue twists: clusters of ≥ 4 consonants across a word boundary; #9 ART001"
+qa_note: "/kst fst/: six consonants across the junction. Read aloud: I had to slow down. Clear positive."

@@ -1,0 +1,8 @@
+id: art002-process-proizvodstva
+text: "Мы оптимизировали процесс производства продуктов питания."
+mode: prose
+expect:
+  - rule: ART002
+    span_overlaps: "процесс производства продуктов"
+source: "CONCEPT.md, articulation rules: repeats of identical consonants («процесс производства продуктов»); #9 ART002"
+qa_note: "Five /p/ onsets in a row, three of them /pr/. Read aloud: a real tongue twister. Positive."

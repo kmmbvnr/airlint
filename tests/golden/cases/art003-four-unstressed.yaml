@@ -1,0 +1,6 @@
+id: art003-four-unstressed
+text: "Это было по-настоящему интересно."
+mode: prose
+expect_not: [ART003]
+source: "#9 ART003 default max_unstressed_run = 5: a run of 4 must not fire"
+qa_note: "по-на-стоя́-ще-му-ин-те-ре́с-но: the longest run is 4 (ще-му-ин-те). Borderline negative."

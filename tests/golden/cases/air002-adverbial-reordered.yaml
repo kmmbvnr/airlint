@@ -1,0 +1,6 @@
+id: air002-adverbial-reordered
+text: "Директор согласился не сразу. Сначала он внимательно выслушал доводы сотрудников, долго взвешивал каждое возражение и советовался по телефону с юристами из головного офиса."
+mode: prose
+expect_not: [AIR002]
+source: "CONCEPT.md, AIR002 vs the same content reordered"
+qa_note: "Subject and verb are adjacent in both sentences."

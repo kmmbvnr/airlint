@@ -1,0 +1,10 @@
+id: air001-literary-period-anaphora
+text: "Когда мы наконец добрались до старого дома на краю деревни, где когда-то жила бабушка, где летом пахло яблоками и сеном, где по вечерам скрипели половицы и тикали часы на стене, мы долго стояли у калитки и не решались войти."
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["жила бабушка,", "яблоками и сеном,"]
+requires: [AIR002]
+source: "Decisions log D9: a comma before a repeated parallel subordinate clause («где…, где…») allows a partial refill"
+qa_note: >-
+  ~15 s with commas only. Read aloud, I breathe at the «где…, где…» commas and it sounds natural:
+  a periodic sentence, not a defect.

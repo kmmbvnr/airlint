@@ -1,0 +1,6 @@
+id: air002-participial-reordered
+text: "Новый закон вступает в силу с первого января. Его разработали депутаты профильного комитета ещё прошлой весной, и он вызвал бурные споры среди экспертов, юристов и представителей малого бизнеса."
+mode: prose
+expect_not: [AIR002]
+source: "CONCEPT.md, AIR002 suspended predicate vs the same content reordered"
+qa_note: "Same content, verb right after the subject in both sentences. No hanging intonation."

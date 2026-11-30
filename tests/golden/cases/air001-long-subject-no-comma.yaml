@@ -1,0 +1,10 @@
+id: air001-long-subject-no-comma
+text: "Решение о строительстве нового моста через реку в центре города было принято ещё в прошлый вторник."
+mode: prose
+expect_not: [AIR001, AIR002]
+expect_inhale_after: ["в центре города"]
+requires: [AIR002]
+source: "CONCEPT.md, people inhale after a long subject with no comma; #8 requirement 3; Decisions log D8"
+qa_note: >-
+  Read aloud: my breath lands after «в центре города», right before «было принято». Nothing is
+  inserted between the subject group and the verb, so AIR002 measured per D8 stays silent.

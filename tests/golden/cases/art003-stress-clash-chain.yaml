@@ -1,0 +1,8 @@
+id: art003-stress-clash-chain
+text: "В тот год снег шёл всю ночь."
+mode: prose
+expect:
+  - rule: ART003
+    span_overlaps: "снег шёл"
+source: "CONCEPT.md, rhythm gaps: two stressed syllables clashing at a junction; #9 ART003"
+qa_note: "Six stressed monosyllables in a row: drumming. A writer might want it, but it is worth pointing out."

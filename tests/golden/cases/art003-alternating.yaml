@@ -1,0 +1,6 @@
+id: art003-alternating
+text: "Над рекою поднимался утренний туман."
+mode: prose
+expect_not: [ART003, ART001, ART002]
+source: "CONCEPT.md, ART003 negative: regular alternation"
+qa_note: "Unstressed runs ≤ 3, no clash. Smooth."

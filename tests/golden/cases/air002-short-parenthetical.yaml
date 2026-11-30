@@ -1,0 +1,6 @@
+id: air002-short-parenthetical
+text: "Мой брат, кстати, тоже придёт на ужин."
+mode: prose
+expect_not: [AIR002, AIR001]
+source: "CONCEPT.md, AIR002 negative: a short insertion between subject and verb is fine"
+qa_note: "A one-word parenthetical; nothing to hold in memory."

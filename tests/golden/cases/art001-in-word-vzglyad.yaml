@@ -1,0 +1,9 @@
+id: art001-in-word-vzglyad
+text: "Она подняла на меня спокойный взгляд."
+mode: prose
+expect_not: [ART001]
+source: "#9 ART001: «взгляд» — in-word clusters are normal"
+qa_note: >-
+  The /vzgl/ cluster is inside the word. Note that «спокойный взгляд» puts the glide /j/ right before
+  it: if the developer counts glides as consonants, the run /j vzgl/ crosses the boundary and is 5.
+  Read aloud it's fine, so glides should not count (or this case will catch it).

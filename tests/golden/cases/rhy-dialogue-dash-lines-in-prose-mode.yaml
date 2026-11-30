@@ -1,0 +1,12 @@
+id: rhy-dialogue-dash-lines-in-prose-mode
+text: |-
+  Он позвонил ей поздно вечером, когда уже не надеялся застать её дома.
+  — Ты где?
+  — Дома.
+  — Одна?
+  — Да.
+  — Сейчас приеду.
+mode: prose
+expect_not: [RHY001, RHY002, RHY003]
+source: "Decisions log D7: lines starting with «—» or «–» switch to dialogue mode automatically, in .txt and .md"
+qa_note: "Narration plus em-dash dialogue in the default prose mode."

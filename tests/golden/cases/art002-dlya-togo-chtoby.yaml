@@ -1,0 +1,6 @@
+id: art002-dlya-togo-chtoby
+text: "Мы собрались для того чтобы обсудить бюджет."
+mode: prose
+expect_not: [ART002]
+source: "Decisions log D3: «для того чтобы» is out of scope for ART002 (the original concept listed it as a repeat example)"
+qa_note: "Read aloud it is fluent: three different onsets said as one unit. It is wordy, not hard to say."

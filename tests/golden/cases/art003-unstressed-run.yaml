@@ -1,0 +1,12 @@
+id: art003-unstressed-run
+text: "Эти данные рассматривались исследователями как случайные."
+mode: prose
+expect:
+  - rule: ART003
+    span_overlaps: "рассматривались исследователями"
+source: "CONCEPT.md, rhythm gaps: long unstressed runs; Decisions log D4 (threshold starts at 6); #9 ART003"
+qa_note: >-
+  Stresses: рассма́тривались иссле́дователями как случа́йные. After «сле́» come до-ва-те-ля-ми-как-слу:
+  7 unstressed syllables («как» is a clitic), above the starting threshold of 6. Read aloud: a long
+  blurry stretch. (In the first version of this note I put the stress on «ва́»; the noun is
+  «иссле́дователь». The run is still ≥ 6.)

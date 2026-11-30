@@ -1,0 +1,6 @@
+id: art002-process-rephrased
+text: "Мы ускорили выпуск готовой еды."
+mode: prose
+expect_not: [ART002]
+source: "CONCEPT.md, ART002 negative: same meaning without repeated onsets"
+qa_note: "Same idea, no repeated onsets."

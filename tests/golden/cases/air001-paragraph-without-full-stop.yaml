@@ -1,0 +1,12 @@
+id: air001-paragraph-without-full-stop
+text: |-
+  Как мы переехали в другой город
+
+  Мы собрали вещи за два дня и уехали рано утром, пока соседи ещё спали.
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["в другой город"]
+source: "CONCEPT.md, pause table: full stop / paragraph = full reset"
+qa_note: >-
+  A heading with no full stop, then a paragraph. The paragraph break alone must reset the tank.
+  If only punctuation counts, ~6 s of speech run together and AIR001 fires by mistake.

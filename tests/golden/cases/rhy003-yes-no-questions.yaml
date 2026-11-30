@@ -1,0 +1,6 @@
+id: rhy003-yes-no-questions
+text: "Ты правда придёшь? Сегодня? Одна? Без машины? А если опоздаешь?"
+mode: prose
+expect_not: [RHY003]
+source: "Decisions log D5: «?» is a terminal fall only with a question word; yes/no questions rise (ИК-3)"
+qa_note: "No question words, so no falls. The run is still choppy; RHY001/RHY002 may catch that, which is fine."

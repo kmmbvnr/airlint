@@ -1,0 +1,6 @@
+id: air001-bureaucratic-split
+text: "Общее собрание участников приняло решение. Учредительные документы нужно привести в соответствие с законом. Генеральному директору поручено подготовить документы для регистрации изменений. На это у него тридцать рабочих дней."
+mode: prose
+expect_not: [AIR001]
+source: "CONCEPT.md, suffocation vs the same text split well; #6 acceptance (same text split into sentences)"
+qa_note: "Same content as air001-bureaucratic-no-punctuation in four sentences of 2-4 s. Easy to read."

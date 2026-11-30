@@ -1,0 +1,6 @@
+id: rhy-veni-vidi-vici-commas
+text: "Пришёл, увидел, победил."
+mode: prose
+expect_not: [RHY001, RHY002, RHY003, AIR001]
+source: "CONCEPT.md, comma vs full stop: «Пришёл, увидел, победил» is one exhale without pitch drop"
+qa_note: "One exhale, one fall at the end. Agree: no finding."

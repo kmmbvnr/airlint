@@ -1,0 +1,13 @@
+id: rhy004-metronome-tech
+text: "Современные технологии быстро меняют нашу повседневную жизнь. Искусственный интеллект помогает врачам ставить точные диагнозы. Умные домашние устройства сами управляют светом и отоплением. Удобные онлайн-сервисы экономят время на покупках и платежах. Все эти изменения делают нашу жизнь заметно удобнее и проще."
+mode: prose
+expect:
+  - rule: RHY004
+    span_overlaps: "Умные домашние устройства"
+expect_not: [RHY001]
+source: "CONCEPT.md, table 'Mode': neural metronome (spread ≈ 0); Decisions log D10 (band 0.6–0.8 of the tank) and D11 (tank 6 s)"
+qa_note: >-
+  23/22/24/23/24 syllables, so ~4.0–4.4 s each at ~5.5 syll/s: ≈ 0.7 of a 6 s tank, coefficient of
+  variation ≈ 0.03. Read aloud: lulling, a textbook model-written paragraph. Rewritten after D10/D11;
+  the first version had ~3 s sentences, which fall below the new band. Note: this case depends on the
+  tank size and speech rate. If research (#1) moves them, the sentence lengths have to follow.

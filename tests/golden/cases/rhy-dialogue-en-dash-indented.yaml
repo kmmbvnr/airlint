@@ -1,0 +1,12 @@
+id: rhy-dialogue-en-dash-indented
+text: |-
+  Утром в дверь постучали, и на пороге оказался сосед с первого этажа.
+    – Соль есть?
+    – Есть.
+    – Дадите?
+    – Берите.
+    – Спасибо.
+mode: prose
+expect_not: [RHY001, RHY002, RHY003]
+source: "Decisions log D7: «–» (en dash) after optional whitespace also starts a dialogue line"
+qa_note: "Same as the em-dash case, but with indented en-dash lines, as many editors and web pages produce."

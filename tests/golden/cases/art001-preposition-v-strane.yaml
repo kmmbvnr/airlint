@@ -1,0 +1,8 @@
+id: art001-preposition-v-strane
+text: "Через неделю мы снова приехали в страну."
+mode: prose
+expect_not: [ART001]
+source: "Decisions log D2: one-letter prepositions belong to the next word; #9 ART001"
+qa_note: >-
+  «в страну» is /fstr/, but «в» is a proclitic, so this is an in-word cluster like «встреча». Read
+  aloud: nothing to stumble on. Without D2 this pattern would be the biggest source of false positives.

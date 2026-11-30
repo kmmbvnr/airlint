@@ -1,0 +1,10 @@
+id: rhy004-metronome-marketing
+text: "Наш сервис помогает небольшим командам работать быстрее и спокойнее. Он объединяет задачи, документы и переписку в одном окне. Каждый сотрудник в любой момент видит актуальный статус всего проекта. Руководители каждую неделю получают понятные отчёты. Внедрение занимает всего несколько дней и не требует программистов."
+mode: prose
+expect:
+  - rule: RHY004
+    span_overlaps: "Каждый сотрудник"
+source: "CONCEPT.md, neural metronome; collapsed rhythmic variance; Decisions log D10"
+qa_note: >-
+  24/22/24/23/23 syllables (~4.2 s each, ≈ 0.7 of a 6 s tank, coefficient of variation ≈ 0.04).
+  Sounds like a landing page written by a model. Rewritten after D10/D11 (the first version averaged ~3 s).

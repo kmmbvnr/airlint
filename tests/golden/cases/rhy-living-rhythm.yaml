@@ -1,0 +1,10 @@
+id: rhy-living-rhythm
+text: "Дождь начался ещё ночью и к утру превратил двор в коричневое озеро. Я долго смотрел на него из окна, пытаясь понять, как добраться до машины и не промочить ноги. Не придумал. Пришлось идти напрямик, по щиколотку в воде. На работе я весь день просидел в мокрых носках."
+mode: prose
+expect_not: [AIR001, RHY001, RHY002, RHY003, RHY004]
+source: "CONCEPT.md, table 'Mode': living rhythm (mean 45–80%, high spread)"
+qa_note: >-
+  Estimated ~23/31/4/13/14 syllables, about [4.0, 5.4, 0.7, 2.3, 2.5] s. The second sentence is
+  ~31 syllables with commas only. Read aloud I say it in one comfortable breath. If AIR001 fires
+  here, the 5 s tank (or the speech rate) is too tight for ordinary prose. That is a tuning signal
+  for #1, not a reason to change this case.

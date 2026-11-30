@@ -1,0 +1,8 @@
+id: rhy003-wh-questions
+text: "Кто это сделал? Когда? Зачем? Почему никто не заметил? Где теперь искать? Что мы скажем клиенту?"
+mode: prose
+expect:
+  - rule: RHY003
+    span_overlaps: "Почему никто не заметил?"
+source: "Decisions log D5: «?» with a question word counts as a terminal fall"
+qa_note: "Six wh-questions, six falls in ~5 s of speech. Read aloud: an interrogation, every question hammered down."

@@ -1,0 +1,10 @@
+id: air001-comma-between-clauses
+text: "Первая часть отчёта посвящена истории вопроса, вторая описывает методику и результаты."
+mode: prose
+expect_not: [AIR001]
+expect_inhale_after: ["истории вопроса,"]
+requires: [AIR002]
+source: "Decisions log D9: a comma between two clauses with their own predicates allows a partial refill"
+qa_note: >-
+  An asyndetic compound sentence; each clause has its own predicate. Read aloud: a quick breath at the
+  comma is natural. Needs the syntax model (#8), hence `requires: [AIR002]`.
