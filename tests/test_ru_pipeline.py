@@ -161,3 +161,26 @@ def test_invariants(backend):
         vowels = [p for p in token.phonemes if p.is_vowel]
         assert sum(p.stressed for p in vowels) == (1 if token.stress is not None else 0)
         assert sum(s.stressed for s in token.syllables) == (1 if token.stress is not None else 0)
+
+
+@pytest.mark.parametrize(
+    ("text", "word", "symbols"),
+    [
+        ("Встреч с шестью партнёрами.", "с", ["ʂ"]),  # place across a word boundary
+        ("С чем пришёл?", "С", ["ɕ"]),
+        ("Без шума.", "Без", ["bʲ", "ɪ", "ʂ"]),  # place + devoicing
+        ("Год был трудный.", "Год", ["ɡ", "o", "d"]),  # voicing across a boundary
+        ("Он вышел в сад.", "в", ["f"]),
+        ("Он пошёл к другу.", "к", ["ɡ"]),
+        ("Надо сшить платье.", "сшить", ["ʂ", "ʂ", "ɨ", "tʲ"]),  # place inside a word
+        ("Пришёл в окно, свой дом.", "в", ["v"]),  # before a vowel: unchanged
+    ],
+)
+def test_junction_assimilation(backend, text, word, symbols):
+    t = tokens(backend, text)
+    assert [p.symbol for p in t[word].phonemes] == symbols
+
+
+def test_pause_blocks_assimilation(backend):
+    t = tokens(backend, "Это был год, был трудный.")
+    assert t["год"].phonemes[-1].symbol == "t"

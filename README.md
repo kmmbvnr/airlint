@@ -140,6 +140,13 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    AIR001 fires when a group empties the tank or lasts over 6 s (an error from 8 s without a
    full breath). When a group starts on partial air, the message says where the last full
    breath was.
+6. **Articulation** (ART001–ART003), on phonemes after assimilation across word boundaries
+   («с шестью» → /ʂ ʂ/); a vowelless preposition (в, с, к) is part of the next word:
+   - ART001: a weighted score of the consonant run at a word junction (sibilants and place
+     changes between them weigh more), e.g. «Hard junction /tɕʂʂ/ in «встреч с шестью»»;
+   - ART002: three or more content words in a row with the same onset («процесс производства
+     продуктов»), or a run of alternating sibilants («Шла Саша по шоссе»);
+   - ART003: a chain of stressed syllables («снег шёл всю ночь») or a long unstressed stretch.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

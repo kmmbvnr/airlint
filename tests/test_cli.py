@@ -42,7 +42,7 @@ def test_readme_json_is_valid(capsys, monkeypatch):
 
 def test_clean_russian_text_exits_0(capsys, tmp_path):
     p = tmp_path / "a.txt"
-    p.write_text("Он вошёл в комнату. За окном шёл дождь.", encoding="utf-8")
+    p.write_text("Он вошёл в комнату. На улице начинался дождь.", encoding="utf-8")
     assert run(capsys, str(p))[0] == 0
 
 

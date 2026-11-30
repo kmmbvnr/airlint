@@ -23,7 +23,6 @@ import itertools
 import re
 from dataclasses import dataclass
 
-from airlint.lang.ru.segment import CLITICS
 from airlint.phonetics import Phoneme, PhonemeClass, Syllable, Text, Token
 
 VOWEL_LETTERS = frozenset("аеёиоуыэюя")
@@ -291,13 +290,10 @@ def _to_phonemes(token: Token, phs: list[_Ph]) -> list[Phoneme]:
     return result
 
 
-def phonemize_token(token: Token, next_token: Token | None = None) -> None:
-    vowelless_clitic = token.norm in CLITICS and not any(ch in VOWEL_LETTERS for ch in token.norm)
-    phs = word_phonemes(token.norm, token.stress, devoice_final=not vowelless_clitic)
-    if vowelless_clitic and phs and next_token is not None:
-        nxt = word_phonemes(next_token.norm, next_token.stress)
-        if nxt and _is_obstruent(nxt[0]) and nxt[0].symbol != "v":
-            _set_voicing(phs[-1], _is_voiced(nxt[0]))
+def phonemize_token(token: Token) -> None:
+    vowelless = not any(ch in VOWEL_LETTERS for ch in token.norm)
+    # A vowelless proclitic (в, с, к) keeps its voicing until the junction pass sees the next word.
+    phs = word_phonemes(token.norm, token.stress, devoice_final=not vowelless)
     phonemes = _to_phonemes(token, phs)
     token.syllables = [
         Syllable(
@@ -310,9 +306,68 @@ def phonemize_token(token: Token, next_token: Token | None = None) -> None:
     ]
 
 
+# --- junction pass: assimilation inside a phrase, across word boundaries (#9) ---------------
+
+_DENTAL_SIBILANTS = {"s": ("ʂ", "ɕ"), "z": ("ʐ", "ʑ")}  # before retroflex / before palatal
+_RETROFLEX = frozenset({"ʂ", "ʐ"})
+_PALATAL = frozenset({"ɕ", "ʑ", "tɕ", "dʑ"})
+
+
+def split_symbol(symbol: str) -> tuple[str, bool, bool]:
+    """ "sʲː" → ("s", soft=True, long=True)."""
+    long = symbol.endswith("ː")
+    base = symbol.removesuffix("ː")
+    soft = base.endswith("ʲ")
+    return base.removesuffix("ʲ"), soft, long
+
+
+def _rewrite(p: Phoneme, base: str, soft: bool) -> None:
+    _, _, long = split_symbol(p.symbol)
+    p.symbol = base + ("ʲ" if soft else "") + ("ː" if long else "")
+    p.cls = CLASS_OF[base]
+
+
+def _assimilate_pair(left: Phoneme, right: Phoneme, across_words: bool) -> None:
+    if left.is_vowel or right.is_vowel:
+        return
+    lb, ls, _ = split_symbol(left.symbol)
+    rb, _, _ = split_symbol(right.symbol)
+    if lb in _DENTAL_SIBILANTS and (rb in _RETROFLEX or rb in _PALATAL):
+        retroflex, palatal = _DENTAL_SIBILANTS[lb]
+        lb, ls = (retroflex if rb in _RETROFLEX else palatal), False  # с шестью, сшить, с чем
+    obstruents = VOICED_TO_VOICELESS.keys() | VOICELESS_TO_VOICED.keys()
+    # в does not voice what precedes it: «свой» keeps /s/.
+    if across_words and lb in obstruents and rb in obstruents and rb != "v":
+        if rb in VOICED_TO_VOICELESS:
+            lb = VOICELESS_TO_VOICED.get(lb, lb)
+        else:
+            lb = VOICED_TO_VOICELESS.get(lb, lb)
+    _rewrite(left, lb, ls)
+
+
+def junction_pass(tokens: list[Token]) -> None:
+    """Regressive assimilation over a run of tokens spoken without a pause.
+
+    Inside a word: sibilant place (сшить → ʂː). Across words: sibilant place and voicing
+    («с шестью» → /ʂ ʂ/, «год был» → /d b/, «в саду» → /f s/).
+    """
+    seq: list[tuple[Phoneme, int]] = [
+        (p, i) for i, token in enumerate(tokens) for p in token.phonemes
+    ]
+    for k in range(len(seq) - 2, -1, -1):
+        (left, li), (right, ri) = seq[k], seq[k + 1]
+        _assimilate_pair(left, right, across_words=li != ri)
+
+
 def phonemize(text: Text) -> Text:
     for sentence in text.sentences:
-        tokens = sentence.tokens
-        for i, token in enumerate(tokens):
-            phonemize_token(token, tokens[i + 1] if i + 1 < len(tokens) else None)
+        run: list[Token] = []
+        for item in sentence.items:
+            if isinstance(item, Token):
+                phonemize_token(item)
+                run.append(item)
+            else:
+                junction_pass(run)
+                run = []
+        junction_pass(run)
     return text
