@@ -85,13 +85,22 @@ def split_paragraphs(text: str) -> list[tuple[int, int]]:
     return spans
 
 
+# «3. Потом…»: a number that ends one sentence while the next one starts in the same chunk.
+_NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-Z])")
+
+
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
     """razdel sentences plus a post-filter: no split after «рис.», «табл.», «г.» + digit."""
     spans: list[tuple[int, int]] = []
     for s in sentenize(text[start:end]):
         s_start, s_end = start + s.start, start + s.stop
         if spans and _ends_with_number_abbreviation(text, *spans[-1]) and text[s_start].isdigit():
-            spans[-1] = (spans[-1][0], s_end)
+            m = _NUMBER_THEN_SENTENCE.match(text, s_start, s_end)
+            split_at = m.end() if m else s_end
+            spans[-1] = (spans[-1][0], split_at)
+            rest = len(text[split_at:s_end]) - len(text[split_at:s_end].lstrip())
+            if split_at + rest < s_end:
+                spans.append((split_at + rest, s_end))
         else:
             spans.append((s_start, s_end))
     return spans
