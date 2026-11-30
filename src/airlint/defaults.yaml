@@ -1,0 +1,63 @@
+# airlint default configuration.
+#
+# Every numeric threshold lives in this file. A user config (--config FILE) is merged over it
+# key by key, so it only needs the values it changes.
+#
+# The numbers below are placeholders taken from docs/CONCEPT.md. They will be replaced by
+# docs/research/parameters.yaml (#1) and tuned in the issues that implement each rule.
+
+lang: ru      # language backend
+mode: prose   # prose | dialogue | list
+
+# Reading-aloud engine (#6).
+engine:
+  tank_seconds: 5.0              # air = 1.0 lasts this long in neutral speech
+  pauses:                        # pause duration (s) and how much of the tank it refills (0..1)
+    comma:      {duration: 0.175, refill: 0.0}
+    semicolon:  {duration: 0.35,  refill: 0.5}
+    colon:      {duration: 0.35,  refill: 0.5}
+    dash:       {duration: 0.35,  refill: 0.5}
+    full_stop:  {duration: 0.55,  refill: 1.0}
+    paragraph:  {duration: 0.8,   refill: 1.0}
+
+# Per-rule settings. `enabled` and `severity` are optional overrides; `params` holds the
+# rule's thresholds.
+rules:
+  AIR001:   # breath-overflow (#6)
+    enabled: true
+    params:
+      max_breath_seconds: 6.0
+  AIR002:   # suspended-predicate (#8)
+    enabled: true
+    params: {}
+  RHY001:   # telegraph (#7)
+    enabled: true
+    params:
+      idle_reset_air: 0.75       # full stop while the tank is still above this share
+      min_run: 3                 # consecutive under-used breaths to flag
+  RHY002:   # pause-heavy (#7)
+    enabled: true
+    params:
+      max_duty_cycle: 0.35       # share of time spent in pauses
+  RHY003:   # cadence-hammering (#7)
+    enabled: true
+    params:
+      max_falls_per_10s: 4
+  RHY004:   # metronome (#7)
+    enabled: true
+    params:
+      window: 5                  # breath groups per sliding window
+  ART001:   # consonant-cluster (#9)
+    enabled: true
+    params:
+      min_cluster: 4             # consonants across a word boundary
+  ART002:   # consonant-repeat (#9)
+    enabled: true
+    params: {}
+  ART003:   # stress-rhythm (#9)
+    enabled: true
+    params:
+      max_unstressed_run: 5
+  PRO001:   # pitch-monotony, level 2 (#10)
+    enabled: true
+    params: {}

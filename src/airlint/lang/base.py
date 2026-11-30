@@ -1,0 +1,33 @@
+"""Language layer interface.
+
+Rules never touch language-specific code directly; they get a :class:`LanguageBackend`
+from the lint context. Adding a language means adding a backend, not changing rules.
+
+The data types these methods return (tokens, syllables, phonemes, parse trees) are defined
+by the phonetic pipeline (#5); until then they are typed loosely.
+"""
+
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from typing import Any
+
+
+class LanguageBackend(ABC):
+    code: str
+
+    @abstractmethod
+    def segment(self, text: str) -> Any:
+        """Split text into paragraphs, sentences, tokens and pause marks with offsets."""
+
+    @abstractmethod
+    def stress(self, segmented: Any) -> Any:
+        """Place lexical stress on the tokens of a segmented text."""
+
+    @abstractmethod
+    def phonemize(self, stressed: Any) -> Any:
+        """Turn stressed tokens into syllables and classed phonemes, keeping offsets."""
+
+    @abstractmethod
+    def parse(self, segmented: Any) -> Any:
+        """Dependency-parse each sentence (used by syntax-aware rules)."""
