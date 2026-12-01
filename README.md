@@ -140,7 +140,15 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    AIR001 fires when a group empties the tank or lasts over 6 s (an error from 8 s without a
    full breath). When a group starts on partial air, the message says where the last full
    breath was.
-6. **Articulation** (ART001–ART003), on phonemes after assimilation across word boundaries
+6. **Rhythm** (RHY001–RHY004), on the breath-group timeline:
+   - RHY001 telegraph: four or more short sentences in a row that reset the breath with most of
+     the tank unused (three when they are not framed by long sentences);
+   - RHY002 pause-heavy: pauses take over 45% of a 10-second stretch;
+   - RHY003 cadence hammering: more than five sentence-final falls per 10 s of speech («?» counts
+     only with a question word);
+   - RHY004 metronome: five breath groups in a row of nearly equal length in the 60–80% band.
+   `--mode dialogue|list` turns off RHY001–RHY003; lines starting with «—» count as dialogue.
+7. **Articulation** (ART001–ART003), on phonemes after assimilation across word boundaries
    («с шестью» → /ʂ ʂ/); a vowelless preposition (в, с, к) is part of the next word:
    - ART001: a weighted score of the consonant run at a word junction (sibilants and place
      changes between them weigh more), e.g. «Hard junction /tɕʂʂ/ in «встреч с шестью»»;

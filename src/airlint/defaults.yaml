@@ -79,13 +79,15 @@ rules:
   RHY002:   # pause-heavy (#7)
     enabled: true
     params:
-      max_duty_cycle: 0.35       # [pause_share_max]; natural speech is 0.15-0.25
+      max_duty_cycle: 0.45       # [pause_share_max] range 0.35-0.5; natural speech 0.15-0.25.
+                                 # 0.35 fired 7 times per 1000 words on qa/user-texts (#7)
       window_seconds: 10.0       # sliding window; shorter texts are not judged
       skip_in_modes: [dialogue, list]
   RHY003:   # cadence-hammering (#7)
     enabled: true
     params:
-      max_falls_per_10s: 4       # [max_falls_per_10s]
+      max_falls_per_10s: 5       # [max_falls_per_10s] range 4-5; 4 fired on ordinary short-sentence
+                                 # prose (3.9 per 1000 words on qa/user-texts, #7)
       window_seconds: 10.0       # of speech
       question_words:            # D5: «?» is a fall only with one of these
         [кто, что, где, когда, куда, откуда, почему, зачем, как, какой, какая, какое, какие,
