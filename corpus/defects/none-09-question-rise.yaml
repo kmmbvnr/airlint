@@ -1,0 +1,14 @@
+id: none-09-question-rise
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- none
+tempts_rule: RHY003
+also_acceptable: []
+spans: []
+note: yes/no questions rise and are not terminal falls (D5)

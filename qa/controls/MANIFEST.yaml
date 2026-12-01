@@ -1,0 +1,45 @@
+# Control texts for rule evaluations (#46). Not user texts, not the research corpus.
+#
+# twisters/  positive control: sentences that are hard to say at speed (written by Claude, QA
+#            session, for this repository; MIT). Each line targets a rule (see `targets`).
+# euphony/   negative control: classic Russian texts known for euphony. Public domain, quoted
+#            verbatim from ru.wikisource (wiki markup and line-number templates removed).
+# latin-probe.txt  Latin names, acronyms and identifiers (#30); nothing should fire.
+
+twisters:
+  file: twisters/twisters.txt
+  origin: claude-draft
+  license: MIT (repository)
+  targets:
+    - "текст вступительной / контекст встроенных: ART001"
+    - "процесс производства продуктов: ART002 onset"
+    - "шесть сушёных шишек: ART002 sibilants"
+    - "специалист с сопроводительным списком: ART001 + ART002"
+    - "встреч с шестью страховщиками: ART001 (D1) + ART002"
+    - "агентств страховых: ART001"
+    - "в тот год снег шёл всю ночь: ART003 clash"
+    - "исследователями как недоразумение: ART003 unstressed run"
+    - "Карл у Клары украл кораллы: folk tongue twister (r/l alternation), public domain"
+    - "сшитые штаны шёлковой шерсти: ART002 sibilants"
+
+euphony:
+  - file: euphony/pushkin-zimnee-utro.txt
+    author: А. С. Пушкин, «Зимнее утро» (1829), full poem
+    source: https://ru.wikisource.org/wiki/Зимнее_утро_(Пушкин)
+    license: public domain
+  - file: euphony/pushkin-k-kern.txt
+    author: А. С. Пушкин, «К *** (Я помню чудное мгновенье…)» (1825), full poem
+    source: https://ru.wikisource.org/wiki/К_***_Керн_(Пушкин)
+    license: public domain
+  - file: euphony/lermontov-parus.txt
+    author: М. Ю. Лермонтов, «Парус» (1832), full poem
+    source: https://ru.wikisource.org/wiki/Парус_(Лермонтов)
+    license: public domain
+  - file: euphony/pushkin-metel.txt
+    author: А. С. Пушкин, «Метель» (1830), opening paragraphs
+    source: https://ru.wikisource.org/wiki/Повести_покойного_Ивана_Петровича_Белкина_(Пушкин)/Метель
+    license: public domain
+  - file: euphony/bunin-antonovskie-yabloki.txt
+    author: И. А. Бунин, «Антоновские яблоки» (1900), opening, 1915 edition in modern spelling
+    source: https://ru.wikisource.org/wiki/Антоновские_яблоки_(Бунин)/ПСС_1915_(ВТ:Ё)
+    license: public domain (author died 1953)

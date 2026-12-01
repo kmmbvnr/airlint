@@ -1,0 +1,20 @@
+id: rhy001-01-reklama
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY001
+tempts_rule: null
+also_acceptable:
+- RHY002
+- RHY003
+spans:
+- start: 0
+  end: 71
+  rule: RHY001
+  text: Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов.
+note: the CONCEPT example

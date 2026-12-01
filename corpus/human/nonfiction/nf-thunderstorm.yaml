@@ -1,0 +1,15 @@
+id: nf-thunderstorm
+section: human/nonfiction
+topic: thunderstorm
+source: "https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%BE%D0%B7%D0%B0"
+source_title: "Гроза"
+revision: 155640480
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=155640480"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 201
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

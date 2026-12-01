@@ -1,0 +1,15 @@
+id: nf-photosynthesis
+section: human/nonfiction
+topic: photosynthesis
+source: "https://ru.wikipedia.org/wiki/%D0%A4%D0%BE%D1%82%D0%BE%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D0%B7"
+source_title: "Фотосинтез"
+revision: 154852829
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=154852829"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 287
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

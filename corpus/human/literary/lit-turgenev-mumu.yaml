@@ -1,0 +1,13 @@
+id: lit-turgenev-mumu
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%9C%D1%83%D0%BC%D1%83_%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F_2"
+source_title: "Муму (Тургенев)/Версия 2"
+revision: 5837009
+paragraphs_from: 0
+license: "public domain (author died 1883; Wikisource transcription of a public-domain text)"
+author_or_model: "Тургенев И. С."
+date: "1854"
+prompt: null
+words: 229
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

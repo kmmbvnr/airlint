@@ -1,0 +1,19 @@
+id: air002-05-uchenye
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 6
+  end: 114
+  rule: AIR002
+  text: ', сотрудники нескольких европейских университетов, изучавшие поведение перелётных птиц в течение десяти лет,'
+note: apposition + participial phrase

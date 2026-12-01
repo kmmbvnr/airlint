@@ -1,0 +1,13 @@
+id: lit-chekhov-student
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82_%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29"
+source_title: "Студент (Чехов)"
+revision: 5321457
+paragraphs_from: 0
+license: "public domain (author died 1904; Wikisource transcription of a public-domain text)"
+author_or_model: "Чехов А. П."
+date: "1894"
+prompt: null
+words: 261
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

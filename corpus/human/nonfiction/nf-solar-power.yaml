@@ -1,0 +1,15 @@
+id: nf-solar-power
+section: human/nonfiction
+topic: solar-power
+source: "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BB%D0%BD%D0%B5%D1%87%D0%BD%D0%B0%D1%8F_%D1%8D%D0%BD%D0%B5%D1%80%D0%B3%D0%B5%D1%82%D0%B8%D0%BA%D0%B0"
+source_title: "Солнечная энергетика"
+revision: 156099229
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=156099229"
+paragraphs_from: 3
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 283
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

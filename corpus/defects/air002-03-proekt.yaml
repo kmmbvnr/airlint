@@ -1,0 +1,19 @@
+id: air002-03-proekt
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 0
+  end: 125
+  rule: AIR002
+  text: Разработанный в сжатые сроки силами небольшой команды инженеров при поддержке региональных властей и местных предпринимателей
+note: participle before the subject head (left-branching)

@@ -1,0 +1,13 @@
+id: lit-turgenev-bezhin
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%91%D0%B5%D0%B6%D0%B8%D0%BD_%D0%BB%D1%83%D0%B3_%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29"
+source_title: "Бежин луг (Тургенев)"
+revision: 5635118
+paragraphs_from: 1
+license: "public domain (author died 1883; Wikisource transcription of a public-domain text)"
+author_or_model: "Тургенев И. С."
+date: "1851"
+prompt: null
+words: 223
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

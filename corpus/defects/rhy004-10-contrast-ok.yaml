@@ -1,0 +1,19 @@
+id: rhy004-10-contrast-ok
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 180
+  rule: RHY004
+  text: Утром мы вышли из дома и направились к парку. Там нас встретил сторож и проводил к аллее. По обеим сторонам росли липы и старые клёны. Мы шли вдоль пруда и разговаривали о детстве.
+note: same content with varied rhythm — only the first four sentences form a metronome run

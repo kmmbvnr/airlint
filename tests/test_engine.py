@@ -242,7 +242,7 @@ def test_same_sixty_words_in_three_sentences_do_not_fire():
 
 
 def test_bureaucratic_sentence_is_an_error():
-    (diag,) = airlint.check_text(BUREAUCRATIC)
+    (diag,) = [d for d in airlint.check_text(BUREAUCRATIC) if d.rule_id == "AIR001"]
     assert diag.severity == "error"
 
 

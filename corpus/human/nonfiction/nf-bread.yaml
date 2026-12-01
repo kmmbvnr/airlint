@@ -1,0 +1,15 @@
+id: nf-bread
+section: human/nonfiction
+topic: bread
+source: "https://ru.wikipedia.org/wiki/%D0%A5%D0%BB%D0%B5%D0%B1"
+source_title: "Хлеб"
+revision: 156312363
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=156312363"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 297
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

@@ -1,0 +1,19 @@
+id: air002-10-contrast
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 40
+  end: 126
+  rule: AIR002
+  text: ', весь день помогавший деду чинить старую рыбацкую лодку и уставший от жары и комаров,'
+note: 'contrast pair: the same sentence with a short insertion (fine) and a long one (fires)'

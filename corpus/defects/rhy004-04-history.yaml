@@ -1,0 +1,19 @@
+id: rhy004-04-history
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 262
+  rule: RHY004
+  text: Город был основан в начале двенадцатого века на высоком берегу реки. В тринадцатом веке он стал центром небольшого удельного княжества. В пятнадцатом веке город вошёл в состав Московского государства. В восемнадцатом веке здесь построили первую каменную церковь.
+note: history textbook rhythm

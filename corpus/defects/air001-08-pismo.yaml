@@ -1,0 +1,19 @@
+id: air001-08-pismo
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 258
+  rule: AIR001
+  text: Настоящим письмом сообщаем Вам о том что в связи с проведением плановых работ по техническому обслуживанию оборудования серверного центра доступ к информационной системе будет временно ограничен в период с двадцатого по двадцать второе число текущего месяца.
+note: official letter opening

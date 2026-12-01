@@ -1,0 +1,19 @@
+id: air002-01-otchet
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 5
+  end: 119
+  rule: AIR002
+  text: ', подготовленный специалистами по информационной безопасности по итогам ежегодной проверки всех филиалов компании,'
+note: subject + long participial phrase + verb

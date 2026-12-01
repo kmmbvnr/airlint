@@ -1,0 +1,18 @@
+id: art003-02-clash4
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART003
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 4
+  end: 23
+  rule: ART003
+  text: дуб, клён, ель, вяз
+note: stressed monosyllable chain

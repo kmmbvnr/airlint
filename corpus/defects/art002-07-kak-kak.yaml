@@ -1,0 +1,18 @@
+id: art002-07-kak-kak
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART002
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 14
+  end: 25
+  rule: ART002
+  text: как как раз
+note: syllable repeat across words

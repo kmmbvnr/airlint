@@ -1,0 +1,19 @@
+id: air001-05-nauka
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 264
+  rule: AIR001
+  text: Полученные в ходе исследования данные позволяют сделать вывод о наличии статистически значимой взаимосвязи между уровнем социально-экономического развития региона и показателями обеспеченности населения объектами социальной инфраструктуры в рассматриваемый период.
+note: academic abstract sentence
