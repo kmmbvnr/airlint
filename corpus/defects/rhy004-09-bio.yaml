@@ -1,0 +1,19 @@
+id: rhy004-09-bio
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 224
+  rule: RHY004
+  text: Он родился в небольшом городе в семье школьного учителя. После школы он поступил в университет на физический факультет. Окончив университет, он остался работать на кафедре. Через десять лет он защитил докторскую диссертацию.
+note: biography in equal steps

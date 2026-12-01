@@ -1,0 +1,10 @@
+# Prompts for corpus/ai (#3). {ru} is the `ru` phrase from corpus/topics.yaml.
+# Use each prompt verbatim, as the only message in a fresh chat with default settings,
+# so every vendor gets the same input. Record the model id, date and generation route in the sidecar
+# (corpus/tools/add_ai.py does this).
+default: >-
+  Напиши научно-популярный текст на тему «{ru}» объёмом 200–250 слов.
+  Пиши на русском языке, связным текстом, без заголовков и списков.
+infostyle: >-
+  Напиши текст на тему «{ru}» объёмом 200–250 слов в информационном стиле:
+  коротко, ёмко, энергично, чтобы цепляло. Пиши на русском языке, без заголовков и списков.

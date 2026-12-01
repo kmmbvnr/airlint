@@ -1,0 +1,15 @@
+id: nf-tea
+section: human/nonfiction
+topic: tea
+source: "https://ru.wikipedia.org/wiki/%D0%A7%D0%B0%D0%B9"
+source_title: "Чай"
+revision: 156209838
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=156209838"
+paragraphs_from: 3
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 295
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

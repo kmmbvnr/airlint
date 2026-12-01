@@ -1,0 +1,13 @@
+id: lit-tolstoy-posle-bala
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%9F%D0%BE%D1%81%D0%BB%D0%B5_%D0%B1%D0%B0%D0%BB%D0%B0_%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29"
+source_title: "После бала (Толстой)"
+revision: 5828564
+paragraphs_from: 10
+license: "public domain (author died 1910; Wikisource transcription of a public-domain text)"
+author_or_model: "Толстой Л. Н."
+date: "1911"
+prompt: null
+words: 295
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

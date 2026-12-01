@@ -1,0 +1,19 @@
+id: air002-07-parenthetical
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 10
+  end: 130
+  rule: AIR002
+  text: ', как показали многочисленные эксперименты, проведённые в разных лабораториях и на разных материалах, по всей видимости,'
+note: parenthetical chain before the verb

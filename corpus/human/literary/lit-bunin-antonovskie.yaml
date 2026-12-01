@@ -1,0 +1,13 @@
+id: lit-bunin-antonovskie
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%90%D0%BD%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5_%D1%8F%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8_%28%D0%91%D1%83%D0%BD%D0%B8%D0%BD%29/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F_2"
+source_title: "Антоновские яблоки (Бунин)/Версия 2"
+revision: 5581142
+paragraphs_from: 7
+license: "public domain (author died 1953; Wikisource transcription of a public-domain text)"
+author_or_model: "Бунин И. А."
+date: "1900"
+prompt: null
+words: 230
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

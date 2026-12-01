@@ -1,0 +1,15 @@
+id: nf-dinosaurs
+section: human/nonfiction
+topic: dinosaurs
+source: "https://ru.wikipedia.org/wiki/%D0%94%D0%B8%D0%BD%D0%BE%D0%B7%D0%B0%D0%B2%D1%80%D1%8B"
+source_title: "Динозавры"
+revision: 155749366
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=155749366"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 224
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

@@ -1,0 +1,13 @@
+id: lit-kuprin-olesya
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%9E%D0%BB%D0%B5%D1%81%D1%8F_%28%D0%9A%D1%83%D0%BF%D1%80%D0%B8%D0%BD%29/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F_2"
+source_title: "Олеся (Куприн)/Версия 2"
+revision: 5305453
+paragraphs_from: 5
+license: "public domain (author died 1938; Wikisource transcription of a public-domain text)"
+author_or_model: "Куприн А. И."
+date: "1898"
+prompt: null
+words: 295
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

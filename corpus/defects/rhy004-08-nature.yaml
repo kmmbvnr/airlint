@@ -1,0 +1,19 @@
+id: rhy004-08-nature
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 200
+  rule: RHY004
+  text: Осенью листья на деревьях становятся жёлтыми и красными. Птицы собираются в стаи и улетают в тёплые края. Звери делают запасы и готовятся к долгой зиме. Дни становятся короче, а ночи заметно холоднее.
+note: nature description, monotone

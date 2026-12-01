@@ -1,0 +1,19 @@
+id: air001-02-prikaz
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 294
+  rule: AIR001
+  text: В целях обеспечения надлежащего контроля за соблюдением требований охраны труда работниками структурных подразделений предприятия при выполнении работ повышенной опасности приказываю назначить ответственными за организацию безопасного производства работ руководителей структурных подразделений.
+note: bureaucratic order, a single breath group of about 9 s

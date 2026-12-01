@@ -1,0 +1,19 @@
+id: air001-03-otchet
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 261
+  rule: AIR001
+  text: Проведённый анализ результатов деятельности организации за отчётный период свидетельствует о необходимости дальнейшего совершенствования системы управления процессами взаимодействия подразделений в целях повышения эффективности использования имеющихся ресурсов.
+note: report sentence, nominal chain

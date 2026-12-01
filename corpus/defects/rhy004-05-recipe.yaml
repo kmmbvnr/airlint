@@ -1,0 +1,19 @@
+id: rhy004-05-recipe
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 275
+  rule: RHY004
+  text: Сначала нарежьте лук тонкими полукольцами и обжарьте его до золотистого цвета. Затем добавьте нарезанную морковь и тушите её ещё несколько минут. После этого положите в сковороду мясо и посолите его по вкусу. В конце залейте всё горячей водой и оставьте томиться под крышкой.
+note: recipe steps as equal sentences

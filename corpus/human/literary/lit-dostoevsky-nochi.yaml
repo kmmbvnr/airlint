@@ -1,0 +1,13 @@
+id: lit-dostoevsky-nochi
+section: human/literary
+source: "https://ru.wikisource.org/wiki/%D0%91%D0%B5%D0%BB%D1%8B%D0%B5_%D0%BD%D0%BE%D1%87%D0%B8_%28%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%29"
+source_title: "Белые ночи (Достоевский)"
+revision: 5733096
+paragraphs_from: 3
+license: "public domain (author died 1881; Wikisource transcription of a public-domain text)"
+author_or_model: "Достоевский Ф. М."
+date: "1848"
+prompt: null
+words: 269
+expected_defects: [none]
+note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"

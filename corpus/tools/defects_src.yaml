@@ -1,0 +1,288 @@
+# Source of corpus/defects (#3). Written for this corpus by the research agent (claude-opus-5-5),
+# released CC0. ⟦…⟧ marks a defect span. build_defects.py strips the markers and writes
+# character offsets into the sidecar. Each entry: id, rule, note, text. Optional: mode (prose|dialogue|list).
+# Span conventions:
+#   AIR001: the breath group that runs out of air (usually a whole long sentence)
+#   AIR002: the material inserted between the subject group and its verb (D8), not the subject itself
+#   RHY001: the run of under-used breath groups (telegraph)
+#   RHY004: the run of near-equal breath groups (metronome)
+#   ART001: the word junction(s) with the hard cluster, e.g. «встреч с шестью»
+#   ART002: the run of repeated onsets / sibilants
+#   ART003: the chain of >= 3 adjacent stressed syllables, or the run of >= 6 unstressed syllables
+#   none: control texts that must NOT fire the named rule (rule = the rule it tempts)
+
+AIR001:
+  - id: air001-01-zakon
+    note: "legal sentence, no breathing points"
+    text: "⟦В случае неисполнения или ненадлежащего исполнения обязательств по настоящему договору сторона допустившая нарушение обязана возместить другой стороне причинённые таким нарушением убытки в полном объёме включая упущенную выгоду в порядке установленном действующим законодательством Российской Федерации.⟧"
+  - id: air001-02-prikaz
+    note: "bureaucratic order, a single breath group of about 9 s"
+    text: "⟦В целях обеспечения надлежащего контроля за соблюдением требований охраны труда работниками структурных подразделений предприятия при выполнении работ повышенной опасности приказываю назначить ответственными за организацию безопасного производства работ руководителей структурных подразделений.⟧"
+  - id: air001-03-otchet
+    note: "report sentence, nominal chain"
+    text: "⟦Проведённый анализ результатов деятельности организации за отчётный период свидетельствует о необходимости дальнейшего совершенствования системы управления процессами взаимодействия подразделений в целях повышения эффективности использования имеющихся ресурсов.⟧"
+  - id: air001-04-instrukciya
+    note: "one short sentence, then a long one; only the second should fire"
+    text: "Работы начинаются в восемь утра. ⟦Перед началом выполнения работ на высоте работник обязан проверить исправность используемых средств индивидуальной защиты и приспособлений и убедиться в отсутствии посторонних лиц в зоне производства работ и в наличии ограждений опасной зоны.⟧"
+  - id: air001-05-nauka
+    note: "academic abstract sentence"
+    text: "⟦Полученные в ходе исследования данные позволяют сделать вывод о наличии статистически значимой взаимосвязи между уровнем социально-экономического развития региона и показателями обеспеченности населения объектами социальной инфраструктуры в рассматриваемый период.⟧"
+  - id: air001-06-dogovor
+    note: "contract clause with commas that are all tight (который, что)"
+    text: "⟦Исполнитель обязуется оказать услуги, которые указаны в спецификации, являющейся неотъемлемой частью настоящего договора, в сроки, которые согласованы сторонами, а заказчик обязуется принять и оплатить услуги, что подтверждается подписанием акта.⟧"
+  - id: air001-07-novost
+    note: "news lead sentence crammed with attributes"
+    text: "⟦Губернатор области в ходе рабочей поездки в район ознакомился с ходом реализации национального проекта по строительству новой школы на тысячу двести мест с бассейном и спортивным комплексом которую планируется ввести в эксплуатацию до конца следующего года.⟧"
+  - id: air001-08-pismo
+    note: "official letter opening"
+    text: "⟦Настоящим письмом сообщаем Вам о том что в связи с проведением плановых работ по техническому обслуживанию оборудования серверного центра доступ к информационной системе будет временно ограничен в период с двадцатого по двадцать второе число текущего месяца.⟧"
+  - id: air001-09-split-contrast
+    note: "two long groups; the first is fine with a natural pause, the second overruns"
+    text: "Утром мы долго шли вдоль реки, разглядывая лодки и старые мостки. ⟦А потом без всякой остановки и без единой передышки пришлось подниматься по крутой тропе через весь сосновый лес до самой вершины холма где стояла старая пожарная вышка и откуда открывался вид на всю долину.⟧"
+  - id: air001-10-reklama
+    note: "advertising run-on"
+    text: "⟦Только сейчас и только у нас вы можете приобрести новую модель смартфона с увеличенным экраном и улучшенной камерой по специальной цене со скидкой до тридцати процентов при оформлении заказа на сайте компании до конца этой недели.⟧"
+
+AIR002:
+  - id: air002-01-otchet
+    note: "subject + long participial phrase + verb"
+    text: "Отчёт⟦, подготовленный специалистами по информационной безопасности по итогам ежегодной проверки всех филиалов компании,⟧ был представлен руководству."
+  - id: air002-02-direktor
+    note: "subject + relative clause + participial phrase"
+    text: "Директор⟦, который в течение последних трёх лет руководил крупнейшим заводом региона и добился заметного роста выпуска продукции,⟧ подал в отставку."
+  - id: air002-03-proekt
+    note: "participle before the subject head (left-branching)"
+    text: "⟦Разработанный в сжатые сроки силами небольшой команды инженеров при поддержке региональных властей и местных предпринимателей⟧ проект получил первую премию."
+  - id: air002-04-zakon
+    note: "adverbial participle clause between subject and verb"
+    text: "Комиссия⟦, рассмотрев все поступившие за отчётный период обращения граждан и проанализировав представленные документы,⟧ приняла решение о проверке."
+  - id: air002-05-uchenye
+    note: "apposition + participial phrase"
+    text: "Учёные⟦, сотрудники нескольких европейских университетов, изучавшие поведение перелётных птиц в течение десяти лет,⟧ пришли к неожиданному выводу."
+  - id: air002-06-dom
+    note: "everyday register, still suspended"
+    text: "Старый дом⟦, стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев,⟧ наконец купили."
+  - id: air002-07-parenthetical
+    note: "parenthetical chain before the verb"
+    text: "Этот метод⟦, как показали многочисленные эксперименты, проведённые в разных лабораториях и на разных материалах, по всей видимости,⟧ работает."
+  - id: air002-08-kompaniya
+    note: "corporate press release"
+    text: "Компания⟦, являющаяся одним из ведущих производителей программного обеспечения для банковского сектора в странах Восточной Европы,⟧ объявила о слиянии."
+  - id: air002-09-kniga
+    note: "two nested participial phrases"
+    text: "Книга⟦, написанная автором, прожившим долгие годы в эмиграции и вернувшимся на родину лишь в конце жизни,⟧ вышла посмертно."
+  - id: air002-10-contrast
+    note: "contrast pair: the same sentence with a short insertion (fine) and a long one (fires)"
+    text: "Мальчик, смеясь, побежал к реке. Мальчик⟦, весь день помогавший деду чинить старую рыбацкую лодку и уставший от жары и комаров,⟧ побежал к реке."
+
+RHY001:
+  - id: rhy001-01-reklama
+    note: "the CONCEPT example"
+    text: "⟦Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов.⟧"
+  - id: rhy001-02-produkt
+    note: "product page"
+    text: "⟦Новый ноутбук. Лёгкий. Тонкий. Мощный. Работает весь день. Без подзарядки.⟧"
+  - id: rhy001-03-motivaciya
+    note: "motivational post"
+    text: "⟦Хватит ждать. Начни сегодня. Сейчас. Один шаг. Потом второй. Ты сможешь.⟧"
+  - id: rhy001-04-kofe
+    note: "coffee shop copy"
+    text: "⟦Утро. Кофе. Тишина. Первый глоток. Мир снова в порядке.⟧"
+  - id: rhy001-05-servis
+    note: "SaaS landing"
+    text: "⟦Подключение за минуту. Без программистов. Без лишних затрат. Просто работает. Всегда.⟧"
+  - id: rhy001-06-news
+    note: "chopped news style"
+    text: "⟦Пожар начался ночью. Горел склад. Пострадавших нет. Причину выясняют. Ущерб оценивают.⟧"
+  - id: rhy001-07-mixed
+    note: "long sentence, then a telegraph run of 4"
+    text: "Мы долго выбирали место для отдыха, сравнивали отели, читали отзывы и спорили до глубокой ночи. ⟦В итоге — море. Солнце. Тишина. Счастье.⟧"
+  - id: rhy001-08-blog
+    note: "blog post telegraph"
+    text: "⟦Я уволился. Продал машину. Купил билет. Улетел. Не жалею.⟧"
+  - id: rhy001-09-fitness
+    note: "fitness club"
+    text: "⟦Сила. Выносливость. Дисциплина. Результат. Это наш клуб.⟧"
+  - id: rhy001-10-ai-style
+    note: "LLM-style closer after a normal paragraph"
+    text: "Солнечные панели за последние годы заметно подешевели, и теперь их ставят даже на частные дома. ⟦Это экономия. Это экология. Это будущее. Уже сегодня.⟧"
+
+RHY004:
+  - id: rhy004-01-even
+    note: "five sentences of about 3.5 s each, equal structure"
+    text: "⟦Утром мы вышли из дома и направились к старому парку. Там нас встретил сторож и проводил к главной аллее. По обеим сторонам росли высокие липы и старые клёны. Мы медленно шли вдоль пруда и разговаривали о детстве. Потом мы вернулись домой и долго пили горячий чай.⟧"
+  - id: rhy004-02-ai-lecture
+    note: "lecture-style, every sentence one clause of similar length"
+    text: "⟦Фотосинтез происходит в хлоропластах растительных клеток. Хлорофилл поглощает солнечный свет в красной и синей области. Энергия света используется для расщепления молекул воды. При этом в атмосферу выделяется свободный кислород. Полученная энергия идёт на синтез органических веществ.⟧"
+  - id: rhy004-03-report
+    note: "corporate report, parallel sentences"
+    text: "⟦В первом квартале выручка компании выросла на двенадцать процентов. Во втором квартале прибыль увеличилась на восемь процентов. В третьем квартале расходы сократились на пять процентов. В четвёртом квартале число клиентов выросло на десять процентов.⟧"
+  - id: rhy004-04-history
+    note: "history textbook rhythm"
+    text: "⟦Город был основан в начале двенадцатого века на высоком берегу реки. В тринадцатом веке он стал центром небольшого удельного княжества. В пятнадцатом веке город вошёл в состав Московского государства. В восемнадцатом веке здесь построили первую каменную церковь.⟧"
+  - id: rhy004-05-recipe
+    note: "recipe steps as equal sentences"
+    text: "⟦Сначала нарежьте лук тонкими полукольцами и обжарьте его до золотистого цвета. Затем добавьте нарезанную морковь и тушите её ещё несколько минут. После этого положите в сковороду мясо и посолите его по вкусу. В конце залейте всё горячей водой и оставьте томиться под крышкой.⟧"
+  - id: rhy004-06-travel
+    note: "travel blog with uniform sentences"
+    text: "⟦Первый день мы провели в старом центре города и гуляли по узким улицам. Второй день мы посвятили музеям и долго рассматривали картины. На третий день мы поехали к морю и купались до самого вечера. В последний день мы купили подарки и отправились в аэропорт.⟧"
+  - id: rhy004-07-product
+    note: "feature list written as equal sentences"
+    text: "⟦Приложение позволяет быстро создавать задачи и распределять их между сотрудниками. Встроенный календарь помогает планировать встречи и не пропускать важные сроки. Система уведомлений вовремя напоминает о предстоящих делах и изменениях. Подробные отчёты показывают, как продвигается работа над каждым проектом.⟧"
+  - id: rhy004-08-nature
+    note: "nature description, monotone"
+    text: "⟦Осенью листья на деревьях становятся жёлтыми и красными. Птицы собираются в стаи и улетают в тёплые края. Звери делают запасы и готовятся к долгой зиме. Дни становятся короче, а ночи заметно холоднее.⟧"
+  - id: rhy004-09-bio
+    note: "biography in equal steps"
+    text: "⟦Он родился в небольшом городе в семье школьного учителя. После школы он поступил в университет на физический факультет. Окончив университет, он остался работать на кафедре. Через десять лет он защитил докторскую диссертацию.⟧"
+  - id: rhy004-10-contrast-ok
+    note: "same content with varied rhythm — only the first four sentences form a metronome run"
+    text: "⟦Утром мы вышли из дома и направились к парку. Там нас встретил сторож и проводил к аллее. По обеим сторонам росли липы и старые клёны. Мы шли вдоль пруда и разговаривали о детстве.⟧ И вдруг — гроза."
+
+ART001:
+  - id: art001-01-vstrech
+    note: "the CONCEPT example /tʃ s ʃ/"
+    text: "Сегодня не будет ⟦встреч с шестью⟧ участниками."
+  - id: art001-02-tekst-pstr
+    note: "final -кст + initial вз"
+    text: "Этот ⟦текст взволновал⟧ всех читателей."
+  - id: art001-03-agentstv
+    note: "-нтств + вз"
+    text: "Сотрудники ⟦агентств взглянули⟧ на отчёт по-новому."
+  - id: art001-04-chuvstv
+    note: "-вств + встр"
+    text: "Без лишних ⟦чувств встретила⟧ она эту новость."
+  - id: art001-05-kontrast
+    note: "-нтраст + ств (in-word + junction)"
+    text: "⟦Контраст ствола⟧ и листвы был особенно заметен вечером."
+  - id: art001-06-ishchezt
+    note: "-зть + вз"
+    text: "Он хотел ⟦исчезнуть вдруг вздрогнул⟧ и остался."
+  - id: art001-07-sredstv
+    note: "-дств + сч"
+    text: "Для ⟦средств счёта⟧ у нас отдельный бюджет."
+  - id: art001-08-v-strane
+    note: "proclitic в joins the next word (D2): /fstr/ in-word + -кст"
+    text: "Новый ⟦текст в стране⟧ обсуждали неделю."
+  - id: art001-09-gosudarstv
+    note: "-рств + вст"
+    text: "Лидеры ⟦государств встретились⟧ в Женеве."
+  - id: art001-10-bezumstv
+    note: "-мств + вспл"
+    text: "После всех ⟦безумств вспомнил⟧ он о доме."
+
+ART002:
+  - id: art002-01-process
+    note: "the CONCEPT example, onset alliteration /pr/"
+    text: "⟦Процесс производства продуктов⟧ питания требует постоянного контроля."
+  - id: art002-02-shipyashchie
+    note: "sibilant run"
+    text: "⟦Шуршащие шелестящие шёлковые⟧ шторы висели на окне."
+  - id: art002-03-predpriyatie
+    note: "/pr/ onsets in bureaucratic text"
+    text: "⟦Предприятие представило проект программы⟧ развития."
+  - id: art002-04-svoevremennoe
+    note: "/s/ /sv/ run"
+    text: "⟦Своевременное согласование с соответствующими службами⟧ обязательно."
+  - id: art002-05-vzaimodeystvie
+    note: "/v/ /vz/ run"
+    text: "⟦Взаимовыгодное взаимодействие внутри всех ведомств⟧ важно для работы."
+  - id: art002-06-shchedro
+    note: "щ/ч/ш run"
+    text: "⟦Щедро чищенные чашки чинно шли⟧ по кругу."
+  - id: art002-07-kak-kak
+    note: "syllable repeat across words"
+    text: "Я не понимаю, ⟦как как раз⟧ сейчас это могло случиться."
+  - id: art002-08-to-chto
+    note: "«то, что» chain"
+    text: "Важно ⟦то, что то, что⟧ он сказал, оказалось правдой."
+  - id: art002-09-tsentr
+    note: "affricate run /ts/"
+    text: "⟦Цены центров цифровой цензуры⟧ выросли."
+  - id: art002-10-sostav
+    note: "/st/ chain"
+    text: "⟦Состав стоимости строительства стадиона⟧ пересмотрели."
+
+ART003:
+  - id: art003-01-clash3
+    note: "chain of 3+ adjacent stressed monosyllables (D4)"
+    text: "Он ⟦сел, встал, взял шарф⟧ и вышел."
+  - id: art003-02-clash4
+    note: "stressed monosyllable chain"
+    text: "Там ⟦дуб, клён, ель, вяз⟧ росли вдоль дороги."
+  - id: art003-03-unstressed-run
+    note: "long unstressed run (prefix-heavy words, initial-weak stress)"
+    text: "Это была ⟦неопределённость⟧ ситуации."
+  - id: art003-04-unstressed-run2
+    note: "run across words with clitics"
+    text: "Мы ⟦не по-настоящему⟧ поняли задачу."
+  - id: art003-05-unstressed-run3
+    note: "long word with late stress"
+    text: "Нужна ⟦переквалифицированная⟧ команда."
+  - id: art003-06-run-across
+    note: "unstressed run across a proclitic + long word"
+    text: "Всё это ⟦по переосвидетельствованию⟧ решили позже."
+  - id: art003-07-clash-names
+    note: "stressed monosyllable chain in names"
+    text: "В списке были ⟦Пётр, Глеб, Лев, Марк⟧ и другие."
+  - id: art003-08-clash-imperatives
+    note: "imperative monosyllables"
+    text: "⟦Встань, сядь, жди, молчи⟧ — только и слышал он."
+  - id: art003-09-unstressed-bureau
+    note: "bureaucratic compounds"
+    text: "Мы получили ⟦неудовлетворительную⟧ оценку."
+  - id: art003-10-unstressed-adverb
+    note: "adverb + adjective unstressed run"
+    text: "Это ⟦необыкновенно⟧ красиво."
+
+none:
+  - id: none-01-punchline
+    tempts: RHY001
+    note: "CONCEPT healthy contrast [4.3, 3.7, 0.8, 4.1] s"
+    text: "Мы шли через весь город под проливным дождём, промокли до нитки и едва успели к началу концерта. В зале было душно, но музыканты играли так, что про усталость все забыли сразу. Браво. Потом мы ещё долго стояли у выхода и обсуждали каждую песню."
+  - id: none-02-caesar
+    tempts: RHY001
+    note: "one exhale without pitch drop (CONCEPT)"
+    text: "Пришёл, увидел, победил."
+  - id: none-03-dialogue
+    tempts: RHY001
+    mode: dialogue
+    note: "short dialogue lines are not telegraph (D7)"
+    text: "— Ты где?\n— Дома.\n— Один?\n— Нет.\n— С кем?\n— С котом."
+  - id: none-04-list
+    tempts: RHY001
+    mode: list
+    note: "short shopping list"
+    text: "Купить: молоко, хлеб, яйца, сыр."
+  - id: none-05-long-ok
+    tempts: AIR001
+    note: "long sentence with clause-boundary commas that allow refills (D9)"
+    text: "Мы вышли рано утром, когда туман ещё лежал над рекой, мы долго шли по мокрой траве, а солнце медленно поднималось над лесом."
+  - id: none-06-varied-rhythm
+    tempts: RHY004
+    note: "varied breath groups — not a metronome"
+    text: "Осень пришла внезапно. Ещё вчера мы сидели на веранде в рубашках, пили холодный лимонад и спорили о том, стоит ли ехать к морю в сентябре, а сегодня за окном ледяной дождь. Я надел свитер. Кот спит на батарее и, кажется, не собирается просыпаться до весны."
+  - id: none-07-short-subject
+    tempts: AIR002
+    note: "short insertion between subject and verb"
+    text: "Мальчик, смеясь, побежал к реке."
+  - id: none-08-chto-comma
+    tempts: AIR001
+    note: "tight comma before что, but the sentence is short enough"
+    text: "Он сказал, что придёт завтра."
+  - id: none-09-question-rise
+    tempts: RHY003
+    note: "yes/no questions rise and are not terminal falls (D5)"
+    text: "Ты придёшь? Правда? Завтра? Обещаешь?"
+  - id: none-10-poem-prose
+    tempts: RHY004
+    note: "deliberate parallelism with a varying final line"
+    text: "Мы ждали лета. Мы ждали моря. Мы ждали писем, которые так и не пришли, и всё равно каждое утро бежали к почтовому ящику."
+  - id: none-11-simple-cluster
+    tempts: ART001
+    note: "common words with an in-word cluster that readers say easily"
+    text: "Мы встретились у входа в здание."
+  - id: none-12-normal-stress
+    tempts: ART003
+    note: "ordinary sentence, alternating stress"
+    text: "Вечером мы гуляли по набережной и смотрели на воду."

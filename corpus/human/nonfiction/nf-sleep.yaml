@@ -1,0 +1,15 @@
+id: nf-sleep
+section: human/nonfiction
+topic: sleep
+source: "https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%BD"
+source_title: "Сон"
+revision: 155584719
+permalink: "https://ru.wikipedia.org/w/index.php?oldid=155584719"
+paragraphs_from: 0
+license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"
+author_or_model: "Wikipedia contributors"
+date: "2026-12-01 (revision fetched)"
+prompt: null
+words: 287
+expected_defects: [none]
+note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"

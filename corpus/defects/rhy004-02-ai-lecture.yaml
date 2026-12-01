@@ -1,0 +1,19 @@
+id: rhy004-02-ai-lecture
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- RHY004
+tempts_rule: null
+also_acceptable:
+- PRO001
+spans:
+- start: 0
+  end: 284
+  rule: RHY004
+  text: Фотосинтез происходит в хлоропластах растительных клеток. Хлорофилл поглощает солнечный свет в красной и синей области. Энергия света используется для расщепления молекул воды. При этом в атмосферу выделяется свободный кислород. Полученная энергия идёт на синтез органических веществ.
+note: lecture-style, every sentence one clause of similar length

@@ -1,0 +1,19 @@
+id: air002-06-dom
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 10
+  end: 106
+  rule: AIR002
+  text: ', стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев,'
+note: everyday register, still suspended
