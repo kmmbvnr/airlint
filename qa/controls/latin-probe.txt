@@ -1,0 +1,5 @@
+Используйте PostgreSQL, MySQL и mysqldump, а затем нажмите Ctrl+Shift+X.
+
+Нужно S3-совместимое хранилище, СУБД и YAML-файл на 5 ГБ для iOS и GitHub.
+
+Команды pg_dump и bakup restore работают через API и CLI.
