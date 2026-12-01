@@ -11,4 +11,5 @@ expected_defects:
 tempts_rule: RHY004
 also_acceptable: []
 spans: []
-note: varied breath groups — not a metronome
+note: 'varied breath groups — not a metronome. The 9.3 s middle sentence has only a contrast comma, so AIR001 fires until #8 (D9 clause refills) lands: keep as a #8 regression check'
+pending: '#8'

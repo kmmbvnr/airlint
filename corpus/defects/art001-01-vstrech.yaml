@@ -9,10 +9,16 @@ mode: prose
 expected_defects:
 - ART001
 tempts_rule: null
-also_acceptable: []
+also_acceptable:
+- ART002
 spans:
 - start: 17
   end: 32
   rule: ART001
   text: встреч с шестью
+- start: 17
+  end: 44
+  rule: ART002
+  text: встреч с шестью участниками
+  secondary: true
 note: the CONCEPT example /tʃ s ʃ/

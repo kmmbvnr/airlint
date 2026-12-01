@@ -1,4 +1,4 @@
-id: art003-05-unstressed-run3
+id: art003-04-clash-grandpa
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -11,8 +11,8 @@ expected_defects:
 tempts_rule: null
 also_acceptable: []
 spans:
-- start: 6
-  end: 27
+- start: 0
+  end: 24
   rule: ART003
-  text: переквалифицированная
-note: long word with late stress
+  text: Дед Пётр в тот день ждал
+note: '5 stresses: дед-Пётр-(в)тот-день-ждал, then гос-ТЕЙ'

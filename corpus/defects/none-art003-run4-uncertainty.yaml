@@ -1,4 +1,4 @@
-id: art003-10-unstressed-adverb
+id: none-art003-run4-uncertainty
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -7,12 +7,8 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
-- ART003
-tempts_rule: null
+- none
+tempts_rule: ART003
 also_acceptable: []
-spans:
-- start: 4
-  end: 17
-  rule: ART003
-  text: необыкновенно
-note: adverb + adjective unstressed run
+spans: []
+note: 'unstressed run 4 (была́ · не о пре де · лё): below the threshold, reads normally'

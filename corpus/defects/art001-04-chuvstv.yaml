@@ -9,10 +9,16 @@ mode: prose
 expected_defects:
 - ART001
 tempts_rule: null
-also_acceptable: []
+also_acceptable:
+- ART002
 spans:
 - start: 11
   end: 27
   rule: ART001
   text: чувств встретила
+- start: 0
+  end: 27
+  rule: ART002
+  text: Без лишних чувств встретила
+  secondary: true
 note: -вств + встр

@@ -1,4 +1,4 @@
-id: art003-02-clash4
+id: none-art003-run5-requalified
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -7,12 +7,8 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
-- ART003
-tempts_rule: null
+- none
+tempts_rule: ART003
 also_acceptable: []
-spans:
-- start: 4
-  end: 23
-  rule: ART003
-  text: дуб, клён, ель, вяз
-note: stressed monosyllable chain
+spans: []
+note: 'unstressed run 5: below the threshold'

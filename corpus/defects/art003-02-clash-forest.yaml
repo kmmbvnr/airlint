@@ -1,4 +1,4 @@
-id: art003-08-clash-imperatives
+id: art003-02-clash-forest
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -12,7 +12,7 @@ tempts_rule: null
 also_acceptable: []
 spans:
 - start: 0
-  end: 24
+  end: 29
   rule: ART003
-  text: Встань, сядь, жди, молчи
-note: imperative monosyllables
+  text: Брат Глеб шёл в лес рвать мох
+note: '6 stresses: брат-Глеб-шёл-(в)лес-рвать-мох; в is a proclitic'
