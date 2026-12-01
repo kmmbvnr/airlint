@@ -292,8 +292,16 @@ PARTIAL = (
 )
 
 
+def tank6():
+    """The partial-air tests need a clearly partial tank; at the default 8 s the group after
+    «;» starts at ~97%, too close to full to be stable across stress models."""
+    return load_config(known_rules=set(REGISTRY)).with_overrides(
+        {"engine": {"tank_seconds": 6.0}}, known_rules=set(REGISTRY)
+    )
+
+
 def test_partial_air_message_points_at_the_last_full_breath():
-    (diag,) = air001(PARTIAL)
+    (diag,) = air001(PARTIAL, config=tank6())
     assert diag.message.startswith("Air runs out at «")
     assert "after the semicolon at «спешки»" in diag.message
     assert "no full breath since «Первое предложение тут»" in diag.message
@@ -304,7 +312,7 @@ def test_partial_air_message_points_at_the_last_full_breath():
 
 def test_full_breath_tracking():
     text = PARTIAL + " Потом всё стихло."
-    first, second, third = airlint.analyze_text(text).breath_groups
+    first, second, third = airlint.analyze_text(text, config=tank6()).breath_groups
     assert first.full_breath_start == second.full_breath_start == 0
     assert second.after_pause == "semicolon" and second.air_at_start < 1.0
     assert second.seconds_since_full_breath > second.duration
