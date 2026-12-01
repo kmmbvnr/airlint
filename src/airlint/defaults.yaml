@@ -74,9 +74,9 @@ rules:
   RHY001:   # telegraph (#7)
     enabled: true
     params:
-      idle_reset_air: 0.75       # [idle_reset_air]: a full reset while the tank is still above this
+      idle_seconds: 1.5          # D14: a group under this, ending in a full reset, is an idle reset
       telegraph_run: 4           # [telegraph_run], D6: idle resets in a row to flag
-      frame_air: 0.6             # D6: a run of 3 is an accent when both neighbours use > 60%
+      frame_seconds: 3.6         # D6, D14: a run of 3 is an accent when both neighbours are longer
       skip_in_modes: [dialogue, list]
   RHY002:   # pause-heavy (#7)
     enabled: true
@@ -101,8 +101,8 @@ rules:
       window: 5                  # [metronome_window]: breath groups per sliding window
       min_cv: 0.10               # fire below this CV of durations. Modelled durations vary more than
                                  # syllable counts: golden positives 0.034/0.083, negative 0.142
-      band: [0.6, 0.8]           # [metronome_band], D10: mean group size
-      band_unit: tank            # tank (share of tank_seconds, D10) | seconds
+      band: [3.6, 4.8]           # D14: mean group length in seconds (= D10's 0.6-0.8 at a 6 s tank)
+      band_unit: seconds         # seconds (D14) | tank (share of tank_seconds)
   ART001:   # consonant-cluster (#9): weighted junction difficulty (decision D1)
     enabled: true
     params:

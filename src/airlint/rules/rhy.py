@@ -6,7 +6,8 @@ feed them the real reading.
 
 Decisions applied: D5 (a question is a fall only with a question word), D6 (telegraph run of 4;
 a run of 3 only when not framed by long groups), D7 (dialogue lines starting with a dash are
-left out), D10 (metronome band as a share of the tank).
+left out), D14 (all rhythm thresholds in seconds, independent of the tank; supersedes D10's
+tank share).
 """
 
 from __future__ import annotations
@@ -91,20 +92,20 @@ def _prose_timeline(ctx: LintContext) -> list[Segment]:
 
 
 def telegraph_runs(
-    air_used: Sequence[float],
+    durations: Sequence[float],
     full_reset: Sequence[bool],
     *,
-    idle_reset_air: float,
+    idle_seconds: float,
     run: int,
-    frame_air: float,
+    frame_seconds: float,
 ) -> list[tuple[int, int]]:
     """Index ranges [i, j) of idle-reset runs that should fire.
 
-    A group is an idle reset when it ends in a full reset while the tank is still above
-    ``idle_reset_air``. A run of ``run`` or more fires; a run of ``run - 1`` fires only when
-    it is not framed by long groups (> ``frame_air`` of the tank) on both sides (D6).
+    A group is an idle reset when it ends in a full reset and lasts under ``idle_seconds``
+    (D14). A run of ``run`` or more fires; a run of ``run - 1`` fires only when it is not
+    framed by long groups (> ``frame_seconds``) on both sides (D6, D14).
     """
-    idle = [r and (1.0 - a) > idle_reset_air for a, r in zip(air_used, full_reset, strict=True)]
+    idle = [r and d < idle_seconds for d, r in zip(durations, full_reset, strict=True)]
     out = []
     i = 0
     while i < len(idle):
@@ -115,7 +116,7 @@ def telegraph_runs(
         while j < len(idle) and idle[j]:
             j += 1
         length = j - i
-        framed = i > 0 and j < len(idle) and air_used[i - 1] > frame_air < air_used[j]
+        framed = i > 0 and j < len(idle) and durations[i - 1] > frame_seconds < durations[j]
         if length >= run or (length == run - 1 and not framed):
             out.append((i, j))
         i = j
@@ -128,11 +129,11 @@ def check_telegraph(ctx: LintContext) -> Iterator[Diagnostic]:
     p = ctx.params
     for groups in _prose_groups(ctx):
         runs = telegraph_runs(
-            [g.air_used for g in groups],
+            [g.duration for g in groups],
             [g.reset in FULL_RESETS for g in groups],
-            idle_reset_air=float(p["idle_reset_air"]),
+            idle_seconds=float(p["idle_seconds"]),
             run=int(p["telegraph_run"]),
-            frame_air=float(p["frame_air"]),
+            frame_seconds=float(p["frame_seconds"]),
         )
         for i, j in runs:
             run = groups[i:j]

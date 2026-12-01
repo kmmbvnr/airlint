@@ -16,7 +16,7 @@ from airlint.rules.rhy import (
 )
 
 TANK = 6.0
-TELEGRAPH = {"idle_reset_air": 0.75, "run": 4, "frame_air": 0.6}
+TELEGRAPH = {"idle_seconds": 1.5, "run": 4, "frame_seconds": 3.6}  # D14
 
 
 def fired(text, rule, **kw):
@@ -27,8 +27,7 @@ def fired(text, rule, **kw):
 
 
 def runs(seconds, full=None):
-    air = [s / TANK for s in seconds]
-    return telegraph_runs(air, full or [True] * len(seconds), **TELEGRAPH)
+    return telegraph_runs(seconds, full or [True] * len(seconds), **TELEGRAPH)
 
 
 def test_punchline_among_long_groups_does_not_fire():
@@ -41,7 +40,7 @@ def test_uniform_short_groups_fire():
 
 def test_run_of_three_fires_unless_framed_by_long_groups():
     assert runs([4.0, 0.6, 0.5, 0.6, 4.2]) == []  # D6: one triplet between long groups
-    assert runs([4.0, 0.6, 0.5, 0.6, 2.5]) == [(1, 4)]  # right neighbour is not long (42%)
+    assert runs([4.0, 0.6, 0.5, 0.6, 2.5]) == [(1, 4)]  # right neighbour is not long (< 3.6 s)
     assert runs([0.6, 0.5, 0.6]) == [(0, 3)]  # nothing around it
 
 
@@ -198,9 +197,19 @@ def test_pause_heavy_paragraph():
     assert diag.metrics["pause_share"] > 0.35
 
 
-def test_band_unit_config():
+def test_d14_rhythm_does_not_depend_on_the_tank():
+    for tank in (6.0, 8.0, 10.0):
+        cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+            {"engine": {"tank_seconds": tank}}, known_rules=set(REGISTRY)
+        )
+        assert fired(METRONOME, "RHY004", config=cfg), tank
+        assert fired(CHOPPED, "RHY001", config=cfg), tank
+
+
+def test_band_unit_tank_still_available():
     cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
-        {"rules": {"RHY004": {"params": {"band_unit": "seconds", "band": [3.6, 4.8]}}}},
+        {"engine": {"tank_seconds": 6.0},
+         "rules": {"RHY004": {"params": {"band_unit": "tank", "band": [0.6, 0.8]}}}},
         known_rules=set(REGISTRY),
-    )
+    )  # fmt: skip
     assert fired(METRONOME, "RHY004", config=cfg)
