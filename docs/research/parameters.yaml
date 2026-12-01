@@ -173,16 +173,13 @@ stressed_to_unstressed_vowel_ratio:
   note: to be split into 1st pre-stressed and other unstressed positions
 
 max_unstressed_run:
-  value: 6
+  value: 7
+  previous_value: 6
   unit: syllables
-  confidence: assumption
-  source: D4
+  confidence: derived
+  source: D4 (start value 6); QA #46 (run 6 -> 14 fluent long-word findings; run 8 loses a golden case)
   config_path: rules.ART003.params.max_unstressed_run
-stress_clash_chain:
-  value: 3
-  unit: adjacent stressed syllables
-  confidence: assumption
-  source: D4
+  note: "raised to 7 in #51; no literature limit found (articulation.md section 3)"
 
 airflow_voiceless_vs_voiced_consonant:
   value: 2.7
@@ -236,14 +233,6 @@ comma_pause_realisation_rate:
 
 # --- articulation (#51) --------------------------------------------------------------------
 
-max_unstressed_run_v2:
-  value: 7
-  previous_value: 6
-  unit: syllables
-  confidence: derived
-  source: QA #46 (run 6 -> 14 fluent long-word findings; run 8 loses a golden case)
-  config_path: rules.ART003.params.max_unstressed_run
-  note: "supersedes max_unstressed_run (D4 start value 6); no literature limit found"
 
 min_sibilants:
   value: 5
