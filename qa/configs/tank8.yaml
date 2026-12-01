@@ -1,0 +1,8 @@
+# Decision D12: tank 8 s (not yet in defaults.yaml on main)
+engine:
+  tank_seconds: 8.0
+rules:
+  AIR001:
+    params:
+      max_breath_seconds: 8.0
+      error_breath_seconds: 10.0

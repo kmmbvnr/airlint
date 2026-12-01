@@ -1,0 +1,12 @@
+# QA read-aloud comments for qa/evaluate.py --comments (#12). Matched by text id, rule and a quote
+# that the finding's span must contain. Tank 8 s config (D12).
+- {text: lit-chekhov-skripka, rule: AIR001, quote: "Городок был маленький", comment: "FP. Chekhov's rhythmic opening; I breathe at «хуже деревни,» and it flows. Needs clause-comma refills (D9, #8)."}
+- {text: lit-chekhov-toska, rule: AIR001, quote: "Извозчик чмокает губами", comment: "FP. A chain of actions separated by commas; a short breath at each comma. 8.1 s is the limit itself."}
+- {text: lit-bunin-gospodin, rule: AIR001, quote: "Он был твердо уверен", comment: "FP. Parallel «на…, на…, на…»; breaths at the commas (D9). Message says «8.0 s (longer than 8 s)», which looks contradictory (#42)."}
+- {text: lit-pushkin-metel, rule: ART003, quote: "бледную и семнадцатилетнюю", comment: "FP. Pushkin, fluent at speed; a long word is not a rhythm defect. Run 7 would still fire; fine at 8."}
+- {text: lit-chekhov-toska, rule: ART003, quote: "оглядывается на седока", comment: "FP. Verb + clitic + noun, fluent."}
+- {text: lit-turgenev-khor, rule: ART001, quote: "Нас встретил", comment: "FP. «нас встретил» is everyday Russian; the в+стр onset is in-word, the extra /s/ before it is not a knot."}
+- {text: lit-pushkin-metel, rule: ART002, quote: "друг без друга дышать", comment: "FP. d-alliteration in Pushkin, fluent."}
+- {text: lit-tolstoy-posle-bala, rule: ART002, quote: "через всю залу шла", comment: "FP. Five sibilants, but spread over plain words; no stumble."}
+- {text: lit-bunin-dykhanie, rule: ART003, quote: "пришло к ней всё то", comment: "FP + bug. «ней» and «то» are a pronoun and a demonstrative; D13 says they don't extend a chain, but chain_weak_words lacks oblique forms."}
+- {text: lit-bunin-gospodin, rule: ART003, quote: "него был тот довод", comment: "FP + bug. «него», «тот»: same missing chain_weak forms."}
