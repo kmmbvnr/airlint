@@ -233,3 +233,35 @@ comma_pause_realisation_rate:
   unit: share of commas read with a pause
   confidence: source
   source: campione2002b (46% of weak punctuation without pause, nearly all commas)
+
+# --- articulation (#51) --------------------------------------------------------------------
+
+max_unstressed_run_v2:
+  value: 7
+  previous_value: 6
+  unit: syllables
+  confidence: derived
+  source: QA #46 (run 6 -> 14 fluent long-word findings; run 8 loses a golden case)
+  config_path: rules.ART003.params.max_unstressed_run
+  note: "supersedes max_unstressed_run (D4 start value 6); no literature limit found"
+
+min_sibilants:
+  value: 5
+  unit: sibilant onsets
+  confidence: derived
+  source: QA #46; articulation.md section 2 (place-alternation feature refuted)
+  config_path: rules.ART002.params.min_sibilants
+  note: "keep 5 with info severity; 6 loses «Шла Саша по шоссе»"
+
+liquid_alternation_min_switches:
+  value: 3
+  unit: р<->л switches among anchored liquid syllables
+  confidence: derived
+  source: goldstein2007 (anchored alternation mechanism); articulation.md section 1 (Карл у Клары = 3, 0/405 literary sentences >= 3)
+  config_path: rules.ART002.params.liquid_alternation_min_switches (proposed)
+liquid_alternation_window:
+  value: 6
+  unit: syllables
+  confidence: assumption
+  source: articulation.md section 1 (prototype setting)
+  config_path: rules.ART002.params.liquid_alternation_window (proposed)

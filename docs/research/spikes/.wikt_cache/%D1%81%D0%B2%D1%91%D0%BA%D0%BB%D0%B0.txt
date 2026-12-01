@@ -1,0 +1,292 @@
+  .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              см. также:    свекла  .       
+ .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  в   википедии  есть статья «  свёкла  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+   2   чеченский  
+ 
+   2.1   морфологические и синтаксические свойства   
+   2.2   произношение   
+   2.3   семантические свойства  
+ 
+   2.3.1   значение   
+   2.3.2   синонимы   
+   2.3.3   антонимы   
+   2.3.4   гиперонимы   
+   2.3.5   гипонимы   
+ 
+ 
+   2.4   родственные слова   
+   2.5   этимология   
+   2.6   фразеологизмы и устойчивые сочетания   
+   2.7   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   свёкла (l161458)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ свёкла
+ 
+ свёклы
+  
+ 
+  р. 
+ 
+ свёклы
+ 
+ свёкол
+  
+ 
+  д. 
+ 
+ свёкле
+ 
+ свёклам
+  
+ 
+  в. 
+ 
+ свёклу
+ 
+ свёклы
+  
+ 
+  тв. 
+ 
+ свёклой свёклою
+ 
+ свёклами
+  
+ 
+  пр. 
+ 
+ свёкле
+ 
+ свёклах
+  
+
+
+
+
+
+
+
+
+
+
+
+    свёк - ла 
+   существительное , неодушевлённое, женский род, 1-е  склонение  (тип склонения 1*a  по  классификации а. а. зализняка ).
+  встречается также ненормативный вариант написания и произношения:    свекла   .
+  корень:  -свёкл- ; окончание:  -а   [ тихонов, 1996 ] . 
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ˈsvʲɵkɫə ]              ( файл )     мн. ч. [ ˈsvʲɵkɫɨ ]   
+    семантические свойства   [   править   ]   
+      свёкла [1]   
+      свёкла [2]   
+    значение   [   править   ]   
+    ботан.   травянистое  растение  семейства амарантовых  ◆  растения-самоотравители типа  свёклы  могут три года расти на одной грядке в смешанной посадке, что невозможно в монокультуре. это объясняют тем, что растения других видов поглощают и перерабатывают корнями корневые выделения  свёклы , не давая им накапливаться в почве.    н. м. жирмунская, «хорошие и плохие соседи на огородной грядке»,  1995  г.        
+   кулин.    корнеплод  свёклы [1] как пищевой продукт  ◆  суп из  свёклы .             
+    синонимы   [   править   ]   
+   бурак  
+  бурак   
+    антонимы   [   править   ]   
+  — 
+ —  
+    гиперонимы   [   править   ]   
+   растение  
+  корнеплод ,  продукт ,  пища   
+    гипонимы   [   править   ]   
+   свекловица ,  мангольд  
+ —  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   уменьш.-ласк. формы:   свеколка  
+ пр.  существительные:   свекольник  
+  прилагательные:   свекловичный ,  свекольный   
+    
+ 
+  
+ список всех слов с корнем -свёкл-/-свекол⁽ʲ⁾-/-свекл-
+ 
+ 
+ 
+ 
+  
+ 
+ 
+   существительные:   свёкла ,  свекла ,  свекольник ,  свекловица ,  свекловичник ,  подсвекольник ,  свеколка  
+  прилагательные:   свекольный ,  свекловичный   
+    
+    этимология   [   править   ]   
+ происходит от  др.-греч.    σεῦκλον  (ион. σεῦτλον, атт. τεῦτλον)  «свёкла», далее из неустановленной формы. др.-русск.  сеѷклъ  — в изборн. святосл. 1073 г., свекла — домостр. сюда же - сербск.-церк.-слав.  свеклъ , русск. свёкла/свекла, диал. также цвёкла, севск., укр. све́кла.  использованы данные  словаря м. фасмера .  см. список литературы . 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   кормовая свёкла  
+  сахарная свёкла  
+  свёкла листовая  
+  свёкла обыкновенная  
+  столовая свёкла   
+    перевод   [   править   ]   
+ 
+  
+ список переводов
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   амхарский  am     ቀይስር   
+   английский  en     beet ,  beetroot   
+   арабский  ar     شمندر ,  بنجر   
+   армянский  hy     ճակնդեղ  (chakndegh);  բազուկ  (bazuk)  
+   башкирский  ba     сөгөлдөр   
+   белорусский  be     бурак    м . ;  буракі  (собир.)  
+   болгарский  bg     цвекло   
+   венгерский  hu     cékla   
+   греческий  el     τεύτλο   
+   датский  da     rødbede   
+   идо  и  io     beto ,  betravo   
+   индонезийский  id     bit   
+   испанский  es     remolacha    ж .   
+   итальянский  it     bietola    ж . ,  barbabietola    ж .   
+   казахский  kk     қызылша   
+   китайский  zh     甜菜  (tiáncài)  
+   латинский  la     beta    ж .   
+   латышский  lv     biete ,  bietes  (собир.)  
+   литовский  lt     runkelis   
+   малагасийский  mg     beteravy   
+   немецкий  de     bete    ж . ,  rote rübe    ж . ;  rande    ж .  (в швейцарии)  
+   нидерландский  nl     biet ,  kroot   
+   норвежский  no     rødbete   
+   польский  pl     burak ;  buraki  (собир.)  
+   португальский  pt     beterraba    ж .   
+   румынский  ro     sfeclă   
+   сербский  (кир.) sr     репа   
+   словацкий  sk     cvikla    ж . ;  červená repa    ж .   
+   словенский  sl     pesa   
+   таджикский  tg     лаблабу   
+   татарский  tt     чөгендер   
+   турецкий  tr     pancar   
+   украинский  uk     буряк   
+   финский  fi     juurikas ,  punajuuri   
+   французский  fr     betterave    ж . ,  bette    ж . ,  blette    ж .   
+   хорватский  hr     cikla   
+   чешский  cs     řepa ,  červená řepa    ж .   
+   чувашский  cv     чĕкĕнтĕр   
+   шведский  sv     beta ,  rödbeta   
+   эсперанто  и  eo     beto   
+   эстонский  et     peet   
+   якутский  sah     сүбүөкүлэ    
+ 
+    
+    библиография   [   править   ]   
+    свёкла  //  мультимедийный лингвострановедческий словарь «россия» . — м. : государственный институт русского языка им. а. с. пушкина, 2014–2017.  
+   
+              для улучшения этой статьи  желательно :  
+  добавить хотя бы один  перевод  для каждого значения в секцию «перевод»          
+    чеченский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+   
+  существительное.
+  корень:  -- .
+ 
+    произношение   [   править   ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+        свёкла  (аналогично русскому слову)  ◆   отсутствует пример употребления (см.   рекомендации  ).             
+   
+    синонимы   [   править   ]   
+  ? 
+   
+    антонимы   [   править   ]   
+  — 
+   
+    гиперонимы   [   править   ]   
+  ? 
+   
+    гипонимы   [   править   ]   
+  ? 
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   свёклашлелор ,  свёклашлелорхо   
+    
+    этимология   [   править   ]   
+ из ??
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+    библиография   [   править   ]   
+    
+              для улучшения этой статьи  желательно :  
+  добавить описание  морфемного состава  с помощью  {{ морфо }}  
+ добавить  транскрипцию  в секцию «произношение» с помощью  {{ transcriptions }}  
+ добавить  пример словоупотребления  для значения с помощью  {{ пример }}           
+ 
+ 
+
+ 
+
+ 
+ 
