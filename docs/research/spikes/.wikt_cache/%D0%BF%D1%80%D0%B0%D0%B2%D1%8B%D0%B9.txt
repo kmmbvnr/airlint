@@ -1,0 +1,353 @@
+  .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  слово  правый  входит в  список сводеша-200  (199).  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+ 
+ 
+   2   церковнославянский  
+ 
+   2.1   морфологические и синтаксические свойства   
+   2.2   произношение   
+   2.3   семантические свойства  
+ 
+   2.3.1   значение   
+   2.3.2   синонимы   
+   2.3.3   антонимы   
+   2.3.4   гиперонимы   
+   2.3.5   гипонимы   
+ 
+ 
+   2.4   родственные слова   
+   2.5   этимология   
+   2.6   фразеологизмы и устойчивые сочетания   
+   2.7   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж  
+   ед. ч.  
+   мн. ч.  
+  
+   муж. р.      ср. р.      жен. р.   
+  
+   им.   пра́вый  пра́вое  пра́вая  пра́вые 
+  
+   р.   пра́вого  пра́вого  пра́вой  пра́вых 
+  
+   д.   пра́вому  пра́вому  пра́вой  пра́вым 
+ 
+ 
+  в.     
+  одуш.   пра́вого  пра́вое  пра́вую  пра́вых 
+ 
+ 
+  неод.  
+ пра́вый 
+ пра́вые 
+ 
+ 
+   тв.   пра́вым  пра́вым  пра́вой пра́вою  пра́выми 
+  
+   пр.   пра́вом  пра́вом  пра́вой  пра́вых 
+ 
+ 
+  кратк. форма   пра́в  пра́во  права́  пра́вы 
+ 
+  
+  пра́ - вый  
+   прилагательное ,  качественное , тип склонения по  классификации а. зализняка  — 1a/c. сравнительная степень —   праве́е ,  праве́й ,  поправе́е ,  поправе́й  .
+  в значении  консервативный  используется схема склонения 1a'.
+ 
+ 
+  
+  падеж  
+   ед. ч.  
+   мн. ч.  
+  
+   муж. р.      ср. р.      жен. р.   
+  
+   им.   пра́вый  пра́вое  пра́вая  пра́вые 
+  
+   р.   пра́вого  пра́вого  пра́вой  пра́вых 
+  
+   д.   пра́вому  пра́вому  пра́вой  пра́вым 
+ 
+ 
+  в.     
+  одуш.   пра́вого  пра́вое  пра́вую  пра́вых 
+ 
+ 
+  неод.  
+ пра́вый 
+ пра́вые 
+ 
+ 
+   тв.   пра́вым  пра́вым  пра́вой пра́вою  пра́выми 
+  
+   пр.   пра́вом  пра́вом  пра́вой  пра́вых 
+ 
+ 
+  кратк. форма   пра́в  пра́во  пра́ва права́  пра́вы 
+ 
+  
+ корень:  -прав- ; окончание:  -ый . 
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ˈpravɨɪ̯ ]              ( файл )     мн. ч. [ ˈpravɨɪ ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+   противоположный   левому ; находящийся на стороне, противоположной сердцу в нормальном человеческом организме  ◆   правая  рука.            
+  справедливый , стоящий на позиции истины,  истинный , невиноватый  ◆  борьба за  правое  дело.             ◆  михаил булгаков оказался прав: квартирный вопрос действительно испортил москвичей.            
+   полит.    консервативный , неприемлющий принципов социального равенства  ◆  в россии близятся парламентские выборы, и всё большее число людей, разделяющих  правые  взгляды, с нескрываемым пессимизмом предвкушает их результаты.            
+   полит.  ,   субстантивир.    приверженец  правых (3)  взглядов   ◆  идею контрактной армии  правые  провалили и вряд ли когда-то ещё смогут с ней выступить.            
+   техн.  ,   спорт.  ,   матем.   связанный с вращением  по часовой стрелке   ◆   правая  резьба.             
+    синонимы   [   править   ]   
+   
+  
+   
+    антонимы   [   править   ]   
+   левый  
+  неправый ,  виноватый  
+  левый ,  социалистический   
+    гиперонимы   [   править   ]   
+   боковой   
+    гипонимы   [   править   ]   
+    
+    родственные слова   [   править   ]   
+ .mw-parser-output .ambox{border:1px solid var(--border-color-base,#a2a9b1);border-left:10px solid #36c;background:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box;margin:0 10%}html body.mediawiki.skin-minerva .mw-parser-output .ambox{border-width:0 0 0 4px}.mw-parser-output .ambox+link+.ambox,.mw-parser-output .ambox+link+style+.ambox,.mw-parser-output .ambox+link+link+.ambox,.mw-parser-output .ambox+.mw-empty-elt+link+.ambox,.mw-parser-output .ambox+.mw-empty-elt+link+style+.ambox,.mw-parser-output .ambox+.mw-empty-elt+link+link+.ambox{margin-top:-1px}html body.mediawiki .mw-parser-output .ambox.mbox-small-left{margin:4px 1em 4px 0;overflow:hidden;width:238px;border-collapse:collapse;font-size:88%;line-height:1.25em}.mw-parser-output .ambox-speedy{border-left:10px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ambox-delete{border-left:10px solid var(--border-color-error,#b32424)}.mw-parser-output .ambox-content{border-left:10px solid #f28500}.mw-parser-output .ambox-style{border-left:10px solid var(--color-warning,#edab00)}.mw-parser-output .ambox-good{border-left:10px solid #66cc44}.mw-parser-output .ambox-discussion{border-left:10px solid #339966}.mw-parser-output .ambox-merge{border-left:10px solid #9932cc}.mw-parser-output .ambox-move{border-left:10px solid #9932cc}.mw-parser-output .ambox-protection{border-left:10px solid #a2a9b1}.mw-parser-output .ambox .mbox-text{border:none;padding:0.25em 0.5em;width:100%}.mw-parser-output .ambox .mbox-image{border:none;padding:2px 0 2px 0.5em;text-align:center}.mw-parser-output .ambox .mbox-imageright{border:none;padding:2px 0.5em 2px 0;text-align:center}.mw-parser-output .ambox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ambox .mbox-image-div{width:52px}.mw-parser-output .ambox .mbox-textsmall-div{font-size:90%}html.client-js body.skin-minerva .mw-parser-output .mbox-text-span{margin-left:23px!important}@media(max-width:1366px){.mw-parser-output .ambox{margin-left:6%;margin-right:6%}}@media(max-width:719px){.mw-parser-output .ambox{margin-left:0;margin-right:0}}                у этого корня есть омонимы.  пожалуйста, откройте  {{ родств:прав }}  и выберите название подходящего шаблона для параметра  полн=  в этой статье.       
+  
+   
+ 
+    этимология   [   править   ]   
+ происходит от  праслав.    *pravъ  , от которого в числе прочего произошли: др.-русск., ст.-слав.   правъ   « прямой ,  правильный ,  невиновный » ( др.-греч.    εὑθύς ,  ὀρθός ,  ὀρθόδοξος  ),  русск.    правый  ,  укр.    правий  ,  белор.    правы  ,  болг.    прав   «прямой, правый», сербохорв. пра̏в «невинный, прямой», пра̑вӣ «правильный, настоящий»,  словенск.    pràv  , нареч. «правильно»,  рrа̑v ,  prȃvi , прилаг. «правильный, правый»;  чешск. ,  словацк.    pravý  ,  польск. ,  в.-луж.    prawy   «правый, прямой, настоящий»,  н.-луж.    рšаwу  ,  полабск.    próvy  ; восходит к  праиндоевр.   *prōw-  «правый; судья»
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   клиент всегда прав  
+  новые правые  
+  правая резьба  
+  правая рука  
+  правая рука не знает, что творит левая  
+  правая тройка векторов  
+  правое дело  
+  право слово  
+  правый фланг  
+  чесать правой рукой за левым ухом   
+    перевод   [   править   ]   
+ 
+  
+ находящийся на стороне, противоположной сердцу
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   азербайджанский  az     sağa   
+   аймарский  ay     kupi   
+   албанский  sq     djathtë   
+   амхарский  am     ቀኝ   
+   английский  en     right   
+   арабский  ar     يمين  (yamín)  
+   армянский  hy     աջ  (aǰ)  
+   белорусский  be     правы   
+   болгарский  bg     десен   
+   валлонский  wa     droete   
+   венгерский  hu     jobb   
+   верхнелужицкий  hsb     prawy   
+   вьетнамский  vi     phải   
+   греческий  el     δεξιός   
+   грузинский  ka     მარჯვენა   
+   гуарани  gn     akatúvape   
+   датский  da     højre   
+   древнегреческий  †  grc     δεξιός   
+   иврит  he     ימין  (yemín)  
+   идиш  yi     רעכט  (recht)  
+   идо  и  io     dextra   
+   ингушский  inh     аьтта   
+   индонезийский  id     kanan   
+   ирландский  ga     deas   
+   исландский  is     hægri   
+   испанский  es     derecho   
+   итальянский  it     destro   
+   казахский  kk     оң   
+   карачаево-балкарский  krc     онг   
+   каталанский  ca     dret   
+   киргизский  ky     оң   
+   китайский  (традиц.)    右  (yòu)  
+   коми-пермяцкий  koi     веськыт   
+   крымскотатарский  crh     sağ   
+   курдский  ku     rast   
+   латинский  la     dexter   
+   латышский  lv     labais   
+   лезгинский  lez     эрчiи   
+   лимбургский  li     rèchs   
+   литовский  lt     dešinys   
+   македонский  mk     десен   
+   малагасийский  mg     ankavanana   
+   малайский  ms     kanan   
+   мальтийский  mt     lemin   
+   немецкий  de     recht   
+   нидерландский  nl     rechts   
+   нижнелужицкий  dsb     pšawy   
+   норвежский  no     høyre   
+   норвежский  ( нюнорск ) nn     høgre   
+   оджибва  oj     gichinik   
+   осетинский  os     рахиз   
+   пали  pi     dakkhiṇa   
+   персидский  fa     راست  (râst)  
+   польский  pl     prawy   
+   португальский  pt     direito   
+   румынский  ro     drept   
+   санскрит  sa     दक्षिण   
+   сербский  (кир.) sr     десни   
+   словацкий  sk     pravý   
+   словенский  sl     desni   
+   сомалийский  so     midig   
+   суахили  sw    -а kulia, - а kuume  
+   таджикский  tg     рост   
+   тайский  th     ขวา  (khwáá)  
+   татарский  tt     уң   
+   телугу  te     కుడి  (kudi)  
+   тувинский  tyv     оң   
+   турецкий  tr     sağ   
+   узбекский  uz     o`ng  (ўнг)  
+   украинский  uk     правий   
+   финский  fi     oikea   
+   французский  fr     droit   
+   фриульский  fur     dret   
+   хинди  hi     दाहिना   
+   хорватский  hr     desni   
+   чешский  cs     pravý   
+   шведский  sv     höger   
+   шорский  cjs     оң   
+   эвенкийский  evn     анӈӯ   
+   эрзянский  myv     вить   
+   эсперанто  и  eo     dekstra   
+   эстонский  et     parem ,  parempoolne   
+   якутский  sah     уҥа   
+   японский  ja     右  ( みぎ , migí)   
+ 
+    
+ 
+  
+ невиновный
+ 
+ 
+  
+ 
+  
+     английский  en     right   
+   польский  pl     prawy ,  szlachetny   
+   эсперанто  и  eo     prava    
+ 
+    
+ 
+  
+ консервативный
+ 
+ 
+  
+ 
+  
+     английский  en     right   
+   польский  pl     prawicowy ,  konserwatywny    
+ 
+    
+ 
+  
+ приверженец правых взглядов
+ 
+ 
+  
+ 
+  
+     английский  en     right   
+   польский  pl     prawicowy   
+   эсперанто  и  eo     dekstrulo    
+ 
+    
+ .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              для улучшения этой статьи  желательно :  
+  добавить  синонимы  в секцию «семантические свойства» 
+ добавить хотя бы один  перевод  для каждого значения в секцию «перевод»          
+    церковнославянский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+   правый  
+  прилагательное.
+  корень:  -- .
+ 
+    произношение   [   править   ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+        правый   ◆   отсутствует пример употребления (см.   рекомендации  ).             
+  прямой   ◆   гла́съ вопїю́щагѡ въ пꙋсты́ни: ѹ҆гото́вайте пꙋ́ть гдⷭ҇ень,  пра̑вы  твори́те стєзѝ є҆гѡ̀.   — «глас вопиющего в пустыне: приготовьте путь господу,  прямыми  сделайте стези ему».     «елизаветинская библия»,  ѿ ма́рка ст҃о́е бл҃говѣствова́нїе а҃:г҃ ,  1751          
+  
+ 
+    синонимы   [   править   ]   
+   
+   
+    антонимы   [   править   ]   
+   
+   
+    гиперонимы   [   править   ]   
+   
+   
+    гипонимы   [   править   ]   
+   
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+    
+    этимология   [   править   ]   
+ из ??
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+    библиография   [   править   ]   
+    
+              для улучшения этой статьи  желательно :  
+  добавить описание  морфемного состава  с помощью  {{ морфо }}  
+ добавить  транскрипцию  в секцию «произношение» с помощью  {{ transcription }}  
+ добавить  примеры словоупотребления  для всех значений с помощью  {{ пример }}  
+ добавить  синонимы  в секцию «семантические свойства» 
+ добавить  гиперонимы  в секцию «семантические свойства»          
+ 
+ 
+
+ 
+
+ 
+ 

@@ -1,0 +1,171 @@
+  .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  в   википедии  есть статья «  мониторинг  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   мониторинг (l129123)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ монито́ринг
+ 
+ монито́ринги
+  
+ 
+  р. 
+ 
+ монито́ринга
+ 
+ монито́рингов
+  
+ 
+  д. 
+ 
+ монито́рингу
+ 
+ монито́рингам
+  
+ 
+  в. 
+ 
+ монито́ринг
+ 
+ монито́ринги
+  
+ 
+  тв. 
+ 
+ монито́рингом
+ 
+ монито́рингами
+  
+ 
+  пр. 
+ 
+ монито́ринге
+ 
+ монито́рингах
+  
+
+
+
+
+
+
+
+
+
+
+
+    мо - ни - то́ - ринг 
+   существительное , неодушевлённое, мужской род, 2-е  склонение  (тип склонения 3a  по  классификации а. а. зализняка ).
+  корень:  -мониторинг- ; окончание:  -∅ .  
+ 
+    произношение   [   править   ]   
+   мфа : [ mənʲɪˈtorʲɪnk ]              ( файл )      
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+    книжн.   постоянное  наблюдение  за каким-либо процессом с целью изучения его динамики и проверки его соответствия чему-либо  ◆   отсутствует пример употребления (см.   рекомендации  ).             
+   
+    синонимы   [   править   ]   
+    частичн.  :  наблюдение ,  отслеживание   
+    
+    антонимы   [   править   ]   
+  — 
+   
+    гиперонимы   [   править   ]   
+   наблюдение ,  отслеживание  
+   
+    гипонимы   [   править   ]   
+   
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   биомониторинг  
+  глаголы:   мониторить   
+    
+    этимология   [   править   ]   
+ от  монитор  +  -инг , далее от  лат.     monitor    «тот, кто напоминает;  советник ;  надсмотрщик »; из    monere    « напоминать ,  обращать   внимание ;  предостерегать » (родств.   mens   « разум », восходит к  праиндоевр.    *men-   « думать »). .
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+    перевод   [   править   ]   
+ 
+  
+ список переводов
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   азербайджанский  az     monitorinq   
+   английский  en     monitoring   
+   казахский  kk      мониторинг    
+   киргизский  ky      мониторинг    
+   польский  pl     monitoring   
+   украинский  uk     моніторинг   
+   французский  fr     contrôle    м . ,  surveillance    ж . ,  suivi    м . ,  monitoring    м .    
+ 
+    
+    библиография   [   править   ]   
+   мониторинг //  словарь новых слов русского языка (середина 50-х — середина 80-х годов)  /  под ред. н. з. котеловой . — спб. : дмитрий буланин, 1995. — 878 с. —  3000 экз.  —  isbn 5-86007-016-0 .   
+ .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              для улучшения этой статьи  желательно :  
+  добавить  пример словоупотребления  для значения с помощью  {{ пример }}  
+ добавить все семантические связи (отсутствие можно указать прочерком, а неизвестность — символом вопроса)          
+ 
+ 
+
+ 
+
+ 
+ 

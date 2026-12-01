@@ -1,0 +1,323 @@
+     содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания  
+ 
+   1.6.1   пословицы и поговорки   
+ 
+ 
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж  
+   ед. ч.  
+   мн. ч.  
+  
+   муж. р.      ср. р.      жен. р.   
+  
+   им.   краси́вый  краси́вое  краси́вая  краси́вые 
+  
+   р.   краси́вого  краси́вого  краси́вой  краси́вых 
+  
+   д.   краси́вому  краси́вому  краси́вой  краси́вым 
+ 
+ 
+  в.     
+  одуш.   краси́вого  краси́вое  краси́вую  краси́вых 
+ 
+ 
+  неод.  
+ краси́вый 
+ краси́вые 
+ 
+ 
+   тв.   краси́вым  краси́вым  краси́вой краси́вою  краси́выми 
+  
+   пр.   краси́вом  краси́вом  краси́вой  краси́вых 
+ 
+ 
+  кратк. форма   краси́в  краси́во  краси́ва  краси́вы 
+ 
+  
+  кра - си́ - вый  
+   прилагательное ,  качественное , тип склонения по  классификации а. зализняка  — 1a. сравнительная степень —   краси́вее ,  краси́вей ,  покраси́вее ,  покраси́вей  .
+  корень:  -крас- ; суффикс:   -ив  ; окончание:  -ый   [ тихонов, 1996 ] .  
+ 
+    произношение   [   править   ]   
+   мфа : [ krɐˈsʲivɨɪ̯ ]              ( файл )      
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+   приятный  на вид, радующий взгляд, соответствующий представлениям о красоте и гармонии  ◆   красивая  женщина             ◆   красивый  дом             ◆   красивый  закат            
+   перен.    утончённый , изысканный, благородный, восхищающий ум  ◆   красивый  поступок             ◆   красивая  шахматная комбинация             
+    синонимы   [   править   ]   
+   симпатичный ,  очаровательный ,  прекрасный ,  пригожий ,  смазливый ,  миловидный ;  красивущий   
+    антонимы   [   править   ]   
+   некрасивый ,  уродливый ,  нелепый ,  страшный ,  неказистый ,  плюгавый   
+    гиперонимы   [   править   ]   
+   хороший  
+ ?  
+    гипонимы   [   править   ]   
+   хорошенький ,  прелестный ,  прекрасный ,  привлекательный  
+ ?  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   краса ,  красота ,  красивость  
+  прилагательные:   некрасивый  
+  наречия:   красиво   
+    
+ 
+  
+ список всех слов с корнем -крас-
+ 
+ 
+ 
+ 
+  
+ 
+ 
+   существительные:   краса ,  красавец ,  красавица ,  красавчик ,  красивость ,  красильщик ,  красота ,  красотка ,  красочность  
+  прилагательные:   красивый ,  красивенький ,  красочный  
+  глаголы:   красовать ,  красоваться   
+    
+    этимология   [   править   ]   
+ происходит от существительного   краса  , далее от  праслав.    *krasa  , от которого в числе прочего произошли:  ст.-слав.    краса   ( др.-греч.    κόσμος  ),  др.-русск.    краса  ,  русск.    краса́  ,  укр.    краса́  ,  белор.    краса́  ,  болг.    кра́са  ,  сербохорв.    кра́са  (эвфемизм)  « змея »,  чешск.    krása  ,  словацк.    krása   « красота »,  польск.    krasa   — то же,  в.-луж.    krasa  ,  н.-луж.    kšasa   « великолепие »
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   за красивые глаза  
+  красивый жест   
+    пословицы и поговорки   [   править   ]   
+   не родись красивой, а родись счастливой   
+    перевод   [   править   ]   
+ 
+  
+ приятный на вид, радующий взгляд, соответствующий представлениям о красоте и гармонии
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   аварский  av     берцинаб    (av)    
+   азербайджанский  az     gözəl    (az)  ,  göyçək    (az)  ,  yaraşıqlı    (az)    
+   албанский  sq     bukur    (sq)    
+   амхарский  am     ቆንጆ    (am)   (ḳōnjō)  
+   английский  en     beautiful    (en)  ,  good-looking    (en)  ,  handsome    (en)  ,  fine    (en)  ,  pretty    (en)    
+   арабский  ar     جميل    (ar)   (jamīl)  
+   арамейский  (иуд.) arc     שפירא    (arc)   (šappīrā)  
+   армянский  hy     գեղեցիկ    (hy)   (geġecʻik),  սիրուն    (hy)   (sirun)  
+   арумынский  rup     mushat    (rup)    
+   ассамский  asm     ধুনীয়া   (dhunia),  ভাল লগা   (bhal loga),  সুন্দৰ   (xundor)  
+   астурийский  ast     guapu    (ast)  ,  formosu    (ast)    
+   афарский  aar     'adal    
+   африкаанс  af     mooi    (af)    
+   баварский  bar     schee    (bar)    
+   баскский  eu     eder    (eu)    
+   башкирский  ba     матур    (ba)    
+   белорусский  be     прыгожы    (be)    
+   бенгальский  bn     সুন্দর    (bn)   (śundor),  খুবসুরত    (bn)   (khubśurot),  হাসিন    (bn)   (haśin)  
+   бикольский  (центральный) bcl     magayon    (bcl)    
+   болгарский  bg     красив    (bg)    
+   бретонский  br     brav    (br)  ,  kaer    (br)    
+   бурятский  bua     гоё  ,  һайхан    
+   валлийский  cy     hardd    (cy)  ,  prydferth    (cy)    
+   валлонский  wa     bea    (wa)    
+   венгерский  hu     szép    (hu)  ,  csinos    (hu)    
+   венетский  vec     bèƚo    (vec)    
+   вилямовский  wym     śyjn    
+   волоф  wo     rafet    (wo)    
+   гавайский  haw     nani    (haw)    
+   гагаузский  gag     gercik    (gag)  ,  gözäl    (gag)    
+   гаитянский  ht     bò    (ht)    
+   галисийский  gl     belo    (gl)  ,  fermoso    (gl)    
+   горномарийский  mrj     цевер    (mrj)  ,  яжо    (mrj)  ,  сӹлнӹ    (mrj)  ,  олмыдаш    (mrj)    
+   готский  †  got     𐍃𐌺𐌰𐌿𐌽𐍃    (got)   (skauns)  
+   гренландский  kl     pinnersoq    (kl)    
+   греческий  el     όμορφος    (el)   (ómorfos),  ωραίος    (el)   (oraíos)  
+   грузинский  ka     მშვენიერი    (ka)   (mšvenieri),  ლამაზი    (ka)   (lamazi)  
+   гуарани  gn     porã    (gn)  ,  porãngatu    (gn)    
+   гуджарати  gu     સુંદર    (gu)   (sundar),  રૂપાળું    (gu)   (rūpāḷũ),  ખૂબસૂરત    (gu)   (khūbsūrat)  
+   гэльский  gd     snog    (gd)    
+   датский  da     smuk    (da)  ,  skøn    (da)    
+   долганский  dlg     баской    (dlg)    
+   древнегреческий  †  grc     καλός    (grc)   (kalós),  ὡραῖος    (grc)   (hōraîos)  
+   зулу  zu     nhle    (zu)    
+   иврит  he     יפה    (he)   (yafé)  
+   игбо  ibo     oma    
+   идиш  yi     בילדשײן    (yi)   (bildsheyn),  שײן    (yi)   (sheyn)  
+   идо  и  io     bela    (io)    
+   илоканский  ilo     napintas    (ilo)    
+   ингушский  inh     эзди    (inh)    
+   индонезийский  id     ayu    (id)  ,  bagus    (id)  ,  indah    (id)    
+   интерлингва  и  ia     belle    (ia)    
+   ирландский  ga     deas    (ga)  ,  álainn    (ga)  ,  spéiriúil    (ga)  ,  dathúil    (ga)    
+   исландский  is     fallegur    (is)  ,  fagur    (is)    
+   испанский  es     hermoso    (es)  ,  bello    (es)  ,  bonito    (es)  ,  lindo    (es)    
+   итальянский  it     bello    (it)    
+   кабардино-черкесский  kbd     дахэ    (kbd)    
+   кабувердьяну  kea     bunitu    (kea)  ,  benite    (kea)    
+   казахский  kk     сұлу    (kk)  ,  әдемі    (kk)    
+   калмыцкий  xal     сәәхн    (xal)    
+   каннада  kn     ಸುಂದರ    (kn)   (sundara)  
+   капампанганский  pam     malagu    (pam)    
+   каталанский  ca     bell    (ca)  ,  bonic    (ca)    
+   кашубский  csb     snôżi    (csb)  ,  pëszny    (csb)    
+   кечуа  qu     sumaq    (qu)  ,  şumag    (qu)  ,  k'acha    (qu)    
+   кикуйю  kik     thaka    
+   киргизский  ky     кооз    (ky)  ,  сулуу    (ky)  ,  көркөм    (ky)    
+   китайский  (традиц.)    美麗    (zh)   (měilì)  
+   китайский  (упрощ.)    美丽    (zh)   (měilì)  
+   коми-зырянский  kom     бур  ,  гажа  ,  лӧсьыд  ,  мича    
+   коми-пермяцкий  koi     басӧк    (koi)  ,  бытшӧм    (koi)  ,  лӧсьыт    (koi)  ,  мича    (koi)  ,  шань    (koi)    
+   коптский  cop     ⲛⲉⲥⲉ    (cop)   (nese)  
+   корейский  ko     아름답다    (ko)   (areumdapda)  
+   корнский  kw     teg    (kw)    
+   корсиканский  co     beddu    (co)  ,  bellu    (co)    
+   коса  xh     entle    (xh)    
+   кумыкский  kum     багъыйлы    (kum)  ,  или-якълы    (kum)  ,  арив    (kum)  ,  сюйкюмлю    (kum)    
+   курдский  ku     rind    (ku)  ,  delal    (ku)  ,  spehî    (ku)    
+   курдский  (сорани) ckb     جوان    (ckb)   (cwan)  
+   кхмерский  km     ស្អាត    (km)   (sʼaat),  ល្អ    (km)   (lʼɑɑ)  
+   лакский  lbe     имяратсса    (lbe)  ,  исвагьисса    (lbe)    
+   лаосский  lo     ງາມ    (lo)   (ngām),  ງ້ອມ    (lo)   (ngǭm)  
+   латинский  la     formosus    (la)  ,  pulcher    (la)    
+   латышский  lv     skaists    (lv)  ,  daiļš    (lv)  ,  glīts    (lv)    
+   лезгинский  lez     гуьзел    (lez)  ,  гуьрчег    (lez)    
+   литовский  lt     gražus    (lt)    
+   ложбан  и  jbo     melbi    (jbo)    
+   люксембургский  lb     schéin    (lb)    
+   македонский  mk     убав    (mk)    
+   малагасийский  mg     baba    (mg)  ,  bikana    (mg)    
+   малайский  ms     cantik    (ms)  ,  indah    (ms)  ,  molek    (ms)    
+   малаялам  ml     സുന്ദരം    (ml)   (sundaraṁ)  
+   мальтийский  mt     sabiħ    (mt)    
+   мансийский  mns     нё̄тнэ  ,  хорамыӈ  ,  хуриӈ    
+   маори  mi     waiwaiā    (mi)  ,  pīwari    (mi)  ,  hūmārie    (mi)  ,  hūmārire    (mi)  ,  purotu    (mi)  ,  rerehua    (mi)    
+   маратхи  mr     सुंदर    (mr)   (sundar)  
+   марийский  chm     мотор  ,  йытыра  ,  сӧрале  ,  сылне    
+   масайский  mas     shíáát    
+   мокшанский  mdf     мазы    (mdf)    
+   монгольский  mn     гуа    (mn)  ,  гоё    (mn)  ,  сайхан    (mn)    
+   мэнский  gv     aalin    (gv)  ,  bwaagh    (gv)  ,  bwoyagh    (gv)    
+   навахо  nv     nizhóní    (nv)  ,  nizhóní yeeʼ    (nv)    
+   нанайский  gld     тэӈ улэ̄н    (gld)  ,  гучкули    (gld)    
+   немецкий  de     schön    (de)    
+   нидерландский  nl     schoon    (nl)  ,  mooi    (nl)    
+   нижнелужицкий  dsb     rědny    (dsb)    
+   нижнесаксонский  nds     schöön    (nds)    
+   норвежский  no     smukk    (no)  ,  skjønn    (no)  ,  pen    (no)    
+   нормандский  roa-nor     bieau    
+   окситанский  oc     bèl    (oc)    
+   ория  or     ସୁନ୍ଦର    (or)   (sundara)  
+   осетинский  os     рӕсугъд    (os)  ,  хӕрзуынд    (os)  ,  аив    (os)    
+   пали  pi     kalyāṇa    (pi)    
+   панджаби  pa     ਸੁਹਣਾ    (pa)   (suhṇā)  
+   персидский  fa     قشنگ    (fa)   (ɢæʃæng),  زيبا    (fa)   (zibɑ),  خوشگل    (fa)   (χoʃgɛl)  
+   польский  pl     piękny    (pl)  ,  ładny    (pl)    
+   португальский  pt     formoso    (pt)  ,  belo    (pt)    
+   пушту  ps     ښکلی    (ps)   (ẍkwëlay),  حسين    (ps)   (hasin),  زيبا    (ps)   (zebā)  
+   пьемонтский  pms     bel    (pms)    
+   ретороманский  rm     bel    (rm)    
+   румынский  ro     frumos    (ro)  ,  arătos    (ro)    
+   санскрит  sa     सुन्दर    (sa)   (sundara),  सुरूप    (sa)   (surūpa),  मञ्जु    (sa)   (mañju)  
+   сардинский  sc     bellu    (sc)  ,  ermosu    (sc)    
+   селькупский  sel     квеҗел  ,  квеҗедыл    
+   сербский  (кир.) sr     леп    (sr)  ,  красан    (sr)    
+   сингальский  si     ලස්සන    (si)   (lassana),  සුන්දර    (si)   (sundara)  
+   сицилийский  scn     beddu    (scn)    
+   словацкий  sk     pekný    (sk)    
+   словенский  sl     lep    (sl)    
+   сомалийский  so     aragsan    (so)  ,  jalaqsan    (so)    
+   сранан-тонго  srn     moi    (srn)    
+   средневерхненемецкий  †  gmh     schœn    
+   старославянский  †  cu     лѣпъ    (cu)    
+   суахили  sw     zuri    (sw)    
+   тагальский  tl     maganda    (tl)    
+   таджикский  tg     зебо    (tg)  ,  хушрӯ    (tg)  ,  қашанг    (tg)    
+   тайский  th     สุนทร    (th)   (sǔn-tɔɔn),  สวย    (th)   (sǔai),  งาม    (th)   (ngaam)  
+   тамильский  ta     அழகிய    (ta)   (aḻakiya)  
+   татарский  tt     гүзәл    (tt)  ,  сылу    (tt)  ,  матур    (tt)    
+   телугу  te     అందమైన    (te)   (andamaina),  చక్కని    (te)   (cakkani)  
+   токипона  и  art     pona lukin    
+   тувинский  tyv     чараш    (tyv)    
+   турецкий  tr     güzel    (tr)    
+   туркменский  tk     görmegeý    (tk)  ,  gözel    (tk)  ,  gelşikli    (tk)    
+   удмуртский  udm     чебер    (udm)  ,  асыл    (udm)  ,  йӧназ    (udm)  ,  катар    (udm)  ,  кельышлы    (udm)    
+   узбекский  uz     yoqimli    (uz)  ,  goʻzal    (uz)    
+   уйгурский  ug     گۈزەل    (ug)   (güzel)  
+   украинский  uk     гарний    (uk)  ,  красивий    (uk)    
+   фарерский  fo     vakur    (fo)    
+   фиджи  fj     totoka    (fj)    
+   финский  fi     kaunis    (fi)    
+   французский  fr     beau    (fr)  ,  joli    (fr)    
+   фризский  fy     moai    (fy)  ,  kreas    (fy)    
+   фриульский  fur     biel    (fur)    
+   хинди  hi     ख़ूबसूरत    (hi)   (xūbsūrat),  सुन्दर    (hi)   (sundar),  हसीन    (hi)   (hasīn),  प्यारा    (hi)   (pyārā)  
+   хорватский  hr     lijep    (hr)    
+   цыганский  rom     гожо  ,  шукар    
+   чеченский  ce     хаза    (ce)    
+   чешский  cs     hezký    (cs)    
+   чувашский  cv     ӗлккен    (cv)  ,  илемлӗ    (cv)  ,  иленкӗллӗ    (cv)  ,  капӑр    (cv)  ,  хитре    (cv)  ,  эреветлӗ    (cv)  ,  юсу    (cv)  ,  ятуллӑ    (cv)    
+   чукотский  ckt     гытин'ыльын  ,  ныгтин'к'ин  ,  нытан'пэрак'эн    
+   шведский  sv     vacker    (sv)  ,  skön    (sv)  ,  söt    (sv)  ,  stilig    (sv)  ,  fin    (sv)    
+   шотландский  sco     bonny    (sco)    
+   эвенкийский  evn     гудей  ,  гэе    
+   энецкий (лесной)  enf    [[мэказ# шаблон:lang-enf |мэказ]] , [[сезота# шаблон:lang-enf |сезота]]   
+   эрзянский  myv     мазый    (myv)    
+   эсперанто  и  eo     bela    (eo)    
+   эстонский  et     ilus    (et)  ,  kaunis    (et)    
+   юкатекский  yua     hats’uts    (yua)  ,  jatsʼuts    (yua)    
+   якутский  sah     кыраһыабай    (sah)  ,  кэрэ    (sah)  ,  үчүгэй    (sah)    
+   японский  ja     美しい    (ja)   (うつくしい, utsukushii)   
+ 
+    
+ 
+  
+ утончённый, изысканный, благородный, восхищающий ум
+ 
+ 
+  
+ 
+  
+     ингушский  inh     хоза   
+   японский  ja     立派な  (rippana),  見事な  (migotona),  素晴らしい  (subarashii)   
+ 
+    
+    библиография   [   править   ]   
+    
+ .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              для улучшения этой статьи  желательно :  
+  добавить все семантические связи (отсутствие можно указать прочерком, а неизвестность — символом вопроса)          
+ 
+ 
+
+ 
+
+ 
+ 
