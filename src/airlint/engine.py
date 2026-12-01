@@ -81,11 +81,28 @@ class BreathGroup:
         return data
 
 
+@dataclass(frozen=True, slots=True)
+class Segment:
+    """One token (speech) or pause on the reading timeline (#7)."""
+
+    time: float  # start time in seconds from the beginning of the text
+    duration: float
+    pause: str | None  # PauseKind value for a pause, None for a spoken token
+    start: int  # text offsets
+    end: int
+    sentence: int  # index of the sentence in Text.sentences
+
+    @property
+    def end_time(self) -> float:
+        return self.time + self.duration
+
+
 @dataclass(slots=True)
 class Reading:
     breath_groups: list[BreathGroup] = field(default_factory=list)
     speech_seconds: float = 0.0
     pause_seconds: float = 0.0
+    timeline: list[Segment] = field(default_factory=list)
 
     @property
     def duty_cycle(self) -> float:
@@ -121,12 +138,13 @@ def phoneme_duration(p: Phoneme, cfg: EngineConfig, final: bool) -> float:
     return d
 
 
-def _items(text: Text) -> list[Token | Pause]:
-    return [item for sentence in text.sentences for item in sentence.items]
+def _items(text: Text) -> list[tuple[Token | Pause, int]]:
+    return [(item, i) for i, sentence in enumerate(text.sentences) for item in sentence.items]
 
 
 def simulate(text: Text, cfg: EngineConfig) -> Reading:
-    items = _items(text)
+    indexed = _items(text)
+    items = [item for item, _ in indexed]
     lengthened: set[int] = set()
     for i, item in enumerate(items):
         nxt = items[i + 1] if i + 1 < len(items) else None
@@ -150,9 +168,14 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             reading.breath_groups.append(group)
         group = None
 
-    for item in items:
+    clock = 0.0
+    for item, sentence_index in indexed:
         if isinstance(item, Pause):
             duration, refill = cfg.pause(item.kind)
+            reading.timeline.append(
+                Segment(clock, duration, item.kind.value, item.start, item.end, sentence_index)
+            )
+            clock += duration
             reading.pause_seconds += duration
             since_full += duration
             if group is not None and refill <= 0:
@@ -179,8 +202,10 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             )
             if air < 1.0 and last_pause is not None:
                 group.after_pause, group.after_pause_at = last_pause.kind.value, last_pause.start
+        token_seconds = 0.0
         for p in item.phonemes:
             d = phoneme_duration(p, cfg, id(p) in lengthened)
+            token_seconds += d
             cost = d * cfg.airflow[p.cls.value] / cfg.tank_seconds
             air -= cost
             since_full += d
@@ -194,6 +219,10 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
                 group.overflow_token = (item.start, item.end)
                 group.seconds_since_full_breath = since_full
         group.end = item.end
+        reading.timeline.append(
+            Segment(clock, token_seconds, None, item.start, item.end, sentence_index)
+        )
+        clock += token_seconds
     if group is not None:
         if group.overflow_at is None:
             group.seconds_since_full_breath = since_full
