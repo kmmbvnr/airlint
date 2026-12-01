@@ -8,7 +8,9 @@ The engine reads a phonetic :class:`~airlint.phonetics.Text` aloud in model time
 - every phoneme costs air: ``duration × airflow coefficient of its class / tank_seconds``,
   so ``air = 1.0`` lasts ``tank_seconds`` of neutral speech;
 - every pause lasts its configured time and adds its ``refill`` share back to the tank
-  (capped at 1.0). Commas refill nothing; full stops and paragraph breaks refill fully.
+  (capped at 1.0). Commas refill nothing; full stops and paragraph breaks refill fully;
+- when the tank runs dry inside a group, the reader gasps on the spot: the overflow is
+  recorded and the tank is refilled there, so the next group does not start drained.
 
 A **breath group** is the speech between two refills (an inhale). All numbers come from the
 ``engine`` section of the configuration; nothing is hard-coded here.
@@ -66,6 +68,7 @@ class BreathGroup:
     ends_in_inhale: bool = False
     overflow_at: int | None = None  # offset where air first drops below 0
     overflow_token: tuple[int, int] | None = None  # span of the token where it happens
+    gasps: int = 0  # emergency breaths taken inside the group (air hit 0 and was refilled)
     after_pause: str | None = None  # kind of the partial-refill pause that opened the group
     after_pause_at: int | None = None  # its offset
     full_breath_start: int = 0  # where speech resumed after the last full breath
@@ -189,10 +192,16 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             reading.speech_seconds += d
             if air < group.min_air:
                 group.min_air = air
-            if air < 0 and group.overflow_at is None:
-                group.overflow_at = p.start
-                group.overflow_token = (item.start, item.end)
-                group.seconds_since_full_breath = since_full
+            if air < 0:
+                if group.overflow_at is None:
+                    group.overflow_at = p.start
+                    group.overflow_token = (item.start, item.end)
+                    group.seconds_since_full_breath = since_full
+                # The reader gasps right here and goes on (#41): later groups must not
+                # inherit a drained tank and overflow on a short phrase.
+                group.gasps += 1
+                air = 1.0
+                full_start, since_full = None, 0.0
         group.end = item.end
     if group is not None:
         if group.overflow_at is None:

@@ -106,7 +106,7 @@ def test_default_config_covers_every_pause_kind():
     engine = load_config(known_rules=set(REGISTRY)).engine
     assert set(engine["pauses"]) == {k.value for k in PauseKind}
     assert {k: v["refill"] for k, v in engine["pauses"].items()} == DEFAULT_REFILL
-    assert engine["tank_seconds"] == 6.0
+    assert engine["tank_seconds"] == 8.0  # decision D12
 
 
 def test_partial_refills_accumulate_but_cap_at_full():
@@ -118,18 +118,32 @@ def test_partial_refills_accumulate_but_cap_at_full():
     assert starts == pytest.approx([1.0, 0.6, 1.0])  # 0.1+0.5, then 0.5+0.5 capped at 1.0
 
 
-def test_overflow_offset_and_min_air():
+def test_overflow_offset_min_air_and_gasp():
     reading = simulate(Builder().word(4).word(8).build(), CFG)
     (group,) = reading.breath_groups
     assert group.air_used == pytest.approx(1.2)
-    assert group.min_air == pytest.approx(-0.2)
+    assert group.min_air == pytest.approx(-0.1)  # the reader gasps as soon as air runs out
+    assert group.gasps == 1
     assert group.overflow_at == 5 + 6  # 11th phoneme: second word starts at offset 5
     assert group.overflow_token == (5, 13)
 
 
-def test_refill_after_overflow_starts_from_empty():
-    reading = simulate(Builder().word(15).pause(PauseKind.SEMICOLON).word(1).build(), CFG)
-    assert reading.breath_groups[1].air_at_start == pytest.approx(0.5)
+def test_no_cascade_after_an_overflow():
+    """#41: the group after an overflowing one must not start drained."""
+    reading = simulate(
+        Builder().word(15).pause(PauseKind.DASH).word(6).pause(PauseKind.FULL_STOP).build(), CFG
+    )
+    first, second = reading.breath_groups
+    assert first.overflow_at is not None
+    # gasp at the 11th phoneme -> 1.0, 4 more phonemes -> 0.6, dash refill 0.5 -> capped at 1.0
+    assert second.air_at_start == pytest.approx(1.0)
+    assert second.overflow_at is None
+
+
+def test_long_group_gasps_more_than_once():
+    (group,) = simulate(Builder().word(25).build(), CFG).breath_groups
+    assert group.gasps == 2
+    assert group.overflow_at == 10  # only the first overflow is reported
 
 
 def test_group_offsets_end_after_the_inhale_pause():
@@ -319,3 +333,43 @@ def test_json_summary_has_breath_groups():
     assert len(summary["breath_groups"]) == 3
     assert 0 < summary["duty_cycle"] < 0.5
     assert summary["speech_seconds"] > summary["pause_seconds"] > 0
+
+
+# Exact paragraphs from qa/user-texts (#41 table), copied so the test does not depend on QA files.
+CASCADE_CASES = [
+    # (paragraph, phrase after an overflowing group that must not overflow itself)
+    (
+        "Очумелов делает полуоборот налево и шагает к сборищу. Около самых ворот склада, види"
+        "т он, стоит вышеписанный человек в расстёгнутой жилетке и, подняв вверх правую руку,"
+        " показывает толпе окровавленный палец. На полупьяном лице его как бы написано: «Ужо "
+        "я сорву с тебя, шельма!» да и самый палец имеет вид знамения победы. В этом человеке"
+        " Очумелов узнаёт золотых дел мастера Хрюкина. В центре толпы, растопырив передние но"
+        "ги и дрожа всем телом, сидит на земле сам виновник скандала\xa0— белый борзой щенок с о"
+        "строй мордой и жёлтым пятном на спине. В слезящихся глазах его выражение тоски и ужа"
+        "са.",
+        "белый борзой щенок",
+    ),
+    (
+        "Жители, с которыми поговорил наш корреспондент, относятся к ремонту по-разному. «Наб"
+        "ережная давно разваливается, плитка вздыблена, вечером темно, так что давно пора», —"
+        " говорит пенсионерка Валентина Петровна, которая гуляет здесь с собакой каждое утро."
+        " Владелец кафе на набережной Сергей Лаптев опасается, что за лето без посетителей би"
+        "знес не выживет: «Восемь месяцев забора перед окнами. Кто к нам пойдёт?»",
+        "говорит пенсионерка",
+    ),
+]
+
+
+@pytest.mark.parametrize(("text", "phrase"), CASCADE_CASES)
+def test_cascade_regressions_from_user_texts(text, phrase):
+    """#41: short phrases after a dash no longer overflow because the previous group ran dry."""
+    # Default config (tank 8 s, D12). At 6 s these phrases still overflow, but not as a cascade:
+    # the group before the dash ends at ~1% air without overflowing, and the dash refills only
+    # half a tank. Whether a 0.35 s pause allows a full breath is research's call (#43).
+    start = text.index(phrase)
+    late = [
+        d.message
+        for d in air001(text)
+        if (d.metrics["overflow_at"] if d.metrics["overflow_at"] is not None else d.start) >= start
+    ]
+    assert late == []

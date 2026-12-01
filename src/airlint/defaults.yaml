@@ -17,7 +17,8 @@ stress_backend: auto
 # (rhy-living-rhythm, air001-semicolon-partial-refill): ~5.5-6 syllables/s of speech,
 # consistent with [speaking_rate_read_syl_per_s] = 5.5.
 engine:
-  tank_seconds: 6.0              # [tank_seconds]: air = 1.0 lasts this long in neutral speech
+  tank_seconds: 8.0              # decision D12 (QA #39; was 6 from [tank_seconds]); air = 1.0
+                                 # lasts this long in neutral speech
   durations:                     # base phoneme duration (s) by class; vowels are unstressed
     vowel: 0.066
     voiced_stop: 0.057
@@ -64,8 +65,9 @@ rules:
   AIR001:   # breath-overflow (#6): fires when the tank runs dry inside a breath group
     enabled: true
     params:
-      max_breath_seconds: 6.0    # [max_breath_seconds]: warn on a group longer than this
-      error_breath_seconds: 8.0  # [max_breath_seconds] note: error from ~8 s (95th percentile)
+      max_breath_seconds: 8.0    # warn on a group longer than this: the tank (D12). A lower value
+                                 # ([max_breath_seconds] = 6) would undo D12 for groups with air left
+      error_breath_seconds: 16.0 # error from 2x the tank without a full breath (QA, #42)
   AIR002:   # suspended-predicate (#8)
     enabled: true
     params: {}
