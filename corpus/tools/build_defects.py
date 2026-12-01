@@ -12,7 +12,12 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 OPEN, CLOSE = "⟦", "⟧"
-ALSO_OK = {"RHY001": ["RHY002", "RHY003"], "RHY004": ["PRO001"], "AIR001": ["AIR002"], "AIR002": ["AIR001"]}
+ALSO_OK = {
+    "RHY001": ["RHY002", "RHY003"],
+    "RHY004": ["PRO001"],
+    "AIR001": ["AIR002"],
+    "AIR002": ["AIR001"],
+}
 
 
 def strip_markers(marked):
@@ -60,12 +65,15 @@ def main():
                 # Rules that may also fire without counting as a false positive (telegraph text is
                 # pause-heavy and full of terminal falls by nature).
                 "also_acceptable": ALSO_OK.get(rule, []),
-                "spans": [{"start": a, "end": b, "rule": rule, "text": text[a:b]} for a, b in spans],
+                "spans": [
+                    {"start": a, "end": b, "rule": rule, "text": text[a:b]} for a, b in spans
+                ],
                 "note": it.get("note", ""),
             }
             (out / f"{it['id']}.txt").write_text(text + "\n", encoding="utf-8")
             (out / f"{it['id']}.yaml").write_text(
-                yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8"
+                yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=1000),
+                encoding="utf-8",
             )
             n += 1
     print(f"wrote {n} defect texts")

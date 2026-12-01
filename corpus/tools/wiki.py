@@ -64,7 +64,7 @@ def paragraphs(site, title):
     if "error" in d:
         raise SystemExit(f"{title}: {d['error'].get('info')}")
     h = d["parse"]["text"]["*"]
-    h = re.sub(r"(?s)<sup[^>]*>.*?</sup>", "", h)          # footnote markers
+    h = re.sub(r"(?s)<sup[^>]*>.*?</sup>", "", h)  # footnote markers
     h = re.sub(r"(?s)<(table|style|script)[^>]*>.*?</\1>", "", h)
     out = []
     for p in re.findall(r"(?s)<p[^>]*>(.*?)</p>", h):
@@ -106,7 +106,7 @@ def main():
         return
 
     chosen, n = [], 0
-    for p in paras[a.start:]:
+    for p in paras[a.start :]:
         if n >= a.min and n + words(p) > a.max:
             break
         chosen.append(p)
@@ -122,20 +122,20 @@ def main():
     lines = [
         f"id: {a.id}",
         f"section: {a.section}",
-        f"source: \"{url}\"",
-        f"source_title: \"{title}\"",
+        f'source: "{url}"',
+        f'source_title: "{title}"',
         f"revision: {revid}",
         f"paragraphs: [{a.start}, {a.start + len(chosen) - 1}]",
-        f"license: \"{meta.pop('license', LICENSE[a.site])}\"",
-        f"author_or_model: \"{meta.pop('author', '')}\"",
-        f"date: \"{meta.pop('date', '')}\"",
+        f'license: "{meta.pop("license", LICENSE[a.site])}"',
+        f'author_or_model: "{meta.pop("author", "")}"',
+        f'date: "{meta.pop("date", "")}"',
         "prompt: null",
-        f"topic: \"{meta.pop('topic', '')}\"",
+        f'topic: "{meta.pop("topic", "")}"',
         f"words: {n}",
         f"expected_defects: [{meta.pop('expected', 'none')}]",
     ]
     for k, v in meta.items():
-        lines.append(f"{k}: \"{v}\"")
+        lines.append(f'{k}: "{v}"')
     (out / f"{a.id}.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {out / a.id}.txt ({n} words)")
 

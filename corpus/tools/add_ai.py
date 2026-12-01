@@ -22,7 +22,9 @@ CORPUS = HERE.parent
 
 def main():
     prompts = yaml.safe_load((HERE / "ai_prompts.yaml").read_text(encoding="utf-8"))
-    topics = {t["key"]: t for t in yaml.safe_load((CORPUS / "topics.yaml").read_text(encoding="utf-8"))}
+    topics = {
+        t["key"]: t for t in yaml.safe_load((CORPUS / "topics.yaml").read_text(encoding="utf-8"))
+    }
     out = CORPUS / "ai"
     out.mkdir(exist_ok=True)
     for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
@@ -51,7 +53,9 @@ def main():
             "expected_defects": r.get("expected_defects", ["unknown"]),
             "note": r.get("note", ""),
         }
-        (out / f"{wid}.yaml").write_text(yaml.safe_dump(meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        (out / f"{wid}.yaml").write_text(
+            yaml.safe_dump(meta, allow_unicode=True, sort_keys=False), encoding="utf-8"
+        )
         print(f"wrote {wid} ({meta['words']} words)")
 
 

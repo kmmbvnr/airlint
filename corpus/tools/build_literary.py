@@ -18,9 +18,15 @@ wiki = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(wiki)
 
 AUTHORS = {
-    "Чехов": ("Чехов А. П.", 1904), "Пушкин": ("Пушкин А. С.", 1837), "Лермонтов": ("Лермонтов М. Ю.", 1841),
-    "Тургенев": ("Тургенев И. С.", 1883), "Толстой": ("Толстой Л. Н.", 1910), "Бунин": ("Бунин И. А.", 1953),
-    "Куприн": ("Куприн А. И.", 1938), "Гаршин": ("Гаршин В. М.", 1888), "Достоевский": ("Достоевский Ф. М.", 1881),
+    "Чехов": ("Чехов А. П.", 1904),
+    "Пушкин": ("Пушкин А. С.", 1837),
+    "Лермонтов": ("Лермонтов М. Ю.", 1841),
+    "Тургенев": ("Тургенев И. С.", 1883),
+    "Толстой": ("Толстой Л. Н.", 1910),
+    "Бунин": ("Бунин И. А.", 1953),
+    "Куприн": ("Куприн А. И.", 1938),
+    "Гаршин": ("Гаршин В. М.", 1888),
+    "Достоевский": ("Достоевский Ф. М.", 1881),
 }
 WORKS = [
     ("lit-chekhov-toska", "Тоска (Чехов)/Версия 2", "Чехов", 1886),
@@ -29,9 +35,24 @@ WORKS = [
     ("lit-chekhov-kryzhovnik", "Крыжовник (Чехов)", "Чехов", 1898),
     ("lit-chekhov-futlyar", "Человек в футляре (Чехов)/Версия 2", "Чехов", 1898),
     ("lit-chekhov-skripka", "Скрипка Ротшильда (Чехов)", "Чехов", 1894),
-    ("lit-pushkin-smotritel", "Повести покойного Ивана Петровича Белкина (Пушкин)/Станционный смотритель", "Пушкин", 1831),
-    ("lit-pushkin-metel", "Повести покойного Ивана Петровича Белкина (Пушкин)/Метель", "Пушкин", 1831),
-    ("lit-pushkin-vystrel", "Повести покойного Ивана Петровича Белкина (Пушкин)/Выстрел", "Пушкин", 1831),
+    (
+        "lit-pushkin-smotritel",
+        "Повести покойного Ивана Петровича Белкина (Пушкин)/Станционный смотритель",
+        "Пушкин",
+        1831,
+    ),
+    (
+        "lit-pushkin-metel",
+        "Повести покойного Ивана Петровича Белкина (Пушкин)/Метель",
+        "Пушкин",
+        1831,
+    ),
+    (
+        "lit-pushkin-vystrel",
+        "Повести покойного Ивана Петровича Белкина (Пушкин)/Выстрел",
+        "Пушкин",
+        1831,
+    ),
     ("lit-lermontov-taman", "Герой нашего времени (Лермонтов)/СО/Тамань", "Лермонтов", 1840),
     ("lit-turgenev-bezhin", "Бежин луг (Тургенев)", "Тургенев", 1851),
     ("lit-turgenev-mumu", "Муму (Тургенев)/Версия 2", "Тургенев", 1854),
@@ -48,12 +69,18 @@ WORKS = [
     ("lit-dostoevsky-nochi", "Белые ночи (Достоевский)", "Достоевский", 1848),
 ]
 OLD = re.compile(r"[ѣіѳѢІѲ]|[б-джзй-нп-тф-щ]ъ\b")
-EDITORIAL = re.compile(r"(?i)собрани[ея] сочинений|издани|том\b|источник|печатается по|примечани|глава\s+[IVX\d]")
+EDITORIAL = re.compile(
+    r"(?i)собрани[ея] сочинений|издани|том\b|источник|печатается по|примечани|глава\s+[IVX\d]"
+)
 
 
 def pick_start(paras):
     for i, p in enumerate(paras):
-        if wiki.words(p) >= 40 and not EDITORIAL.search(p) and not p.lstrip().startswith(("—", "–")):
+        if (
+            wiki.words(p) >= 40
+            and not EDITORIAL.search(p)
+            and not p.lstrip().startswith(("—", "–"))
+        ):
             return i
     return 0
 
@@ -86,21 +113,24 @@ def main():
         (out / f"{wid}.txt").write_text(text.strip() + "\n", encoding="utf-8")
         url = wiki.SITE["ws"] + wiki.urllib.parse.quote(title.replace(" ", "_"))
         (out / f"{wid}.yaml").write_text(
-            "\n".join([
-                f"id: {wid}",
-                "section: human/literary",
-                f"source: \"{url}\"",
-                f"source_title: \"{title}\"",
-                f"revision: {revid}",
-                f"paragraphs_from: {start}",
-                f"license: \"public domain (author died {died}; Wikisource transcription of a public-domain text)\"",
-                f"author_or_model: \"{name}\"",
-                f"date: \"{year}\"",
-                "prompt: null",
-                f"words: {n}",
-                "expected_defects: [none]",
-                "note: \"good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12\"",
-            ]) + "\n",
+            "\n".join(
+                [
+                    f"id: {wid}",
+                    "section: human/literary",
+                    f'source: "{url}"',
+                    f'source_title: "{title}"',
+                    f"revision: {revid}",
+                    f"paragraphs_from: {start}",
+                    f'license: "public domain (author died {died}; Wikisource transcription of a public-domain text)"',
+                    f'author_or_model: "{name}"',
+                    f'date: "{year}"',
+                    "prompt: null",
+                    f"words: {n}",
+                    "expected_defects: [none]",
+                    'note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"',
+                ]
+            )
+            + "\n",
             encoding="utf-8",
         )
         print(f"wrote {wid} ({n} words, from paragraph {start})")

@@ -21,7 +21,9 @@ spec.loader.exec_module(wiki)
 
 def clean(p):
     p = p.replace("\u0301", "")  # Wikipedia stress accents (Байка́л) would bias the stress backend
-    p = re.sub(r"\s*\([^()]*(?:\b[а-я]{2,6}\.\s|МФА|\[|[A-Za-z]{3,})[^()]*\)", "", p)  # language/etymology brackets
+    p = re.sub(
+        r"\s*\([^()]*(?:\b[а-я]{2,6}\.\s|МФА|\[|[A-Za-z]{3,})[^()]*\)", "", p
+    )  # language/etymology brackets
     p = re.sub(r"\s{2,}", " ", p)
     p = re.sub(r"\s+([,.;:])", r"\1", p)
     return p.strip()
@@ -54,23 +56,26 @@ def main():
         (out / f"{wid}.txt").write_text(text.strip() + "\n", encoding="utf-8")
         url = wiki.SITE["wp"] + wiki.urllib.parse.quote(title.replace(" ", "_"))
         (out / f"{wid}.yaml").write_text(
-            "\n".join([
-                f"id: {wid}",
-                "section: human/nonfiction",
-                f"topic: {t['key']}",
-                f"source: \"{url}\"",
-                f"source_title: \"{title}\"",
-                f"revision: {revid}",
-                f"permalink: \"https://ru.wikipedia.org/w/index.php?oldid={revid}\"",
-                f"paragraphs_from: {start}",
-                "license: \"CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)\"",
-                "author_or_model: \"Wikipedia contributors\"",
-                "date: \"2026-12-01 (revision fetched)\"",
-                "prompt: null",
-                f"words: {n}",
-                "expected_defects: [none]",
-                "note: \"encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed\"",
-            ]) + "\n",
+            "\n".join(
+                [
+                    f"id: {wid}",
+                    "section: human/nonfiction",
+                    f"topic: {t['key']}",
+                    f'source: "{url}"',
+                    f'source_title: "{title}"',
+                    f"revision: {revid}",
+                    f'permalink: "https://ru.wikipedia.org/w/index.php?oldid={revid}"',
+                    f"paragraphs_from: {start}",
+                    'license: "CC BY-SA 4.0 (Wikipedia contributors; attribution via permalink history)"',
+                    'author_or_model: "Wikipedia contributors"',
+                    'date: "2026-12-01 (revision fetched)"',
+                    "prompt: null",
+                    f"words: {n}",
+                    "expected_defects: [none]",
+                    'note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"',
+                ]
+            )
+            + "\n",
             encoding="utf-8",
         )
         print(f"wrote {wid} ({n} words, from paragraph {start})")
