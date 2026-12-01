@@ -1,0 +1,287 @@
+  .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              см. также:    тёплый ,  теплых ,  теплый  .       
+ .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  слово  тёплый  входит в  список сводеша-200  (180).  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж  
+   ед. ч.  
+   мн. ч.  
+  
+   муж. р.      ср. р.      жен. р.   
+  
+   им.   тёплый  тёплое  тёплая  тёплые 
+  
+   р.   тёплого  тёплого  тёплой  тёплых 
+  
+   д.   тёплому  тёплому  тёплой  тёплым 
+ 
+ 
+  в.     
+  одуш.   тёплого  тёплое  тёплую  тёплых 
+ 
+ 
+  неод.  
+ тёплый 
+ тёплые 
+ 
+ 
+   тв.   тёплым  тёплым  тёплой тёплою  тёплыми 
+  
+   пр.   тёплом  тёплом  тёплой  тёплых 
+ 
+ 
+  кратк. форма   тёпел // тёпл  △    тепло́  тепла́  теплы́ // тёплы  △   
+ 
+  
+  тё - плый 
+   прилагательное ,  качественное , тип склонения по  классификации а. зализняка  — 1*a/b, ё. сравнительная степень —   тепле́е ,  потепле́е ,  тепле́й ,  потепле́й  .
+  встречается также   нар.-разг.   вариант словообразования кратк. формы ср. р.:  тёпло .
+  производное:   тепло   ➔ т ё пл +  ∅  + ый (нулевая суффиксация; чередование е — ё)  [ тихонов, 2003 ] .
+  корень:  -тёпл- ; суффикс:   -∅  ; окончание:  -ый   [ тихонов, 1996 ]   [ бус, 2016 ] .  
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ˈtʲɵpɫɨɪ̯ ]              ( файл )     мн. ч. [ ˈtʲɵpɫɨɪ ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+  имеющий температуру, сопоставимую с температурой человеческого тела; не очень  горячий      [ ≈ 1 ]       [ ≠ 1 ]       [ ▲ 1 ]       [ ▼ 1 ]     ◆  против ожидания, вечер был так тих и  тёпел , что све́чи на террасе и в столовой горели неподвижными огнями.     а. и. куприн , « гранатовый браслет »,  1910  г.   [ викитека ]       
+   перен.    отапливаемый ,  нагретый  до комфортного уровня     [ ≈ 2 ]       [ ≠ 2 ]      [ ▲ 2 ]       [ ▼ 2 ]      ◆   тёплое  помещение            
+   перен.   хорошо сохраняющий  тепло , греющий    [ ≈ 3 ]      [ ≠ 3 ]      [ ▲ 3 ]       [ ▼ 3 ]      ◆   тёплая  куртка             ◆   тёплое  одеяло            
+   перен.   имеющий цветовой оттенок, вызывающий ассоциации с огнём     [ ≈ 4 ]       [ ≠ 4 ]      [ ▲ 4 ]      [ ▼ 4 ]     ◆  комната выдержана в  тёплых  тонах.            
+   перен.    доброжелательный ,  ласковый ,  участливый     [ ≈ 5 ]      [ ≠ 5 ]       [ ▲ 5 ]        [ ▼ 5 ]      ◆  самые  тёплые  чувства             ◆   тёплые  слова             ◆  высокому гостю устроили  тёплый  приём.             
+    синонимы  
+  
+   ↑    ? 
+ 
+   ↑    ? 
+ 
+   ↑     теплоизолирующий  
+ 
+   ↑     —  
+ 
+   ↑     доброжелательный ,  ласковый ,  участливый  
+ 
+  
+    антонимы  
+  
+   ↑     холодный ,  прохладный  
+ 
+   ↑     холодный  
+ 
+   ↑     теплопроводящий  
+ 
+   ↑     холодный  
+ 
+   ↑     холодный ,  отстранённый ,  нейтральный  
+ 
+  
+    гиперонимы  
+  
+   ↑    ? 
+ 
+   ↑     отапливаемый ,  нагретый ,  комфортный  
+ 
+   ↑     изолирующий  
+ 
+   ↑     цветной  
+ 
+   ↑    ? 
+ 
+  
+    гипонимы  
+  
+   ↑     нагретый ,  комнатный  (о температуре) 
+ 
+   ↑     —  
+ 
+   ↑     —  
+ 
+   ↑     красный ,  оранжевый  
+ 
+   ↑    ? 
+ 
+  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   тепло ,  теплота ,  теплица ,  теплушка ,  теплынь  
+  прилагательные:   утеплённый ,  тепловатый ,  тепличный  
+  глаголы:   утеплять  
+  наречия:   тепло   
+    
+    этимология   [   править   ]   
+ происходит от  праслав.    *teplъ  , от которого в числе прочего произошли: др.-русск.   теплъ  , ст.-слав.   теплость   (греч.  θερμότης ),   топлъ   ( θερμός ), русск.  тёплый , укр. те́плий, белор.  цёплы , болг. то́пъл, сербохорв. то̏пао, то̏пла, то̏пло, словенск. tópǝɫ, tópla, чешск., словацк.  teplý , польск.  сiерłу , в.-луж.  ćорłу , н.-луж.  śорłу . праслав. *tерlъ древнее, чем *tорlъ; последнее получило -о- из *topiti (см.  топить ). родственно др.-прусск. местн. н. тарреlаukеn = warmfelt, др.-инд. tápati, táруаti «нагревает(ся)», taptás «раскалённый, горячий», taptám ср. р. «жар», авест. tāрауеiti «нагревает», tafta- «вспыльчивый», нов.-перс. tāftan «гореть, греть, светить», лат. tереō, -ērе «быть тёплым»,  tepidus  «тёплый»,  терulа aqua  — название водопровода в риме, ирл.  tеn  « огонь » (*tерnоs), té «горячий» (*tереnt-), алб. f-toh «охлаждаю», тохар. в tsatsāpau «нагретый».  использованы данные  словаря м. фасмера .  см. список литературы . 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   тёплые края   
+    перевод   [   править   ]   
+ 
+  
+ имеющий температуру, сопоставимую с температурой человеческого тела; не очень горячий
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   английский  en     warm   
+   армянский  hy     տաք ,  ջերմ   
+   башкирский  ba     йылы   
+   белорусский  be     цёплы   
+   болгарский  bg     топъл   
+   бурятский  bua     ури ,  урин   
+   венгерский  hu     meleg   
+   верхнелужицкий  hsb     ćopły   
+   выруский  vro     lämmi   
+   вьетнамский  vi     nóng   
+   греческий  el     θερμός   
+   грузинский  ka     თბილი  (tbili)  
+   гэльский  gd     blàth   
+   датский  da     varm   
+   идиш  yi     וואַרעם  (varem)  
+   индонезийский  id     hangat   
+   исландский  is     hlýr   
+   испанский  es     caliente ,  caluroso ,  cálido ,  tibio   
+   итальянский  it     caldo ,  tiepido   
+   казахский  kk     жылы   
+   карельский  krl     lämmin ,  sundo   
+   каталанский  ca     calent(a) ,  càlid(a)   
+   кашубский  csb     cepłi   
+   корейский  ko     따뜻하다  (ttatteuthada)  
+   латгальский  ltg     sylts   
+   латинский  la     calidus   
+   латышский  lv     silts   
+   лимбургский  li     werm   
+   литовский  lt     šiltas   
+   люксембургский  lb     waarm   
+   македонский  mk     топол   
+   мальтийский  mt     sħun   
+   марийский  chm     леве   
+   мокшанский  mdf     лямбе ,  аф кельме ,  аф якшама   
+   монгольский  mn     ури ,  урин   
+   немецкий  de     warm   
+   нидерландский  nl     warm   
+   нижнелужицкий  dsb     śopły   
+   норвежский  no     varm   
+   осетинский  os     хъарм   
+   папьяменту  pap     kayente   
+   персидский  fa     گرم  (garm)  
+   польский  pl     ciepły   
+   португальский  pt     quente ,  caloroso   
+   румынский  ro     cald   
+   сербский  (кир.) sr     топао   
+   словацкий  sk     teplý   
+   словенский  sl     topel   
+   суахили  sw    - a joto   
+   таджикский  tg     гарм   
+   токипона  и  art     seli   
+   турецкий  tr     sıcak ,  içten ,  ılık   
+   туркменский  tk     ýyly ;  maýyl   
+   украинский  uk     теплий   
+   финский  fi     lämmin ,  lämpöinen   
+   французский  fr     chaud(e)   
+   фризский  fy     waarm   
+   хорватский  hr     topao   
+   цыганский  rom     тато   
+   чешский  cs     teplý   
+   шведский  sv     varm   
+   эвенкийский  evn     нямака̄н   
+   эрзянский  myv     лембе ,  аволь якшамо   
+   эсперанто  и  eo     varma   
+   эстонский  et     soe   
+   якутский  sah     итии ,  ичигэс ,  сылаас   
+   японский  ja      暖かい     (ja)     
+ 
+    
+ 
+  
+ отапливаемый, нагретый до комфортного уровня
+ 
+ 
+  
+ 
+  
+     испанский  es     caluroso   
+   корейский  ko     따뜻하다  (ttatteuthada)  
+   японский  ja      暖かい     (ja)     
+ 
+    
+ 
+  
+ имеющий цветовой оттенок, вызывающий ассоциации с огнём
+ 
+ 
+  
+ 
+  
+     испанский  es     cálido   
+   японский  ja      暖かい     (ja)     
+ 
+    
+ 
+  
+ доброжелательный, ласковый
+ 
+ 
+  
+ 
+  
+     бурятский  bua     ури ,  урин   
+   испанский  es     caluroso   
+   корейский  ko     따뜻하다  (ttatteuthada)  
+   монгольский  mn     ури ,  урин   
+   эрзянский  myv     чевте ,  седейшкавань   
+   японский  ja      温かい     (ja)     
+ 
+    
+    библиография   [   править   ]   
+   тёплый  // научно-информационный «орфографический академический ресурс „академос“»  института русского языка им. в. в. виноградова ран .  orfo.ruslang.ru  
+  тёплый //  словарь современного русского литературного языка . — м., л. : издательство академии наук ссср, 1963. — т. 15 : т. — стб. 313–317. —  16 000 экз.   
+   тёплый  //  словарь русского языка: в четырёх томах  /  ран, ин-т лингвистич. исследований; под ред. а. п. евгеньевой . — 4-е изд., стер. — м. : русский язык; полиграфресурсы, 1999. — т. 4. — с. 356.  
+   тёплый  //   большой толковый словарь русского языка   /  гл. ред. с. а. кузнецов . — спб. : норинт, 1998 (в авторской ред. от 2000). — 1536 с. —  isbn 5-7711-0015-3 .  
+   зализняк а. а.   тёплый  //  грамматический словарь русского языка . — изд. 5-е, испр. — м. : аст пресс, 2008.  
+   морковкин в. в., богачёва г. ф., луцкая н. м.   большой универсальный словарь русского языка  /  гос. ин-т рус. яз. им. а. с. пушкина; под ред. в. в. морковкина . — м. : словари xxi века : аст-пресс школа, 2016. — 1456 с. —  isbn 978-5-9907385-0-8 .  
+   
+ 
+ 
+
+ 
+
+ 
+ 

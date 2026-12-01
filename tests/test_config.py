@@ -21,8 +21,8 @@ def test_defaults_load():
     cfg = load_config(known_rules=RULES)
     assert cfg.lang == "ru" and cfg.mode == "prose"
     assert cfg.rule("AIR001").enabled
-    assert cfg.rule("AIR001").params["max_breath_seconds"] == 6.0  # parameters.yaml
-    assert cfg.engine["tank_seconds"] == 6.0  # decision D11
+    assert cfg.rule("AIR001").params["max_breath_seconds"] == 8.0  # = the tank (D12)
+    assert cfg.engine["tank_seconds"] == 8.0  # decision D12
 
 
 def test_merge_is_deep_and_does_not_mutate():

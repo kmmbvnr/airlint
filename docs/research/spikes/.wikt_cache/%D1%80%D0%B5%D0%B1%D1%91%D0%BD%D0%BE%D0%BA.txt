@@ -1,0 +1,412 @@
+  .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              см. также:    ребенок ,  ребята ,  дитя ,  дети  .       
+ .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  слово  ребёнок  входит в  список сводеша-200  (39).  
+ 
+
+  
+  
+  
+       
+  в   википедии  есть статья «  ребёнок  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   ребёнок (l1117215)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ ребёнок
+ 
+ де́ти  △  
+  
+ 
+  р. 
+ 
+ ребёнка
+ 
+ дете́й  △  
+  
+ 
+  д. 
+ 
+ ребёнку
+ 
+ де́тям  △  
+  
+ 
+  в. 
+ 
+ ребёнка
+ 
+ дете́й  △  
+  
+ 
+  тв. 
+ 
+ ребёнком
+ 
+ детьми́  △  
+  
+ 
+  пр. 
+ 
+ ребёнке
+ 
+ де́тях  △  
+  
+
+
+
+
+
+
+
+
+
+
+
+    ре - бё - нок 
+   существительное , одушевлённое, мужской род, 2-е  склонение  (тип склонения 3*a  по  классификации а. а. зализняка ). в качестве форм  мн. ч.  используются формы от   дитя́  . также в значении множественного числа может использоваться   ребя́та  .
+  корень:  -реб- ; суффикс:   -ёнок  ; окончание:  -∅   [ тихонов, 1996 ] .   
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ rʲɪˈbʲɵnək ]              ( файл )     мн. ч. [ ˈdʲetʲɪ ]              ( файл )       
+    семантические свойства   [   править   ]   
+      ребёнок [1]   
+      дети [2]   
+    значение   [   править   ]   
+   мальчик  или  девочка  в раннем возрасте (до  отрочества )    [ ≈ 1 ]      [ ≠ 1 ]      [ ▲ 1 ]      [ ▼ 1 ]     ◆  аркадий сообщил несколько петербургских новостей, но он ощущал небольшую неловкость, ту неловкость, которая обыкновенно овладевает молодым человеком, когда он только что перестал быть  ребёнком  и возвратился в место, где привыкли видеть и считать его  ребёнком      и. с. тургенев , « отцы и дети »,  1862  г.   [ нкря ]        ◆  в школе  ребята , как обычно, пробыли четыре урока, потом все вместе ушли, расходясь не сразу.     б. п. екимов , «фетисыч»,  1996  г. // «новый мир»   [ нкря ]        ◆  кое-кто из женщин, у которых были малые  ребята , ушли в деревню, а остальные неторопливо, с наслаждением умывались и рассаживались неподалеку от костра, у которого хозяйничала раскрасневшаяся тетка степанида.     н. и. дубов , «на краю земли»,  1950  г.   [ нкря ]        ◆  как только прозвенел звонок с последнего урока, все  ребята  гурьбой ринулись к дверям.     в. в. медведев , «баранкин, будь человеком!»,  1957  г.   [ нкря ]       
+  сын  или  дочь  по отношению к  родителям     [ ≈ 2 ]      [ ≠ 2 ]      [ ▲ 2 ]      [ ▼ 2 ]     ◆  жену мою и  ребёнка  вы уже не достанете — их взяла бомба.     а. и. солженицын , «в круге первом»,  1968  г.   [ нкря ]        ◆  мне бы обрадоваться, что мой  ребёнок  за эти годы вроде бы вышел из трагической обречённости сына репрессированной семьи, что просыпается в нём молодая жажда жизни, пусть хоть выраженная в попугайской расцветке пиджака.     е. с. гинзбург , «крутой маршрут»,  1990  г.   [ нкря ]       
+   перен.  ,   разг.    человек , отличающийся  наивностью  и  неопытностью     [ ≈ 3 ]      [ ≠ 3 ]      [ ▲ 3 ]       [ ▼ 3 ]      ◆  мать слушала его прищурившись, усмехаясь и часто прерывала: —  ребёнок  вы, евгений васильевич, извините…     максим горький , «детство»,  1913–1914 гг.    [ нкря ]        
+    синонимы  
+  
+   ↑     малютка ,  дитя ,  малыш ;    мн. ч.  :  дети   
+ 
+   ↑     отрок ,  дитя ,  отпрыск ;    мн. ч.  :  дети   
+ 
+   ↑     дитя ;    мн. ч.  :  дети   
+ 
+  
+    антонимы  
+  
+   ↑     старик ,  старуха ,  старец  
+ 
+   ↑     отец ,  мать  
+ 
+   ↑     знаток  
+ 
+  
+    гиперонимы  
+  
+   ↑     человек ,  детёныш  
+ 
+   ↑     потомок  
+ 
+   ↑     человек  
+ 
+  
+    гипонимы  
+  
+   ↑     малыш ,  мальчик ,  девочка ,  грудник ,  грудничок ,  младенец  
+ 
+   ↑     сын ,  дочь  
+ 
+   ↑     —  
+ 
+  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   уменьш.-ласк. формы:   ребёночек ,  ребёнчешко ,  ребятёнок ,  ребятёночек ,  ребятёнчишко  
+  имена собственные:   ребёнок  
+ пр.  существительные:   ребята ,  ребятня ,  ребячество  
+  прилагательные:   ребяческий ,  ребячий  
+  глаголы:   ребячиться  
+  наречия:   по-ребячьи   
+    
+    этимология   [   править   ]   
+ происходит от др.-русск.   робя  , мн. робята,   робъ   «раб». ср.: ст.-слав.   рабъ   (др.-греч.  δοῦλος ),  робъ  — то же, болг.  роб  « раб », сербохорв. ро̏б (род. п. ро̀ба), словенск.  ròb  (род. п. róba), чешск.  rоb  «раб». из  праслав.    *orbъ  , от которого в числе прочего произошли: вост.-слав. и зап.-слав. rоbъ, ю.-слав. rаbъ. ю.-слав. формы на -о-, вероятно, заимств. из придунайских районов ср. раб, па́робок. знач. «раб» могло развиться из «сирота», потому что первонач. сироты выполняли наиболее тяжёлую работу по дому.  использованы данные  словаря м. фасмера .  см. список литературы . 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   как ребёнок   
+    перевод   [   править   ]   
+ 
+  
+ мальчик или девочка в раннем возрасте
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   абазинский  abq     саби ,  цӏай   
+   абхазский  ab     аԥшқа ,  асаби   
+   аварский  av     лъимер   
+   адыгейский  ady     сабый   
+   азербайджанский  az     uşaq    (az)  ,  bala    (az)  ,  çağa    (az)  ,  övlad    (az)    
+   албанский  sq     fëmijë    (sq)     с . ,  kalaman    м . ,  pjellë    (sq)    
+   алеманнский  gsw     chind    с .   
+   алтайский  alt     бала   
+   амхарский  am     ልጅ  (ləǧ),  ብላቴና  (bəlatena)  
+   английский  en     child    (en)  ,  kid    (en)  ,  baby    (en)    
+   арабский  ar     وَلَد    (ar)     м .  (walad),  طفل    (ar)     м .  (ṭifl)  
+   армянский  hy     երեխա    (hy)   (erexa),  զավակ    (hy)   (zavak)  
+   арчинский  aqc     ло   
+   астурийский  ast     fíu    (ast)     м . ,  fía    (ast)     ж .   
+   африкаанс  af     kind    (af)    
+   баварский  bar     kindl ,  kind   
+   баскский  eu     haur ,  ume ,  sein    (eu)    
+   башкирский  ba     бала   
+   белорусский  be     дзіця    с . ,  дзіцё    с . ,  рабёнак    м .   
+   белуджский  bal     چک  (cukk)  
+   бенгальский  bn     শিশু  (śiśu),  ওলদ  (olôd)  
+   бирманский  my     ကလေး    (my)   (ka.le:)  
+   болгарский  bg     дете    (bg)     с . ,  чедо    (bg)     с .   
+   боснийский  bs     dijete    с . ,  čedo    с .   
+   бретонский  br     bugel    (br)     м .   
+   бурятский  bua     үхибүүн   
+   валлийский  cy     plentyn    (cy)     м .   
+   валлонский  wa     efant    (wa)     м .   
+   венгерский  hu     gyerek    (hu)  , ( книжн. )  gyermek    (hu)    
+   венетский  vec     bocia    ж .   
+   вепсский  vep     laps'   
+   верхнелужицкий  hsb     dźěćo    (hsb)     с .   
+   водский  vot     lahsi   
+   волапюк  и  vo     cil    (vo)    
+   волоф  wo     xale    (wo)  ,  gune   
+   вьетнамский  vi     đứa bé ,  đứa trẻ ,  con   
+   гавайский  haw     keiki   
+   гагаузский  gag     uşak   
+   гаитянский  ht     timoun   
+   галисийский  gl     nena    (gl)     ж . ,  neno    (gl)     м .   
+   горномарийский  mrj     ӓзӓ ,  тетя   
+   готский  †  got     𐍆𐍂𐌰𐍃𐍄𐍃    м .  ( frasts ),  𐌱𐌰𐍂𐌽    с .  ( barn )  
+   гренландский  kl     meeraq   
+   греческий  el     παιδί    (el)     с .  (paidí), ( книжн., офиц. )  τέκνο    (el)     с .  (tékno)  
+   грузинский  ka     ბავშვი  (bavšvi),  შვილი  (švili)  
+   гуджарати  gu     બાળક    (gu)   (bāḷka)  
+   гэльский  gd     pàisde    м . ,  leanabh    м .   
+   датский  da     barn    (da)     с .   
+   долганский  dlg     ого   
+   древнеанглийский  †  ang     ċild    (ang)     с . ,  bearn    (ang)     с .   
+   древнегреческий  †  grc     παῖς   м./ж.  (paîs),  παίδιον    с .  (paídion),  τέκνον    с .  (téknon)  
+   древнерусский  †  orv      дѣтя     с . ,   чадо     с .   
+   древнесаксонский  †  osx     barn    с .   
+   древнескандинавский  †  non     barn    с .   
+   дунганский  dng     хэзы ,  щёхэр ,  вава ,  ва   
+   египетский  †  egy     ẖrd    м . ,  ms    м .   
+   жемайтский  sgs     vāks    м .   
+   зулу  zu     ingane   
+   иврит  he     ילד  (jeled)  
+   идиш  yi     קינד    с .  (kind)  
+   идо  и  io     infanto    (io)  ,  puero    (io)  ,  filio    (io)    
+   ижорский  izh     lapsi ,  laps   
+   илоканский  ilo     anak   
+   инари-саамский  smn     páárnáš   
+   ингушский  inh     бер   
+   индонезийский  id     anak    (id)  ,  kanak   
+   интерлингва  и  ia     infante    (ia)    
+   интерлингве  и  ie     infante   
+   ирландский  ga     leanbh    (ga)     м . ,  páiste    (ga)     м .   
+   исландский  is     barn    (is)     с . ,  krakki    (is)     м .   
+   испанский  es     niño    (es)     м .   
+   итальянский  it     bambino    (it)     м . ,  bambina    (it)     ж . ,  bambinello    (it)     м . ,  bimbom    (it)  ,  figlio    (it)     м . ,  figlia    (it)     ж . ,  pargolo    (it)     м . , ,  pargoletto    (it)     м .   
+   йоруба  yo     o̩mo̩ ,  èwe ,  ọmọ ,  ọmọdé   
+   кабардино-черкесский  kbd     сабый   
+   кабильский  kab     agrud   
+   казахский  kk     бала    (kk)    
+   калмыцкий  xal     күүкд ,  үрн ,  балчр ,  исәлә   
+   каннада  kn     ಹಸುಳೆ    (kn)   (hasuḷe),  ಮಗು    (kn)   (magu)  
+   карачаево-балкарский  krc     сабий ,  бала   
+   карельский  krl     lapsi   
+   каталанский  ca     nen    (ca)     м . ,  nena    (ca)     ж .   
+   кашубский  csb     òtrok    м .   
+   кечуа  qu     wamra    (qu)    
+   киконго  kg     muana   
+   кикуйю  kik     mwana   
+   киргизский  ky     бала    (ky)  ,  наристе    (ky)    
+   китайский  zh     小孩    (zh)   (xiǎohái),  小孩子    (zh)   (xiǎoháizi),  孩子    (zh)   (háizi)  
+   китайский  (традиц.)    小孩兒    (zh)   (xiǎoháir)  
+   китайский  (у) wuu     小囡  (xiau noe)  
+   китайский  (упрощ.)    小孩儿    (zh)   (xiǎoháir)  
+   китайский  (южноминьский) nan     囡仔  (gín-á)  
+   колтта-саамский  sms     päärnaž   
+   коми-зырянский  kom     быдтас   
+   корейский  ko     어린이    (ko)   (eorini),  아이    (ko)   (ai),  애    (ko)   (ae)  
+   корнский  kw     flogh   
+   коса  xh     umntwana   
+   крымскотатарский  crh     bala  ( бала ),  evlât ,  çocuq ,  yavru   
+   крымчакский  jct     бала   
+   кумыкский  kum     яш ,  бала   
+   курдский  ku     zarok    (ku)    
+   курдский  (сорани) ckb     منداڵ‎    (ku)    
+   кхмерский  km     កូន    (km)   (koun)  
+   лакский  lbe     оьрч   
+   лаосский  lo     ເດັກນ້ອຍ    (lo)   (dek nǭi),  ລູກ  (lūk),  ເດັກ  (dek)  
+   латгальский  ltg     bārns    м .   
+   латинский  la     puer   
+   латышский  lv     bērns    (lv)     м .   
+   лезгинский  lez     аял   
+   ливский  liv     läpš   
+   лимбургский  li     kindj    (li)     с .   
+   лингала  ln     mwǎna   
+   литовский  lt     vaikas    (lt)     м .   
+   люксембургский  lb     kand    с .   
+   мазендеранский  mzn     وچه  (vače)  
+   македонский  mk     дете    (mk)     с . ,  чедо    (mk)     с .   
+   малагасийский  mg     anaka ,  zanaka ,  zaza   
+   малайский  ms     anak    (ms)  ,  budak   
+   малаялам  ml     കുട്ടി    (ml)   (kuṭṭi)  
+   мальтийский  mt     tfal    м . ,  tifel    (mt)     м . ,  ibna   
+   мансийский  mns     ня̄врам   
+   маори  mi     pangore ,  tamaiti   
+   марийский  chm     йоча ,  аза ,  рвезе ,  икшыве ,  шочшо ,  шочшо-кушшо ,  ньога ,  изи ,  чукай ,  иге   
+   мегрельский  xmf     ბაღანა  (baɣana)  
+   мокшанский  mdf     идь ,  шаба   
+   монгольский  mn     хүүхэд    (mn)  ,  хүү    (mn)  ,  жаал    (mn)    
+   навахо  nv     awééʼ   
+   нанайский  gld     пиктэ   
+   нганасанский  nio     нюо ,  нюо”кү   
+   немецкий  de     kind    (de)     с .   
+   ненецкий  yrk     ӈацекы   
+   нивхский  niv     оғла ;  эӻлӈ ;  о̄ла ;  эӽлӈ   
+   нидерландский  nl     kind    (nl)     с .   
+   нижнелужицкий  dsb     źiśe    с . ,  góle    с .   
+   нижнесаксонский  nds     kjint    (nds)     с .   
+   ногайский  nog     бала   
+   норвежский  no     barn    (no)     с .   
+   нормандский  roa-nor     êfant   м./ж. ,  avé    м . ,  mousse   м./ж.   
+   окситанский  oc     mainatge    (oc)  ,  mainat    (oc)  ,  mainit    (oc)  ,  dròlle    (oc)  ,  pichon    (oc)  ,  pichòt    (oc)  ,  enfant    (oc)    
+   ория  or     ପିଲା    (or)   (pila),  ଶିଶୁ    (or)   (śiśu)  
+   осетинский  os     сывӕллон ,  саби   
+   пали  pi     dārako    м .   
+   панджаби  pa     ਬੱਚਾ  (baccā)  
+   персидский  fa     بچه    (fa)   (bačče, bače),  کودک    (fa)   (kudak),  فرزند    (fa)   (farzand),  کر‎    (fa)   (kor)  
+   польский  pl     dziecko    (pl)     с . ,  dzieciak    (pl)     м .   
+   португальский  pt     criança   
+   пушту  ps     ماشوم    (ps)     м .  (māšúm)  
+   ретороманский  rm     uffant    м . ,  affon    м . ,  unfànt    м . ,  unfant    м . ,  iffaunt    м .   
+   румынский  ro     fiu    (ro)     м . ,  fiică    (ro)     ж . ,  copil    (ro)     м . ,  copilă    (ro)     ж .   
+   русинский  rue     дїтя    с . ,  дїтина    ж .   
+   санскрит  sa     शिशु    (sa)     м .  (śiśu),  बालक    (sa)     м .  (bālaka),  जात    (sa)    ср./м.  (jāta)  
+   сантали  sat     ᱜᱳᱱ  (gon)  
+   себуано  ceb     bata   
+   северносаамский  se     mánná   
+   севернофризский  frr     jungen    с .   
+   сербский  (кир.) sr     дете    с . ,  дијете    с . ,  чедо    (sr)     с .   
+   сербский  (лат.) sr     dete    (sr)     с . ,  dijete    с . ,  čedo    (sr)     с .   
+   сесото  st     ngwana   
+   сефардский  lad     kreatura    ж . ,  kriatura    ж .   
+   сингальский  si     ළමයා    (si)   (ḷamayā)  
+   синдхи  sd     ٻار  (ḇāru)  
+   словацкий  sk     dieťa    (sk)     с .   
+   словенский  sl     dete    (sl)     с . ,  otrok    (sl)     м .   
+   сомалийский  so     caruur ,  canug ,  cunug   
+   старославянский  †  cu      чѧдо     с . ,   дѣтѧ     с .   
+   суахили  sw     mtoto    (sw)  ,  mwana    (sw)    
+   табасаранский  tab     бицӏур ,  байришш   
+   тагальский  tl     anak    (tl)    
+   таджикский  tg     бача ,  кӯдак    (tg)  ,  тифл   
+   тайский  th     ลูก    (th)   (lûuk),  เด็ก    (th)   (dèk),  ศิศุ  (sì-sù)  
+   тамильский  ta     குழந்தை    (ta)   (kuḻantai),  மக    (ta)   (maka)  
+   татарский  tt     бала    (tt)    
+   татарский  (лат.) tt     bala   
+   татский  ttt     гiэиль   
+   телугу  te     పాప    (te)   (pāpa)  
+   тетум  tet     labarik   
+   тибетский  bo     ཕྲུ་གུ  (phru gu),  ཨ་བ  (a ba)  
+   тигринья  tir     ሕጻን  (ḥəṣan),  ቆልዓ  (ḳolʿa)  
+   ток-писин  tpi     pikinini   
+   тофаларский  kim     уруғ   
+   тсвана  tn     ngwana   
+   тувинский  tyv     уруг   
+   турецкий  tr     çocuk    (tr)  ,  evlat    (tr)    
+   туркменский  tk     çaga   
+   угаритский  †  uga     𐎊𐎍𐎄  (yld)  
+   удмуртский  udm     нуны ,  пинал   
+   узбекский  uz     bola    (uz)   ( бола )  
+   уйгурский  ug     بالا    (ug)   (bala)  
+   украинский  uk     дитина    (uk)     ж . ,  дитя    с . ,  чадо    с .   
+   урду  ur     بچہ    м .  (baccā)  
+   фарерский  fo     barn    (fo)    
+   финский  fi     lapsi    (fi)  ,  kakara    (fi)   ( неодобр., разг. ),  mukula    (fi)   ( разг. ),  muksu    (fi)   ( разг. ),  nappula    (fi)   ( разг. ),  skidi    (fi)   ( жарг. ),  pentu    (fi)   ( неодобр., разг. ),  nahkapokaali  ( шутл., жарг. ),  ipana    (fi)  ,  nulikka    (fi)   ( неодобр. ),  natiainen    (fi)  ,  vaahtosammutin    (fi)  ,  penikka    (fi)  ,  penska    (fi)  ,  napero    (fi)  ,  kersa    (fi)  ,  räkänokka    (fi)   ( неодобр. ),  riiviö    (fi)   ( неодобр. ),  piltti    (fi)  ,  taapero    (fi)  ,  junnu    (fi)  ,  toukka    (fi)  ,  kakru    (fi)  ,  pirpana    (fi)  ,  tenava    (fi)  ,  vekara    (fi)    
+   французский  fr     enfant    (fr)    м./ж.   
+   фризский  fy     bern    (fy)     с .   
+   хакасский  kjh     пала   
+   хакка  hak     細人仔  (se-ngìn-è),  细人仔  (se-ngìn-è)  
+   хауса  ha     ya’ya   
+   хинди  hi     बच्चा    (hi)     м .  (baccā),  शिशु    (hi)     м .  (śiśu),  बालक    (hi)     м .  (bālak),  लड़का    (hi)     м .  (laṛkā),  लड़की    (hi)     ж .  (laṛkī),  छोरा    (hi)     м .  (chorā),  छोरी    (hi)     ж .  (chorī),  बच्ची    (hi)     ж .  (baccī),  बचा    (hi)     м .  (bacā),  बालक    (hi)     м .  (bālak),  बालकी    (hi)     ж .  (bālkī),  बालिका    (hi)     ж .  (bālikā)  
+   хорватский  hr     dijete    (hr)     с . ,  čedo    с .   
+   чероки  chr     ꭰᏻꮄ  (ayule),  ꭰᏺꮯ  (ayotli)  
+   чеченский  ce     бер   
+   чешский  cs     dítě    (cs)     с .   
+   чувашский  cv     ача   
+   шведский  sv     barn    (sv)     с .   
+   шона  sn     mwana   
+   шорский  cjs     пала   
+   шотландский  sco     bairn   
+   эве  ewe     vi   
+   эвенкийский  evn     куңакан   
+   эрзянский  myv     эйде ,  эйкакш ,  жаба   
+   эсперанто  и  eo     infano    (eo)    
+   эстонский  et     laps    (et)    
+   юэ  yue     細路    (yue)   (sai3 lou6),  細蚊仔    (yue)   (sai3 man1 zai2),  細路哥    (yue)   (sai3 lou6 go1),  細路仔    (yue)   (sai3 lou4 zai2)  
+   яванский  jv     anak    (jv)  ,  putra    (jv)  ,  bocah    (jv)  ,  laré   
+   якутский  sah     оҕо   
+   японский  ja     子供    (ja)   (こども, kodomo),  子    (ja)   (こ, ko)   
+ 
+    
+ 
+ 
+
+ 
+
+ 
+ 

@@ -1,0 +1,272 @@
+  .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              см. также:    уже ,  уж  .       
+ .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  слово  узкий  входит в  список сводеша-200  (34).  
+ 
+
+  
+  
+  
+       
+   слово дня  27 мая 2013.  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж  
+   ед. ч.  
+   мн. ч.  
+  
+   муж. р.      ср. р.      жен. р.   
+  
+   им.   у́зкий  у́зкое  у́зкая  у́зкие 
+  
+   р.   у́зкого  у́зкого  у́зкой  у́зких 
+  
+   д.   у́зкому  у́зкому  у́зкой  у́зким 
+ 
+ 
+  в.     
+  одуш.   у́зкого  у́зкое  у́зкую  у́зких 
+ 
+ 
+  неод.  
+ у́зкий 
+ у́зкие 
+ 
+ 
+   тв.   у́зким  у́зким  у́зкой у́зкою  у́зкими 
+  
+   пр.   у́зком  у́зком  у́зкой  у́зких 
+ 
+ 
+  кратк. форма   у́зок  у́зко узко́  узка́  у́зки узки́ 
+ 
+  
+  у́з - кий  
+   прилагательное ,  качественное , тип склонения по  классификации а. зализняка  — 3*a/c". сравнительная степень —   у́же  .
+  корень:  -узк- ; окончание:  -ий   [ тихонов, 1996 ] . 
+ 
+    произношение   [   править   ]   
+   мфа : [ ˈuskʲɪɪ̯ ]              ( файл )      
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+  имеющий небольшую ширину,  тесный , тонкий  ◆  под мышкой он нёс какой-то узел, и повернув к пристани, стал спускаться по  узкой  и крутой тропинке.     м. ю. лермонтов , « герой нашего времени »,  1839–1841  гг.   [ викитека ]        ◆  легкое  узкое  платье из льняного газа, затканное серебром, вплотную облегало тело царицы, оставляя обнаженными руки до плеч и ноги до половины икр.     а. и. куприн , «суламифь»,  1908  г.         ◆  отсюда поднималась  узкая  деревянная лестница на чердак.     ю. о. домбровский , «хранитель древностей, часть 2»,  1964  г.   [ нкря ]        ◆  и вот я вижу, как из  узкого  проёма между домами выезжает задним ходом грузовая машина.     ф. а. искандер , «должники»,  1968  г.        
+   перен.   небольшой, ограниченный в масштабах, размахе и т. п.  ◆  на следующий день новицкий собрал у себя в кабинете  узкое  совещание, пригласив всего семь-восемь человек.     а. а. бек , «талант (жизнь бережкова) / части 4–6»,  1940–1956  гг.   [ нкря ]        ◆  штрум считал, что работу его оценит лишь  узкий  круг физиков-теоретиков.     в. с. гроссман , «жизнь и судьба, часть 2»,  1960  г.   [ нкря ]        
+    синонимы   [   править   ]   
+   частичн. :  тесный ,  тонкий ,  небольшой ,  неширокий  
+  
+  
+   
+    антонимы   [   править   ]   
+   широкий ,  просторный  
+  
+   
+    гиперонимы   [   править   ]   
+   малый  
+  
+   
+    гипонимы   [   править   ]   
+   зауженный  
+  
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   узы ,  узость  
+  прилагательные:   узенький ,  узковатый  
+  глаголы:   зауживать ,  сужаться ,  суживать  
+  наречия:   узко   
+    
+    этимология   [   править   ]   
+ происходит от  праслав.    *ǫzъkъ  , от которого в числе прочего произошли: др.-русск.   узъкъ  , ст.-слав.   ѫзъкъ   (дп.-греч.  στενός ), русск. узкий, укр. вузьки́й, ву́зько, сербохорв. у̏зак, у̏зка, у̏зко, словенск. ȯ́zǝk, ж. ȯ́zka, чешск.  úzký , словацк.  úzky , польск.  wązki , в.-луж. wuzki, н.-луж. huzki. праслав. *ǫzъkъ, расширение основы на -u, родственно др.-инд. aɨ̇húṣ «узкий», áɨ̇has ср. р. «узкое место, стесненность», авест. ązah- ср. р. «нужда», арм.  anjuk  «узкий», готск.  aggwus  «узкий», лит.  añkštas  «узкий», лат.  angustus  «узкий, тесный», аngоr м. «страх, боязнь», греч.  ἄγχω  «сдавливаю, душу». сюда же др.-русск.  узмень  «узкий залив», укр. у́зьмiнь, русск.-церк.-слав.  ѫзмень .  использованы данные  словаря м. фасмера .  см. список литературы . 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   узкий круг  
+  узкое место   
+    перевод   [   править   ]   
+ 
+  
+ имеющий небольшую ширину
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   азербайджанский  az     dar   
+   албанский  sq     ngushtë   
+   амхарский  am     ጠባብ   
+   английский  en     n a rrow ;  tight  (об одежде)  
+   арабский  ar     ضيق  (ḍáyyiq)  
+   армянский  hy     նեղ  (negh)  
+   астурийский  ast     estrechu   
+   африкаанс  af     nou   
+   баскский  eu     estu   
+   башкирский  ba     тар ,  ҡыҫан ,  ҡыҫыҡ   
+   белорусский  be     вузкі   
+   бирманский  my     ကျဉ်း  (kyin:),  ကျဉ်းကျပ်  (kyin:kyat)  
+   болгарский  bg     тесен   
+   бурятский  bua     уйтан   
+   валлийский  cy     cul ;  cyfyng   
+   венгерский  hu     szűk ,  keskeny   
+   гавайский  haw     hāiki ,  ʻololī   
+   гагаузский  gag     dar   
+   галисийский  gl     estreito   
+   греческий  el     στενός   
+   грузинский  ka     ვიწრო  (vicro)  
+   гэльский  gd     cumhang   
+   датский  da     smal ,  snæver   
+   древнегреческий  †  grc     ἁραιός ;  εὐπερίληπτος ;  λεπτός ;  στενός ;  στενωπός   
+   иврит  he     צר  (tsar)  
+   идиш  yi     שמאָל  (šmol)  
+   идо  и  io     streta   
+   ингушский  inh     готта   
+   индонезийский  id     sempit   
+   ирландский  ga     cúng   
+   исландский  is     þröngur ,  þéttur   
+   испанский  es     estrecho   
+   итальянский  it     stretto ,  angusto   
+   йоруба  yo     tóró ,  híhá ,  há   
+   казахский  kk     енсіз ;  жіңішке ;  қысаң ;  тар   
+   карачаево-балкарский  krc     тар   
+   каталанский  ca     estret   
+   киргизский  ky     тар ,  кууш ,  энсиз   
+   китайский  (упрощ.)    狭  (xiá);  隘  (ài);  狭窄  (xiázhǎi);  狭隘  (xiá’ài)  
+   коми-пермяцкий  koi     векнит   
+   корейский  ko     좁은  (jobeun),  좁다  (jopda)  
+   корнский  kw     kul ;  ynn   
+   крымскотатарский  crh     tar   
+   курдский  ku     teng   
+   курдский  (сорани) ckb     ته‌سک  (task)  
+   кхмерский  km     ចង្អៀត  (cɑŋʔiet)  
+   латгальский  ltg     šaurs   
+   латинский  la     angustus ;  strictus ,  artus ;  tenuis   
+   латышский  lv     šaurs   
+   лезгинский  lez     гуьтӏуь ,  дар   
+   лимбургский  li     nej ,  smaal ;  ing   
+   литовский  lt     siauras ;  ankštas   
+   македонский  mk     тесен   
+   малагасийский  mg     ety ,  tery   
+   малайский  ms     sempit   
+   марийский  chm     аҥысыр   
+   мокшанский  mdf     тяйня   
+   молдавский  mo     ынгуст ;  стрымт ;  стрынс   
+   монгольский  mn     уйтан   
+   немецкий  de     eng ,  schmal   
+   ненецкий  yrk     тыя   
+   нидерландский  nl     smal ,  nauw ,  eng   
+   нижнелужицкий  dsb     wuski   
+   норвежский  no     trang ,  smal   
+   окситанский  oc     estrech   
+   осетинский  os     уынгӕг ,  нарӕг   
+   персидский  fa     تنگ  (tang)  
+   польский  pl     wąski ;  ciasny   
+   португальский  pt     estreito   
+   рапануйский  rap     rikiriki ,  vakavaka   
+   румынский  ro     strâmt  ( strîmt );  îngust   
+   сербский  (кир.) sr     узак ,  тесан   
+   сицилийский  scn     strittu   
+   словацкий  sk     úzky   
+   словенский  sl     ozek   
+   сомалийский  so     ciriiri   
+   суахили  sw     embamba   
+   тагальский  tl     makítid   
+   таджикский  tg     танг ,  борик ,  камбар   
+   тайский  th     แคบ  (khâeaep)  
+   тамильский  ta     குறுகிய   
+   телугу  te     ఇరుకైన  (irukaina),  సన్నని  (sannani)  
+   тсвана  tn     tshesane   
+   турецкий  tr     dar ,  ensiz   
+   туркменский  tk     insiz   
+   удмуртский  udm     узкыт ,  сюбег   
+   узбекский  uz     tor  (тор);  ensiz  (энсиз)  
+   украинский  uk     вузький   
+   урду  ur     تنگ  (tang)  
+   фарерский  fo     smalur ,  mjáur ,  trongur ,  trongligur ,  snævur   
+   финский  fi     kapea   
+   французский  fr     étroit   
+   фризский  fy     ing ,  nau ,  smel   
+   фриульский  fur     stret ,  strent   
+   хинди  hi     तंग  (tang)  
+   хорватский  hr     uzak   
+   цыганский  rom     набуґло   
+   чешский  cs     úzký   
+   чувашский  cv     ансӑр ,  тӑвӑр   
+   шведский  sv     trång ;  snäv ;  smal   
+   шорский  cjs     тар   
+   эвенкийский  evn     тые ,  силимкӯн ,  капчи ,  туллэде ,  нэмкӯн   
+   эрзянский  myv     тея ,  теине   
+   эсперанто  и  eo     mallarĝa ,  streta   
+   эстонский  et     kitsas   
+   юкатекский  yua     koom   
+   якутский  sah     кыараҕас ,  синньигэс   
+   японский  ja     狭い  ( せまい , semái)   
+ 
+    
+ 
+  
+ ограниченный
+ 
+ 
+  
+ 
+  
+     английский  en     limited   
+   идиш  yi     שמאָלקעפּיק  (šmolkefik)  
+   испанский  es     limitado   
+   итальянский  it     limitato   
+   немецкий  de     beschränkt   
+   осетинский  os     нарӕг ,  уынгӕг ,  къаннӕг   
+   португальский  pt     restrito ;  estreito   
+   румынский  ro     îngust ,  limitat   
+   таджикский  tg     тангназар   
+   французский  fr     étroit ,  borné   
+   якутский  sah     татым ,  тутах ,  аҕыйах    
+ 
+    
+    библиография   [   править   ]   
+    
+              для улучшения этой статьи  желательно :  
+  добавить все семантические связи (отсутствие можно указать прочерком, а неизвестность — символом вопроса)          
+ 
+ 
+
+ 
+
+ 
+ 

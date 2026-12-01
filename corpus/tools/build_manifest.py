@@ -65,7 +65,16 @@ def main():
     for sec, n in sorted(by_section.items()):
         w = sum(r["_words"] for r in rows if r["section"] == sec)
         out.append(f"| `{sec}` | {n} | {w} |")
-    out += ["", "## Licenses", "", "| Section | License | Texts |", "|---|---|---|"]
+    out += [
+        "",
+        "## Licenses",
+        "",
+        "Licenses: mixed. Each text keeps its own license, recorded in its sidecar: CC BY-SA files"
+        " stay CC BY-SA (they are not covered by the project's MIT license).",
+        "",
+        "| Section | License | Texts |",
+        "|---|---|---|",
+    ]
     for (sec, lic), n in sorted(by_license.items()):
         out.append(f"| `{sec}` | {lic} | {n} |")
     out += [

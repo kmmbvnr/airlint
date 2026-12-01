@@ -1,0 +1,416 @@
+  .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              см. также:    iris  .       
+ .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  в   википедии  есть статья «  ирис  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   и́рис  
+ 
+   1.1.1   морфологические и синтаксические свойства   
+   1.1.2   произношение   
+   1.1.3   семантические свойства  
+ 
+   1.1.3.1   значение   
+   1.1.3.2   синонимы   
+   1.1.3.3   антонимы   
+   1.1.3.4   гиперонимы   
+   1.1.3.5   гипонимы   
+ 
+ 
+   1.1.4   родственные слова   
+   1.1.5   этимология   
+   1.1.6   фразеологизмы и устойчивые сочетания   
+   1.1.7   перевод   
+ 
+ 
+   1.2   ири́с  
+ 
+   1.2.1   морфологические и синтаксические свойства   
+   1.2.2   произношение   
+   1.2.3   семантические свойства  
+ 
+   1.2.3.1   значение   
+   1.2.3.2   синонимы   
+   1.2.3.3   антонимы   
+   1.2.3.4   гиперонимы   
+   1.2.3.5   гипонимы   
+ 
+ 
+   1.2.4   родственные слова   
+   1.2.5   этимология   
+   1.2.6   фразеологизмы и устойчивые сочетания   
+   1.2.7   перевод   
+   1.2.8   библиография   
+ 
+ 
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+    и́рис   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   ирис (l113640)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ и́рис
+ 
+ и́рисы
+  
+ 
+  р. 
+ 
+ и́риса
+ 
+ и́рисов
+  
+ 
+  д. 
+ 
+ и́рису
+ 
+ и́рисам
+  
+ 
+  в. 
+ 
+ и́рис
+ 
+ и́рисы
+  
+ 
+  тв. 
+ 
+ и́рисом
+ 
+ и́рисами
+  
+ 
+  пр. 
+ 
+ и́рисе
+ 
+ и́рисах
+  
+
+
+
+
+
+
+
+
+
+
+
+    и́ · рис 
+   существительное , неодушевлённое, мужской род, 2-е  склонение  (тип склонения 1a  по  классификации а. а. зализняка ).
+  корень:  -ирис- ; окончание:  -∅ .  
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ˈirʲɪs ], мн. ч. [ ˈirʲɪsɨ ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+    ботан.   травянистое  растение  с крупными мечевидными листьями и крупными цветками фиолетовой, синей или жёлтой окраски  ◆    ..   над садом светил полумесяц и на земле из тёмной травы, слабо освещённой этим полумесяцем, тянулись сонные тюльпаны и  ирисы    ..       а. п. чехов , «учитель словесности»,  1894  г.   [ нкря ]        ◆    ..   в лугах уже зеленела трава, пестрели разноцветные  ирисы    ..       в. г. короленко , «история моего современника»,  1921  г.   [ викитека ]       
+   анат.   радужная  оболочка  глаза  ◆   отсутствует пример употребления (см.   рекомендации  ).              
+    синонимы   [   править   ]   
+   касатик ,  петушок ,  лат.    iris   
+  радужная оболочка ,  радужка   
+    антонимы   [   править   ]   
+  — 
+ —  
+    гиперонимы   [   править   ]   
+   ирисовые ,  однодольные ,  растение  
+  ткань   
+    гипонимы   [   править   ]   
+  — 
+ —  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   прилагательные:   ирисовый   
+    
+    этимология   [   править   ]   
+ происходит от  лат.     iris   , далее из  др.-греч.     ἶρις    « радуга , ирис», далее из неустановленной формы.  в  русском языке  — впервые во второй половине xix в.
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+    перевод   [   править   ]   
+ 
+  
+ растение
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   азербайджанский  az     süsən   
+   английский  en     iris   
+   арабский  ar     سوسن   
+   армянский  hy     հիրիկ   
+   баскский  eu     lirio   
+   белорусский  be     касач   
+   болгарский  bg     ирис ,  перуника   
+   венгерский  hu     nőszirom   
+   верхнелужицкий  hsb     škleńčica   
+   грузинский  ka     ზამბახი   
+   датский  da     iris-slægten   
+   жемайтский  sgs     ėrėsos   
+   иврит  he     אירוס   
+   идо  и  io     irido   
+   испанский  es     iris   
+   итальянский  it     iris   
+   казахский  kk     құртқашаш ,  сарыгүл   
+   каталанский  ca     iris   
+   китайский  zh     鸢尾属   
+   корейский  ko     붓꽃속   
+   курдский  ku     pizîlaq   
+   латинский  la     iris   
+   литовский  lt     vilkdalgis   
+   немецкий  de     schwertlilie   
+   нидерландский  nl     lis   
+   норвежский  no     iris   
+   персидский  fa     زنبق   
+   польский  pl     kosaciec   
+   португальский  pt     iris   
+   сербохорватский  sh     perunika   
+   сербский  (кир.) sr     перунике   
+   словенский  sl     perunika   
+   таджикский  tg     савсан   
+   тибетский  bo     ཕྱེ་ལེབ་མེ་ཏོག   
+   украинский  uk     півники ,  ірис   
+   финский  fi     kurjenmiekat   
+   французский  fr     iris   
+   хорватский  hr     perunika   
+   чешский  cs     kosatec   
+   шведский  sv     irissläktet   
+   эсперанто  и  eo     irido   
+   эстонский  et     võhumõõk   
+   японский  ja     アヤメ属    
+ 
+    
+ 
+  
+ радужная оболочка
+ 
+ 
+  
+ 
+  
+     аймарский  ay     nayra mami   
+   английский  en     iris   
+   арабский  ar     قزحية   
+   баскский  eu     iris   
+   белорусский  be     радужная абалонка   
+   бенгальский  bn     কণীনিকা(শারীরবিদ্যা)   
+   болгарский  bg     ирис   
+   галисийский  gl     iris   
+   греческий  el     ίρις   
+   датский  da     regnbuehinden   
+   дивехи  (мальдивский) dv     ލޮލުގެ ކަޅުކަޅި   
+   иврит  he     קשתית   
+   индонезийский  id     selaput pelangi   
+   исландский  is     íris   
+   испанский  es     iris   
+   итальянский  it     iride   
+   казахский  kk     нұрлы қабық   
+   каталанский  ca     iris   
+   китайский  zh     虹膜   
+   корейский  ko     홍채   
+   литовский  lt     rainelė   
+   немецкий  de     iris   
+   нидерландский  nl     iris   
+   норвежский  no     regnbuehinne   
+   норвежский  ( нюнорск ) nn     regnbogehinne   
+   персидский  fa     عنبیه   
+   польский  pl     tęczówka   
+   португальский  pt     íris   
+   румынский  ro     iris   
+   сербохорватский  sh     šarenica   
+   словацкий  sk     dúhovka   
+   словенский  sl     šarenica   
+   турецкий  tr     i̇ris   
+   украинский  uk     райдужна оболонка ,   ірис   
+   финский  fi     värikalvo   
+   французский  fr     iris   
+   чешский  cs     duhovka   
+   шведский  sv     regnbågshinna   
+   эсперанто  и  eo     iriso   
+   эстонский  et     vikerkest   
+   яванский  jv     iris   
+   японский  ja     虹彩    
+ 
+    
+              для улучшения этой статьи  желательно :  
+  добавить  примеры словоупотребления  для всех значений с помощью  {{ пример }}           
+    ири́с   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   ирис (l113641)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ ири́с
+ 
+ ири́сы
+  
+ 
+  р. 
+ 
+ ири́са
+ 
+ ири́сов
+  
+ 
+  д. 
+ 
+ ири́су
+ 
+ ири́сам
+  
+ 
+  в. 
+ 
+ ири́с
+ 
+ ири́сы
+  
+ 
+  тв. 
+ 
+ ири́сом
+ 
+ ири́сами
+  
+ 
+  пр. 
+ 
+ ири́се
+ 
+ ири́сах
+  
+
+
+
+
+
+
+
+
+
+
+
+    и · ри́с 
+   существительное , неодушевлённое, мужской род, 2-е  склонение  (тип склонения 1a  по  классификации а. а. зализняка ).
+  корень:  -ирис- ; окончание:  -∅ .  
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ɪˈrʲis ], мн. ч. [ ɪˈrʲisɨ ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+   сорт  конфет в виде кубиков коричневого цвета, приготовляемых из молока, сахара и патоки  ◆  девчонкам я купил по конфетке  ирис ; спохватился, да поздно, что мальчишки с лотками их для блеска облизывают языком.     о. д. форш , «одеты камнем»,  1924—1925  г.   [ нкря ]        ◆  в зависимости от способа изготовления массы  ирис  подразделяют на литой и тираженный.    с. м. малютенкова, «товароведение и экспертиза кондитерских товаров»,  2004  г.        
+   
+    синонимы   [   править   ]   
+   ириска  
+   
+    антонимы   [   править   ]   
+  — 
+   
+    гиперонимы   [   править   ]   
+   конфета  
+   
+    гипонимы   [   править   ]   
+  — 
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   существительные:   ириска   
+    
+    этимология   [   править   ]   
+ вероятно, от  франц.     iris    «и́рис, корень и́риса», далее от  лат.     iris   , далее из  др.-греч.     ἶρις    « радуга , ирис», далее из неустановленной формы. 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+    перевод   [   править   ]   
+ 
+  
+ конфета
+ 
+ 
+  
+ 
+  
+     английский  en     fudge ,  toffee   
+   баскский  eu     azukrezko gozokia   
+   иврит  he     פאדג'   
+   испанский  es     dulce de azúcar ,  pastilla  de café con  leche   
+   итальянский  it     fudge ,  caramelle  al  latte   
+   казахский  kk     ирис   
+   китайский  zh     乳脂軟糖   
+   немецкий  de     karamellbonbon ,  toffee   
+   нидерландский  nl     fudge   
+   нижненемецкий (нидерланды)  nds-nl     fudge   
+   португальский  pt     fudge   
+   украинский  uk     ірис   
+   французский  fr     fudge   
+   шведский  sv     fudge   
+   японский  ja     ファッジ    
+ 
+    
+    библиография   [   править   ]   
+    
+ 
+ 
+
+ 
+
+ 
+ 

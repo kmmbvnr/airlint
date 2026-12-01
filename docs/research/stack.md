@@ -51,24 +51,25 @@ and Latin words.
 
 | Candidate | Correct | Speed (sent/s) | Load | Runtime deps | License |
 |---|---|---|---|---|---|
-| silero-stress 1.5 | **104/107 (97%)** | **739** | 1.0 s | torch (~600 MB on macOS) + 54 MB model | MIT code + weights |
-| RUAccent 1.6 `turbo3.1` + dict | 103/107 (96%) | 110 | 3 s | onnxruntime, transformers, 12 MB + models from HF | MIT code + weights |
-| RUAccent 1.6 `tiny2.1` + dict | 102/107 (95%) | 294 | — | same | MIT |
-| RUAccent 1.6 `tiny2.1`, tiny_mode | 102/107 (95%) | 174 | — | same | MIT |
+| silero-stress 1.5 | **104/107 (97%)** | **740** | 1.0 s | torch (~600 MB on macOS) + 54 MB model | MIT code + weights |
+| RUAccent 1.6 `turbo3.1` + dict | **105/107 (98%)** | 104 | 3 s | onnxruntime, transformers, 12 MB + models from HF | MIT code + weights |
+| RUAccent 1.6 `tiny2.1` + dict | 104/107 (97%) | 217–294 | — | same | MIT |
+| RUAccent 1.6 `tiny2.1`, tiny_mode | 102/107 (95%, before the gold fix below) | 174 | — | same | MIT |
 
-Errors:
-- Both miss «отрезом атла́са», giving «а́тласа», and «много бе́лков», giving «белко́в».
-- silero misses the first «мука́», giving «му́ка». RUAccent turbo3.1 misses the second
-  «му́ка» and «белки́» (squirrels).
+Errors (check set re-scored in #19 after a **gold correction**: s20 «белки прыгали» is бе́лки,
+squirrels, and «много белков» is белко́в, the genitive plural of белок. My first gold had both
+backwards, and Wiktionary confirms the corrected forms):
+- All three miss «отрезом атла́са», giving «а́тласа».
+- silero misses the first «мука́» and «бе́лки». RUAccent misses one «мука».
 - ё restoration (её, ещё, ждёт, ушёл, придёт, партнёрами) is correct in both.
 
 **Decision (see Packaging above).** Base install: **RUAccent `tiny2.1` + dictionary**. It needs
 no torch, scores 102/107 and runs at 294 sentences/s. With `airlint[neural]`: **silero-stress**.
 It is the most accurate here (104/107) and about 2.5× faster than tiny2.1 (739 sentences/s,
 single-threaded), at the cost of torch. Both sit behind one stress interface. RUAccent
-`turbo3.1` is not used: it is barely more accurate than `tiny2.1` (103/107) and runs at
-110 sentences/s. The 2-word gap between tiny2.1 and silero is too small a sample to judge.
-#19 measures it on a ≥ 300-word hard set.
+`turbo3.1` is not used: it is no more accurate than `tiny2.1` on the hard set and runs at
+about 110 sentences/s. **#19 confirmed the default** on a 325-word hard set (below): the gap is
+0.6 points, far under the 3-point threshold.
 
 Integration notes for #5:
 - silero marks stress on clitics (`н+а`, `+и`, `н+е`). Strip it from the clitic list as #5
@@ -78,6 +79,63 @@ Integration notes for #5:
   them (num2words ru, spelling of acronyms) **before** stress placement, so the expanded
   words get stress.
 - Both tools mark stress with `+` before the vowel. `ё` carries its own stress.
+
+## Stage: stress, hard benchmark (#19)
+
+Script: [`spikes/stress_compare.py`](spikes/stress_compare.py). Set:
+[`spikes/stress_hard.tsv`](spikes/stress_hard.tsv), generated from
+[`spikes/stress_hard_src.py`](spikes/stress_hard_src.py). Output:
+[`spikes/output/stress_hard.txt`](spikes/output/stress_hard.txt).
+
+**Set:** 87 sentences, 325 scored words.
+- 119 hard words: 27 homographs in context, 27 past-tense forms with moving stress, 16 short
+  adjectives, 23 rare/borrowed/orthoepic-trap words, 11 proper names, 15 ё-words written with е.
+- 206 regular words.
+
+**Gold:**
+- Every hard word except names is checked automatically against the rendered
+  [ru.wiktionary](https://ru.wiktionary.org) page of its lemma
+  ([`spikes/verify_gold_wiktionary.py`](spikes/verify_gold_wiktionary.py),
+  [output](spikes/output/verify_gold_wiktionary.txt)). 106 of 108 checked forms were found.
+- «ве́рны́» is printed with both stresses on the page, so both are accepted.
+- «маркетинг» has no stress marks on its page. That gold is flagged as unverified, and both
+  norms are accepted.
+- The check **caught three of my own gold errors** (бе́лки, белко́в, щавеля́). Wiktionary confirms
+  that a form exists, not which homograph sense the context needs. The sense is the annotator's
+  call and is written in the notes column.
+
+| Category | n | silero-stress | RUAccent turbo3.1 | RUAccent tiny2.1 (default) |
+|---|---|---|---|---|
+| homograph | 27 | 96.3% [82–99] | 96.3% [82–99] | 92.6% [77–98] |
+| past tense | 27 | 100% [88–100] | 96.3% [82–99] | 96.3% [82–99] |
+| short adjective | 16 | 100% [81–100] | 100% [81–100] | 100% [81–100] |
+| rare / borrowed | 23 | 87.0% [68–95] | 91.3% [73–98] | 95.7% [79–99] |
+| proper name | 11 | 100% [74–100] | 100% [74–100] | 100% [74–100] |
+| ё written as е | 15 | 100% [80–100] | 100% [80–100] | 100% [80–100] |
+| regular | 206 | 100% [98–100] | 99.0% [97–100] | 99.0% [97–100] |
+| **all** | **325** | **98.8% [96.9–99.5]** | 98.2% [96.0–99.2] | **98.2% [96.0–99.2]** |
+
+Brackets are Wilson 95% confidence intervals. Pooled with the 107-word check set: silero 98.4%
+[96.7–99.2], tiny2.1 97.9% [96.1–98.9].
+
+**Paired comparison, silero vs tiny2.1, same 325 words:** 6 discordant words.
+- silero right, tiny2.1 wrong: стре́лки (clock hands), поняла́, это (unmarked), только (unmarked).
+- tiny2.1 right, silero wrong: маркетинг, краси́вее.
+- Exact McNemar two-sided p ≈ 0.69, so there is no significant difference.
+
+**Shared misses:**
+- у́же («narrower»): every backend outputs уже́ («already»).
+- щавеля́: every backend outputs щаве́ля.
+
+**RUAccent-specific behaviour:** it sometimes leaves a multi-syllable word unmarked («Это»,
+«только»). #5 must treat an unmarked multi-syllable word as "stress unknown". Fall back to a
+dictionary lookup or to the first vowel, and never assume no stress.
+
+**Recommendation: keep RUAccent `tiny2.1` + dictionary as the base default.**
+- The gap to silero-stress is 0.6 points on the hard set and 0.5 pooled, far below the PM's
+  3-point threshold, and the confidence intervals overlap almost entirely.
+- silero stays the `[neural]` choice for speed (about 1 600 vs about 280 sentences/s here).
+  tiny2.1 is not less accurate in a measurable way.
 
 ## Stage: sentence segmentation (measured)
 

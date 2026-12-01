@@ -1,0 +1,207 @@
+  .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  в   википедии  есть статья «  кружок  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   кружок (l121245)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ кружо́к
+ 
+ кружки́
+  
+ 
+  р. 
+ 
+ кружка́
+ 
+ кружко́в
+  
+ 
+  д. 
+ 
+ кружку́
+ 
+ кружка́м
+  
+ 
+  в. 
+ 
+ кружо́к
+ 
+ кружки́
+  
+ 
+  тв. 
+ 
+ кружко́м
+ 
+ кружка́ми
+  
+ 
+  пр. 
+ 
+ кружке́
+ 
+ кружка́х
+  
+
+
+
+
+
+
+
+
+
+
+
+    кру - жо́к 
+   существительное , неодушевлённое, мужской род, 2-е  склонение  (тип склонения 3*b  по  классификации а. а. зализняка ).
+  корень:  -круж- ; суффикс:   -ок  ; окончание:  -∅ .   
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ krʊˈʐok ]              ( файл )     мн. ч. [ krʊˈʂkʲi ]   
+    семантические свойства   [   править   ]   
+    значение   [   править   ]   
+    уменьш.   к  круг ,  маленький  круг || круг, вырезанный из бумаги  ◆   отсутствует пример употребления (см.   рекомендации  ).             
+   перен.    группа  (как правило, небольшая) людей, объединённых общими  интересами  и регулярной совместной  деятельностью  на основе этих интересов  ◆  она, по аспирантским обязанностям, вела тогда студенческий  кружок , и роман их завязался между колбочками и палочками.     л. е. улицкая , «пиковая дама»,  1995-2000  гг.   [ нкря ]       
+  диакритический знак   ◆   отсутствует пример употребления (см.   рекомендации  ).              
+    синонимы   [   править   ]   
+   круг  
+ частичн.  клуб  
+ ?  
+    антонимы   [   править   ]   
+  — 
+ — 
+ —  
+    гиперонимы   [   править   ]   
+   круг ,  фигура  
+  объединение ,  группа  
+  диакритический знак   
+    гипонимы   [   править   ]   
+  — 
+ ? 
+ —  
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   уменьш.-ласк. формы:   кружочек  
+ пр.  существительные:   круг ;  кружковец ,  кружковщина  
+  прилагательные:   кружковой кружковый ;  круговой ,  круглый ;  кружной ,  кружный  
+  глаголы:   кружить ,  окружать ,  окружить ;  кружиться   
+    
+    этимология   [   править   ]   
+ происходит от существительного   круг  , далее от  праслав.    *krǭgъ  , от которого в числе прочего произошли:    ст.-слав.      крѫгъ   (   др.-греч.      κύκλος  ),    русск.   ,    укр.   ,    бел.      круг   [а также]  ,    болг.      кръг  (ъ́т),    сербохорв.      кру̑г   ( р. п.  кру̑га),    словен.      krȏg  ,    чеш.   ,    словац.      kruh  ,    польск.      krąg   ( р. п.  kręgu) . восходит к  праиндоевр.    *krengh-  . сравни:    др.-сканд.      hringr  ,    др.-в.-нем.   ,    др.-англ.      hring   «кольцо»,    умбр.      cringatro ,  krenkatrum   «cinctum, повязка на плече как знак отличия».  использованы данные  словаря м. фасмера .  см. список литературы . 
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   дифракционный кружок  
+  кружок рассеяния  
+  кружок качества  
+  кружок эйри  
+  литературный кружок   
+    перевод   [   править   ]   
+ 
+  
+ фигура
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   английский  en    (little)  circle ,  ring   
+   испанский  es     círculo    м .   
+   украинский  uk     кружок ;  кільце ,  кружальце   
+   французский  fr     cercle    м . ;  rond    м . ,  rondelle    ж .   
+   шведский  sv     ring    (sv)     общ.  ,  cirkel    (sv)     общ.    
+   эсперанто  и  eo     rondeto    
+ 
+    
+ 
+  
+ объединение
+ 
+ 
+  
+ 
+  
+     английский  en     circle ;  study group ;  interest group   
+   армянский  hy     խմբակ   
+   испанский  es     círculo    м . ,  grupo    м . ;  sociedad    ж .   
+   немецкий  de     kreis    (de)     м .   
+   украинский  uk     гурток   
+   французский  fr     cercle    м .   
+   шведский  sv     cirkel    (sv)     общ.  ,  studiecirkel    (sv)     общ.    
+   эсперанто  и  eo     rondeto    
+ 
+    
+ 
+  
+ диакритический знак
+ 
+ 
+  
+ 
+  
+     английский  en     ring    (en)    
+   шведский  sv     ring    (sv)     общ.     
+ 
+    
+ .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              для улучшения этой статьи  желательно :  
+  добавить  примеры словоупотребления  для всех значений с помощью  {{ пример }}           
+ 
+ 
+
+ 
+
+ 
+ 

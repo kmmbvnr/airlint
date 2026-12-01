@@ -1,0 +1,288 @@
+  .mw-parser-output .ombox{margin:4px 0;border-collapse:collapse;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .ombox.mbox-small{font-size:88%;line-height:1.25em}.mw-parser-output .ombox-speedy{border:2px solid var(--border-color-error,#b32424);background-color:var(--background-color-error-subtle,#fee7e6)}.mw-parser-output .ombox-delete{border:2px solid var(--background-color-error--active,#b32424)}.mw-parser-output .ombox-content{border:1px solid #f28500}.mw-parser-output .ombox-style{border:1px solid #fc3}.mw-parser-output .ombox-move{border:1px solid #9932cc}.mw-parser-output .ombox-protection{border:2px solid var(--border-color-base,#a2a9b1)}.mw-parser-output .ombox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .ombox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .ombox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .ombox .mbox-empty-cell{border:none;padding:0;width:1px}.mw-parser-output .ombox .mbox-invalid-type{text-align:center}.mw-parser-output .ombox .mbox-textsmall-div{font-size:90%}@media(min-width:720px){.mw-parser-output .ombox{margin:4px 10%}.mw-parser-output .ombox.mbox-small{clear:right;float:right;margin:0 0 2px 5px;width:238px}@media(max-width:1366px){.mw-parser-output .ombox{margin-left:6%;margin-right:6%}}}  
+  
+       
+  в   википедии  есть статья «  щавель  ».  
+ 
+
+  
+    содержание      
+ 
+   1   русский  
+ 
+   1.1   морфологические и синтаксические свойства   
+   1.2   произношение   
+   1.3   семантические свойства  
+ 
+   1.3.1   значение   
+   1.3.2   синонимы   
+   1.3.3   антонимы   
+   1.3.4   гиперонимы   
+   1.3.5   гипонимы   
+ 
+ 
+   1.4   родственные слова   
+   1.5   этимология   
+   1.6   фразеологизмы и устойчивые сочетания   
+   1.7   перевод   
+   1.8   библиография   
+ 
+ 
+   2   украинский  
+ 
+   2.1   морфологические и синтаксические свойства   
+   2.2   произношение   
+   2.3   семантические свойства  
+ 
+   2.3.1   значение   
+   2.3.2   синонимы   
+   2.3.3   антонимы   
+   2.3.4   гиперонимы   
+   2.3.5   гипонимы   
+ 
+ 
+   2.4   родственные слова   
+   2.5   этимология   
+   2.6   фразеологизмы и устойчивые сочетания   
+ 
+ 
+ 
+ 
+
+    русский   [   править   ]   
+  
+  
+       
+  в  викиданных  есть лексема   щавель (l180989)  .  
+ 
+
+  
+    морфологические и синтаксические свойства   [   править   ]   
+ 
+  
+  падеж 
+ 
+  ед. ч. 
+ 
+  мн. ч. 
+  
+ 
+  им. 
+ 
+ щаве́ль
+ 
+ щавели́
+  
+ 
+  р. 
+ 
+ щавеля́
+ 
+ щавеле́й
+  
+ 
+  д. 
+ 
+ щавелю́
+ 
+ щавеля́м
+  
+ 
+  в. 
+ 
+ щаве́ль
+ 
+ щавели́
+  
+ 
+  тв. 
+ 
+ щавелём
+ 
+ щавеля́ми
+  
+ 
+  пр. 
+ 
+ щавеле́
+ 
+ щавеля́х
+  
+
+
+
+
+
+
+ 
+  разд. 
+ 
+ щавелю́
+ 
+  — 
+  
+
+
+
+    ща - ве́ль 
+   существительное , неодушевлённое, мужской род, 2-е  склонение  (тип склонения 2b  по  классификации а. а. зализняка ).
+  встречается также   разг.   (ненормативный) вариант ударения:  ща́вель .
+  непроизводное.
+  корень:  -щавель- ; окончание:  -∅   [ тихонов, 1996 ] .  
+ 
+    произношение   [   править   ]   
+    мфа : ед. ч. [ ɕːɪˈvʲelʲ ], мн. ч. [ ɕːɪvʲɪˈlʲi ]   
+   мфа  (не рекомендуется): [ ˈɕːævʲɪlʲ ]  
+    семантические свойства   [   править   ]   
+      щавель   
+    значение   [   править   ]   
+    ботан.   род одно- и многолетних трав и полукустарников семейства гречишные с продолговатыми съедобными листьями кислого вкуса;  растения  данного рода ( лат.    rumex  )  ◆  солдатское слабительное ― ревень и корень конского  щавелю  то же.     а. в. суворов , «приказы»,  1778–1793 гг.    [ нкря ]        ◆  пиюся собирал  щавель  по задним местам бывших дворов.     а. п. платонов , «чевенгур»,  1929  г.   [ нкря ]        ◆  «двери настежь у вас, а душа взаперти, // кто хозяином здесь? напоил бы вином…» / а в ответ мне «видать, был ты долго в пути // и людей позабыл, мы всегда так живём. // траву кушаем, — век на  ща́веле , // скисли душами, опрыщавели.»     в. с. высоцкий , « что за дом притих, погружён во мрак… »,  1974  г.        
+   
+    синонимы   [   править   ]   
+  ? 
+   
+    антонимы   [   править   ]   
+  — 
+   
+    гиперонимы   [   править   ]   
+   трава ,  растение  
+   
+    гипонимы   [   править   ]   
+   сорочий щавель ,  воробьиный щавель ,  гусиный щавель ,  конский щавель ,  полевой щавель  
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+   уменьш.-ласк. формы:   щавелёк  
+  прилагательные:   щаве́левый ,  щаве́льный   
+    
+    этимология   [   править   ]   
+ от  др.-русск.    шавьнъ   « кислый ».
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+   воробьиный щавель  
+  гусиный щавель  
+  конский щавель  
+  полевой щавель  
+  сорочий щавель   
+    перевод   [   править   ]   
+ 
+  
+ список переводов
+ 
+ 
+  
+ 
+  
+   .mw-parser-output .plainlist.multicol>ul{list-style:none;margin:0;padding:2px 0}.mw-parser-output .plainlist.multicol>ul>li{margin:0;padding:2px 4px 2px 8px;min-height:1.6em;break-inside:avoid}.mw-parser-output .perev-lang{margin-right:2px;color:var(--color-subtle,#54595d);white-space:nowrap}.mw-parser-output .perev-lang a,.mw-parser-output .perev-lang a:visited{color:inherit}.mw-parser-output .perev-lang sup{color:inherit}.mw-parser-output .perev-code{display:inline-block;margin-left:4px;padding:0 3px;font-size:75%;line-height:1.4;vertical-align:1px;border:1px solid var(--border-color-subtle,#c8ccd1);border-radius:2px}   азербайджанский  az     quzuqulağı ,  turşəng   
+   английский  en     dock ,  sorrel   
+   армянский  hy     թրթնջուկ   
+   башкирский  ba     ҡуҙғалаҡ   
+   белорусский  be     шчаўе   
+   венгерский  hu     sóska ,  mezei sóska   
+   испанский  es     acedera    ж .   
+   итальянский  it     acetosa    (it)     ж .   
+   казахский  kk     қозықұлақ   
+   латинский  la     rumex   
+   латышский  lv     skābenes   
+   литовский  lt     rūgštynė ,  rūškynė   
+   мальтийский  mt     agretta   
+   немецкий  de     ampfer    м .   
+   нидерландский  nl     klaverzuring    ж . ,  zuring    ж .   
+   норвежский  no     syre    общ.    
+   польский  pl     szczaw    м .   
+   португальский  pt     azeda    ж . ,  alazão    м .   
+   румынский  ro     roib   
+   татарский  tt     кузгалак   
+   финский  fi     hierakka ,  suolaheina   
+   французский  fr     oseille    ж .   
+   чешский  cs     šťovík    м .   
+   шведский  sv     skräppa    общ.    
+   эсперанто  и  eo     okzalo ,  rumekso   
+   эстонский  et     oblikas    
+ 
+    
+ 
+  
+ кислый
+ 
+ 
+  
+ 
+  
+     английский  en     sorrel ,  sour dock   
+   испанский  es     acedera    ж .   
+   латинский  la     rumex acetosa   
+   немецкий  de     sauerampfer    м .   
+   норвежский  no     engsyre    общ.    
+   украинский  uk      щавель     м .   
+   финский  fi     niittysuolaheinä   
+   французский  fr     oseille    ж .   grande ,  oxalide    м . ,  oseille    ж . ,  oxalis    м .   
+   шведский  sv     ängssyra    общ.    
+   эсперанто  и  eo     okzalo    
+ 
+    
+    библиография   [   править   ]   
+    зализняк а. а.   щавель  //  грамматический словарь русского языка . — изд. 5-е, испр. — м. : аст пресс, 2008.  
+  щавель  // научно-информационный «орфографический академический ресурс „академос“»  института русского языка им. в. в. виноградова ран .  orfo.ruslang.ru   
+ .mw-parser-output .fmbox{clear:both;margin:0.2em 0;width:100%;border:1px solid var(--border-color-base,#a2a9b1);background-color:var(--background-color-neutral-subtle,#f8f9fa);box-sizing:border-box}.mw-parser-output .fmbox-warning{border:1px solid var(--border-color-destructive,#bb7070);background-color:var(--background-color-destructive-subtle,#ffdbdb)}.mw-parser-output .fmbox-editnotice{background-color:transparent}.mw-parser-output .fmbox .mbox-text{border:none;padding:0.25em 0.9em;width:100%}.mw-parser-output .fmbox .mbox-image{border:none;padding:2px 0 2px 0.9em;text-align:center}.mw-parser-output .fmbox .mbox-imageright{border:none;padding:2px 0.9em 2px 0;text-align:center}.mw-parser-output .fmbox .mbox-invalid-type{text-align:center}.mw-parser-output .fmbox .mbox-textsmall-div{font-size:90%}              для улучшения этой статьи  желательно :  
+  добавить хотя бы один  перевод  для каждого значения в секцию «перевод»          
+    украинский   [   править   ]   
+    морфологические и синтаксические свойства   [   править   ]   
+  щавель 
+   существительное , неодушевлённое, мужской род.
+  корень:  -- .
+ 
+    произношение   [   править   ]   
+    семантические свойства   [   править   ]   
+      щавель   
+    значение   [   править   ]   
+    ботан.    щавель  (аналогично русскому слову)  ◆   отсутствует пример употребления (см.   рекомендации  ).             
+  
+   
+    синонимы   [   править   ]   
+   
+   
+    антонимы   [   править   ]   
+  — 
+   
+    гиперонимы   [   править   ]   
+   
+   
+    гипонимы   [   править   ]   
+   
+   
+    родственные слова   [   править   ]   
+ 
+  
+ ближайшее родство
+ 
+ 
+  
+ 
+ 
+    
+    этимология   [   править   ]   
+ от ??
+ 
+    фразеологизмы и устойчивые сочетания   [   править   ]   
+    
+              для улучшения этой статьи  желательно :  
+  добавить описание  морфемного состава  с помощью  {{ морфо }}  
+ добавить  транскрипцию  в секцию «произношение» с помощью  {{ transcriptions }}  
+ добавить  пример словоупотребления  для значения с помощью  {{ пример }}  
+ добавить  синонимы  в секцию «семантические свойства» 
+ добавить  гиперонимы  в секцию «семантические свойства» 
+ добавить сведения об  этимологии  в секцию «этимология»          
+ 
+ 
+
+ 
+
+ 
+ 

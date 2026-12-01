@@ -1,0 +1,36 @@
+text	sibilant_switches	liquid_switches	anchored_liquid_switches
+sasha	2	0	0
+myshata	2	0	0
+karl	0	3	3
+korabli	0	2	0
+dvor	0	0	0
+greka	0	0	0
+osip	0	0	0
+pokupki	1	0	0
+kolpak	1	0	0
+shishki	2	0	0
+chekhov_vizg	2	0	0
+chekhov_glaza	2	1	0
+
+corpus human/literary: 405 sentences
+sibilant_switches >= 2: 40 sentences (9.9%)
+sibilant_switches >= 3: 4 sentences (1.0%)
+sibilant_switches >= 4: 1 sentences (0.2%)
+sibilant_switches: median 1, max 4
+   top: 4  lit-turgenev-bezhin: У ног моих тянулась узкая долина; прямо, напротив, крутой стеной возвышался частый осинник
+   top: 3  lit-bunin-antonovskie: Вон, кажись, пассажирский поезд идет…
+   top: 3  lit-bunin-gospodin: До этой поры он не жил, а лишь существовал, правда, очень недурно, но все же возлагая все 
+liquid_switches >= 2: 96 sentences (23.7%)
+liquid_switches >= 3: 13 sentences (3.2%)
+liquid_switches >= 4: 0 sentences (0.0%)
+liquid_switches: median 1, max 3
+   top: 3  lit-chekhov-kryzhovnik: В одном из амбаров шумела веялка; дверь была открыта, и из неё валила пыль.
+   top: 3  lit-chekhov-student: У него закоченели пальцы, и разгорелось от ветра лицо.
+   top: 3  lit-kuprin-braslet: Рыбачьи лодки, с трудом отмечаемые глазом — такими они казались маленькими, — неподвижно д
+anchored_liquid_switches >= 2: 1 sentences (0.2%)
+anchored_liquid_switches >= 3: 0 sentences (0.0%)
+anchored_liquid_switches >= 4: 0 sentences (0.0%)
+anchored_liquid_switches: median 0, max 2
+   top: 2  lit-chekhov-kryzhovnik: Иван Иваныч и Буркин испытывали уже чувство мокроты, нечистоты, неудобства во всём теле, н
+   top: 0  lit-bunin-antonovskie: Поздней ночью, когда на деревне погаснут огни, когда в небе уже высоко блещет бриллиантово
+   top: 0  lit-bunin-antonovskie: Шурша по сухой листве, как слепой, доберешься до шалаша.
