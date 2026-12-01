@@ -9,10 +9,16 @@ mode: prose
 expected_defects:
 - ART002
 tempts_rule: null
-also_acceptable: []
+also_acceptable:
+- ART001
 spans:
 - start: 0
   end: 50
   rule: ART002
   text: Взаимовыгодное взаимодействие внутри всех ведомств
+- start: 42
+  end: 56
+  rule: ART001
+  text: ведомств важно
+  secondary: true
 note: /v/ /vz/ run

@@ -1,4 +1,4 @@
-id: art003-07-clash-names
+id: art003-03-clash-dog
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -11,8 +11,8 @@ expected_defects:
 tempts_rule: null
 also_acceptable: []
 spans:
-- start: 14
-  end: 35
+- start: 0
+  end: 18
   rule: ART003
-  text: Пётр, Глеб, Лев, Марк
-note: stressed monosyllable chain in names
+  text: Злой пёс рвёт шнур
+note: '4 stresses: злой-пёс-рвёт-шнур'

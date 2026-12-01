@@ -1,4 +1,4 @@
-id: art003-03-unstressed-run
+id: none-art003-staccato-trees
 section: defects
 source: written for the airlint corpus (#3)
 license: CC0 1.0
@@ -7,12 +7,8 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
-- ART003
-tempts_rule: null
+- none
+tempts_rule: ART003
 also_acceptable: []
-spans:
-- start: 9
-  end: 25
-  rule: ART003
-  text: неопределённость
-note: long unstressed run (prefix-heavy words, initial-weak stress)
+spans: []
+note: 'comma-separated list of trees: pauses, not a clash'

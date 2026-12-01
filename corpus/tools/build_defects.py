@@ -39,6 +39,26 @@ def strip_markers(marked):
     return "".join(clean), spans
 
 
+def secondary_spans(text, it):
+    """Real secondary defects in a text (QA #61): located by exact substring, marked secondary."""
+    out = []
+    for sec in it.get("secondary", []):
+        start = text.find(sec["text"])
+        if start < 0:
+            raise ValueError(f"{it['id']}: secondary text not found: {sec['text']!r}")
+        end = start + len(sec["text"])
+        out.append(
+            {
+                "start": start,
+                "end": end,
+                "rule": sec["rule"],
+                "text": sec["text"],
+                "secondary": True,
+            }
+        )
+    return out
+
+
 def main():
     src = yaml.safe_load((HERE / "defects_src.yaml").read_text(encoding="utf-8"))
     out = HERE.parent / "defects"
@@ -64,12 +84,16 @@ def main():
                 "tempts_rule": it.get("tempts") if is_control else None,
                 # Rules that may also fire without counting as a false positive (telegraph text is
                 # pause-heavy and full of terminal falls by nature).
-                "also_acceptable": ALSO_OK.get(rule, []),
-                "spans": [
-                    {"start": a, "end": b, "rule": rule, "text": text[a:b]} for a, b in spans
-                ],
+                "also_acceptable": sorted(
+                    set(ALSO_OK.get(rule, [])) | {s["rule"] for s in it.get("secondary", [])}
+                ),
+                "spans": [{"start": a, "end": b, "rule": rule, "text": text[a:b]} for a, b in spans]
+                + secondary_spans(text, it),
                 "note": it.get("note", ""),
             }
+            if it.get("pending"):
+                # Known to misfire until the named issue lands; keep as a regression check.
+                meta["pending"] = it["pending"]
             (out / f"{it['id']}.txt").write_text(text + "\n", encoding="utf-8")
             (out / f"{it['id']}.yaml").write_text(
                 yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=1000),

@@ -1,0 +1,18 @@
+id: art003-07-run-researchers
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART003
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 26
+  end: 59
+  rule: ART003
+  text: исследователями как недоразумение
+note: 'run of 10: иссле́дователями (до ва те ля ми) + как + недоразуме́ние (не до ра зу) (QA #61)'
