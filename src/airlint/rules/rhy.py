@@ -60,13 +60,24 @@ def _skipped(ctx: LintContext) -> bool:
 
 
 def _quote(ctx: LintContext, start: int, end: int, limit: int = 50) -> str:
-    text = " ".join(ctx.source.text[start:end].split())
+    text = " ".join(ctx.text[start:end].split())  # lint_text: no Markdown markers (#16)
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
-def _prose_groups(ctx: LintContext) -> list[list[BreathGroup]]:
-    """Breath groups split into runs at dialogue lines (D7): dialogue is left out."""
+def _excluded(ctx: LintContext) -> list[tuple[int, int]]:
+    """Dialogue lines (D7); Markdown list items, table rows and headings when the rule skips
+    list mode (#16)."""
     spans = dialogue_lines(ctx.source.text)
+    if "list" in ctx.params.get("skip_in_modes", []):
+        # +1: the pause that closes an item starts at its last character's end; it goes too,
+        # or the prose around the list collects a stack of orphan pauses.
+        spans = _merge([*spans, *((a, b + 1) for a, b in ctx.source.list_spans)])
+    return spans
+
+
+def _prose_groups(ctx: LintContext) -> list[list[BreathGroup]]:
+    """Breath groups split into runs at dialogue lines (D7) and list items: those are left out."""
+    spans = _excluded(ctx)
     runs: list[list[BreathGroup]] = [[]]
     for g in ctx.analysis.breath_groups:
         if _in_spans(g.start, spans):
@@ -78,8 +89,9 @@ def _prose_groups(ctx: LintContext) -> list[list[BreathGroup]]:
 
 
 def _prose_timeline(ctx: LintContext) -> list[Segment]:
-    """Timeline without dialogue lines, re-timed so that the remaining segments are contiguous."""
-    spans = dialogue_lines(ctx.source.text)
+    """Timeline without dialogue lines and list items, re-timed so that the remaining segments
+    are contiguous."""
+    spans = _excluded(ctx)
     kept = [s for s in ctx.analysis.reading.timeline if not _in_spans(s.start, spans)]
     out, clock = [], 0.0
     for s in kept:
