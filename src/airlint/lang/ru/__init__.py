@@ -14,6 +14,7 @@ class RussianBackend(LanguageBackend):
     def __init__(self, stress_backend: str = "auto") -> None:
         self.stress_backend_name = stress_backend
         self._stress: Any = None  # loaded on first use, then reused
+        self._parser: Any = None
 
     def segment(self, text: str) -> Text:
         from airlint.lang.ru.segment import segment
@@ -32,5 +33,9 @@ class RussianBackend(LanguageBackend):
 
         return phonemize(stressed)
 
-    def parse(self, segmented: Any) -> Any:
-        raise NotImplementedError("Russian dependency parsing lands in #8")
+    def parse(self, segmented: Text) -> Text:
+        from airlint.lang.ru.parse import SpacyParser, parse
+
+        if self._parser is None:
+            self._parser = SpacyParser()
+        return parse(segmented, self._parser)

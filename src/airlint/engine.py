@@ -156,6 +156,8 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
     for item in items:
         if isinstance(item, Pause):
             duration, refill = cfg.pause(item.kind)
+            if item.refill is not None:
+                refill = item.refill
             reading.pause_seconds += duration
             since_full += duration
             if group is not None and refill <= 0:

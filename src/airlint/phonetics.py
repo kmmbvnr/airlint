@@ -39,6 +39,7 @@ class PauseKind(StrEnum):
     PARAGRAPH = "paragraph"
     QUOTE = "quote"
     BRACKET = "bracket"
+    SYNTAX = "syntax"  # an inhale point without punctuation, inserted by the syntax pass (#8)
 
 
 @dataclass(slots=True)
@@ -71,7 +72,10 @@ class Token:
     is_function_word: bool = False
     expanded: bool = False  # produced by number / abbreviation / Latin expansion
     stress: int | None = None  # index into ``norm`` of the stressed vowel; None = unstressed
-    pos: str | None = None  # filled by the parser (#8)
+    pos: str | None = None  # UD part of speech, filled by the parser (#8)
+    dep: str | None = None  # UD relation to the head
+    head: int | None = None  # index of the head in Sentence.tokens; None for the root
+    feats: dict[str, str] = field(default_factory=dict)  # UD morphological features
     syllables: list[Syllable] = field(default_factory=list)
 
     @property
@@ -91,6 +95,7 @@ class Pause:
     kind: PauseKind
     start: int
     end: int
+    refill: float | None = None  # overrides the configured refill (syntax pass, #8)
 
 
 Item = Token | Pause

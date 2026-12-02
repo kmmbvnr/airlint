@@ -13,7 +13,9 @@ dependencies = [
     "num2words>=0.5.14",
     "pyyaml>=6.0",
     "razdel>=0.5.0",
+    "ru-core-news-sm",
     "ruaccent>=1.6.0",
+    "spacy>=3.8.18",
 ]
 
 [project.scripts]
@@ -53,3 +55,6 @@ ignore = ["RUF001", "RUF002", "RUF003", "SIM905"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.uv.sources]
+ru-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl" }
