@@ -46,22 +46,31 @@ The disagreements split cleanly:
    look more fragmented than they're read.
 2. **Dialogue tag after «!»/«?».** Chekhov: «— Извозчик, на Выборгскую! ‖ — слышит Иона.», «— Какие все
    подлецы! ‖ — острит военный.» The model fully resets at «!». A reader says the tag on the same breath, lower,
-   as one unit with the line: 13 such cases in one page of Chekhov.
+   as one unit with the line. That's 6 of Chekhov's 13 extra inhales. The other 7 are short utterances within
+   one speaker's turn or after an ellipsis («Да ты спишь, что ли? ‖ На Выборгскую!», «тово… ‖ сын…», «и помер… ‖
+   Божья воля»): the same pattern as item 1.
 3. **Clause commas in long periods.** Bunin: «…из числа хорошеньких, богатых и счастливых девочек, ‖ что она
-   способна, но шаловлива…»; «никто не бегал так на коньках, как она, ‖ ни за кем на балах…». All 8 Bunin
-   misses are parallel or coordinated clauses after a comma: the D9 pattern that #8 implements.
+   способна, но шаловлива…»; «никто не бегал так на коньках, как она, ‖ ни за кем на балах…». 7 of the 8 Bunin
+   misses follow a comma: mostly parallel or coordinated clauses (the D9 pattern that #8 implements), plus one
+   «ни…, ни…» enumeration («…растрёпанных волос, ‖ ни заголившегося…»). The eighth, «…обрисовывались груди ‖ и
+   все те формы», has no comma: it's item 4's pattern.
 4. **Unpunctuated boundary after a long subject or adverbial.** Wikipedia «Полярное сияние»: «При столкновении
    энергичных частиц плазменного слоя с верхней атмосферой ‖ происходит возбуждение…»; «…в конце пути частицы
    ‖ и плотность атмосферы падает…». The reader breathes where no punctuation is (#8, requirement 3).
-5. **The dash between subject and predicate gets an inhale.** «Полярное сияние — ‖ небесное шоу», «Дальше — ‖
+5. **A mid-sentence dash gets an inhale.** «Полярное сияние — ‖ небесное шоу», «Дальше — ‖
    физика», «Антибиотик — ‖ это химическое вещество», «Лучшее время — ‖ около полуночи». The model gives every
-   dash a partial refill. A reader makes a short pause on the same breath: this dash replaces «есть»/«это».
+   dash a partial refill. A reader makes a short pause on the same breath. Most of these are copula dashes
+   standing for «есть»/«это»; the rest are other mid-sentence dashes («Выше — красным», «Чем сильнее буря — тем
+   ярче…», «частиц — солнечный ветер», «то для Юпитера — линии излучения…»).
 
 ## Limits of this reference
 
 - **Not independent of the D9 proposal.** I proposed D9 (clause-comma refills) in #11. The recall misses
   (items 3 and 4) are mostly that same pattern, so this annotation can't *validate* D9; it only shows it's
   consistent with my reading. Only the owner's reading aloud can confirm it.
+- **"39 of 39 extras land on a pause" is close to tautological.** I marked almost every punctuation mark with
+  either `‖` or `/`, and the model only inhales at punctuation, so any extra model inhale almost has to land on
+  a `/`. The useful information is *which* punctuation (items 1, 2, 5), not the count.
 - **One annotator, five texts, 1,186 words.** No inter-annotator agreement is possible yet.
 - **Sanity check on the annotation itself** (`apply_gold.py --spans`): the longest stretch between two reference
   inhales is 7.8 s of engine-timed speech, within research's 95th-percentile breath group (7.9 s, #1). Before
@@ -73,4 +82,4 @@ The disagreements split cleanly:
 
 **No parameter changes on this data alone** (per the PM). Items 2 and 5 (dialogue tags, the copula dash)
 are candidates to check when the owner verifies these texts by reading aloud. If the verification
-confirms them, they become issues for #7/#8. Items 3 and 4 are already #8.
+confirms them, they become new dev issues. Items 3 and 4 are already #8.
