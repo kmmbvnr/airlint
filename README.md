@@ -25,7 +25,7 @@ Stress models download from Hugging Face on first use (cached in `~/.cache/huggi
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain]
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax]
 ```
 
 `--explain` prints the breath-group timeline before the findings: each group with its
@@ -140,7 +140,13 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    AIR001 fires when a group empties the tank or lasts over 8 s (an error from 16 s without a
    full breath). When a group starts on partial air, the message says where the last full
    breath was.
-6. **Rhythm** (RHY001–RHY004), on the breath-group timeline:
+6. **Syntax** (spaCy `ru_core_news_sm`): a comma between two clauses with their own predicates,
+   or before a repeated «где…, где…», allows a partial breath; a comma before a single
+   subordinate clause («знаю, что…») does not. After a long subject group the reader may breathe
+   before the verb even without a comma. These optional breaths are taken only when the tank is
+   low enough. AIR002 flags a long insertion between the subject and its verb («Закон,
+   разработанный …, вступает»). `--no-syntax` switches all of this off.
+7. **Rhythm** (RHY001–RHY004), on the breath-group timeline:
    - RHY001 telegraph: four or more short sentences in a row that reset the breath with most of
      the tank unused (three when they are not framed by long sentences);
    - RHY002 pause-heavy: pauses take over 45% of a 10-second stretch;
@@ -148,7 +154,7 @@ silero when the `neural` extra is installed, otherwise RUAccent.
      only with a question word);
    - RHY004 metronome: five breath groups in a row of nearly equal length in the 60–80% band.
    `--mode dialogue|list` turns off RHY001–RHY003; lines starting with «—» count as dialogue.
-7. **Articulation** (ART001–ART003), on phonemes after assimilation across word boundaries
+8. **Articulation** (ART001–ART003), on phonemes after assimilation across word boundaries
    («с шестью» → /ʂ ʂ/); a vowelless preposition (в, с, к) is part of the next word:
    - ART001: a weighted score of the consonant run at a word junction (sibilants and place
      changes between them weigh more), e.g. «Hard junction /tɕʂʂ/ in «встреч с шестью»»;

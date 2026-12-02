@@ -132,15 +132,12 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 # insertion («Директор, выслушав…, согласился»). The predicate is then the next
                 # finite verb after that phrase, and the phrase is the insertion.
                 v = converb
-            if v <= s or not tree.is_predicate(v):
+            if v <= s or not _verbal_predicate(tree, v):
                 continue
             parts = [
                 c for c in tree.children[s] if tokens[c].dep in INSERTED_SUBJECT_DEPS and s < c < v
             ] + [c for c in tree.children[v] if tokens[c].dep in INSERTED_VERB_DEPS and s < c < v]
-            if converb is not None:
-                parts += [subj.head]
-            parts = [c for c in parts if tree.subtree(c)[-1] < v]
-            parts = [c for c in parts if c == subj.head or tree.projective(c)]
+            parts = [c for c in parts if tree.subtree(c)[-1] < v and tree.projective(c)]
             # The subject group itself: the subject and its non-inserted dependents.
             own = {s} | {
                 i
@@ -148,7 +145,10 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 if tokens[c].dep not in INSERTED_SUBJECT_DEPS
                 for i in tree.subtree(c)
             }
-            inserted = sorted({i for c in parts for i in tree.subtree(c)} - own)
+            if converb is not None:  # everything between the subject group and the verb
+                inserted = [i for i in range(s + 1, v) if i not in own]
+            else:
+                inserted = sorted({i for c in parts for i in tree.subtree(c)} - own)
             if not inserted:
                 continue
             seconds = sum(token_seconds(tokens[i], cfg) for i in inserted)
@@ -164,18 +164,29 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
             )
 
 
+def _has_aux(tree: Any, i: int) -> bool:
+    return any(d.startswith(("aux", "cop")) for d in tree.deps(i))
+
+
+def _verbal_predicate(tree: Any, i: int) -> bool:
+    """A real clause predicate: a finite verb, a short form («устроена»), or anything with a
+    copula or auxiliary. A parser-attached ``nsubj`` alone is not enough (#8 corpus review)."""
+    t = tree.tokens[i]
+    if t.expanded:
+        return False  # «1983»: a number is never the verb
+    finite = t.pos in ("VERB", "AUX") and t.feats.get("VerbForm") == "Fin"
+    return finite or t.feats.get("Variant") == "Short" or _has_aux(tree, i)
+
+
 def _misattached_converb(tree: Any, s: int, head: int) -> int | None:
-    """The finite predicate when the subject ``s`` hangs on a converb/participle ``head``
-    right after it; else None."""
+    """The finite predicate when the subject ``s`` hangs on a converb ``head`` right after
+    it («Директор, выслушав…, согласился»); else None."""
     h = tree.tokens[head]
-    if (
-        head <= s
-        or h.feats.get("VerbForm") not in ("Conv", "Part")
-        or tree.deps(head) & {"cop", "aux"}
-    ):
+    if head <= s or h.feats.get("VerbForm") != "Conv" or _has_aux(tree, head):
         return None
-    end = tree.subtree(head)[-1]
-    for i in range(end + 1, len(tree.tokens)):
+    # The converb is often parsed as the root, so its subtree swallows the real predicate:
+    # take the next finite verb after it.
+    for i in range(head + 1, len(tree.tokens)):
         t = tree.tokens[i]
         if t.feats.get("VerbForm") == "Fin":
             return i
