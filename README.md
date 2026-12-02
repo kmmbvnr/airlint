@@ -67,6 +67,47 @@ JSON output (`--format json`):
 `start`/`end` are character offsets (Unicode code points) into the file as read, with a
 UTF-8 BOM removed. Lines and columns are 1-based.
 
+## Before / after
+
+A landing page written by Claude (claude-opus-5-5, prompt in
+[`qa/user-texts/MANIFEST.yaml`](qa/user-texts/MANIFEST.yaml)), checked as is and after a human
+edit. The output below is real, unedited. Full texts, timelines and a second case (a
+bureaucratic letter) are in [`examples/`](examples/).
+
+Before (excerpt):
+
+```
+Больше продаж. Меньше рутины. Полный контроль.
+…
+Напоминания о звонках. Автоматические письма. Задачи для команды. CRM берёт рутину на себя, а вы занимаетесь главным — продажами.
+…
+Понятные отчёты. Наглядные графики. Точные прогнозы. Принимайте решения на основе данных, а не интуиции.
+```
+
+```
+before.txt:1:1: RHY003 Cadence hammering: 6 sentence-final falls within 8.7 s of speech (more than 5 per 10 s): «CRM, которая работает на вас Больше продаж. Меньш…»
+before.txt:3:1: RHY001 Telegraph: 3 short sentences in a row, each under 0.9 s, reset the breath every time: «Больше продаж. Меньше рутины. Полный контроль.»
+before.txt:11:1: RHY003 Cadence hammering: 9 sentence-final falls within 9.7 s of speech (more than 5 per 10 s): «Автоматизация, которая экономит время Напоминания…»
+before.txt:17:1: RHY001 Telegraph: 3 short sentences in a row, each under 1.3 s, reset the breath every time: «Понятные отчёты. Наглядные графики. Точные прогно…»
+```
+
+After (excerpt), the chopped fragments joined into phrases a reader says on one breath:
+
+```
+Продаж больше, рутины меньше, и всё под контролем.
+…
+CRM сама напомнит о звонке, отправит письмо и раздаст задачи команде, а вы занимаетесь главным — продажами.
+…
+Понятные отчёты, наглядные графики и точные прогнозы помогают принимать решения на основе данных, а не интуиции.
+```
+
+```
+after.txt:17:45: ART002 Repeated onset /p/ ×3 in «прогнозы помогают принимать»
+```
+
+The rhythm findings are gone. One articulation finding remains: read aloud, «прогнозы
+помогают принимать» is audible alliteration but not a stumble, so it was left as it is.
+
 ## Python API
 
 ```python
