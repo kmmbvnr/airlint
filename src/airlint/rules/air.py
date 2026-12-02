@@ -117,6 +117,7 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
 
     max_seconds = float(ctx.params["max_suspension_seconds"])
     cfg = EngineConfig.from_dict(ctx.config.engine)
+    subordinators = frozenset((ctx.config.raw.get("syntax") or {}).get("subordinators", []))
     for sentence in ctx.analysis.text.sentences:
         tokens = sentence.tokens
         if not tokens or all(t.dep is None for t in tokens):
@@ -126,7 +127,7 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
             v = subj.head
             if subj.dep not in SUBJECT_DEPS or subj.pos not in SUBJECT_POS or v is None:
                 continue
-            converb = _misattached_converb(tree, s, v)
+            converb = _misattached_converb(tree, s, v, subordinators)
             if converb is not None:
                 # spaCy often hangs the subject on a converb/participle that opens the
                 # insertion («Директор, выслушав…, согласился»). The predicate is then the next
@@ -178,18 +179,29 @@ def _verbal_predicate(tree: Any, i: int) -> bool:
     return finite or t.feats.get("Variant") == "Short" or _has_aux(tree, i)
 
 
-def _misattached_converb(tree: Any, s: int, head: int) -> int | None:
+def _misattached_converb(
+    tree: Any, s: int, head: int, subordinators: frozenset[str] = frozenset()
+) -> int | None:
     """The finite predicate when the subject ``s`` hangs on a converb ``head`` right after
     it («Директор, выслушав…, согласился»); else None."""
     h = tree.tokens[head]
     if head <= s or h.feats.get("VerbForm") != "Conv" or _has_aux(tree, head):
         return None
     # The converb is often parsed as the root, so its subtree swallows the real predicate:
-    # take the next finite verb after it.
+    # take the next finite verb after it that is not the verb of a nested clause
+    # («…, которые привели сотрудники, согласился»): no subject of its own, and no subordinator
+    # since the clause-opening word.
+    nested = False
     for i in range(head + 1, len(tree.tokens)):
         t = tree.tokens[i]
-        if t.feats.get("VerbForm") == "Fin":
-            return i
+        if t.norm in subordinators:
+            nested = True
+        if t.feats.get("VerbForm") != "Fin":
+            continue
+        if nested or tree.deps(i) & {"nsubj", "nsubj:pass"}:
+            nested = False  # this verb closes the nested clause; keep looking
+            continue
+        return i
     return None
 
 

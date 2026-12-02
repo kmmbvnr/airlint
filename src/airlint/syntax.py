@@ -85,9 +85,10 @@ def comma_refill(tree: Tree, left: int, right: int, params: dict[str, Any]) -> f
     if head is None or head > left:
         return None
     dep = t.dep or ""
-    if dep in PREDICATE_DEPS and tree.is_predicate(p) and tree.is_predicate(head):
-        return float(params["clause_comma_refill"])  # two clauses, each with its own predicate
-    if dep in SUBORDINATE_DEPS or _first_word(tree, p) in params["subordinators"]:
+    # The word list wins over the parse: «…, что делает его…» is a subordinate clause even when
+    # the small model labels it conj/parataxis (#8 corpus check).
+    word = tree.tokens[right].norm
+    if dep in SUBORDINATE_DEPS or word in params["subordinators"]:
         # A repeated parallel subordinate clause («где…, где…») breathes; the first one is tight.
         siblings = [
             c
@@ -100,6 +101,8 @@ def comma_refill(tree: Tree, left: int, right: int, params: dict[str, Any]) -> f
         if siblings:
             return float(params["clause_comma_refill"])
         return None  # tight comma: keeps the configured comma refill (none)
+    if dep in PREDICATE_DEPS and tree.is_predicate(p) and tree.is_predicate(head):
+        return float(params["clause_comma_refill"])  # two clauses, each with its own predicate
     return None
 
 
@@ -164,7 +167,7 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
             continue
         refill = comma_refill(tree, left, right, params)
         word = tokens[right].norm
-        if refill is None and word in params["subordinators"] and word in seen_after_comma:
+        if refill is None and word in params["parallel_subordinators"] and word in seen_after_comma:
             refill = float(params["clause_comma_refill"])  # repeated parallel subordinate (D9)
         seen_after_comma.add(word)
         if refill is not None:

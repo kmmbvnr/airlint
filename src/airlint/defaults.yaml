@@ -75,6 +75,10 @@ syntax:
     [что, чтобы, который, которая, которое, которые, которого, которой, которому, которую,
      которым, которых, которыми, если, когда, где, куда, откуда, пока, хотя, как, будто,
      словно, потому, поскольку, ли, чем]
+  parallel_subordinators:        # D9: a repeat of one of these after a comma is a parallel
+    [где, когда, куда, откуда, как, пока, который, которая, которое, которые, которого,
+     которой, которому, которую, которым, которых, которыми]   # clause («где…, где…»);
+                                 # что/чтобы nest more often than they repeat
 
 # Per-rule settings. `enabled` and `severity` are optional overrides; `params` holds the
 # rule's thresholds.
