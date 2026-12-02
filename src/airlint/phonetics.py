@@ -96,6 +96,7 @@ class Pause:
     start: int
     end: int
     refill: float | None = None  # overrides the configured refill (syntax pass, #8)
+    optional: bool = False  # an inhale the reader takes only when the tank is low enough (#8)
 
 
 Item = Token | Pause

@@ -99,7 +99,7 @@ def comma_refill(tree: Tree, left: int, right: int, params: dict[str, Any]) -> f
         ]
         if siblings:
             return float(params["clause_comma_refill"])
-        return 0.0  # tight comma
+        return None  # tight comma: keeps the configured comma refill (none)
     return None
 
 
@@ -154,6 +154,7 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
 
     # Clause commas.
     items = sentence.items
+    seen_after_comma: set[str] = set()  # first words after earlier commas («где…, где…»)
     for k, item in enumerate(items):
         if not (isinstance(item, Pause) and item.kind is PauseKind.COMMA):
             continue
@@ -162,19 +163,36 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
         if left is None or right is None:
             continue
         refill = comma_refill(tree, left, right, params)
+        word = tokens[right].norm
+        if refill is None and word in params["subordinators"] and word in seen_after_comma:
+            refill = float(params["clause_comma_refill"])  # repeated parallel subordinate (D9)
+        seen_after_comma.add(word)
         if refill is not None:
             item.refill = refill
+            item.optional = True  # allowed, taken only when the tank is low enough
 
-    # Unpunctuated inhale points.
+    # Unpunctuated inhale points: before the verb group, or before a short dependent that
+    # clings to it («… в Москве | мы обсуждали», not «… мы | обсуждали»).
     min_seconds = float(params["subject_breath_seconds"])
     max_child = int(params["verb_group_max_child"])
+    cling = float(params["cling_seconds"])
     inserts: dict[int, int] = {}  # token index -> verb that opens there
-    for v, t in enumerate(tokens):
-        if t.feats.get("VerbForm") != "Fin" and not tree.deps(v) & {"cop"}:
+    for v, _ in enumerate(tokens):
+        if not tree.is_predicate(v):
             continue
-        g = verb_group_start(tree, v, max_child)
-        if g > 0:
-            inserts[g] = v
+        b = verb_group_start(tree, v, max_child)
+        while b > 0:
+            child = next(
+                (c for c in tree.children[v] if c < v and tree.subtree(c)[-1] == b - 1), None
+            )
+            if child is None or not tree.projective(child):
+                break
+            span = tree.subtree(child)
+            if sum(_token_seconds(tokens[i], cfg) for i in span) >= cling:
+                break
+            b = span[0]
+        if b > 0:
+            inserts[b] = v
     if not inserts:
         return
     out: list[Item] = []
@@ -191,7 +209,7 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
         v = inserts.get(i)
         if v is not None and since_pause > min_seconds and _closed(tree, run_start, i, v):
             prev = tokens[i - 1]
-            out.append(Pause(PauseKind.SYNTAX, prev.end, prev.end))
+            out.append(Pause(PauseKind.SYNTAX, prev.end, prev.end, optional=True))
             since_pause = 0.0
             run_start = i
         out.append(item)
@@ -204,3 +222,8 @@ def apply(text: Text, cfg: EngineConfig, params: dict[str, Any]) -> Text:
     for sentence in text.sentences:
         apply_to_sentence(sentence, cfg, params)
     return text
+
+
+def token_seconds(token: Token, cfg: EngineConfig) -> float:
+    """Speech time of a token without phrase-final lengthening."""
+    return _token_seconds(token, cfg)

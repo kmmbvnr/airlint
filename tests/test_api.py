@@ -21,7 +21,17 @@ def test_check_text_unknown_mode_raises():
         airlint.check_text("Текст.", mode="poetry")
 
 
-IMPLEMENTED = {"AIR001", "ART001", "ART002", "ART003", "RHY001", "RHY002", "RHY003", "RHY004"}
+IMPLEMENTED = {
+    "AIR001",
+    "AIR002",
+    "ART001",
+    "ART002",
+    "ART003",
+    "RHY001",
+    "RHY002",
+    "RHY003",
+    "RHY004",
+}
 
 
 def test_implemented_flags():

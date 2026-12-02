@@ -33,7 +33,14 @@ class Analysis:
 def analyze(text: str, config: Config, backend: LanguageBackend | None = None) -> Analysis:
     backend = backend or get_backend(config.lang, stress_backend=config.stress_backend)
     doc = backend.analyze(text)
-    return Analysis(text=doc, reading=simulate(doc, EngineConfig.from_dict(config.engine)))
+    engine = EngineConfig.from_dict(config.engine)
+    syntax = config.raw.get("syntax") or {}
+    if syntax.get("enabled"):
+        from airlint import syntax as syntax_pass
+
+        backend.parse(doc)
+        syntax_pass.apply(doc, engine, syntax)
+    return Analysis(text=doc, reading=simulate(doc, engine))
 
 
 @dataclass(slots=True)
