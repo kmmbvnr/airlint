@@ -13,3 +13,8 @@ prompt: null
 words: 292
 expected_defects: [none]
 note: "encyclopedic register; bracketed etymology/foreign-term notes and U+0301 stress accents were removed"
+breath_points: [72, 141, 226, 286, 357, 416, 475, 570, 663, 758, 878, 939, 1003, 1056, 1135, 1216, 1292,
+  1384, 1452, 1498, 1566, 1627, 1687, 1776, 1818, 1914, 1933, 2009, 2063]
+pauses_no_breath: [51, 119, 191, 291, 301, 433, 549, 620, 699, 763, 816, 920, 951, 1020, 1160, 1196, 1264,
+  1364, 1376, 1697, 1716, 1747, 1799, 1973, 1990, 2052, 2129]
+breath_points_source: ai-annotator (claude-opus-5-5, silent reading), unverified

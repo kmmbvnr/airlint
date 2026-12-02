@@ -1,4 +1,4 @@
-"""Turn annotated read-aloud copies into breath-point offsets in corpus sidecars (#65).
+"""Turn annotated read-aloud copies into reference breath-point offsets in corpus sidecars (#65).
 
     uv run python qa/gold/apply_gold.py            # check only
     uv run python qa/gold/apply_gold.py --write    # update corpus/**/<id>.yaml
@@ -15,6 +15,7 @@ each marker as a character offset into the original text (the position where it 
 from __future__ import annotations
 
 import argparse
+import itertools
 import sys
 from pathlib import Path
 
@@ -24,10 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 GOLD = Path(__file__).resolve().parent
 INHALE, PAUSE = "‖", "/"
 FIELDS = ("breath_points", "pauses_no_breath", "breath_points_source")
-SOURCE = (
-    "QA annotation (#65) by claude-opus-5-5 in the QA session: a silent read-aloud judgement at a "
-    "natural pace, not an audio recording. Annotated copy: qa/gold/{id}.txt. Not human-verified."
-)
+SOURCE = "ai-annotator (claude-opus-5-5, silent reading), unverified"
 
 
 def parse(annotated: str) -> tuple[str, list[int], list[int]]:
@@ -73,7 +71,7 @@ def sidecar_block(tid: str, inhales: list[int], pauses: list[int]) -> str:
     data = {
         "breath_points": inhales,
         "pauses_no_breath": pauses,
-        "breath_points_source": SOURCE.format(id=tid),
+        "breath_points_source": SOURCE,
     }
     return yaml.safe_dump(
         data, allow_unicode=True, width=100, default_flow_style=None, sort_keys=False
@@ -94,9 +92,27 @@ def strip_fields(yaml_text: str) -> str:
     return "".join(out)
 
 
+def report_spans(text: str, inhales: list[int], limit: float) -> None:
+    """Print stretches between consecutive reference inhales that the engine times above limit."""
+    from airlint import analyze_text  # imported lazily: the converter itself needs only yaml
+
+    bounds = [0, *inhales, len(text.rstrip())]
+    for a, b in itertools.pairwise(bounds):
+        seconds = analyze_text(text[a:b]).summary.get("speech_seconds", 0.0)
+        if seconds > limit:
+            snippet = " ".join(text[a:b].split())
+            print(f"    {seconds:4.1f} s without a reference inhale: «{snippet[:160]}»")
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--write", action="store_true", help="update the corpus sidecars")
+    p.add_argument(
+        "--spans",
+        type=float,
+        metavar="SECONDS",
+        help="list stretches between reference inhales longer than SECONDS of speech (engine)",
+    )
     args = p.parse_args(argv)
     failed = 0
     for g in sorted(GOLD.glob("*.txt")):
@@ -118,13 +134,14 @@ def main(argv: list[str] | None = None) -> int:
                 (k for k, (a, b) in enumerate(zip(stripped, original, strict=False)) if a != b),
                 min(len(stripped), len(original)),
             )
-            print(
-                f"{tid}: text differs at offset {i}: «{stripped[i - 20 : i + 20]}» vs «{original[i - 20 : i + 20]}»"
-            )
+            got, want = stripped[i - 20 : i + 20], original[i - 20 : i + 20]
+            print(f"{tid}: text differs at offset {i}: «{got}» vs «{want}»")
             failed += 1
             continue
         inhales = [o for o in inhales if o < len(original.rstrip())]
         print(f"{tid}: {len(inhales)} inhales, {len(pauses)} pauses without inhale")
+        if args.spans:
+            report_spans(original, inhales, args.spans)
         if args.write:
             side = hits[0].with_suffix(".yaml")
             body = strip_fields(side.read_text(encoding="utf-8")).rstrip("\n") + "\n"

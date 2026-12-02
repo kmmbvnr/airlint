@@ -70,4 +70,4 @@ Topic match: 24 of 24 nonfiction topics have AI counterparts (`corpus/topics.yam
 
 - AI texts come from one model (claude-opus-5-5), generated in-session, not via a clean API call. Other vendors can be added with `add_ai.py` (see #3).
 - Defect texts were written by the same agent; QA should review the labels (#12).
-- No `breath_points` gold yet: it needs a human reading aloud (owner/QA).
+- Breath points (#65): 5 texts carry a **reference** annotation, `breath_points` / `pauses_no_breath` offsets (`lit-bunin-dykhanie`, `lit-chekhov-toska`, `nf-aurora`, `nf-antibiotics`, `ai-claude-opus-5-5-infostyle-aurora`). Source: ai-annotator (claude-opus-5-5, silent reading), unverified; not human gold and not an audio recording. Annotated copies and how to re-mark them: `qa/gold/`. The owner's reading aloud should verify or replace them.
