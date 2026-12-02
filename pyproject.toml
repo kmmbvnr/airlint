@@ -13,7 +13,6 @@ dependencies = [
     "num2words>=0.5.14",
     "pyyaml>=6.0",
     "razdel>=0.5.0",
-    "ru-core-news-sm",
     "ruaccent>=1.6.0",
     "spacy>=3.8.18",
 ]
@@ -27,8 +26,11 @@ neural = [
 ]
 
 [dependency-groups]
+# ru-core-news-sm is a direct-URL wheel, which PyPI does not accept in [project]. A checkout
+# gets it here; a pip install fetches it on first use into ~/.cache/airlint (#74).
 dev = [
     "pytest>=8.0",
+    "ru-core-news-sm",
     "ruff>=0.8",
 ]
 

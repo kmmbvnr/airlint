@@ -35,3 +35,50 @@ jobs:
           set -e
           test "$code" -le 1
           python -m json.tool airlint.json > /dev/null
+
+  package:
+    # #74: the wheel must install with plain pip from PyPI-acceptable metadata (no direct-URL
+    # dependencies) and run with and without the parser model. Nothing is published.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache stress models (Hugging Face)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: hf-${{ runner.os }}-
+      - name: Build
+        run: uv build
+      - name: Check metadata
+        run: |
+          uvx twine check dist/*
+          ! unzip -p dist/*.whl '*/METADATA' | grep -E '^Requires-Dist:.*@ *(https?|file):'
+      - name: Install the wheel with pip into a clean venv
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install --quiet dist/*.whl
+      - name: Without the parser model (offline fallback)
+        run: |
+          set +e
+          echo 'Решение о строительстве нового моста через реку в центре города было принято ещё в прошлый вторник.' \
+            | AIRLINT_OFFLINE=1 AIRLINT_CACHE=/tmp/no-model /tmp/clean/bin/airlint check - 2> err.txt
+          code=$?
+          set -e
+          cat err.txt
+          test "$code" -le 1
+          grep -q "syntax model unavailable, running with --no-syntax" err.txt
+      - name: With the parser model (first-use download)
+        run: |
+          set +e
+          echo 'Текст.' | AIRLINT_CACHE=/tmp/model /tmp/clean/bin/airlint check - 2> err.txt
+          code=$?
+          set -e
+          cat err.txt
+          test "$code" -le 1
+          ! grep -q "syntax model unavailable" err.txt
+          test -f /tmp/model/ru_core_news_sm-3.8.0/config.cfg

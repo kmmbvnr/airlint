@@ -14,6 +14,10 @@ from collections.abc import Iterable
 from typing import Any
 
 
+class ParserUnavailable(Exception):
+    """The dependency parser cannot be loaded (model missing and not downloadable, #74)."""
+
+
 class LanguageBackend(ABC):
     code: str
 

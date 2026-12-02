@@ -12,7 +12,6 @@ dependencies = [
     { name = "num2words" },
     { name = "pyyaml" },
     { name = "razdel" },
-    { name = "ru-core-news-sm" },
     { name = "ruaccent" },
     { name = "spacy" },
 ]
@@ -25,6 +24,7 @@ neural = [
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "ru-core-news-sm" },
     { name = "ruff" },
 ]
 
@@ -35,7 +35,6 @@ requires-dist = [
     { name = "num2words", specifier = ">=0.5.14" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "razdel", specifier = ">=0.5.0" },
-    { name = "ru-core-news-sm", url = "https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl" },
     { name = "ruaccent", specifier = ">=1.6.0" },
     { name = "silero-stress", marker = "extra == 'neural'", specifier = ">=1.5" },
     { name = "spacy", specifier = ">=3.8.18" },
@@ -45,6 +44,7 @@ provides-extras = ["neural"]
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest", specifier = ">=8.0" },
+    { name = "ru-core-news-sm", url = "https://github.com/explosion/spacy-models/releases/download/ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl" },
     { name = "ruff", specifier = ">=0.8" },
 ]
 
