@@ -54,7 +54,35 @@ def analyze(
 
         backend.parse(doc)
         syntax_pass.apply(doc, engine, syntax)
+    if config.raw.get("duration_backend") == "tts":
+        from airlint.lang.ru import tts
+
+        tts.annotate(doc, tts_predictor(config), config.raw["tts"])
     return Analysis(text=doc, reading=simulate(doc, engine))
+
+
+_predictors: dict[tuple[str, str], Any] = {}
+
+
+def tts_predictor(config: Config) -> Any:
+    """The level-2 predictor for ``config``, loaded once per process (#10)."""
+    from airlint import models
+
+    params = config.raw["tts"]
+    key = (params["model"], params["speaker"])
+    if key not in _predictors:
+        path = models.require(params["model"])
+        try:
+            from airlint.lang.ru.tts import SileroPredictor
+        except ImportError as exc:  # pragma: no cover - import is lazy inside the class
+            raise models.ModelError("--backend tts needs: pip install 'airlint[neural]'") from exc
+        try:
+            _predictors[key] = SileroPredictor(str(path), params["speaker"])
+        except ModuleNotFoundError as exc:
+            raise models.ModelError(
+                f"--backend tts needs torch: pip install 'airlint[neural]' ({exc.name} missing)"
+            ) from exc
+    return _predictors[key]
 
 
 @dataclass(slots=True)

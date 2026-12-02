@@ -11,6 +11,16 @@ mode: prose   # prose | dialogue | list
 # Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),
 # auto = silero when installed, otherwise ruaccent.
 stress_backend: auto
+# Phoneme durations: rules (level 1) or tts (level 2, #10): Silero v5_cis_base duration and
+# pitch predictors, no audio. tts needs pip install 'airlint[neural]' and
+# `airlint models download silero-v5-cis-base`.
+duration_backend: rules
+tts:
+  model: silero-v5-cis-base
+  speaker: ru_dmitriy            # one of the model's ru_* speakers (MIT, LICENSE_CIS)
+  time_scale: 0.86               # the speaker reads ~16% slower than the rules tempo the tank is
+                                 # calibrated on (#10: median ratio 1.157 over 10 paragraphs)
+  pause_cue_seconds: 0.15        # a space the model stretches beyond this is an inhale candidate
 
 # Reading-aloud engine (#6). Values cite docs/research/parameters.yaml (#1) as [key].
 # Base phoneme durations are calibrated to QA's read-aloud timings in tests/golden
@@ -152,6 +162,12 @@ rules:
         [я, ты, он, мы, вы, их, им, нас, вас, нам, вам, мне, ей, мой, твой, наш, ваш, свой,
          моя, твоя, наша, ваша, моё, твоё, наше, ваше, мои, твои, наши, ваши, вот, вон, же,
          ли, бы, ведь, уж, лишь, ни, не, да, нет]   # extend a chain of stresses
-  PRO001:   # pitch-monotony, level 2 (#10)
+  PRO001:   # pitch-monotony, level 2 (#10): needs --backend tts (predicted pitch)
     enabled: true
-    params: {}
+    params:
+      window: 3                  # consecutive sentences
+      points: 4                  # contour = mean pitch over this many equal stretches
+      min_correlation: 0.6       # mean pairwise Pearson of the contours
+      min_range_ratio: 0.6       # smallest pitch range / largest
+      max_length_cv: 0.15        # sentence durations this even (coefficient of variation)
+      min_vowels: 6              # shorter sentences have no contour to compare
