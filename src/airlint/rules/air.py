@@ -19,6 +19,8 @@ PAUSE_NAMES = {
     "colon": "colon",
     "dash": "dash",
     "ellipsis": "ellipsis",
+    "comma": "clause comma",  # a D9 comma that allowed a breath (#8)
+    "syntax": "unpunctuated break",  # an inhale before the verb group (#8)
 }
 _WORD = re.compile(r"\w[\w-]*")
 
