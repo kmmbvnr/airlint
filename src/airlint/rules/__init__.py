@@ -22,6 +22,6 @@ for _rule in (
 ):
     register(_rule)
 
-from airlint.rules import air, art, rhy  # noqa: E402, F401  (implemented rules replace reserved ids)
+from airlint.rules import air, art, pro, rhy  # noqa: E402, F401  (implemented rules replace reserved ids)
 
 __all__ = ["REGISTRY", "Rule", "all_rules", "register"]

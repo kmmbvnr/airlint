@@ -14,6 +14,7 @@ from airlint.diagnostics import Severity
 
 MODES = ("prose", "dialogue", "list")
 STRESS_BACKENDS = ("auto", "ruaccent", "silero")
+DURATION_BACKENDS = ("rules", "tts")
 
 
 class ConfigError(Exception):
@@ -85,6 +86,11 @@ def build(raw: dict[str, Any], known_rules: set[str]) -> Config:
         raise ConfigError(f"mode must be one of {', '.join(MODES)}, got {raw.get('mode')!r}")
     if not isinstance(raw.get("lang"), str):
         raise ConfigError("lang must be a string")
+    if raw.get("duration_backend") not in DURATION_BACKENDS:
+        raise ConfigError(
+            f"duration_backend must be one of {', '.join(DURATION_BACKENDS)}, "
+            f"got {raw.get('duration_backend')!r}"
+        )
     if raw.get("stress_backend") not in STRESS_BACKENDS:
         raise ConfigError(
             f"stress_backend must be one of {', '.join(STRESS_BACKENDS)}, "
