@@ -18,6 +18,8 @@ duration_backend: rules
 tts:
   model: silero-v5-cis-base
   speaker: ru_dmitriy            # one of the model's ru_* speakers (MIT, LICENSE_CIS)
+  time_scale: 0.86               # the speaker reads ~16% slower than the rules tempo the tank is
+                                 # calibrated on (#10: median ratio 1.157 over 10 paragraphs)
   pause_cue_seconds: 0.15        # a space the model stretches beyond this is an inhale candidate
 
 # Reading-aloud engine (#6). Values cite docs/research/parameters.yaml (#1) as [key].

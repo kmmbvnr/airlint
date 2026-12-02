@@ -13,6 +13,9 @@ Alignment policy (documented for #10):
   inhale candidate (an unpunctuated pause the model hears), instead of token time.
 - Punctuation inside a sentence takes the predicted duration. Sentence-final punctuation and
   paragraph breaks keep the configured durations: the model trims the end of an utterance.
+- ``time_scale`` multiplies every predicted duration. The air tank (D12) is calibrated on the
+  rules tempo; the model's speaker reads about 16% slower (#10 comparison, 10 paragraphs:
+  ratio 1.13–1.20, median 1.157), so the default 0.86 keeps its relative timing at our tempo.
 - Characters the model does not know are left out of the input and counted in
   ``Prediction.dropped``; quotes and brackets are never sent.
 """
@@ -117,6 +120,8 @@ def annotate_sentence(
     if not chars:
         return
     seconds, pitch = predictor.predict("".join(chars))
+    scale = float(params.get("time_scale", 1.0))
+    seconds = [s * scale for s in seconds]
     stats.sentences += 1
     per_piece = [0.0] * len(pieces)
     pitch_piece: list[list[float]] = [[] for _ in pieces]

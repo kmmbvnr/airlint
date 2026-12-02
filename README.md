@@ -7,7 +7,7 @@ an even, machine-like rhythm. Russian first; English later.
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-> Status: early. Level 1 works for Russian: AIR001–AIR002, RHY001–RHY004, ART001–ART003, with syntax-aware breathing. PRO001 (level 2, neural prosody) and English are not done yet.
+> Status: early. Level 1 works for Russian: AIR001–AIR002, RHY001–RHY004, ART001–ART003, with syntax-aware breathing. Level 2 (`--backend tts`: neural durations, pitch and PRO001) works with the `neural` extra. English is not done yet.
 
 ## Install
 
@@ -18,6 +18,7 @@ git clone https://github.com/kmmbvnr/airlint.git
 cd airlint
 uv sync                  # base install: RUAccent stress model (onnxruntime, no torch)
 uv sync --extra neural   # optional: silero-stress (torch), more accurate and faster
+uv run airlint models download   # optional, needs the neural extra: level 2 model (92 MB)
 ```
 
 Stress models download from Hugging Face on first use (cached in `~/.cache/huggingface`).
@@ -25,7 +26,8 @@ Stress models download from Hugging Face on first use (cached in `~/.cache/huggi
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax]
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts]
+uv run airlint models download|list
 ```
 
 `--explain` prints the breath-group timeline before the findings: each group with its
@@ -101,7 +103,7 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 | ART001 | consonant-cluster | Hard consonant cluster at a word junction |
 | ART002 | consonant-repeat | Repeated same-place consonants |
 | ART003 | stress-rhythm | Long unstressed run or stress clash |
-| PRO001 | pitch-monotony | Flat pitch across sentences (TTS-based) |
+| PRO001 | pitch-monotony | Same pitch melody across sentences (needs `--backend tts`) |
 
 ## Configuration
 
@@ -161,6 +163,15 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    - ART002: three or more content words in a row with the same onset («процесс производства
      продуктов»), or a run of alternating sibilants («Шла Саша по шоссе»);
    - ART003: a chain of stressed syllables («снег шёл всю ночь») or a long unstressed stretch.
+9. **Level 2, `--backend tts`** (needs `uv sync --extra neural` and `airlint models download`):
+   the duration and pitch predictors of Silero `v5_cis_base` (MIT) read each sentence with our
+   stress marks; no audio is made. Each word takes its predicted time (spread over its phonemes
+   by the rule proportions, scaled by `tts.time_scale` to the tempo the tank is calibrated
+   on), commas take their predicted length, and a long silence the model puts between two
+   words becomes an optional breath. PRO001 then compares the pitch melody of 3 sentences in a
+   row and fires when shape, pitch range and length are all alike. The model is never
+   downloaded during `check`; it lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
+   With the default `rules` backend, PRO001 finds nothing.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

@@ -52,7 +52,8 @@ class FakePredictor:
 
 def tts_config(**overrides):
     return load_config(known_rules=set(REGISTRY)).with_overrides(
-        {"duration_backend": "tts", **overrides}, known_rules=set(REGISTRY)
+        {"duration_backend": "tts", "tts": {"time_scale": 1.0}, **overrides},
+        known_rules=set(REGISTRY),
     )
 
 
