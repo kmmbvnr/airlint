@@ -16,3 +16,8 @@ words: 152
 expected_defects:
 - unknown
 note: ''
+breath_points: [58, 111, 149, 209, 240, 312, 367, 429, 447, 492, 553, 585, 659, 702, 747, 782, 810, 859,
+  890, 937, 995]
+pauses_no_breath: [17, 31, 74, 93, 129, 175, 295, 350, 392, 439, 511, 536, 643, 650, 717, 727, 737, 766,
+  774, 790, 829, 842, 874, 899, 956, 972, 1029, 1057]
+breath_points_source: ai-annotator (claude-opus-5-5, silent reading), unverified

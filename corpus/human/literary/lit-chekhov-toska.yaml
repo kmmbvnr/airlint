@@ -11,3 +11,10 @@ prompt: null
 words: 295
 expected_defects: [none]
 note: "good-rhythm reference prose; rules may still fire on archaic long periods, which is data for #12"
+breath_points: [52, 111, 153, 212, 250, 293, 305, 398, 437, 475, 571, 595, 650, 715, 777, 811, 875, 918,
+  952, 1009, 1086, 1146, 1210, 1286, 1326, 1386, 1407, 1454, 1493, 1539, 1595, 1647, 1702, 1744, 1792,
+  1839]
+pauses_no_breath: [87, 278, 323, 341, 361, 416, 460, 512, 620, 665, 687, 701, 746, 833, 938, 976, 989,
+  1035, 1106, 1169, 1185, 1227, 1241, 1261, 1308, 1362, 1436, 1464, 1477, 1524, 1565, 1586, 1615, 1621,
+  1691, 1724, 1732, 1771, 1780, 1815, 1873]
+breath_points_source: ai-annotator (claude-opus-5-5, silent reading), unverified

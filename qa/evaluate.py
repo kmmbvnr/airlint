@@ -202,6 +202,60 @@ def comment_for(comments: list[dict[str, str]], tid: str, rule: str, span: str) 
     return ""
 
 
+def word_index(text: str, offset: int) -> int:
+    """Number of words that start before ``offset``."""
+    return sum(1 for m in WORD.finditer(text) if m.start() < offset)
+
+
+def model_inhales(t: TextResult) -> list[int]:
+    """Offsets where the model takes a breath: the end of every non-final group that ends in one."""
+    return [g["end"] for g in t.groups[:-1] if g.get("ends_in_inhale", True)]
+
+
+def breath_point_scores(t: TextResult, window: int = 2) -> dict[str, Any]:
+    """One-to-one matching of model inhales to reference inhales within ±``window`` words.
+
+    Pairs are taken greedily by word distance (closest first), and each point is used once, so
+    three model inhales after «Зелёные ленты. Фиолетовые завесы. Красные всполохи.» against one
+    reference inhale count as one hit and two extras.
+    """
+    ref = t.meta.get("breath_points") or []
+    pauses = t.meta.get("pauses_no_breath") or []
+    model = model_inhales(t)
+    rw = [word_index(t.text, o) for o in ref]
+    mw = [word_index(t.text, o) for o in model]
+    pw = [word_index(t.text, o) for o in pauses]
+    pairs = sorted(
+        (abs(r - m), i, j)
+        for i, r in enumerate(rw)
+        for j, m in enumerate(mw)
+        if abs(r - m) <= window
+    )
+    ref_used: set[int] = set()
+    model_used: set[int] = set()
+    for _, i, j in pairs:
+        if i not in ref_used and j not in model_used:
+            ref_used.add(i)
+            model_used.add(j)
+    extra = [j for j in range(len(model)) if j not in model_used]
+    return {
+        "gold": len(ref),
+        "model": len(model),
+        "recall_hits": len(ref_used),
+        "precision_hits": len(model_used),
+        "missed": [ref[i] for i in range(len(ref)) if i not in ref_used],
+        "extra": [model[j] for j in extra],
+        # extra model inhales that sit on a reference pause without a breath (±1 word)
+        "extra_on_pause": sum(1 for j in extra if any(abs(mw[j] - p) <= 1 for p in pw)),
+    }
+
+
+def context(text: str, offset: int, width: int = 45) -> str:
+    left = " ".join(text[max(0, offset - width) : offset].split())
+    right = " ".join(text[offset : offset + width].split())
+    return f"…{left} ‖ {right}…".replace("|", "\\|")
+
+
 def report(
     results: list[TextResult], label: str, config_path: str | None, comments_path: str | None
 ) -> str:
@@ -335,6 +389,50 @@ def report(
             f"{fmt(auc(dv, hv))} | {fmt(auc(iv, hv))} | "
             f"{fmt(auc(av, hv))} | {fmt(paired)} |"
         )
+
+    # breath points vs gold annotations
+    annotated = [t for t in results if t.meta.get("breath_points")]
+    if annotated:
+        out += [
+            "",
+            "## Breath points vs reference annotation (±2 words, one-to-one)",
+            "",
+            "**Reference = an AI annotator's silent reading (claude-opus-5-5), unverified; not "
+            "human gold.** `breath_points` in the sidecar. Model inhale = end of every "
+            "non-final breath group. Each model inhale is paired with at most one reference inhale "
+            "within ±2 words (closest first). Precision = paired model inhales / model inhales; "
+            "recall = paired reference inhales / reference inhales. *On pause* = extra model "
+            "inhales that land on a reference pause without a breath.",
+            "",
+            "| Text | Reference | Model | Precision | Recall | Extra on pause |",
+            "|---|---|---|---|---|---|",
+        ]
+        tot: Counter = Counter()
+        details = []
+        for t in annotated:
+            sc = breath_point_scores(t)
+            for k in ("gold", "model", "recall_hits", "precision_hits", "extra_on_pause"):
+                tot[k] += sc[k]
+            out.append(
+                f"| `{t.id}` | {sc['gold']} | {sc['model']} | "
+                f"{pct(sc['precision_hits'], sc['model'])} | "
+                f"{pct(sc['recall_hits'], sc['gold'])} | "
+                f"{sc['extra_on_pause']} of {len(sc['extra'])} |"
+            )
+            details.append((t, sc))
+        out.append(
+            f"| **all** | {tot['gold']} | {tot['model']} | "
+            f"{pct(tot['precision_hits'], tot['model'])} | "
+            f"{pct(tot['recall_hits'], tot['gold'])} | "
+            f"{tot['extra_on_pause']} of {tot['model'] - tot['precision_hits']} |"
+        )
+        out += ["", "Disagreements (‖ marks the position):", ""]
+        for t, sc in details:
+            out.append(f"- `{t.id}`")
+            for o in sc["extra"]:
+                out.append(f"  - model inhales, reader doesn't: {context(t.text, o)}")
+            for o in sc["missed"]:
+                out.append(f"  - reader inhales, model doesn't: {context(t.text, o)}")
 
     # findings on human texts for manual review
     rows = []
