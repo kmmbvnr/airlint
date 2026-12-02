@@ -202,6 +202,39 @@ def comment_for(comments: list[dict[str, str]], tid: str, rule: str, span: str) 
     return ""
 
 
+def word_index(text: str, offset: int) -> int:
+    """Number of words that start before ``offset``."""
+    return sum(1 for m in WORD.finditer(text) if m.start() < offset)
+
+
+def model_inhales(t: TextResult) -> list[int]:
+    """Offsets where the model takes a breath: the end of every breath group but the last."""
+    return [g["end"] for g in t.groups[:-1]]
+
+
+def breath_point_scores(t: TextResult, window: int = 2) -> dict[str, Any]:
+    gold = t.meta.get("breath_points") or []
+    model = model_inhales(t)
+    gw = [word_index(t.text, o) for o in gold]
+    mw = [word_index(t.text, o) for o in model]
+    gold_hit = [any(abs(g - m) <= window for m in mw) for g in gw]
+    model_hit = [any(abs(m - g) <= window for g in gw) for m in mw]
+    return {
+        "gold": len(gold),
+        "model": len(model),
+        "recall_hits": sum(gold_hit),
+        "precision_hits": sum(model_hit),
+        "missed": [o for o, h in zip(gold, gold_hit, strict=True) if not h],
+        "extra": [o for o, h in zip(model, model_hit, strict=True) if not h],
+    }
+
+
+def context(text: str, offset: int, width: int = 45) -> str:
+    left = " ".join(text[max(0, offset - width) : offset].split())
+    right = " ".join(text[offset : offset + width].split())
+    return f"…{left} ‖ {right}…".replace("|", "\\|")
+
+
 def report(
     results: list[TextResult], label: str, config_path: str | None, comments_path: str | None
 ) -> str:
@@ -335,6 +368,44 @@ def report(
             f"{fmt(auc(dv, hv))} | {fmt(auc(iv, hv))} | "
             f"{fmt(auc(av, hv))} | {fmt(paired)} |"
         )
+
+    # breath points vs gold annotations
+    annotated = [t for t in results if t.meta.get("breath_points")]
+    if annotated:
+        out += [
+            "",
+            "## Breath points vs annotation (±2 words)",
+            "",
+            "Gold = `breath_points` in the sidecar (see its `breath_points_source`: an AI annotator's "
+            "read-aloud judgement, not a recording). Model inhale = end of every breath group but the "
+            "last. Precision = model inhales within ±2 words of an annotated inhale; recall = "
+            "annotated inhales within ±2 words of a model inhale.",
+            "",
+            "| Text | Annotated | Model | Precision | Recall |",
+            "|---|---|---|---|---|",
+        ]
+        tot: Counter = Counter()
+        details = []
+        for t in annotated:
+            sc = breath_point_scores(t)
+            for k in ("gold", "model", "recall_hits", "precision_hits"):
+                tot[k] += sc[k]
+            out.append(
+                f"| `{t.id}` | {sc['gold']} | {sc['model']} | "
+                f"{pct(sc['precision_hits'], sc['model'])} | {pct(sc['recall_hits'], sc['gold'])} |"
+            )
+            details.append((t, sc))
+        out.append(
+            f"| **all** | {tot['gold']} | {tot['model']} | "
+            f"{pct(tot['precision_hits'], tot['model'])} | {pct(tot['recall_hits'], tot['gold'])} |"
+        )
+        out += ["", "Disagreements (‖ marks the position):", ""]
+        for t, sc in details:
+            out.append(f"- `{t.id}`")
+            for o in sc["extra"]:
+                out.append(f"  - model inhales, reader doesn't: {context(t.text, o)}")
+            for o in sc["missed"]:
+                out.append(f"  - reader inhales, model doesn't: {context(t.text, o)}")
 
     # findings on human texts for manual review
     rows = []
