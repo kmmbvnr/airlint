@@ -25,7 +25,7 @@ Stress models download from Hugging Face on first use (cached in `~/.cache/huggi
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax]
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--stdin-format text|md]
 ```
 
 `--explain` prints the breath-group timeline before the findings: each group with its
@@ -202,6 +202,11 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    - ART002: three or more content words in a row with the same onset («процесс производства
      продуктов»), or a run of alternating sibilants («Шла Саша по шоссе»);
    - ART003: a chain of stressed syllables («снег шёл всю ночь») or a long unstressed stretch.
+
+In Markdown, code and block markers (`#`, `-`, `1.`, `>`, table pipes) are not read. A heading,
+paragraph or quote ends with a full breath even without a full stop; a list item or table cell
+ends with a full stop. List items, table rows and headings are read in `list` mode (no
+RHY001–RHY003). Use `--stdin-format md` to read stdin as Markdown.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

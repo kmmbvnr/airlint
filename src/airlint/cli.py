@@ -30,6 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
     check.add_argument("--mode", choices=MODES)
     check.add_argument(
+        "--stdin-format",
+        choices=("text", "md"),
+        default="text",
+        help="how to read stdin (-): plain text or Markdown (#16)",
+    )
+    check.add_argument(
         "--no-syntax",
         action="store_true",
         help="ignore the dependency parse: breathe at punctuation only (#8)",
@@ -69,7 +75,7 @@ def run_check(args: argparse.Namespace) -> int:
     had_error = False
     for path in paths:
         try:
-            results.append(lint(read_source(path), config))
+            results.append(lint(read_source(path, args.stdin_format), config))
         except SourceError as exc:
             _error(str(exc))
             had_error = True

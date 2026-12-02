@@ -4,6 +4,12 @@ A :class:`SourceText` keeps the original text (offsets and line/column refer to 
 ``lint_text`` of the same length where non-prose regions are blanked out. In Markdown, code
 blocks, code spans, HTML comments and YAML front matter are replaced by spaces, line breaks
 kept, so every offset in ``lint_text`` is valid in ``text`` too.
+
+Markdown structure (#16): block markers (``#``, ``-``, ``1.``, ``>``, table pipes, setext
+underlines, thematic breaks) are blanked the same way, and every block that ends gets a
+:class:`Boundary` at the end of its text. The pipeline turns boundaries into pauses: a heading,
+paragraph or block quote ends with a paragraph break (full reset), a list item or table cell
+with a full stop.
 """
 
 from __future__ import annotations
@@ -11,7 +17,7 @@ from __future__ import annotations
 import os
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from markdown_it import MarkdownIt
@@ -23,9 +29,21 @@ SUPPORTED_SUFFIXES = {".txt": "text", ".md": "markdown", ".markdown": "markdown"
 
 _SKIPPED_MARKDOWN_TOKENS = {"fence", "code_block", "front_matter"}
 
+BLOCK_KINDS = ("heading", "paragraph", "list_item", "blockquote", "table_cell", "thematic_break")
+# Kinds whose end is a full breath reset; the others (list item, table cell) are a full stop.
+PARAGRAPH_KINDS = frozenset({"heading", "paragraph", "blockquote", "thematic_break"})
+
 
 class SourceError(Exception):
     """An input cannot be read."""
+
+
+@dataclass(frozen=True, slots=True)
+class Boundary:
+    """The end of a Markdown block: ``offset`` is just after its last character of text."""
+
+    offset: int
+    kind: str  # one of BLOCK_KINDS
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +52,9 @@ class SourceText:
     text: str
     lint_text: str
     kind: str  # "text" | "markdown"
+    boundaries: tuple[Boundary, ...] = ()
+    # List items, table rows and headings: read in list mode by the rhythm rules (#16).
+    list_spans: tuple[tuple[int, int], ...] = field(default=())
 
 
 # Inline spans to blank inside paragraphs and headings: an HTML comment, or a code span
@@ -55,31 +76,134 @@ def _blank(chars: list[str], start: int, end: int) -> None:
             chars[i] = " "
 
 
-def mask_markdown(text: str) -> str:
-    """Blank out non-prose Markdown, keeping length and line breaks.
+@dataclass(slots=True)
+class MarkdownLayout:
+    lint_text: str
+    boundaries: list[Boundary]
+    list_spans: list[tuple[int, int]]
 
-    Whole lines: fenced and indented code blocks, YAML front matter, HTML comment blocks.
-    Inline: code spans and HTML comments inside paragraphs and headings.
+
+_ATX_CLOSE = re.compile(r"[ \t]+#+[ \t]*$")
+
+
+def mask_markdown(text: str) -> str:
+    """Blank out non-prose Markdown, keeping length and line breaks."""
+    return markdown_layout(text).lint_text
+
+
+def markdown_layout(text: str) -> MarkdownLayout:
+    """Blank non-prose Markdown and block markers; collect block boundaries.
+
+    Whole lines: fenced and indented code blocks, YAML front matter, HTML comment blocks,
+    thematic breaks, setext underlines and table delimiter rows. Inline: code spans and HTML
+    comments. Markers: ATX ``#``, list markers, ``>`` and table pipes.
     """
-    md = MarkdownIt("commonmark").use(front_matter_plugin)
+    md = MarkdownIt("commonmark").use(front_matter_plugin).enable("table")
     starts = [0] + [m.end() for m in _LINE_START.finditer(text)] + [len(text)]
 
     def line_span(first: int, last: int) -> tuple[int, int]:
         return starts[min(first, len(starts) - 1)], starts[min(last, len(starts) - 1)]
 
     chars = list(text)
+
+    def first_visible(start: int, end: int) -> int:
+        """Offset of the first non-blank character in [start, end), or ``end``."""
+        i = start
+        while i < end and chars[i] in " \t":
+            i += 1
+        return i
+
+    def text_end(start: int, end: int) -> int | None:
+        """Offset just after the last non-blank character in [start, end)."""
+        i = end
+        while i > start and chars[i - 1].isspace():
+            i -= 1
+        return i if i > start else None
+
+    boundaries: list[Boundary] = []
+    list_spans: list[tuple[int, int]] = []
+    containers: list[str] = []  # list_item / blockquote, innermost last
+    leaf = "paragraph"  # the leaf block being read: heading or paragraph
+    in_table = False
     for token in md.parse(text):
+        t = token.type
+        if t in ("list_item_close", "blockquote_close"):
+            containers.pop()
+            continue
+        if t in ("table_open", "table_close"):
+            in_table = t == "table_open"
+        if t in ("heading_open", "paragraph_open"):
+            leaf = "heading" if t == "heading_open" else "paragraph"
         if not token.map:
             continue
         start, end = line_span(*token.map)
-        if token.type in _SKIPPED_MARKDOWN_TOKENS or (
-            token.type == "html_block" and token.content.lstrip().startswith("<!--")
+        if (
+            t in _SKIPPED_MARKDOWN_TOKENS
+            or t == "hr"
+            or (t == "html_block" and token.content.lstrip().startswith("<!--"))
         ):
             _blank(chars, start, end)
-        elif token.type == "inline":
+        elif t == "blockquote_open":
+            containers.append("blockquote")
+            for line in range(*token.map):
+                ls, le = line_span(line, line + 1)
+                i = first_visible(ls, le)
+                if i < le and chars[i] == ">":
+                    chars[i] = " "
+        elif t == "list_item_open":
+            containers.append("list_item")
+            ls, le = line_span(token.map[0], token.map[0] + 1)
+            marker = token.info + token.markup  # "-" / "*" / "1." / "2)"
+            i = first_visible(ls, le)
+            if text.startswith(marker, i):
+                _blank(chars, i, i + len(marker))
+            item_end = text_end(start, end)
+            if item_end is not None:
+                list_spans.append((first_visible(ls, le), item_end))
+        elif t == "heading_open":
+            heading_end = text_end(*line_span(token.map[0], token.map[1]))
+            if heading_end is not None:
+                list_spans.append((first_visible(start, end), heading_end))
+            if token.markup.startswith("#"):
+                ls, le = line_span(token.map[0], token.map[0] + 1)
+                i = first_visible(ls, le)
+                _blank(chars, i, i + len(token.markup))
+                body = text[ls:le].rstrip("\r\n")
+                m = _ATX_CLOSE.search(body)
+                if m:
+                    _blank(chars, ls + m.start(), ls + m.end())
+            else:  # setext: the underline is the heading's last line
+                _blank(chars, *line_span(token.map[1] - 1, token.map[1]))
+        elif t == "tr_open":
+            ls, le = line_span(*token.map)
+            for k in range(ls, le):
+                if text[k] == "|" and (k == 0 or text[k - 1] != "\\"):
+                    cell_end = text_end(ls, k)
+                    if cell_end is not None and not any(
+                        b.offset == cell_end for b in boundaries[-1:]
+                    ):
+                        boundaries.append(Boundary(cell_end, "table_cell"))
+                    chars[k] = " "
+            row_end = text_end(ls, le)
+            if row_end is not None:
+                list_spans.append((first_visible(ls, le), row_end))
+            if row_end is not None and (not boundaries or boundaries[-1].offset != row_end):
+                boundaries.append(Boundary(row_end, "table_cell"))
+        elif t == "thead_open":
+            # The delimiter row is not a tr; blank it (the line after the header row).
+            _blank(chars, *line_span(token.map[1], token.map[1] + 1))
+        elif t == "inline":
             for m in _INLINE_SKIP.finditer(text, start, end):
                 _blank(chars, m.start(), m.end())
-    return "".join(chars)
+            if in_table:  # cells get their boundaries from the row (tr_open)
+                continue
+            block_end = text_end(start, end)
+            if block_end is not None:
+                kind = leaf if leaf == "heading" else (containers[-1] if containers else leaf)
+                boundaries.append(Boundary(block_end, kind))
+    return MarkdownLayout(
+        "".join(chars), sorted(set(boundaries), key=lambda b: b.offset), sorted(list_spans)
+    )
 
 
 def _decode(data: bytes, name: str) -> str:
@@ -91,14 +215,27 @@ def _decode(data: bytes, name: str) -> str:
 
 
 def make_source(path: str, text: str, kind: str) -> SourceText:
-    lint_text = mask_markdown(text) if kind == "markdown" else text
-    return SourceText(path=path, text=text, lint_text=lint_text, kind=kind)
+    if kind != "markdown":
+        return SourceText(path=path, text=text, lint_text=text, kind=kind)
+    layout = markdown_layout(text)
+    return SourceText(
+        path=path,
+        text=text,
+        lint_text=layout.lint_text,
+        kind=kind,
+        boundaries=tuple(layout.boundaries),
+        list_spans=tuple(layout.list_spans),
+    )
 
 
-def read_source(path: str) -> SourceText:
-    """Read one file, or stdin for ``-``. Line endings are kept as they are in the input."""
+def read_source(path: str, stdin_format: str = "text") -> SourceText:
+    """Read one file, or stdin for ``-`` (``stdin_format``: "text" or "md").
+
+    Line endings are kept as they are in the input.
+    """
     if path == STDIN:
-        return make_source(STDIN_NAME, _decode(sys.stdin.buffer.read(), STDIN_NAME), "text")
+        kind = "markdown" if stdin_format in ("md", "markdown") else "text"
+        return make_source(STDIN_NAME, _decode(sys.stdin.buffer.read(), STDIN_NAME), kind)
     p = Path(path)
     kind = SUPPORTED_SUFFIXES.get(p.suffix.lower())
     if kind is None:
