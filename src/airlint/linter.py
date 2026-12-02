@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -11,9 +12,9 @@ from airlint.diagnostics import Diagnostic, LineIndex
 from airlint.engine import BreathGroup, EngineConfig, Reading, simulate
 from airlint.lang import LanguageBackend, get_backend
 from airlint.lang.base import ParserUnavailable
-from airlint.phonetics import Text
+from airlint.phonetics import PauseKind, Text
 from airlint.rules import Rule, all_rules
-from airlint.sources import SourceText
+from airlint.sources import PARAGRAPH_KINDS, SourceText
 
 
 @dataclass(slots=True)
@@ -32,9 +33,22 @@ class Analysis:
         return self.reading.summary()
 
 
-def analyze(text: str, config: Config, backend: LanguageBackend | None = None) -> Analysis:
+def structure_breaks(source: SourceText) -> list[tuple[int, PauseKind]]:
+    """Markdown block ends as pauses (#16): paragraph-like blocks reset, items stop."""
+    return [
+        (b.offset, PauseKind.PARAGRAPH if b.kind in PARAGRAPH_KINDS else PauseKind.FULL_STOP)
+        for b in source.boundaries
+    ]
+
+
+def analyze(
+    text: str,
+    config: Config,
+    backend: LanguageBackend | None = None,
+    breaks: Sequence[tuple[int, PauseKind]] = (),
+) -> Analysis:
     backend = backend or get_backend(config.lang, stress_backend=config.stress_backend)
-    doc = backend.analyze(text)
+    doc = backend.analyze(text, breaks)
     engine = EngineConfig.from_dict(config.engine)
     syntax = config.raw.get("syntax") or {}
     if syntax.get("enabled"):
@@ -105,7 +119,9 @@ class LintContext:
     def analysis(self) -> Analysis:
         """Phonetics + breathing of the text, computed once on first use."""
         if self._analysis is None:
-            self._analysis = analyze(self.text, self.config, self.backend)
+            self._analysis = analyze(
+                self.text, self.config, self.backend, structure_breaks(self.source)
+            )
         return self._analysis
 
     @property

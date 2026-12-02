@@ -38,7 +38,7 @@ turns the first-use download off. The level-2 model is never downloaded during `
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts]
+uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
 uv run airlint models download|list
 ```
 
@@ -225,6 +225,11 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    row and fires when shape, pitch range and length are all alike. The model is never
    downloaded during `check`; it lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
    With the default `rules` backend, PRO001 finds nothing.
+
+In Markdown, code and block markers (`#`, `-`, `1.`, `>`, table pipes) are not read. A heading,
+paragraph or quote ends with a full breath even without a full stop; a list item or table cell
+ends with a full stop. List items, table rows and headings are read in `list` mode (no
+RHY001–RHY003). Use `--stdin-format md` to read stdin as Markdown.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.

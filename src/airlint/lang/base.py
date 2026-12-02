@@ -10,6 +10,7 @@ by the phonetic pipeline (#5); until then they are typed loosely.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterable
 from typing import Any
 
 
@@ -36,6 +37,14 @@ class LanguageBackend(ABC):
     def parse(self, segmented: Any) -> Any:
         """Dependency-parse each sentence (used by syntax-aware rules)."""
 
-    def analyze(self, text: str) -> Any:
-        """Segment, stress and phonemize in one call."""
-        return self.phonemize(self.stress(self.segment(text)))
+    def analyze(self, text: str, breaks: Iterable[tuple[int, Any]] = ()) -> Any:
+        """Segment, stress and phonemize in one call.
+
+        ``breaks`` are document-structure pauses (offset, PauseKind) from Markdown (#16).
+        """
+        segmented = self.segment(text)
+        if breaks:
+            from airlint.structure import apply_breaks
+
+            segmented = apply_breaks(segmented, breaks)
+        return self.phonemize(self.stress(segmented))

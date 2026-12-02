@@ -31,7 +31,8 @@ def test_crlf_preserved_in_masked_lines():
 
 def test_dash_line_not_at_start_is_not_front_matter():
     text = "Текст\n---\nещё\n"
-    assert mask_markdown(text) == text
+    # Not front matter: the prose stays. The "---" is a setext underline, blanked as a marker (#16).
+    assert mask_markdown(text) == "Текст\n   \nещё\n"
 
 
 def test_read_txt_keeps_line_endings_and_strips_bom(tmp_path):
@@ -107,7 +108,7 @@ def test_code_span_across_lines_in_one_paragraph():
 
 def test_inline_code_in_heading_and_list():
     text = "# Заголовок `x`\n\n- пункт `y` текст\n"
-    assert mask_markdown(text) == "# Заголовок    \n\n- пункт     текст\n"
+    assert mask_markdown(text) == "  Заголовок    \n\n  пункт     текст\n"
 
 
 def test_html_comment_block_blanked_other_html_kept():
