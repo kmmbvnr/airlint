@@ -101,9 +101,31 @@ def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
             rest = len(text[split_at:s_end]) - len(text[split_at:s_end].lstrip())
             if split_at + rest < s_end:
                 spans.append((split_at + rest, s_end))
+        elif spans and _continues_after_abbreviation(text, spans[-1], s_start):
+            spans[-1] = (spans[-1][0], s_end)  # «Исх. № 147», «на 12 л. в 1 экз.» (#29)
         else:
             spans.append((s_start, s_end))
     return spans
+
+
+def _continues_after_abbreviation(text: str, prev: tuple[int, int], s_start: int) -> bool:
+    """razdel split after a known abbreviation, and the sentence goes on (#29).
+
+    It goes on when the abbreviation never ends a sentence («Исх. № 147», «Напр. Москва»), or
+    when the next part starts with a lower-case letter or «№». Other abbreviations must be
+    written in lower case, so initials («Л. Толстой») are not taken for «л.».
+    """
+    m = re.search(r"(\S+)\s*$", text[prev[0] : prev[1]])
+    if not m:
+        return False
+    word = m.group(1)
+    key = word.split("(")[-1]
+    if key.lower() in nz.NEVER_FINAL:  # «Исх.» may open the sentence, so any case
+        return True
+    if key != key.lower() or key not in nz.ABBREVIATIONS:
+        return False
+    nxt = text[s_start]
+    return nxt.islower() or nxt == "№"
 
 
 def _ends_with_number_abbreviation(text: str, start: int, end: int) -> bool:
@@ -174,6 +196,25 @@ def _merge_numbers(raws: list[_Raw], text: str) -> list[_Raw]:
     return out
 
 
+def _merge_addresses(raws: list[_Raw], text: str, start: int, end: int) -> list[_Raw]:
+    """razdel cuts «https://example.com» into pieces; put each URL or e-mail back together."""
+    spans = [
+        (m.start(), m.end()) for rx in (nz.URL, nz.EMAIL) for m in rx.finditer(text, start, end)
+    ]
+    if not spans:
+        return raws
+    out: list[_Raw] = []
+    for r in raws:
+        span = next(((a, b) for a, b in spans if a <= r.start and r.end <= b), None)
+        if span is None:
+            out.append(r)
+        elif out and out[-1].start == span[0] and out[-1].end <= span[1]:
+            continue  # already covered by the merged raw
+        else:
+            out.append(_Raw(text[span[0] : span[1]], span[0], span[1]))
+    return out
+
+
 def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
     """A word-like raw token: Cyrillic word, Latin word, acronym, or a hyphenated mix."""
     if nz.CYRILLIC_WORD.fullmatch(t):
@@ -192,10 +233,17 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
     numeric = nz.expand_number(t)
     if numeric is not None:
         return _expanded(t, start, end, numeric)
-    if "-" in t:  # «CI-сервер», «Wi-Fi», «5-летний»: split at hyphens, keep offsets
+    if nz.URL.fullmatch(t) or nz.EMAIL.fullmatch(t):  # one unit, no pause inside (#29)
+        words: list[str] = []
+        for part in nz.address_parts(t):
+            words.extend(w.norm for w in _tokens_for_word(part, start, end) if w.norm)
+        return _expanded(t, start, end, words)
+    for sep in ("-", "_"):  # «CI-сервер», «5-летний», «pg_dump»: split, keep offsets
+        if sep not in t:
+            continue
         tokens: list[Token] = []
         pos = start
-        for part in t.split("-"):
+        for part in t.split(sep):
             if part:
                 tokens.extend(_tokens_for_word(part, pos, pos + len(part)))
             pos += len(part) + 1
@@ -205,7 +253,7 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
 
 def segment_sentence(text: str, start: int, end: int) -> Sentence:
     raws = [_Raw(r.text, start + r.start, start + r.stop) for r in tokenize(text[start:end])]
-    raws = _merge_numbers(raws, text)
+    raws = _merge_addresses(_merge_numbers(raws, text), text, start, end)
     items: list[Item] = []
     i = 0
     while i < len(raws):
