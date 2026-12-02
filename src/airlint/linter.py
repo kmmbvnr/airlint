@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -9,6 +10,7 @@ from airlint.config import Config, RuleConfig
 from airlint.diagnostics import Diagnostic, LineIndex
 from airlint.engine import BreathGroup, EngineConfig, Reading, simulate
 from airlint.lang import LanguageBackend, get_backend
+from airlint.lang.base import ParserUnavailable
 from airlint.phonetics import Text
 from airlint.rules import Rule, all_rules
 from airlint.sources import SourceText
@@ -38,13 +40,28 @@ def analyze(text: str, config: Config, backend: LanguageBackend | None = None) -
     if syntax.get("enabled"):
         from airlint import syntax as syntax_pass
 
-        backend.parse(doc)
-        syntax_pass.apply(doc, engine, syntax)
+        try:
+            backend.parse(doc)
+        except ParserUnavailable as exc:
+            _warn_once(f"syntax model unavailable, running with --no-syntax ({exc})")
+        else:
+            syntax_pass.apply(doc, engine, syntax)
     if config.raw.get("duration_backend") == "tts":
         from airlint.lang.ru import tts
 
         tts.annotate(doc, tts_predictor(config), config.raw["tts"])
     return Analysis(text=doc, reading=simulate(doc, engine))
+
+
+_warned: set[str] = set()
+
+
+def _warn_once(message: str) -> None:
+    """One stderr line per process (#74: offline parser fallback)."""
+    key = message.split(" (")[0]
+    if key not in _warned:
+        _warned.add(key)
+        print(f"airlint: warning: {message}", file=sys.stderr)
 
 
 _predictors: dict[tuple[str, str], Any] = {}

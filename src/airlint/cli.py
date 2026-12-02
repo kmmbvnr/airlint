@@ -58,7 +58,7 @@ def run_models(args: argparse.Namespace) -> int:
     if args.models_command == "list":
         for info in models.MODELS.values():
             path = models.model_path(info.name)
-            state = f"downloaded: {path}" if path.is_file() else "not downloaded"
+            state = f"downloaded: {path}" if path.exists() else "not downloaded"
             print(f"{info.name}  {info.size_mb} MB  {info.license}  {state}\n  {info.purpose}")
         return EXIT_CLEAN
     try:

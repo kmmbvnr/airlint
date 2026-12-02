@@ -34,8 +34,15 @@ class RussianBackend(LanguageBackend):
         return phonemize(stressed)
 
     def parse(self, segmented: Text) -> Text:
+        from airlint.lang.base import ParserUnavailable
         from airlint.lang.ru.parse import SpacyParser, parse
 
+        if self._parser is False:  # failed before: do not retry (or warn) for every file
+            raise ParserUnavailable("syntax model unavailable")
         if self._parser is None:
-            self._parser = SpacyParser()
+            try:
+                self._parser = SpacyParser()
+            except ParserUnavailable:
+                self._parser = False
+                raise
         return parse(segmented, self._parser)

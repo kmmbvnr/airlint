@@ -3,13 +3,18 @@
 ``airlint models download`` fetches a model into the cache directory and checks its SHA-256.
 The cache is ``$AIRLINT_CACHE`` if set, else ``$XDG_CACHE_HOME/airlint`` or
 ``~/.cache/airlint``.
+
+A model shipped as a wheel (the spaCy parser, #74) is unpacked: only the directory
+``unpack`` inside the wheel is kept, and that directory is the model path.
 """
 
 from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import urllib.request
+import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +28,7 @@ class ModelInfo:
     size_mb: int
     license: str
     purpose: str
+    unpack: str | None = None  # directory inside a zip/wheel to keep; None = keep the file
 
 
 MODELS: dict[str, ModelInfo] = {
@@ -34,6 +40,17 @@ MODELS: dict[str, ModelInfo] = {
         size_mb=92,
         license="MIT (silero-models LICENSE_CIS)",
         purpose="level-2 durations and pitch for --backend tts (#10)",
+    ),
+    "spacy-ru-core-news-sm": ModelInfo(
+        name="spacy-ru-core-news-sm",
+        url="https://github.com/explosion/spacy-models/releases/download/"
+        "ru_core_news_sm-3.8.0/ru_core_news_sm-3.8.0-py3-none-any.whl",
+        filename="ru_core_news_sm-3.8.0",
+        sha256="69978d47b43e2c4f329bebdb155e8e9d3861bba1a58ba25551419dae7d7e07fc",
+        size_mb=15,
+        license="MIT (explosion/spacy-models)",
+        purpose="dependency parser for syntax-aware breathing and AIR002 (#8, #74)",
+        unpack="ru_core_news_sm/ru_core_news_sm-3.8.0/",
     ),
 }
 
@@ -58,7 +75,7 @@ def model_path(name: str) -> Path:
 def require(name: str) -> Path:
     """Path of a downloaded model, or an error that says how to get it."""
     path = model_path(name)
-    if not path.is_file():
+    if not path.exists():
         raise ModelError(
             f"model {name} is not downloaded; run: airlint models download {name} "
             f"({MODELS[name].size_mb} MB into {cache_dir()})"
@@ -79,10 +96,10 @@ def download(name: str, *, force: bool = False) -> Path:
     if info is None:
         raise ModelError(f"unknown model {name!r} (known: {', '.join(MODELS)})")
     path = model_path(name)
-    if path.is_file() and not force:
+    if path.exists() and not force:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_suffix(path.suffix + ".part")
+    part = path.with_name(path.name + ".part")
     try:
         with urllib.request.urlopen(info.url, timeout=60) as response, part.open("wb") as out:
             while chunk := response.read(1 << 20):
@@ -94,5 +111,22 @@ def download(name: str, *, force: bool = False) -> Path:
     if digest != info.sha256:
         part.unlink(missing_ok=True)
         raise ModelError(f"{name}: SHA-256 mismatch (got {digest}, expected {info.sha256})")
-    part.replace(path)
+    if info.unpack is None:
+        part.replace(path)
+        return path
+    staging = path.with_name(path.name + ".unpack")
+    shutil.rmtree(staging, ignore_errors=True)
+    with zipfile.ZipFile(part) as archive:
+        for member in archive.namelist():
+            if member.startswith(info.unpack) and not member.endswith("/"):
+                target = staging / member[len(info.unpack) :]
+                if not target.resolve().is_relative_to(staging.resolve()):
+                    raise ModelError(f"{name}: unsafe path in archive: {member}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(archive.read(member))
+    part.unlink()
+    if not staging.is_dir():
+        raise ModelError(f"{name}: {info.unpack} not found in the archive")
+    shutil.rmtree(path, ignore_errors=True)
+    staging.replace(path)
     return path

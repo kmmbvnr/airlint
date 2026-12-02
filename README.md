@@ -11,17 +11,29 @@ an even, machine-like rhythm. Russian first; English later.
 
 ## Install
 
-Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.12+. From a checkout, with [uv](https://docs.astral.sh/uv/):
 
 ```sh
 git clone https://github.com/kmmbvnr/airlint.git
 cd airlint
-uv sync                  # base install: RUAccent stress model (onnxruntime, no torch)
+uv sync                  # base install: RUAccent stress model (onnxruntime, no torch), spaCy parser
 uv sync --extra neural   # optional: silero-stress (torch), more accurate and faster
-uv run airlint models download   # optional, needs the neural extra: level 2 model (92 MB)
+uv run airlint models download silero-v5-cis-base   # optional, needs the neural extra: level 2 (92 MB)
 ```
 
-Stress models download from Hugging Face on first use (cached in `~/.cache/huggingface`).
+Or from a wheel with pip (the package is not on PyPI yet):
+
+```sh
+pip install airlint-0.1.0-py3-none-any.whl
+echo 'Текст.' | airlint check -
+```
+
+Models download on first use: the stress models from Hugging Face (cached in
+`~/.cache/huggingface`), and, for a pip install, the spaCy parser `ru_core_news_sm` (15 MB, into
+`~/.cache/airlint`; `AIRLINT_CACHE` overrides). On a machine without network, fetch it ahead
+with `airlint models download spacy-ru-core-news-sm`. If the parser is missing and cannot be
+downloaded, airlint prints one warning and runs as with `--no-syntax`. `AIRLINT_OFFLINE=1`
+turns the first-use download off. The level-2 model is never downloaded during `check`.
 
 ## Usage
 
