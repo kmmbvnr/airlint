@@ -163,3 +163,42 @@ def test_cli_no_syntax_flag(capsys, tmp_path):
     assert "AIR002" in capsys.readouterr().out
     cli.main(["check", str(p), "--no-syntax"])
     assert "AIR002" not in capsys.readouterr().out
+
+
+def test_converb_fallback_skips_the_verb_of_a_nested_clause():
+    text = (
+        "Директор, внимательно выслушав все многочисленные доводы и возражения, "
+        "которые привели сотрудники, согласился."
+    )
+    (diag,) = fired(text, "AIR002")
+    assert "«согласился»" in diag.message
+
+
+def test_subordinator_word_list_vetoes_a_clause_parse():
+    text = (
+        "Возраст озера оценивается примерно в двадцать пять миллионов лет, что делает его древним."
+    )
+    commas = [p for p in pauses(text) if p.kind is PauseKind.COMMA]
+    assert commas and not any(p.refill for p in commas)
+
+
+def test_nested_chto_is_not_a_parallel_repeat():
+    text = "Важно то, что то, что он сказал, оказалось правдой."
+    assert not any(p.refill for p in pauses(text) if p.kind is PauseKind.COMMA)
+
+
+BUREAUCRATIC = (
+    "В соответствии с решением общего собрания участников общества с ограниченной "
+    "ответственностью принятым в связи с необходимостью приведения учредительных документов "
+    "в соответствие с требованиями действующего законодательства генеральному директору "
+    "поручается обеспечить подготовку документов."
+)
+
+
+def test_bureaucratic_sentence_with_syntax_is_still_flagged():
+    # With syntax the reader may breathe before «генеральному директору поручается», so the
+    # stretch is shorter than 16 s: still AIR001, now a warning instead of an error (#8).
+    (diag,) = fired(BUREAUCRATIC, "AIR001")
+    assert diag.severity == "warning"
+    (punct,) = fired(BUREAUCRATIC, "AIR001", config=no_syntax())
+    assert punct.severity == "error"
