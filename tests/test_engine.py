@@ -41,13 +41,14 @@ CFG = EngineConfig(
             PauseKind.PARAGRAPH: 1.0,
             PauseKind.QUOTE: 0.0,
             PauseKind.BRACKET: 0.0,
+            PauseKind.SYNTAX: 0.5,
         }.items()
     },
 )
 DEFAULT_REFILL = {
     "comma": 0.0, "semicolon": 0.5, "colon": 0.5, "dash": 0.5, "ellipsis": 0.5,
     "full_stop": 1.0, "question": 1.0, "exclamation": 1.0, "paragraph": 1.0,
-    "quote": 0.0, "bracket": 0.0,
+    "quote": 0.0, "bracket": 0.0, "syntax": 0.5,
 }  # fmt: skip
 
 
@@ -233,16 +234,25 @@ def test_sixty_words_without_punctuation_fire_air001():
     assert (diag.start, diag.end) == (0, len(SIXTY_WORDS))
 
 
+def no_syntax():
+    """Punctuation-only breathing: these tests check the engine, not the syntax pass (#8)."""
+    return load_config(known_rules=set(REGISTRY)).with_overrides(
+        {"syntax": {"enabled": False}}, known_rules=set(REGISTRY)
+    )
+
+
 def test_same_sixty_words_in_three_sentences_do_not_fire():
     assert [d for d in airlint.check_text(SPLIT) if d.rule_id == "AIR001"] == []
-    analysis = airlint.analyze_text(SPLIT)
+    analysis = airlint.analyze_text(SPLIT, config=no_syntax())
     assert [g.reset for g in analysis.breath_groups] == ["full_stop"] * 3
     assert all(g.ends_in_inhale for g in analysis.breath_groups)
     assert all(g.air_used < 1.0 for g in analysis.breath_groups)
 
 
 def test_bureaucratic_sentence_is_an_error():
-    (diag,) = [d for d in airlint.check_text(BUREAUCRATIC) if d.rule_id == "AIR001"]
+    (diag,) = [
+        d for d in airlint.check_text(BUREAUCRATIC, config=no_syntax()) if d.rule_id == "AIR001"
+    ]
     assert diag.severity == "error"
 
 
@@ -337,7 +347,7 @@ def test_max_breath_seconds_fires_even_with_air_left():
 
 
 def test_json_summary_has_breath_groups():
-    summary = airlint.analyze_text(SPLIT).summary
+    summary = airlint.analyze_text(SPLIT, config=no_syntax()).summary
     assert len(summary["breath_groups"]) == 3
     assert 0 < summary["duty_cycle"] < 0.5
     assert summary["speech_seconds"] > summary["pause_seconds"] > 0

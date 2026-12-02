@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from airlint.diagnostics import Diagnostic
-from airlint.phonetics import Phoneme, PhonemeClass, Sentence, Syllable, Token
+from airlint.phonetics import Pause, PauseKind, Phoneme, PhonemeClass, Sentence, Syllable, Token
 from airlint.rules.registry import REGISTRY, Rule, register
 
 if TYPE_CHECKING:
@@ -73,6 +73,8 @@ def phrases(sentence: Sentence) -> Iterator[list[Token]]:
         if isinstance(item, Token) and not item.expanded:
             if item.phonemes:
                 run.append(item)
+        elif isinstance(item, Pause) and item.kind is PauseKind.SYNTAX:
+            continue  # an inserted inhale point (#8) is not a pause in the text
         elif run:
             yield run
             run = []

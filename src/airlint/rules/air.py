@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from collections.abc import Iterator
 from dataclasses import replace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from airlint.diagnostics import Diagnostic, Severity
 from airlint.engine import BreathGroup
@@ -92,6 +92,114 @@ register(
         REGISTRY["AIR001"].default_severity,
         "Speech unit too long for one breath",
         check_breath_overflow,
+    ),
+    replace=True,
+)
+
+
+# --- AIR002 suspended-predicate (#8) -------------------------------------------------------
+
+SUBJECT_DEPS = frozenset({"nsubj", "nsubj:pass"})
+SUBJECT_POS = frozenset({"NOUN", "PROPN", "PRON"})
+INSERTED_SUBJECT_DEPS = frozenset({"acl", "acl:relcl", "appos", "parataxis"})
+INSERTED_VERB_DEPS = frozenset({"advcl", "parataxis"})
+
+
+def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
+    """D8: the speech time of material inserted between the subject group and its verb.
+
+    Fires only on a confident pattern (#2 parser accuracy): a noun or pronoun subject of a
+    predicate to its right, and inserted material made of whole, projective acl / appos /
+    advcl / parataxis subtrees.
+    """
+    from airlint.engine import EngineConfig
+    from airlint.syntax import Tree, token_seconds
+
+    max_seconds = float(ctx.params["max_suspension_seconds"])
+    cfg = EngineConfig.from_dict(ctx.config.engine)
+    for sentence in ctx.analysis.text.sentences:
+        tokens = sentence.tokens
+        if not tokens or all(t.dep is None for t in tokens):
+            continue
+        tree = Tree(tokens)
+        for s, subj in enumerate(tokens):
+            v = subj.head
+            if subj.dep not in SUBJECT_DEPS or subj.pos not in SUBJECT_POS or v is None:
+                continue
+            converb = _misattached_converb(tree, s, v)
+            if converb is not None:
+                # spaCy often hangs the subject on a converb/participle that opens the
+                # insertion («Директор, выслушав…, согласился»). The predicate is then the next
+                # finite verb after that phrase, and the phrase is the insertion.
+                v = converb
+            if v <= s or not _verbal_predicate(tree, v):
+                continue
+            parts = [
+                c for c in tree.children[s] if tokens[c].dep in INSERTED_SUBJECT_DEPS and s < c < v
+            ] + [c for c in tree.children[v] if tokens[c].dep in INSERTED_VERB_DEPS and s < c < v]
+            parts = [c for c in parts if tree.subtree(c)[-1] < v and tree.projective(c)]
+            # The subject group itself: the subject and its non-inserted dependents.
+            own = {s} | {
+                i
+                for c in tree.children[s]
+                if tokens[c].dep not in INSERTED_SUBJECT_DEPS
+                for i in tree.subtree(c)
+            }
+            if converb is not None:  # everything between the subject group and the verb
+                inserted = [i for i in range(s + 1, v) if i not in own]
+            else:
+                inserted = sorted({i for c in parts for i in tree.subtree(c)} - own)
+            if not inserted:
+                continue
+            seconds = sum(token_seconds(tokens[i], cfg) for i in inserted)
+            if seconds <= max_seconds:
+                continue
+            a, b = tokens[inserted[0]].start, tokens[inserted[-1]].end
+            yield ctx.diagnostic(
+                subj.start,
+                tokens[v].end,
+                f"Suspended predicate: «{subj.text}» waits {seconds:.1f} s for its verb "
+                f"«{tokens[v].text}» while «{_quote(ctx.source.text[a:b])}» is inserted",
+                {"seconds": round(seconds, 2), "subject": subj.text, "verb": tokens[v].text},
+            )
+
+
+def _has_aux(tree: Any, i: int) -> bool:
+    return any(d.startswith(("aux", "cop")) for d in tree.deps(i))
+
+
+def _verbal_predicate(tree: Any, i: int) -> bool:
+    """A real clause predicate: a finite verb, a short form («устроена»), or anything with a
+    copula or auxiliary. A parser-attached ``nsubj`` alone is not enough (#8 corpus review)."""
+    t = tree.tokens[i]
+    if t.expanded:
+        return False  # «1983»: a number is never the verb
+    finite = t.pos in ("VERB", "AUX") and t.feats.get("VerbForm") == "Fin"
+    return finite or t.feats.get("Variant") == "Short" or _has_aux(tree, i)
+
+
+def _misattached_converb(tree: Any, s: int, head: int) -> int | None:
+    """The finite predicate when the subject ``s`` hangs on a converb ``head`` right after
+    it («Директор, выслушав…, согласился»); else None."""
+    h = tree.tokens[head]
+    if head <= s or h.feats.get("VerbForm") != "Conv" or _has_aux(tree, head):
+        return None
+    # The converb is often parsed as the root, so its subtree swallows the real predicate:
+    # take the next finite verb after it.
+    for i in range(head + 1, len(tree.tokens)):
+        t = tree.tokens[i]
+        if t.feats.get("VerbForm") == "Fin":
+            return i
+    return None
+
+
+register(
+    Rule(
+        "AIR002",
+        "suspended-predicate",
+        REGISTRY["AIR002"].default_severity,
+        "Long insertion between the subject and its verb",
+        check_suspended_predicate,
     ),
     replace=True,
 )

@@ -30,6 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
     check.add_argument("--mode", choices=MODES)
     check.add_argument(
+        "--no-syntax",
+        action="store_true",
+        help="ignore the dependency parse: breathe at punctuation only (#8)",
+    )
+    check.add_argument(
         "--explain", action="store_true", help="print the breath-group timeline of each text"
     )
     return parser
@@ -44,7 +49,11 @@ def run_check(args: argparse.Namespace) -> int:
         config = load_config(
             args.config,
             known_rules=set(REGISTRY),
-            overrides={"lang": args.lang, "mode": args.mode},
+            overrides={
+                "lang": args.lang,
+                "mode": args.mode,
+                "syntax": {"enabled": False} if args.no_syntax else None,
+            },
         )
         get_backend(config.lang, stress_backend=config.stress_backend)
     except (ConfigError, UnsupportedLanguageError) as exc:

@@ -16,7 +16,7 @@ def describe(text):
 def test_every_pause_kind():
     text = "А, б; в: г — д… е. Ж? З! «И» (к)\n\nЛ"
     kinds = [i.kind for i in items(text) if isinstance(i, Pause)]
-    assert set(kinds) == set(PauseKind)
+    assert set(kinds) == set(PauseKind) - {PauseKind.SYNTAX}  # SYNTAX comes from the parse (#8)
 
 
 def test_offsets_point_into_original():

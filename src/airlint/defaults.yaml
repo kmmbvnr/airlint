@@ -46,6 +46,9 @@ engine:
     voiceless_stop: 1.79
     voiceless_fricative: 1.56    # с ш щ ф х
     affricate: 1.56              # ц ч
+  optional_inhale_below_air: 0.75  # #8: a clause-comma inhale (D9) is taken only when the
+                                 # tank is below this share
+  optional_syntax_below_air: 0.6   # #8: an unpunctuated inhale needs more need (below 60%)
   pauses:                        # pause duration (s) and the share of the tank it refills
     comma:       {duration: 0.175, refill: 0.0}   # [pause_comma_s], [refill_comma]: no inhale
     semicolon:   {duration: 0.35,  refill: 0.5}   # [pause_semicolon_s], [refill_partial]
@@ -58,6 +61,20 @@ engine:
     paragraph:   {duration: 0.8,   refill: 1.0}   # [pause_paragraph_s]
     quote:       {duration: 0.0,   refill: 0.0}   # quotes and brackets are not pauses by
     bracket:     {duration: 0.12,  refill: 0.0}   # themselves; punctuation next to them is
+    syntax:      {duration: 0.29,  refill: 0.5}   # [pause_no_punctuation_s]; inserted by #8
+
+# Syntax-aware breathing (#8): dependency parse (spaCy ru_core_news_sm) decides where an
+# inhale is plausible. `airlint check --no-syntax` turns it off (punctuation only).
+syntax:
+  enabled: true
+  clause_comma_refill: 0.5       # D9: comma between clauses with their own predicates
+  subject_breath_seconds: 1.5    # inhale before the verb group after this much unbroken speech
+  cling_seconds: 1.0             # a shorter left dependent (subject «мы») stays with the verb
+  verb_group_max_child: 2        # «ещё раз подчеркнуло»: short left dependents join the verb
+  subordinators:                 # a comma before these opens a tight subordinate clause
+    [что, чтобы, который, которая, которое, которые, которого, которой, которому, которую,
+     которым, которых, которыми, если, когда, где, куда, откуда, пока, хотя, как, будто,
+     словно, потому, поскольку, ли, чем]
 
 # Per-rule settings. `enabled` and `severity` are optional overrides; `params` holds the
 # rule's thresholds.
@@ -68,9 +85,10 @@ rules:
       max_breath_seconds: 8.0    # warn on a group longer than this: the tank (D12). A lower value
                                  # ([max_breath_seconds] = 6) would undo D12 for groups with air left
       error_breath_seconds: 16.0 # error from 2x the tank without a full breath (QA, #42)
-  AIR002:   # suspended-predicate (#8)
+  AIR002:   # suspended-predicate (#8, D8): material inserted between subject group and verb
     enabled: true
-    params: {}
+    params:
+      max_suspension_seconds: 3.0  # speech time of the inserted acl/appos/advcl/parataxis
   RHY001:   # telegraph (#7)
     enabled: true
     params:

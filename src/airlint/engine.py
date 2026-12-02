@@ -33,6 +33,8 @@ class EngineConfig:
     long_consonant_factor: float
     final_lengthening: float
     pauses: dict[str, dict[str, float]]  # PauseKind value -> {duration, refill}
+    optional_inhale_below_air: float = 1.0  # an optional comma inhale (#8) only below this air
+    optional_syntax_below_air: float = 1.0  # an unpunctuated inhale (#8) only below this air
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> EngineConfig:
@@ -43,6 +45,8 @@ class EngineConfig:
             stressed_vowel_factor=float(raw["stressed_vowel_factor"]),
             long_consonant_factor=float(raw["long_consonant_factor"]),
             final_lengthening=float(raw["final_lengthening"]),
+            optional_inhale_below_air=float(raw["optional_inhale_below_air"]),
+            optional_syntax_below_air=float(raw["optional_syntax_below_air"]),
             pauses={
                 k: {"duration": float(v["duration"]), "refill": float(v["refill"])}
                 for k, v in raw["pauses"].items()
@@ -175,6 +179,18 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
     for item, sentence_index in indexed:
         if isinstance(item, Pause):
             duration, refill = cfg.pause(item.kind)
+            if item.refill is not None:
+                refill = item.refill
+            gate = (
+                cfg.optional_syntax_below_air
+                if item.kind is PauseKind.SYNTAX
+                else cfg.optional_inhale_below_air
+            )
+            if item.optional and air >= gate:
+                # Syntax allows a breath here, but the reader does not need one yet (#8).
+                refill = 0.0
+                if item.kind is PauseKind.SYNTAX:
+                    duration = 0.0
             reading.timeline.append(
                 Segment(clock, duration, item.kind.value, item.start, item.end, sentence_index)
             )
