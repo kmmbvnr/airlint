@@ -7,7 +7,7 @@ an even, machine-like rhythm. Russian first; English later.
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-> Status: early. AIR001 (breath overflow) works; the other rules land in later issues.
+> Status: early. Level 1 works for Russian: AIR001–AIR002, RHY001–RHY004, ART001–ART003, with syntax-aware breathing. PRO001 (level 2, neural prosody) and English are not done yet.
 
 ## Install
 
