@@ -12,6 +12,7 @@ from airlint import __version__
 from airlint.config import MODES, ConfigError, load_config
 from airlint.lang import UnsupportedLanguageError, available_languages, get_backend
 from airlint.linter import LintResult, lint
+from airlint.models import ModelError
 from airlint.report import format_explain, format_json, format_text
 from airlint.rules import REGISTRY
 from airlint.sources import SourceError, expand_paths, read_source
@@ -35,9 +36,39 @@ def build_parser() -> argparse.ArgumentParser:
         help="ignore the dependency parse: breathe at punctuation only (#8)",
     )
     check.add_argument(
+        "--backend",
+        choices=("rules", "tts"),
+        help="phoneme durations: rules (level 1) or tts (level 2: Silero predictors, #10)",
+    )
+    check.add_argument(
         "--explain", action="store_true", help="print the breath-group timeline of each text"
     )
+    models_cmd = sub.add_parser("models", help="download or list the optional models (#10)")
+    models_sub = models_cmd.add_subparsers(dest="models_command", required=True)
+    dl = models_sub.add_parser("download", help="download a model into the cache")
+    dl.add_argument("name", nargs="?", default="silero-v5-cis-base")
+    dl.add_argument("--force", action="store_true", help="download again even if present")
+    models_sub.add_parser("list", help="list models and whether they are downloaded")
     return parser
+
+
+def run_models(args: argparse.Namespace) -> int:
+    from airlint import models
+
+    if args.models_command == "list":
+        for info in models.MODELS.values():
+            path = models.model_path(info.name)
+            state = f"downloaded: {path}" if path.is_file() else "not downloaded"
+            print(f"{info.name}  {info.size_mb} MB  {info.license}  {state}\n  {info.purpose}")
+        return EXIT_CLEAN
+    try:
+        print(f"airlint: downloading {args.name} into {models.cache_dir()} ...", file=sys.stderr)
+        path = models.download(args.name, force=args.force)
+    except models.ModelError as exc:
+        _error(str(exc))
+        return EXIT_ERROR
+    print(path)
+    return EXIT_CLEAN
 
 
 def _error(message: str) -> None:
@@ -53,6 +84,7 @@ def run_check(args: argparse.Namespace) -> int:
                 "lang": args.lang,
                 "mode": args.mode,
                 "syntax": {"enabled": False} if args.no_syntax else None,
+                "duration_backend": args.backend,
             },
         )
         get_backend(config.lang, stress_backend=config.stress_backend)
@@ -73,6 +105,9 @@ def run_check(args: argparse.Namespace) -> int:
         except SourceError as exc:
             _error(str(exc))
             had_error = True
+        except ModelError as exc:  # --backend tts without the model or the extra
+            _error(str(exc))
+            return EXIT_ERROR
 
     if args.explain and args.format == "text":
         sys.stdout.write(format_explain(results))
@@ -91,5 +126,7 @@ def main(argv: list[str] | None = None) -> int:
         return int(exc.code or 0)
     if args.command == "check":
         return run_check(args)
+    if args.command == "models":
+        return run_models(args)
     parser.error(f"unknown command {args.command}")  # pragma: no cover
     return EXIT_ERROR  # pragma: no cover

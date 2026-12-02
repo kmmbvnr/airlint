@@ -76,6 +76,8 @@ class Token:
     dep: str | None = None  # UD relation to the head
     head: int | None = None  # index of the head in Sentence.tokens; None for the root
     feats: dict[str, str] = field(default_factory=dict)  # UD morphological features
+    tts_seconds: float | None = None  # predicted speech time, level-2 backend (#10)
+    pitch: list[float] = field(default_factory=list)  # predicted pitch per vowel (#10)
     syllables: list[Syllable] = field(default_factory=list)
 
     @property
@@ -97,6 +99,7 @@ class Pause:
     end: int
     refill: float | None = None  # overrides the configured refill (syntax pass, #8)
     optional: bool = False  # an inhale the reader takes only when the tank is low enough (#8)
+    tts_seconds: float | None = None  # predicted duration, level-2 backend (#10)
 
 
 Item = Token | Pause

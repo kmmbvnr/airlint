@@ -179,6 +179,8 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
     for item, sentence_index in indexed:
         if isinstance(item, Pause):
             duration, refill = cfg.pause(item.kind)
+            if item.tts_seconds is not None:  # level-2 prediction (#10)
+                duration = item.tts_seconds
             if item.refill is not None:
                 refill = item.refill
             gate = (
@@ -222,8 +224,13 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             if air < 1.0 and last_pause is not None:
                 group.after_pause, group.after_pause_at = last_pause.kind.value, last_pause.start
         token_seconds = 0.0
-        for p in item.phonemes:
-            d = phoneme_duration(p, cfg, id(p) in lengthened)
+        rule = [phoneme_duration(p, cfg, id(p) in lengthened) for p in item.phonemes]
+        if item.tts_seconds is not None and sum(rule) > 0:
+            # Level 2 (#10): the predicted token time, spread over our phonemes in proportion
+            # to their rule durations.
+            scale = item.tts_seconds / sum(rule)
+            rule = [d * scale for d in rule]
+        for p, d in zip(item.phonemes, rule, strict=True):
             token_seconds += d
             cost = d * cfg.airflow[p.cls.value] / cfg.tank_seconds
             air -= cost

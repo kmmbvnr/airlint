@@ -25,10 +25,17 @@ class Rule:
     default_severity: Severity
     summary: str
     check: CheckFn | None = field(default=None, compare=False)
+    # A rule that needs a non-default duration backend (PRO001 needs predicted pitch: "tts").
+    backend: str | None = None
 
     @property
     def implemented(self) -> bool:
-        return self.check is not None
+        """The rule runs in the default configuration (``duration_backend: rules``).
+
+        A rule with ``backend`` set has a check, but finds nothing until that backend is
+        selected, so it does not count as implemented for the default install (#10).
+        """
+        return self.check is not None and self.backend is None
 
 
 REGISTRY: dict[str, Rule] = {}

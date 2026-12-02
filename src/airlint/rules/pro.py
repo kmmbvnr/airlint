@@ -1,0 +1,131 @@
+"""PRO001 pitch-monotony (#10): sentences that all sing the same melody.
+
+Needs the level-2 backend (``--backend tts``), which predicts a pitch value per vowel. Under
+the rules backend there is no pitch and the rule does not run (see ``check_pitch_monotony``).
+
+Over a sliding window of ``window`` consecutive sentences, the rule compares:
+- the pitch **contour**: each sentence's vowel pitch values averaged over ``points`` equal
+  stretches; the mean pairwise Pearson correlation must be at least ``min_correlation``;
+- the pitch **range** (max − min): the smallest must be at least ``min_range_ratio`` of the
+  largest;
+- the **length**: the coefficient of variation of sentence durations below ``max_length_cv``.
+All three together = "neural monotony" (CONCEPT.md, level 2).
+
+Calibration (#10, corpus): with the defaults the rule fires on 6 of the 9 even-rhythm samples
+(``defects/rhy004-01..09``), on none of the 20 ``defects/none-*`` samples nor on
+``rhy004-10-contrast-ok``; 0.7 per 1000 words on ``human/literary``, 3.8 on ``ai/``.
+"""
+
+from __future__ import annotations
+
+import itertools
+import statistics
+from collections.abc import Iterator, Sequence
+from typing import TYPE_CHECKING
+
+from airlint.diagnostics import Diagnostic
+from airlint.rules.registry import REGISTRY, Rule, register
+
+if TYPE_CHECKING:
+    from airlint.linter import LintContext
+
+
+def contour(values: Sequence[float], points: int) -> list[float]:
+    """Mean pitch over ``points`` equal stretches of the sentence (its melody, coarsely).
+
+    Bin means instead of per-vowel values: one vowel's pitch is noisy, the shape of the
+    sentence (rise, peak, fall) is what a listener hears (#10 calibration).
+    """
+    out = []
+    for k in range(points):
+        lo = len(values) * k // points
+        hi = max(lo + 1, len(values) * (k + 1) // points)
+        out.append(statistics.fmean(values[lo:hi]))
+    return out
+
+
+def correlation(a: Sequence[float], b: Sequence[float]) -> float:
+    try:
+        return statistics.correlation(a, b)
+    except statistics.StatisticsError:  # a flat contour has no shape to compare
+        return 0.0
+
+
+def monotone_windows(
+    contours: Sequence[Sequence[float]],
+    durations: Sequence[float],
+    *,
+    window: int,
+    points: int,
+    min_correlation: float,
+    min_range_ratio: float,
+    max_length_cv: float,
+) -> list[tuple[int, int, float]]:
+    """[i, j) windows of sentences with the same melody, with their mean correlation."""
+    out = []
+    for i in range(len(contours) - window + 1):
+        chunk = contours[i : i + window]
+        shapes = [contour(c, points) for c in chunk]
+        corr = statistics.fmean(correlation(a, b) for a, b in itertools.combinations(shapes, 2))
+        ranges = [max(c) - min(c) for c in chunk]
+        span_ok = max(ranges) > 0 and min(ranges) / max(ranges) >= min_range_ratio
+        lengths = durations[i : i + window]
+        cv = statistics.pstdev(lengths) / statistics.fmean(lengths)
+        if corr >= min_correlation and span_ok and cv < max_length_cv:
+            out.append((i, i + window, corr))
+    return out
+
+
+def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
+    p = ctx.params
+    min_vowels = int(p["min_vowels"])
+    sentences = []
+    for s in ctx.analysis.text.sentences:
+        tokens = s.tokens
+        contour = [v for t in tokens for v in t.pitch]
+        if not tokens or len(contour) < min_vowels:
+            continue
+        seconds = sum(t.tts_seconds or 0.0 for t in tokens)
+        sentences.append((tokens[0].start, tokens[-1].end, contour, seconds))
+    if len(sentences) < int(p["window"]):
+        return  # no pitch (rules backend) or too few sentences
+    hits = monotone_windows(
+        [c for _, _, c, _ in sentences],
+        [d for _, _, _, d in sentences],
+        window=int(p["window"]),
+        points=int(p["points"]),
+        min_correlation=float(p["min_correlation"]),
+        min_range_ratio=float(p["min_range_ratio"]),
+        max_length_cv=float(p["max_length_cv"]),
+    )
+    merged: list[list[float]] = []  # [start, end, best correlation, sentence count]
+    for i, j, corr in hits:
+        start, end = sentences[i][0], sentences[j - 1][1]
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+            merged[-1][2] = max(merged[-1][2], corr)
+        else:
+            merged.append([start, end, corr])
+    for start, end, corr in merged:
+        n = sum(1 for s in sentences if start <= s[0] < end)
+        yield ctx.diagnostic(
+            int(start),
+            int(end),
+            f"Pitch monotony: {n} sentences in a row with the same melody (contour correlation "
+            f"{corr:.2f}) and similar length; vary sentence shape",
+            {"sentences": n, "correlation": round(corr, 3)},
+        )
+
+
+_old = REGISTRY["PRO001"]
+register(
+    Rule(
+        _old.id,
+        _old.name,
+        _old.default_severity,
+        "Same pitch melody across sentences",
+        check_pitch_monotony,
+        backend="tts",
+    ),
+    replace=True,
+)
