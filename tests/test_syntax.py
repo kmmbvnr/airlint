@@ -1,0 +1,165 @@
+"""Syntax-aware breathing and AIR002 (#8): issue acceptance, D8, D9, and edge cases."""
+
+import pytest
+
+import airlint
+from airlint import cli
+from airlint.config import load_config
+from airlint.phonetics import Pause, PauseKind
+from airlint.rules import REGISTRY
+
+LONG_SUBJECT = (
+    "Решение о строительстве нового моста через реку в центре города "
+    "было принято ещё в прошлый вторник."
+)
+CONVERB = (
+    "Директор, внимательно выслушав все доводы сотрудников, долго взвешивая каждое "
+    "возражение и советуясь по телефону с юристами из головного офиса, в конце концов согласился."
+)
+
+
+def pauses(text, **kw):
+    return [i for s in airlint.analyze_text(text, **kw).text.sentences for i in s.items
+            if isinstance(i, Pause)]  # fmt: skip
+
+
+def fired(text, rule, **kw):
+    return [d for d in airlint.check_text(text, **kw) if d.rule_id == rule]
+
+
+def no_syntax():
+    return load_config(known_rules=set(REGISTRY)).with_overrides(
+        {"syntax": {"enabled": False}}, known_rules=set(REGISTRY)
+    )
+
+
+# --- issue acceptance ------------------------------------------------------------------------
+
+
+def test_tight_comma_before_chto_has_no_refill():
+    (comma,) = [p for p in pauses("Я знаю, что он придёт.") if p.kind is PauseKind.COMMA]
+    assert not comma.refill
+    assert len(airlint.analyze_text("Я знаю, что он придёт.").breath_groups) == 1
+
+
+def test_long_subject_without_comma_allows_an_inhale_before_the_verb():
+    text = LONG_SUBJECT
+    (syn,) = [p for p in pauses(text) if p.kind is PauseKind.SYNTAX]
+    assert text[: syn.end].endswith("в центре города")
+    first, _ = airlint.analyze_text(text).breath_groups
+    assert first.reset == "syntax" and first.ends_in_inhale
+
+
+def test_twenty_word_participial_clause_fires_air002():
+    text = (
+        "Новый закон, разработанный депутатами профильного комитета ещё прошлой весной и вызвавший "
+        "бурные споры среди экспертов, юристов и представителей малого бизнеса во многих регионах "
+        "страны, вступает в силу с первого января."
+    )
+    (diag,) = fired(text, "AIR002")
+    assert "«закон»" in diag.message and "«вступает»" in diag.message
+    assert diag.severity == "warning"
+
+
+# --- D8 / D9 -----------------------------------------------------------------------------------
+
+
+def test_d8_long_plain_subject_is_not_air002():
+    text = LONG_SUBJECT
+    assert not fired(text, "AIR002")
+
+
+def test_d8_converb_insertion_fires():
+    text = CONVERB
+    (diag,) = fired(text, "AIR002")
+    assert "«Директор»" in diag.message and "«согласился»" in diag.message
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Мой брат, кстати, тоже придёт на ужин.",
+        "Директор согласился не сразу.",
+        "Книга, которую ты мне подарил, оказалась интересной.",
+    ],
+)
+def test_short_or_no_insertion_does_not_fire(text):
+    assert not fired(text, "AIR002")
+
+
+@pytest.mark.parametrize(
+    ("text", "anchor"),
+    [
+        ("Городок был маленький, хуже деревни, и жили в нем почти одни старики.", "хуже деревни"),
+        (
+            "Извозчик чмокает губами, вытягивает по-лебединому шею, приподнимается и машет кнутом.",
+            "губами",
+        ),
+        (
+            "Первая часть отчёта посвящена истории вопроса, "
+            "вторая описывает методику и результаты.",
+            "истории вопроса",
+        ),
+    ],
+)
+def test_d9_comma_between_clauses_allows_refill(text, anchor):
+    commas = [p for p in pauses(text) if p.kind is PauseKind.COMMA and p.refill]
+    assert any(text[: p.start].endswith(anchor) for p in commas), [
+        text[: p.start][-20:] for p in commas
+    ]
+
+
+def test_d9_repeated_parallel_subordinator():
+    text = (
+        "Когда мы наконец добрались до старого дома на краю деревни, где когда-то жила бабушка, "
+        "где летом пахло яблоками и сеном, где по вечерам скрипели половицы, "
+        "мы долго стояли у калитки."
+    )
+    refilled = [
+        text[: p.start][-12:] for p in pauses(text) if p.kind is PauseKind.COMMA and p.refill
+    ]
+    assert any(s.endswith("бабушка") for s in refilled)
+    assert any(s.endswith("и сеном") for s in refilled)
+    assert not any(s.endswith("края деревни") for s in refilled)  # the first «где» is tight
+
+
+# --- optional inhales are taken only when needed ----------------------------------------------
+
+
+def test_veni_vidi_vici_stays_one_breath():
+    assert len(airlint.analyze_text("Пришёл, увидел, победил.").breath_groups) == 1
+
+
+def test_short_subject_stays_with_its_verb():
+    text = "В прошлом году на большой конференции в столице нашей страны мы обсуждали новый проект."
+    syn = [p for p in pauses(text) if p.kind is PauseKind.SYNTAX]
+    assert syn, "expected an inhale point"
+    assert all(not text[: p.end].endswith("мы") for p in syn)
+
+
+def test_predicate_without_auxiliary():
+    text = "Решение о строительстве нового моста через реку в центре города принято ещё во вторник."
+    assert any(p.kind is PauseKind.SYNTAX for p in pauses(text))
+
+
+# --- no-syntax fallback -------------------------------------------------------------------------
+
+
+def test_no_syntax_config_is_punctuation_only():
+    text = LONG_SUBJECT
+    assert not [p for p in pauses(text, config=no_syntax()) if p.kind is PauseKind.SYNTAX]
+    assert not fired(
+        "Новый закон, разработанный депутатами профильного комитета ещё прошлой весной, "
+        "вступает в силу.",
+        "AIR002",
+        config=no_syntax(),
+    )
+
+
+def test_cli_no_syntax_flag(capsys, tmp_path):
+    p = tmp_path / "a.txt"
+    p.write_text(CONVERB, encoding="utf-8")
+    cli.main(["check", str(p)])
+    assert "AIR002" in capsys.readouterr().out
+    cli.main(["check", str(p), "--no-syntax"])
+    assert "AIR002" not in capsys.readouterr().out
