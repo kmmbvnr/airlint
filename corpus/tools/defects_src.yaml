@@ -15,6 +15,8 @@ AIR001:
   - id: air001-01-zakon
     note: "legal sentence, no breathing points"
     text: "⟦В случае неисполнения или ненадлежащего исполнения обязательств по настоящему договору сторона допустившая нарушение обязана возместить другой стороне причинённые таким нарушением убытки в полном объёме включая упущенную выгоду в порядке установленном действующим законодательством Российской Федерации.⟧"
+    secondary:
+      - {rule: ART001, text: "обязательств по"}
   - id: air001-02-prikaz
     note: "bureaucratic order, a single breath group of about 9 s"
     text: "⟦В целях обеспечения надлежащего контроля за соблюдением требований охраны труда работниками структурных подразделений предприятия при выполнении работ повышенной опасности приказываю назначить ответственными за организацию безопасного производства работ руководителей структурных подразделений.⟧"
@@ -27,6 +29,8 @@ AIR001:
   - id: air001-05-nauka
     note: "academic abstract sentence"
     text: "⟦Полученные в ходе исследования данные позволяют сделать вывод о наличии статистически значимой взаимосвязи между уровнем социально-экономического развития региона и показателями обеспеченности населения объектами социальной инфраструктуры в рассматриваемый период.⟧"
+    secondary:
+      - {rule: ART002, text: "статистически значимой взаимосвязи"}
   - id: air001-06-dogovor
     note: "contract clause with commas that are all tight (который, что)"
     text: "⟦Исполнитель обязуется оказать услуги, которые указаны в спецификации, являющейся неотъемлемой частью настоящего договора, в сроки, которые согласованы сторонами, а заказчик обязуется принять и оплатить услуги, что подтверждается подписанием акта.⟧"
@@ -53,6 +57,8 @@ AIR002:
   - id: air002-03-proekt
     note: "participle before the subject head (left-branching)"
     text: "⟦Разработанный в сжатые сроки силами небольшой команды инженеров при поддержке региональных властей и местных предпринимателей⟧ проект получил первую премию."
+    secondary:
+      - {rule: ART002, text: "предпринимателей проект получил первую премию"}
   - id: air002-04-zakon
     note: "adverbial participle clause between subject and verb"
     text: "Комиссия⟦, рассмотрев все поступившие за отчётный период обращения граждан и проанализировав представленные документы,⟧ приняла решение о проверке."
@@ -143,6 +149,8 @@ ART001:
   - id: art001-01-vstrech
     note: "the CONCEPT example /tʃ s ʃ/"
     text: "Сегодня не будет ⟦встреч с шестью⟧ участниками."
+    secondary:
+      - {rule: ART002, text: "встреч с шестью участниками"}
   - id: art001-02-tekst-pstr
     note: "final -кст + initial вз"
     text: "Этот ⟦текст взволновал⟧ всех читателей."
@@ -152,6 +160,8 @@ ART001:
   - id: art001-04-chuvstv
     note: "-вств + встр"
     text: "Без лишних ⟦чувств встретила⟧ она эту новость."
+    secondary:
+      - {rule: ART002, text: "Без лишних чувств встретила"}
   - id: art001-05-kontrast
     note: "-нтраст + ств (in-word + junction)"
     text: "⟦Контраст ствола⟧ и листвы был особенно заметен вечером."
@@ -187,6 +197,8 @@ ART002:
   - id: art002-05-vzaimodeystvie
     note: "/v/ /vz/ run"
     text: "⟦Взаимовыгодное взаимодействие внутри всех ведомств⟧ важно для работы."
+    secondary:
+      - {rule: ART001, text: "ведомств важно"}
   - id: art002-06-shchedro
     note: "щ/ч/ш run"
     text: "⟦Щедро чищенные чашки чинно шли⟧ по кругу."
@@ -204,36 +216,45 @@ ART002:
     text: "⟦Состав стоимости строительства стадиона⟧ пересмотрели."
 
 ART003:
-  - id: art003-01-clash3
-    note: "chain of 3+ adjacent stressed monosyllables (D4)"
-    text: "Он ⟦сел, встал, взял шарф⟧ и вышел."
-  - id: art003-02-clash4
-    note: "stressed monosyllable chain"
-    text: "Там ⟦дуб, клён, ель, вяз⟧ росли вдоль дороги."
-  - id: art003-03-unstressed-run
-    note: "long unstressed run (prefix-heavy words, initial-weak stress)"
-    text: "Это была ⟦неопределённость⟧ ситуации."
-  - id: art003-04-unstressed-run2
-    note: "run across words with clitics"
-    text: "Мы ⟦не по-настоящему⟧ поняли задачу."
-  - id: art003-05-unstressed-run3
-    note: "long word with late stress"
-    text: "Нужна ⟦переквалифицированная⟧ команда."
+  # Rewritten in #61. Clashes need >= 4 adjacent stresses with no comma and no chain-weak word (D13).
+  # Unstressed runs are >= 7 so they fire at max_unstressed_run 6 (default) and 7 (#51 proposal).
+  # Syllable counts use dictionary stress; clitics (в, на, как, не) are unstressed.
+  - id: art003-01-clash-snow
+    note: "6 adjacent stresses, no commas: тот-год-снег-шёл-всю-ночь (D13 example)"
+    text: "В ⟦тот год снег шёл всю ночь⟧."
+  - id: art003-02-clash-forest
+    note: "6 stresses: брат-Глеб-шёл-(в)лес-рвать-мох; в is a proclitic"
+    text: "⟦Брат Глеб шёл в лес рвать мох⟧."
+  - id: art003-03-clash-dog
+    note: "4 stresses: злой-пёс-рвёт-шнур"
+    text: "⟦Злой пёс рвёт шнур⟧ у двери."
+  - id: art003-04-clash-grandpa
+    note: "5 stresses: дед-Пётр-(в)тот-день-ждал, then гос-ТЕЙ"
+    text: "⟦Дед Пётр в тот день ждал⟧ гостей."
+  - id: art003-05-clash-rain
+    note: "5 stresses: там-весь-день-лил-дождь"
+    text: "⟦Там весь день лил дождь⟧, и дороги размыло."
   - id: art003-06-run-across
-    note: "unstressed run across a proclitic + long word"
+    note: "run of 6: э́-то · то по пе ре о сви · де́ (fires at the default 6 only, not at 7)"
     text: "Всё это ⟦по переосвидетельствованию⟧ решили позже."
-  - id: art003-07-clash-names
-    note: "stressed monosyllable chain in names"
-    text: "В списке были ⟦Пётр, Глеб, Лев, Марк⟧ и другие."
-  - id: art003-08-clash-imperatives
-    note: "imperative monosyllables"
-    text: "⟦Встань, сядь, жди, молчи⟧ — только и слышал он."
+  - id: art003-07-run-researchers
+    note: "run of 10: иссле́дователями (до ва те ля ми) + как + недоразуме́ние (не до ра зу) (QA #61)"
+    text: "Эти слова рассматривались ⟦исследователями как недоразумение⟧."
+  - id: art003-08-run-reexamined
+    note: "run of 8: переосвиде́тельствован (тель ство ван) + неудовлетвори́тельно (не у до вле тво)"
+    text: "Он был ⟦переосвидетельствован неудовлетворительно⟧."
   - id: art003-09-unstressed-bureau
-    note: "bureaucratic compounds"
+    note: "run of 6: получи́ли (ли) + неудовлетвори́тельную (не у до вле тво) (fires at the default 6 only)"
     text: "Мы получили ⟦неудовлетворительную⟧ оценку."
-  - id: art003-10-unstressed-adverb
-    note: "adverb + adjective unstressed run"
-    text: "Это ⟦необыкновенно⟧ красиво."
+  - id: art003-10-run-users
+    note: "run of 10: по́льзователями (зо ва те ля ми) + неудовлетвори́тельно (не у до вле тво)"
+    text: "Новая версия была оценена ⟦пользователями неудовлетворительно⟧."
+  - id: art003-11-run-uneven
+    note: "run of 8: иссле́дователями (до ва те ля ми) + неравноме́рно (не рав но)"
+    text: "Задание выполнялось ⟦исследователями неравномерно⟧."
+  - id: art003-12-run-gradually
+    note: "run of 7: иссле́дователями (до ва те ля ми) + постепе́нно (по сте)"
+    text: "Ошибки обнаруживались ⟦исследователями постепенно⟧."
 
 none:
   - id: none-01-punchline
@@ -259,8 +280,9 @@ none:
     note: "long sentence with clause-boundary commas that allow refills (D9)"
     text: "Мы вышли рано утром, когда туман ещё лежал над рекой, мы долго шли по мокрой траве, а солнце медленно поднималось над лесом."
   - id: none-06-varied-rhythm
+    pending: "#8"
     tempts: RHY004
-    note: "varied breath groups — not a metronome"
+    note: "varied breath groups — not a metronome. The 9.3 s middle sentence has only a contrast comma, so AIR001 fires until #8 (D9 clause refills) lands: keep as a #8 regression check"
     text: "Осень пришла внезапно. Ещё вчера мы сидели на веранде в рубашках, пили холодный лимонад и спорили о том, стоит ли ехать к морю в сентябре, а сегодня за окном ледяной дождь. Я надел свитер. Кот спит на батарее и, кажется, не собирается просыпаться до весны."
   - id: none-07-short-subject
     tempts: AIR002
@@ -286,3 +308,37 @@ none:
     tempts: ART003
     note: "ordinary sentence, alternating stress"
     text: "Вечером мы гуляли по набережной и смотрели на воду."
+
+  # Former ART003 positives moved here in #61 (QA: they conflict with D13 / the run threshold).
+  - id: none-art003-staccato-sel
+    tempts: ART003
+    note: "comma-separated monosyllables: each comma is a pause, a deliberate staccato list, not a clash"
+    text: "Он сел, встал, взял шарф и вышел."
+  - id: none-art003-staccato-trees
+    tempts: ART003
+    note: "comma-separated list of trees: pauses, not a clash"
+    text: "Там дуб, клён, ель, вяз росли вдоль дороги."
+  - id: none-art003-staccato-names
+    tempts: ART003
+    note: "comma-separated names: pauses, not a clash"
+    text: "В списке были Пётр, Глеб, Лев, Марк и другие."
+  - id: none-art003-staccato-imperatives
+    tempts: ART003
+    note: "comma-separated imperatives: pauses, not a clash"
+    text: "Встань, сядь, жди, молчи — только и слышал он."
+  - id: none-art003-run4-uncertainty
+    tempts: ART003
+    note: "unstressed run 4 (была́ · не о пре де · лё): below the threshold, reads normally"
+    text: "Это была неопределённость ситуации."
+  - id: none-art003-run3-really
+    tempts: ART003
+    note: "unstressed run 3: below the threshold"
+    text: "Мы не по-настоящему поняли задачу."
+  - id: none-art003-run5-requalified
+    tempts: ART003
+    note: "unstressed run 5: below the threshold"
+    text: "Нужна переквалифицированная команда."
+  - id: none-art003-run4-unusual
+    tempts: ART003
+    note: "unstressed run 4: below the threshold"
+    text: "Это необыкновенно красиво."

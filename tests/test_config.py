@@ -42,7 +42,7 @@ def test_user_file_overrides_only_given_keys(tmp_path):
     assert cfg.rule("AIR001").severity is Severity.ERROR
     assert cfg.rule("AIR001").params["max_breath_seconds"] == 7.5
     assert not cfg.rule("RHY004").enabled
-    assert cfg.rule("RHY001").params["min_run"] == 3
+    assert cfg.rule("RHY001").params["telegraph_run"] == 4  # D6
 
 
 def test_cli_overrides_win_over_file(tmp_path):

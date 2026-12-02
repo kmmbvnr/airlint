@@ -1,0 +1,18 @@
+id: art003-01-clash-snow
+section: defects
+source: written for the airlint corpus (#3)
+license: CC0 1.0
+author_or_model: airlint research agent (claude-opus-5-5)
+date: '2026-12-01'
+prompt: null
+mode: prose
+expected_defects:
+- ART003
+tempts_rule: null
+also_acceptable: []
+spans:
+- start: 2
+  end: 27
+  rule: ART003
+  text: тот год снег шёл всю ночь
+note: '6 adjacent stresses, no commas: тот-год-снег-шёл-всю-ночь (D13 example)'

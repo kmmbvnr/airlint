@@ -74,20 +74,35 @@ rules:
   RHY001:   # telegraph (#7)
     enabled: true
     params:
-      idle_reset_air: 0.75       # full stop while the tank is still above this share
-      min_run: 3                 # consecutive under-used breaths to flag
+      idle_seconds: 1.5          # D14: a group under this, ending in a full reset, is an idle reset
+      telegraph_run: 4           # [telegraph_run], D6: idle resets in a row to flag
+      frame_seconds: 3.6         # D6, D14: a run of 3 is an accent when both neighbours are longer
+      skip_in_modes: [dialogue, list]
   RHY002:   # pause-heavy (#7)
     enabled: true
     params:
-      max_duty_cycle: 0.35       # share of time spent in pauses
+      max_duty_cycle: 0.45       # [pause_share_max] range 0.35-0.5; natural speech 0.15-0.25.
+                                 # 0.35 fired 7 times per 1000 words on qa/user-texts (#7)
+      window_seconds: 10.0       # sliding window; shorter texts are not judged
+      skip_in_modes: [dialogue, list]
   RHY003:   # cadence-hammering (#7)
     enabled: true
     params:
-      max_falls_per_10s: 4
+      max_falls_per_10s: 5       # [max_falls_per_10s] range 4-5; 4 fired on ordinary short-sentence
+                                 # prose (3.9 per 1000 words on qa/user-texts, #7)
+      window_seconds: 10.0       # of speech
+      question_words:            # D5: «?» is a fall only with one of these
+        [кто, что, где, когда, куда, откуда, почему, зачем, как, какой, какая, какое, какие,
+         какого, какую, каком, каких, чей, чья, чьё, чьи, сколько, кого, кому, кем, чем, чего]
+      skip_in_modes: [dialogue, list]
   RHY004:   # metronome (#7)
     enabled: true
     params:
-      window: 5                  # breath groups per sliding window
+      window: 5                  # [metronome_window]: breath groups per sliding window
+      min_cv: 0.10               # fire below this CV of durations. Modelled durations vary more than
+                                 # syllable counts: golden positives 0.034/0.083, negative 0.142
+      band: [3.6, 4.8]           # D14: mean group length in seconds (= D10's 0.6-0.8 at a 6 s tank)
+      band_unit: seconds         # seconds (D14) | tank (share of tank_seconds)
   ART001:   # consonant-cluster (#9): weighted junction difficulty (decision D1)
     enabled: true
     params:
