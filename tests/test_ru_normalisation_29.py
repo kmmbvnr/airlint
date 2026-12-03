@@ -1,0 +1,116 @@
+"""Fake full stops and dropped words (#29): one test per row of the issue's table."""
+
+import pytest
+
+import airlint
+from airlint.lang import get_backend
+from airlint.phonetics import Pause, PauseKind, Token
+from airlint.sources import make_source
+
+
+def read(text):
+    """Sentences as lists of spoken words and <pause> marks, via the full backend."""
+    doc = get_backend("ru").analyze(text)
+    return [
+        [i.norm if isinstance(i, Token) else f"<{i.kind.value}>" for i in s.items]
+        for s in doc.sentences
+    ]
+
+
+def words(text):
+    return " ".join(w for s in read(text) for w in s if not w.startswith("<"))
+
+
+def test_plain_numbered_list_marker_is_not_read_and_ends_the_item():
+    assert read("1. Сдать 15 декабря всё\n2. Проверить отчёт\n") == [
+        ["сдать", "пятнадцать", "декабря", "всё", "<full_stop>"],
+        ["проверить", "отчёт", "<full_stop>"],
+    ]
+
+
+def test_list_item_with_own_full_stop_and_paren_marker():
+    assert read("Нужно:\n1) Сдать отчёт.\n2) Позвонить.\n\nПотом отдых.") == [
+        ["нужно", "<colon>"],
+        ["сдать", "отчёт", "<full_stop>"],
+        ["позвонить", "<full_stop>", "<paragraph>"],
+        ["потом", "отдых", "<full_stop>"],
+    ]
+
+
+def test_single_numbered_line_is_not_a_list():
+    assert words("10. Октября мы уехали.").startswith("десять")
+
+
+def test_plain_numbered_list_is_read_in_list_mode():
+    src = make_source("a.txt", "1. Раз.\n2. Два.\n", "text")
+    assert len(src.list_spans) == 2
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Исх. № 147 от 25.11.2026", "исходящий номер сто сорок семь от"),
+        ("на 12 л. в 1 экз.", "на двенадцать листов в один экземпляров"),
+        ("напр. в 3-м квартале", "например в третий квартале"),
+        ("в 9 ч. утра", "в девять часов утра"),
+    ],
+)
+def test_abbreviation_is_expanded_and_ends_no_sentence(text, expected):
+    sentences = read(text)
+    assert len(sentences) == 1
+    assert " ".join(w for w in sentences[0] if not w.startswith("<")).startswith(expected)
+    assert "<full_stop>" not in sentences[0][:-1]
+
+
+def test_initial_is_not_taken_for_an_abbreviation():
+    assert len(read("Это написал Л. Толстой. Потом пришёл другой.")) == 2
+
+
+def test_abbreviation_at_real_sentence_end_keeps_the_stop():
+    assert len(read("Купили хлеб, молоко и т. д. Потом ушли.")) == 2
+
+
+def test_url_and_email_are_one_unit_without_pauses():
+    (sentence,) = read("Пишите на https://www.example.com/docs или info@example.com сегодня.")
+    assert sentence == [
+        "пишите", "на", "ексампл", "точка", "ком", "слэш", "докс",
+        "или", "инфо", "собака", "ексампл", "точка", "ком", "сегодня", "<full_stop>",
+    ]  # fmt: skip
+
+
+def test_url_tokens_point_at_the_whole_address():
+    text = "Сайт https://example.com работает."
+    doc = get_backend("ru").analyze(text)
+    url = [t for t in doc.tokens if t.expanded]
+    assert {text[t.start : t.end] for t in url} == {"https://example.com"}
+
+
+def test_number_sign_and_time_keep_their_numbers():
+    assert words("Дом №7 стоит.") == "дом номер семь стоит"
+    assert words("Встреча в 10:30 завтра.") == "встреча в десять тридцать завтра"
+
+
+def test_whole_hours_drop_the_zero_minutes():
+    assert words("Работаем с 9:00 до 18:00.") == "работаем с девять до восемнадцать"
+
+
+def test_underscore_word_does_not_vanish():
+    text = "Используйте утилиты pg_dump или mysqldump."
+    doc = get_backend("ru").analyze(text)
+    parts = [
+        t for t in doc.tokens if t.start >= text.index("pg_dump") and t.end <= text.index(" или")
+    ]
+    assert len(parts) == 2
+
+
+def test_fake_stop_no_longer_resets_the_breath():
+    text = "Исх. № 147 от 25.11.2026 на 12 л. в 1 экз. направляем ответ на ваш запрос."
+    pauses = [i for s in airlint.analyze_text(text).text.sentences for i in s.items
+              if isinstance(i, Pause)]  # fmt: skip
+    assert [p.kind for p in pauses if p.kind is not PauseKind.SYNTAX] == [PauseKind.FULL_STOP]
+
+
+def test_time_unit_at_end_of_instruction():
+    first, second = read("Позвоните в 9 ч. Потом заберите ключи.")
+    assert first[-2:] == ["часов", "<full_stop>"]
+    assert second[0] == "потом"
