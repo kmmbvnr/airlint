@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import warnings
+from functools import cache
 from typing import Protocol
 
 from airlint.config import STRESS_BACKENDS
@@ -170,6 +171,26 @@ _LEXICAL = {
 _BOUND_PARTS = CLITICS | {"то", "ка", "либо", "нибудь", "таки"}
 
 
+@cache
+def _morphology():
+    from pymorphy3 import MorphAnalyzer
+
+    return MorphAnalyzer()
+
+
+def _plural_subject(verb: str, noun: str) -> bool:
+    """A plural transitive verb with an overt accusative noun supports subject «все»."""
+    morph = _morphology()
+    if not all({"VERB", "plur", "tran"} <= p.tag.grammemes for p in morph.parse(verb)):
+        return False
+    readings = morph.parse(noun)
+    # Forms like «фары» have several noun cases. An adverb reading («дома»)
+    # leaves the object role undecided, so retain the sentence model's reading.
+    return all(p.tag.POS == "NOUN" for p in readings) and any(
+        p.tag.case == "accs" for p in readings
+    )
+
+
 def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
     tokens = sentence.tokens
     for i, token in enumerate(tokens):
@@ -179,15 +200,12 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         following = tokens[i + 1].text.lower() if i + 1 < len(tokens) else ""
         previous = tokens[i - 1].text.lower() if i else ""
         reading = _LEXICAL.get(written)
-        # Only override the model in an attested subject–verb–object frame.
-        # A plural verb alone also fits «Мы про все забыли» and «У него все отняли».
         if (
             written == "все"
             and i == 0
-            and following in {"включали", "включили", "выключали", "выключили"}
             and len(tokens) >= 3
-            and tokens[2].text.lower() in {"камеру", "камеры", "микрофон", "микрофоны"}
             and sentence.items[:3] == tokens[:3]
+            and _plural_subject(following, tokens[2].text.lower())
         ):
             reading = "вс+е"
         elif written == "самое" and following.endswith(("ое", "ее")):
