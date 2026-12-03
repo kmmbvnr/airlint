@@ -1,0 +1,19 @@
+# Original Russian challenge passages, CC0 1.0. Source: airlint research session #94.
+# Model: GPT-6 (Codex), 2026-12-03. Generation prompt: "Write three new Russian
+# paragraphs with repetitive expository cadence and two intentional parallels.
+# Label the intended editorial effect before scoring. Do not tune to measured times."
+catalog:
+  expected: positive
+  text: Наш каталог помогает выбрать нужную модель. Наш фильтр помогает найти нужный размер. Наш сервис помогает оформить нужный заказ. Наш курьер помогает получить нужный товар.
+portal:
+  expected: positive
+  text: Новая платформа объединяет заявки клиентов. Новая система ускоряет проверку заказов. Новая программа упрощает доставку товаров. Новая разработка улучшает работу отдела.
+office:
+  expected: positive
+  text: Сотрудники отдела заполняют таблицу расходов. Специалисты отдела проверяют таблицу расходов. Руководитель отдела утверждает таблицу расходов. Секретарь отдела отправляет таблицу расходов.
+stations:
+  expected: deliberate
+  text: На первой станции меняют переднее колесо. На второй станции меняют заднее колесо. На третьей станции проверяют оба колеса. На последней станции записывают результат.
+clock:
+  expected: deliberate
+  text: На рассвете сторож открывает ворота. В полдень сторож проверяет замок. На закате сторож закрывает ворота. В полночь сторож обходит ограду.
