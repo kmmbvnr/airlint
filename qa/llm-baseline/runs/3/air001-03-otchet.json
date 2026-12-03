@@ -1,0 +1,20 @@
+[
+  {
+    "start": 0,
+    "end": 74,
+    "kind": "syntax",
+    "note": "After «анализ», the listener has to hold the subject in mind through several modifiers before hearing what the analysis shows."
+  },
+  {
+    "start": 119,
+    "end": 195,
+    "kind": "breath",
+    "note": "Each noun leads straight into the next. A reader who needs a breath has to pause while the phrase still sounds unfinished."
+  },
+  {
+    "start": 204,
+    "end": 241,
+    "kind": "rhythm",
+    "note": "Three long abstract nouns fall into a repetitive cadence, making the closing statement of purpose harder to hear."
+  }
+]

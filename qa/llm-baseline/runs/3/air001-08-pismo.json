@@ -1,0 +1,14 @@
+[
+  {
+    "start": 33,
+    "end": 40,
+    "kind": "rhythm",
+    "note": "The missing comma after «том» hides the natural pause before «что»."
+  },
+  {
+    "start": 41,
+    "end": 137,
+    "kind": "syntax",
+    "note": "The listener hears the full maintenance explanation before learning that access will be limited."
+  }
+]

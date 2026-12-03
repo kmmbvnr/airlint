@@ -1,0 +1,20 @@
+[
+  {
+    "start": 9,
+    "end": 50,
+    "kind": "articulation",
+    "note": "The tongue has to repeat «исполнения» in quick succession, with the long «ненадлежащего» between the two runs of sounds."
+  },
+  {
+    "start": 87,
+    "end": 124,
+    "kind": "syntax",
+    "note": "The reader needs pauses after «сторона» and «нарушение» so the listener can hear «обязана» as the main verb."
+  },
+  {
+    "start": 196,
+    "end": 237,
+    "kind": "rhythm",
+    "note": "The aside «включая упущенную выгоду» needs a pause on each side. Without the second pause, «в порядке» sounds like part of the aside."
+  }
+]

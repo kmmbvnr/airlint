@@ -1,0 +1,20 @@
+[
+  {
+    "start": 74,
+    "end": 117,
+    "kind": "rhythm",
+    "note": "The second «без» phrase repeats the beat and sense of the first, delaying the verb that introduces the climb."
+  },
+  {
+    "start": 127,
+    "end": 201,
+    "kind": "breath",
+    "note": "The path, forest and hilltop come in one continuous sweep, with little room to breathe before the summit."
+  },
+  {
+    "start": 196,
+    "end": 205,
+    "kind": "syntax",
+    "note": "The voice wants a pause after «холма» to signal the shift from the climb to the description of the summit. The missing comma makes that turn easy to miss."
+  }
+]
