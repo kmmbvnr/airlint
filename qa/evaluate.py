@@ -304,7 +304,7 @@ def report(
         out.append(
             f"| `{sec}` | {len(ts)} | {words} | "
             f"{1000 * sum(len(t.findings) for t in ts) / words:.1f} | {rule_rates} | "
-            f"{statistics.fmean(durs):.2f} | {statistics.fmean(cvs):.2f} | "
+            f"{fmt(statistics.fmean(durs)) if durs else 'n/a'} | {statistics.fmean(cvs):.2f} | "
             f"{statistics.fmean(t.duty_cycle for t in ts):.2f} |"
         )
 
@@ -348,11 +348,11 @@ def report(
         "| Rule | Findings | per 1000 words |",
         "|---|---|---|",
     ]
-    for r in rules:
-        n = sum(t.by_rule[r] for t in lit)
-        out.append(f"| {r} | {n} | {1000 * n / lw:.2f} |")
-    n_all = sum(len(t.findings) for t in lit)
-    out.append(f"| **all** | {n_all} | {1000 * n_all / lw:.2f} |")
+    counts = [(r, sum(t.by_rule[r] for t in lit)) for r in rules]
+    counts.append(("**all**", sum(len(t.findings) for t in lit)))
+    for rule, count in counts:
+        rate = fmt(1000 * count / lw) if lw else "n/a"
+        out.append(f"| {rule} | {count} | {rate} |")
 
     # separability
     metrics = (
@@ -393,7 +393,8 @@ def report(
             sum((a > h) + 0.5 * (a == h) for a, h in pairs) / len(pairs) if pairs else float("nan")
         )
         out.append(
-            f"| {m} | {fmt(statistics.fmean(hv))} | {fmt(statistics.fmean(dv)) if dv else 'n/a'} | "
+            f"| {m} | {fmt(statistics.fmean(hv)) if hv else 'n/a'} | "
+            f"{fmt(statistics.fmean(dv)) if dv else 'n/a'} | "
             f"{fmt(statistics.fmean(iv)) if iv else 'n/a'} | "
             f"{fmt(auc(dv, hv))} | {fmt(auc(iv, hv))} | "
             f"{fmt(auc(av, hv))} | {fmt(paired)} |"
