@@ -42,9 +42,10 @@ class LanguageBackend(ABC):
 
         ``breaks`` are document-structure pauses (offset, PauseKind) from Markdown (#16).
         """
-        segmented = self.segment(text)
-        if breaks:
-            from airlint.structure import apply_breaks
+        from airlint.structure import apply_breaks, plain_list
 
-            segmented = apply_breaks(segmented, breaks)
+        segmented = self.segment(text)
+        numbered = plain_list(text)  # «1. …» lines in plain text (#29)
+        if breaks or numbered.markers:
+            segmented = apply_breaks(segmented, [*breaks, *numbered.breaks], numbered.markers)
         return self.phonemize(self.stress(segmented))

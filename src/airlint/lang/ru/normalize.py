@@ -23,6 +23,18 @@ DECIMAL = re.compile(r"\d+,\d+")
 DOTTED_DIGITS = re.compile(r"\d+(?:\.\d+)+")  # versions 3.12, dates 01.02.2024
 ORDINAL = re.compile(rf"(\d+)-(?:[{_CYR}]{{1,3}})")  # 1-й, 2-го, 21-м
 ROMAN = re.compile(r"[IVX]{2,6}|[IVX]")
+# A URL or an e-mail address is read as one unit, with no pause inside (#29).
+URL = re.compile(r"(?:https?://|www\.)[^\s<>«»\"()]*[^\s<>«»\"().,;:!?]")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_ADDRESS_PARTS = re.compile(r"[A-Za-zА-Яа-яЁё]+|\d+|[.@/]")
+_ADDRESS_SYMBOLS = {".": "точка", "@": "собака", "/": "слэш"}
+
+
+def address_parts(text: str) -> list[str]:
+    """«https://www.example.com/docs» → «example», «точка», «com», «слэш», «docs»."""
+    text = re.sub(r"^(?:https?://)?(?:www\.)?", "", text).rstrip("/")
+    return [_ADDRESS_SYMBOLS.get(p, p) for p in _ADDRESS_PARTS.findall(text)]
+
 
 # Abbreviations, keyed by their compact lower-case written form (dots kept, spaces removed).
 ABBREVIATIONS: dict[str, str] = {
@@ -58,7 +70,23 @@ ABBREVIATIONS: dict[str, str] = {
     "км": "километров",
     "см": "сантиметров",
     "мм": "миллиметров",
+    # Office and reference abbreviations (#29): razdel took their dot for a full stop.
+    "исх.": "исходящий",
+    "вх.": "входящий",
+    "л.": "листов",
+    "экз.": "экземпляров",
+    "напр.": "например",
+    "ч.": "часов",
+    "мин.": "минут",
+    "сек.": "секунд",
+    "тел.": "телефон",
+    "обл.": "область",
+    "п.": "пункт",
 }
+# Abbreviations that never end a sentence: the next word continues it, even capitalised.
+NEVER_FINAL = frozenset(
+    {"исх.", "вх.", "напр.", "см.", "рис.", "табл.", "стр.", "тел.", "ул.", "им.", "№"}
+)
 # Abbreviations whose dot is often followed by a digit; razdel splits a sentence there (#2).
 NUMBER_ABBREVIATIONS = frozenset({"рис.", "табл.", "с.", "ст.", "стр.", "г.", "гг.", "п.", "№"})
 
@@ -159,7 +187,10 @@ def expand_number(
         case = "g" if during else _PREPOSITION_CASES.get(previous, "n")
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
-        return [w for part in text.split(":") for w in number_words(part)]
+        hours, minutes = text.split(":")
+        if minutes == "00":  # «9:00» is «девять», not «девять ноль» (#29)
+            return number_words(hours)
+        return number_words(hours) + number_words(minutes)
     if DECIMAL.fullmatch(text):
         try:
             return num2words(Decimal(text.replace(",", ".")), lang="ru").split()
