@@ -208,10 +208,12 @@ def _merge_numbers(raws: list[_Raw], text: str) -> list[_Raw]:
     return out
 
 
-def _merge_addresses(raws: list[_Raw], text: str, start: int, end: int) -> list[_Raw]:
-    """razdel cuts «https://example.com» into pieces; put each URL or e-mail back together."""
+def _merge_source_expressions(raws: list[_Raw], text: str, start: int, end: int) -> list[_Raw]:
+    """Keep punctuation inside addresses and inflected percentages in the same source span."""
     spans = [
-        (m.start(), m.end()) for rx in (nz.URL, nz.EMAIL) for m in rx.finditer(text, start, end)
+        (m.start(), m.end())
+        for rx in (nz.URL, nz.EMAIL, nz.PERCENT_ADJECTIVE)
+        for m in rx.finditer(text, start, end)
     ]
     if not spans:
         return raws
@@ -265,7 +267,7 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
 
 def segment_sentence(text: str, start: int, end: int) -> Sentence:
     raws = [_Raw(r.text, start + r.start, start + r.stop) for r in tokenize(text[start:end])]
-    raws = _merge_addresses(_merge_numbers(raws, text), text, start, end)
+    raws = _merge_source_expressions(_merge_numbers(raws, text), text, start, end)
     items: list[Item] = []
     i = 0
     while i < len(raws):

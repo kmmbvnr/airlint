@@ -22,6 +22,7 @@ TIME = re.compile(r"\d{1,2}:\d{2}")
 DECIMAL = re.compile(r"\d+,\d+")
 DOTTED_DIGITS = re.compile(r"\d+(?:\.\d+)+")  # versions 3.12, dates 01.02.2024
 ORDINAL = re.compile(rf"(\d+)-(?:[{_CYR}]{{1,3}})")  # 1-й, 2-го, 21-м
+PERCENT_ADJECTIVE = re.compile(r"(?<![\w,])(?:(\d+)[–—-])?(\d+)%-[а-яё]{1,3}\b", re.I)
 ROMAN = re.compile(r"[IVX]{2,6}|[IVX]")
 # A URL or an e-mail address is read as one unit, with no pause inside (#29).
 URL = re.compile(r"(?:https?://|www\.)[^\s<>«»\"()]*[^\s<>«»\"().,;:!?]")
@@ -178,6 +179,25 @@ def expand_number(
     text: str, previous: str = "", following: str = "", *, during: bool = False
 ) -> list[str] | None:
     """Spoken words for a numeric token, or None if ``text`` is not one."""
+    percentage = PERCENT_ADJECTIVE.fullmatch(text)
+    if percentage:
+        low, high = percentage.groups()
+        if low:
+            return [
+                "от",
+                *num2words(int(low), lang="ru", case="g").split(),
+                "до",
+                *num2words(int(high), lang="ru", case="g").split(),
+                "процентов",
+            ]
+        n = int(high)
+        unit = "процентов"
+        if not 11 <= n % 100 <= 14:
+            if n % 10 == 1:
+                unit = "процент"
+            elif 2 <= n % 10 <= 4:
+                unit = "процента"
+        return [*number_words(high), unit]
     if INTEGER.fullmatch(text):
         n = int(re.sub(r"\D", "", text))
         if following in _MONTHS and 1 <= n <= 31:
