@@ -44,6 +44,23 @@ def test_paragraphs_and_paragraph_pause():
     assert isinstance(last, Token)  # no pause after the final paragraph
 
 
+@pytest.mark.parametrize("prefix", ["", "issues, "])
+def test_digit_before_comma_and_separate_quantity(prefix):
+    text = prefix + "S3, 5 ГБ."
+    start = len(prefix)
+    result = [i for i in items(text) if i.start >= start]
+    assert [i.norm if isinstance(i, Token) else i.kind.value for i in result] == [
+        "эс",
+        "три",
+        "comma",
+        "пять",
+        "гигабайт",
+        "full_stop",
+    ]
+    assert [(i.start - start, i.end - start) for i in result[:3]] == [(0, 1), (1, 2), (2, 3)]
+    assert all(i.kind is not PauseKind.COMMA for i in items("3,5 ГБ") if isinstance(i, Pause))
+
+
 def test_numbers_share_source_offsets():
     text = "В 2024 году"
     tokens = [i for i in items(text) if isinstance(i, Token)]

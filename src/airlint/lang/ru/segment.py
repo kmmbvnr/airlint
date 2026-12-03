@@ -274,7 +274,14 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
 
 
 def segment_sentence(text: str, start: int, end: int) -> Sentence:
-    raws = [_Raw(r.text, start + r.start, start + r.stop) for r in tokenize(text[start:end])]
+    raws = []
+    for raw in tokenize(text[start:end]):
+        a, b = start + raw.start, start + raw.stop
+        if raw.text.endswith(",") and raw.text[:-1].isdigit():
+            # Razdel can emit «3,» when another quantity follows («S3, 5 ГБ»).
+            raws.extend((_Raw(raw.text[:-1], a, b - 1), _Raw(",", b - 1, b)))
+        else:
+            raws.append(_Raw(raw.text, a, b))
     raws = _merge_source_expressions(_merge_numbers(raws, text), text, start, end)
     items: list[Item] = []
     i = 0
