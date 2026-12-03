@@ -114,3 +114,10 @@ def test_time_unit_at_end_of_instruction():
     first, second = read("Позвоните в 9 ч. Потом заберите ключи.")
     assert first[-2:] == ["часов", "<full_stop>"]
     assert second[0] == "потом"
+
+
+def test_centimetres_at_sentence_end_and_see_reference():
+    first, second = read("Высота — 10 см. Потом измерьте ширину.")
+    assert first[-3:] == ["десять", "сантиметров", "<full_stop>"]
+    assert second[0] == "потом"
+    assert words("См. таблицу.") == "смотри таблицу"
