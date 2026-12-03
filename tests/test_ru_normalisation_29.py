@@ -121,3 +121,17 @@ def test_centimetres_at_sentence_end_and_see_reference():
     assert first[-3:] == ["десять", "сантиметров", "<full_stop>"]
     assert second[0] == "потом"
     assert words("См. таблицу.") == "смотри таблицу"
+
+
+@pytest.mark.parametrize(
+    ("digits", "unit"),
+    [
+        ("1", "сантиметр"),
+        ("2", "сантиметра"),
+        ("5", "сантиметров"),
+        ("11", "сантиметров"),
+        ("21", "сантиметр"),
+    ],
+)
+def test_centimetre_agreement(digits, unit):
+    assert read(f"Высота — {digits} см. Потом продолжим.")[0][-2:] == [unit, "<full_stop>"]

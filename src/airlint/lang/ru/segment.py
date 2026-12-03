@@ -289,8 +289,14 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
-            if r.text.lower() == "см" and previous[-1:].isdigit():
+            if r.text.lower() == "см" and nz.INTEGER.fullmatch(previous):
+                value = int(re.sub(r"\D", "", previous))
                 expansion = "сантиметров"
+                if not 11 <= value % 100 <= 14:
+                    if value % 10 == 1:
+                        expansion = "сантиметр"
+                    elif 2 <= value % 10 <= 4:
+                        expansion = "сантиметра"
             if expansion == "год" and re.fullmatch(r"\d{4}", previous):
                 prep = raws[i - 2].text.lower() if i >= 2 else ""
                 case = nz.year_case(prep, "г")
