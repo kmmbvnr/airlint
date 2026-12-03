@@ -409,7 +409,10 @@ def test_air001_suggests_a_clause_split_before_overflow():
 
 
 def test_air001_caps_extreme_duration_in_message_only():
-    (diag,) = air001("Подготовка " * 160 + "завершена.", config=no_syntax())
+    text = "Подготовка " * 160 + "завершена."
+    (diag,) = air001(text, config=no_syntax())
     assert "over 60 s" in diag.message
+    first_word = text.rfind(" ", 0, diag.metrics["overflow_at"]) + 1
+    assert f"line 1, column {first_word + 1}" in diag.message
     assert diag.metrics["sentence_seconds"] > 60
     assert diag.metrics["duration"] > 60

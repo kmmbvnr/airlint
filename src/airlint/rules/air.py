@@ -46,7 +46,8 @@ _CLAUSE_START = re.compile(
 )
 
 
-def _split_hint(text: str, sentence: Sentence, group: BreathGroup) -> str:
+def _split_hint(ctx: LintContext, sentence: Sentence, group: BreathGroup) -> str:
+    text = ctx.source.text
     limit = group.overflow_token[0] if group.overflow_token else group.end
     candidate = None
     best = (0, False)
@@ -75,7 +76,11 @@ def _split_hint(text: str, sentence: Sentence, group: BreathGroup) -> str:
             return f"Try a sentence break after «{quote}»."
     if group.overflow_token:
         a, b = group.overflow_token
-        return f"Rewrite the passage before «{_quote(text[a:b])}» as shorter sentences."
+        line, column = ctx.index.position(a)
+        return (
+            f"Rewrite the passage before «{_quote(text[a:b])}» "
+            f"(line {line}, column {column}) as shorter sentences."
+        )
     return "Split this passage into shorter sentences."
 
 
@@ -93,7 +98,7 @@ def _message(
     text = ctx.source.text
     opening = _quote(text[sentence.start : min(sentence.start + 200, sentence.end)])
     message = f"Sentence «{opening}» takes {_duration(sentence_seconds)} of speech. "
-    message += _split_hint(text, sentence, g)
+    message += _split_hint(ctx, sentence, g)
     start = g.start
     if g.overflow_token:
         a, b = g.overflow_token
