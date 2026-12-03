@@ -202,3 +202,22 @@ def test_bureaucratic_sentence_with_syntax_is_still_flagged():
     assert diag.severity == "error"
     (punct,) = fired(BUREAUCRATIC, "AIR001", config=no_syntax())
     assert punct.severity == "error"
+
+
+@pytest.mark.parametrize(
+    "ending", ["кислота только усилит раздражение.", "ветер лишь усилит боль."]
+)
+def test_air002_prefers_subject_in_post_colon_clause(ending):
+    text = (
+        "То же с обветриванием зимой, когда кожа сильно шелушится и покрывается "
+        "микротрещинами: " + ending
+    )
+    assert not fired(text, "AIR002")
+
+
+def test_air002_preserves_suspension_after_colon():
+    text = "Подробности: " + CONVERB
+    (diag,) = fired(text, "AIR002")
+    assert diag.metrics["subject"] == "Директор"
+    assert diag.metrics["verb"] == "согласился"
+    assert text[diag.start : diag.end] == CONVERB.rstrip(".")

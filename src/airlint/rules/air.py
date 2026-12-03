@@ -190,6 +190,9 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
         if not tokens or all(t.dep is None for t in tokens):
             continue
         tree = Tree(tokens)
+        colons = [
+            i.start for i in sentence.items if isinstance(i, Pause) and i.kind is PauseKind.COLON
+        ]
         for s, subj in enumerate(tokens):
             v = subj.head
             if subj.dep not in SUBJECT_DEPS or subj.pos not in SUBJECT_POS or v is None:
@@ -201,6 +204,10 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 # finite verb after that phrase, and the phrase is the insertion.
                 v = converb
             if v <= s or not _verbal_predicate(tree, v):
+                continue
+            # A colon can introduce a new clause even when the parser attaches its
+            # predicate to a subject in the preceding clause (#162).
+            if any(subj.end <= colon < tokens[v].start for colon in colons):
                 continue
             parts = [
                 c for c in tree.children[s] if tokens[c].dep in INSERTED_SUBJECT_DEPS and s < c < v
