@@ -268,3 +268,25 @@ def test_pro001_markdown_blocks_keep_independent_highlights(fake):
     assert control == (0, len(triple) - 1)
     report = f"{triple}{fence}{triple}"
     assert spans(report) == [control, (report.rindex(triple), len(report) - 1)]
+
+
+@pytest.mark.parametrize("gap", ["\n\n", "\n— ", "\n– "])
+def test_pro001_separates_paragraphs_and_dialogue_turns(fake, gap):
+    fake(FakePredictor())
+    sentence = "Компания открыла новый офис в центре города."
+    triple = " ".join([sentence] * 3)
+
+    def spans(text):
+        return [
+            (d.start, d.end, d.metrics)
+            for d in airlint.check_text(text, config=tts_config())
+            if d.rule_id == "PRO001"
+        ]
+
+    assert spans(sentence + gap + sentence + " " + sentence) == []
+    (control,) = spans(triple)
+    text = triple + gap + triple
+    # A leading dialogue dash changes the predictor input and its pitch contour.
+    (second_control,) = spans(gap.lstrip("\n") + triple)
+    assert spans(text) == [control, (text.rindex(triple), len(text) - 1, second_control[2])]
+    assert spans("— " + sentence + "\n" + sentence + " " + sentence) == []
