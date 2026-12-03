@@ -10,7 +10,7 @@ Set PlaybackSpeed 1.4
 Set TypingSpeed 35ms
 Hide
 # CI virtual PCI paths trigger a hardware-discovery warning in ONNX Runtime.
-Type "exec 2> >(grep --line-buffered -v 'Skipping pci_bus_id for PCI path' >&2)"
+Type 'airlint() { command airlint "$@" 2> >(grep --line-buffered -v "Skipping pci_bus_id for PCI path" >&2); }'
 Enter
 Type "cd examples/telegraph-landing && export PS1='$ ' && clear"
 Enter
