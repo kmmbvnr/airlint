@@ -85,7 +85,12 @@ def monotone_windows(
 def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
     # Source boundaries survive Markdown masking, including gaps with no spoken sentence.
     if ctx.source.kind == "markdown":
-        ends = [b.offset for b in ctx.source.boundaries]
+        cuts = {b.offset for b in ctx.source.boundaries}
+        if ctx.config.lang == "en":
+            from airlint.structure import plain_list
+
+            # Arrow bullets remain ordinary Markdown paragraph text after masking.
+            cuts.update(edge for span in plain_list(ctx.source.lint_text).items for edge in span)
     else:
         # Paragraphs delimit prose passages. Each dash-led dialogue line is one turn.
         cuts = {p.start for p in ctx.analysis.text.paragraphs}
@@ -93,7 +98,7 @@ def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
             cuts.update((left, right))
         if ctx.config.lang == "en":
             cuts.update(edge for span in ctx.source.list_spans for edge in span)
-        ends = sorted(cuts)
+    ends = sorted(cuts)
 
     def passage(s: Sentence) -> tuple[int, int]:
         # A sentence spanning a turn boundary cannot join a window on either side.
