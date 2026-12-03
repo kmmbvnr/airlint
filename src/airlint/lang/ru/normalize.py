@@ -234,6 +234,10 @@ def expand_number(
             if during or (following in DATA_UNITS and previous in {"больше", "меньше"})
             else _PREPOSITION_CASES.get(previous, "n")
         )
+        if previous == "перед" or (
+            previous == "с" and following.endswith(("ами", "ями", "ьми", "ом", "ем"))
+        ):
+            case = "i"
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")

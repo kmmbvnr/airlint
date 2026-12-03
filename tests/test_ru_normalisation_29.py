@@ -174,3 +174,16 @@ def test_centimetres_at_sentence_end_and_see_reference():
 )
 def test_centimetre_agreement(digits, unit):
     assert read(f"Высота — {digits} см. Потом продолжим.")[0][-2:] == [unit, "<full_stop>"]
+
+
+@pytest.mark.parametrize(
+    ("text", "spoken"),
+    [
+        ("С 7 детьми.", "с семью детьми"),
+        ("Работа с 21 сотрудником.", "работа с двадцатью одним сотрудником"),
+        ("Перед 5 участниками.", "перед пятью участниками"),
+        ("С 7 декабря.", "с седьмого декабря"),
+    ],
+)
+def test_instrumental_numerals(text, spoken):
+    assert words(text) == spoken
