@@ -39,13 +39,13 @@ Licenses: mixed. Each text keeps its own license, recorded in its sidecar: CC BY
 | AIR002 |  | 10 |
 | ART001 |  | 10 |
 | ART002 |  | 10 |
-| ART003 |  | 12 |
+| ART003 |  | 10 |
 | RHY001 |  | 10 |
 | RHY004 |  | 10 |
 | none | AIR001 | 2 |
 | none | AIR002 | 2 |
 | none | ART001 | 1 |
-| none | ART003 | 9 |
+| none | ART003 | 11 |
 | none | RHY001 | 4 |
 | none | RHY003 | 1 |
 | none | RHY004 | 2 |
