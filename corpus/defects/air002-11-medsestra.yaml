@@ -1,0 +1,19 @@
+id: air002-11-medsestra
+section: defects
+source: 'original Russian fixture for airlint #110'
+license: CC0 1.0
+author_or_model: GPT-6 (Codex research session)
+date: '2026-12-03'
+prompt: Write a Russian AIR002 positive with a visibly nominative feminine subject, a long converb insertion and an agreeing finite predicate.
+mode: prose
+expected_defects:
+- AIR002
+tempts_rule: null
+also_acceptable:
+- AIR001
+spans:
+- start: 9
+  end: 121
+  rule: AIR002
+  text: ', проверив все запасные приборы в процедурном кабинете и записав результаты утренней проверки в дежурный журнал,'
+note: Медсестра is nominative (accusative медсестру). She checks the equipment and closes the cabinet. Only the intervening converb phrase is labelled.
