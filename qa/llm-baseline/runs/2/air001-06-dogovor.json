@@ -1,0 +1,14 @@
+[
+  {
+    "start": 38,
+    "end": 129,
+    "kind": "syntax",
+    "note": "Two nested descriptions intervene before «в сроки», so the listener has to reach back to «оказать услуги» to connect the deadline to the work."
+  },
+  {
+    "start": 210,
+    "end": 245,
+    "kind": "syntax",
+    "note": "After hearing both «принять» and «оплатить», the listener has to decide which act the signing confirms."
+  }
+]
