@@ -1,0 +1,16 @@
+{
+  "provenance": "QA-authored synthetic inputs and editorial judgments, frozen before inspecting English implementation output. The arrow example reconstructs the reported layout. The original four lines were unavailable. For attributed human prose, use the independently frozen researcher sample from #175.",
+  "cases": [
+    {"id":"arrows","text":"→ Confirm the billing address\n→ Check the delivery window\n→ Save the confirmation number\nWhen the problems persist, call the desk.","expect":"Each item and the following prose stand apart. No warning or breath group crosses a line boundary."},
+    {"id":"punctuated","text":"→ Read the label.\n→ Count the boxes!\n→ Check the seal?\nWhen the problems return, call us.","expect":"Terminal punctuation and line boundaries agree; the final prose is a separate sentence."},
+    {"id":"inline","text":"The diagram reads input → output and shows how\nthe signal changes during the test.","expect":"The inline arrow and ordinary line wrap introduce no list item."},
+    {"id":"numbered","text":"1. Read the note\n2. Save the draft\nWhen the problems recur, call us.","expect":"Two numbered items followed by separate prose."},
+    {"id":"long-item","text":"→ Check the seal\n→ Before releasing the shipment the receiving clerk must compare every individual serial number on every carton against the original handwritten inventory supplied by the manufacturer during the inspection at the temporary warehouse outside the city\n→ File the receipt\nWhen the problems recur, call us.","expect":"A breath warning inside the long item is appropriate. Its span must exclude both neighbours and the prose."},
+    {"id":"draft","text":"We review every request. We review every record. We review every note. We review every invoice. We review every file. We review every claim.","expect":"The repeated opening and identical cadence sound monotonous. A rhythm finding should point to the run."},
+    {"id":"edited","text":"Every request gets a review. Before we approve the claim, we check the notes against the invoice. Missing a file? Call us.","expect":"The draft's repeated cadence has disappeared."},
+    {"id":"intentional","text":"Stop. Look. Listen. Only then cross the tracks.","expect":"The short commands form a deliberate safety instruction. Rate an instruction to vary them as a false alarm."},
+    {"id":"junction","text":"The sixth strict test starts at six.","expect":"Listen to the crowded junction around sixth strict. A writer should be able to identify the exact source fragment."},
+    {"id":"unknown","text":"Dr. Lee can't tell whether Qzthrex will record the record.","expect":"Keep the title, contraction and original offsets. No confident stress-chain claim across the invented name. Inspect both readings of record."},
+    {"id":"syntax","text":"The inspector, after reviewing the invoices from every supplier and comparing each amount with the figures in the original contract, signed the form.","expect":"Any subject–predicate delay must identify inspector and signed. An inhale around the inserted phrase is defensible."}
+  ]
+}
