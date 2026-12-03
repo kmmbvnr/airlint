@@ -75,8 +75,17 @@ AIR002:
     note: "apposition + participial phrase"
     text: "Учёные⟦, сотрудники нескольких европейских университетов, изучавшие поведение перелётных птиц в течение десяти лет,⟧ пришли к неожиданному выводу."
   - id: air002-06-dom
-    note: "everyday register, still suspended"
-    text: "Старый дом⟦, стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев,⟧ наконец купили."
+    control: true
+    tempts: AIR002
+    note: "The house is the object of an indefinite-personal plural verb. The long modifier describes that object (#110)."
+    text: "Старый дом, стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев, наконец купили."
+  - id: air002-11-medsestra
+    source: "original Russian fixture for airlint #110"
+    author_or_model: "GPT-6 (Codex research session)"
+    date: "2026-12-03"
+    prompt: "Write a Russian AIR002 positive with a visibly nominative feminine subject, a long converb insertion and an agreeing finite predicate."
+    note: "Медсестра is nominative (accusative медсестру). She checks the equipment and closes the cabinet. Only the intervening converb phrase is labelled."
+    text: "Медсестра⟦, проверив все запасные приборы в процедурном кабинете и записав результаты утренней проверки в дежурный журнал,⟧ закрыла шкаф."
   - id: air002-07-parenthetical
     note: "parenthetical chain before the verb"
     text: "Этот метод⟦, как показали многочисленные эксперименты, проведённые в разных лабораториях и на разных материалах, по всей видимости,⟧ работает."
