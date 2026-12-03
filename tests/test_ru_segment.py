@@ -1,3 +1,5 @@
+import pytest
+
 from airlint.lang.ru.segment import segment
 from airlint.phonetics import Pause, PauseKind, Token
 
@@ -46,7 +48,7 @@ def test_numbers_share_source_offsets():
     text = "В 2024 году"
     tokens = [i for i in items(text) if isinstance(i, Token)]
     expanded = [t for t in tokens if t.expanded]
-    assert [t.norm for t in expanded] == ["две", "тысячи", "двадцать", "четыре"]
+    assert [t.norm for t in expanded] == ["две", "тысячи", "двадцать", "четвёртом"]
     assert {(t.start, t.end) for t in expanded} == {(2, 6)}
 
 
@@ -93,3 +95,22 @@ def test_function_words():
 def test_empty_and_whitespace():
     assert segment("").paragraphs == []
     assert segment(" \n\n \t").paragraphs == []
+
+
+@pytest.mark.parametrize(("written", "spoken"), [
+    ("до 22 декабря", "до двадцать второго декабря"),
+    ("с 7 декабря", "с седьмого декабря"),
+    ("В 2024 г.", "в две тысячи двадцать четвёртом году"),
+    ("К 2030 году", "к две тысячи тридцатому году"),
+    ("от 25.11.2026.", "от двадцать пятого одиннадцатого две тысячи двадцать шестого"),
+    ("в течение 14 дней", "в течение четырнадцати дней"),
+    ("пройдёт 30-го", "пройдёт тридцатого"),
+    ("XIX век", "девятнадцатый век"),
+    ("в 1990-х гг.", "в тысяча девятьсот девяностых годах"),
+    ("в 3-м квартале", "в третьем квартале"),
+    ("3,5 %", "три целых пять десятых процента"),
+])
+def test_number_agreement(written, spoken):
+    tokens = [item for item in items(written) if isinstance(item, Token)]
+    assert [t.norm for t in tokens] == spoken.split()
+    assert all(written[t.start:t.end] == t.text for t in tokens)

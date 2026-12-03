@@ -221,9 +221,16 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
             items.extend(_expanded(r.text, r.start, r.end, [nz.spell(r.text)]))
             i += 2
             continue
+        previous = raws[i - 1].text.lower() if i else ""
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
+            if expansion == "год" and re.fullmatch(r"\d{4}", previous):
+                prep = raws[i - 2].text.lower() if i >= 2 else ""
+                case = nz.year_case(prep, "г")
+                expansion = {"g": "года", "d": "году", "p": "году"}.get(case, "год")
+            elif expansion == "годы" and previous.endswith("-х"):
+                expansion = "годах" if i >= 2 and raws[i - 2].text.lower() == "в" else "годов"
             last = raws[i + n - 1]
             items.extend(_expanded(text[r.start : last.end], r.start, last.end, expansion.split()))
             if i + n == len(raws) and last.text == ".":  # «и т. д.» ends the sentence too
@@ -234,9 +241,18 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         if kind is not None:
             items.append(Pause(kind, r.start, r.end))
         elif r.text in nz.SYMBOLS:
-            items.extend(_expanded(r.text, r.start, r.end, nz.SYMBOLS[r.text].split()))
+            reading = nz.SYMBOLS[r.text]
+            if r.text == "%" and nz.DECIMAL.fullmatch(previous):
+                reading = "процента"
+            items.extend(_expanded(r.text, r.start, r.end, reading.split()))
         else:
-            items.extend(_tokens_for_word(r.text, r.start, r.end))
+            following = raws[i + 1].text.lower() if i + 1 < len(raws) else ""
+            during = previous == "течение" and i >= 2 and raws[i - 2].text.lower() == "в"
+            words = nz.expand_number(r.text, previous, following, during=during)
+            if words is None:
+                items.extend(_tokens_for_word(r.text, r.start, r.end))
+            else:
+                items.extend(_expanded(r.text, r.start, r.end, words))
         i += 1
     return Sentence(items=items, start=start, end=end)
 
