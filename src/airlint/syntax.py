@@ -42,9 +42,14 @@ class Tree:
 
     def subtree(self, i: int) -> list[int]:
         if i not in self._subtree:
-            out = [i]
-            for c in self.children[i]:
-                out.extend(self.subtree(c))
+            # Only cache the requested subtree. Caching every suffix of a long
+            # dependency chain would materialise a quadratic number of indices.
+            out = []
+            pending = [i]
+            while pending:
+                node = pending.pop()
+                out.append(node)
+                pending.extend(self.children[node])
             self._subtree[i] = sorted(out)
         return self._subtree[i]
 

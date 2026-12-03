@@ -150,16 +150,26 @@ def _finish_token(token: Token, piece: str, marks: set[int]) -> None:
     if len(norm) == len(token.norm):  # only ё restoration / case may differ
         token.norm = norm
     vowels_marked = [i for i in marks if i < len(token.norm) and token.norm[i] in CYRILLIC_VOWELS]
+    token.stress_unknown = token.stress_guessed = False
     if token.norm in CLITICS and not token.expanded:
         token.stress = None
     elif vowels_marked:
         token.stress = max(vowels_marked)  # compounds: the last stress is the primary one
     else:
-        token.stress = fallback_stress(token.norm)
+        vowels = sum(ch in CYRILLIC_VOWELS for ch in token.norm)
+        token.stress_unknown = vowels > 1 and "ё" not in token.norm
+        lexical = _LEXICAL.get(token.norm)
+        token.stress_guessed = token.stress_unknown and lexical is None
+        token.stress = lexical.index("+") if lexical else fallback_stress(token.norm)
 
 
 # Unambiguous lexical stresses also serve as readings of compound components.
 _LEXICAL = {
+    "это": "+это",
+    "только": "т+олько",
+    "или": "+или",
+    "даже": "д+аже",
+    "восемь": "в+осемь",
     "себе": "себ+е",
     "ноябрь": "но+ябрь",
     "своих": "сво+их",
@@ -200,12 +210,15 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         following = tokens[i + 1].text.lower() if i + 1 < len(tokens) else ""
         previous = tokens[i - 1].text.lower() if i else ""
         reading = _LEXICAL.get(written)
+        verb_index = 2 if following == "уже" else 1
         if (
             written == "все"
             and i == 0
-            and len(tokens) >= 3
-            and sentence.items[:3] == tokens[:3]
-            and _plural_subject(following, tokens[2].text.lower())
+            and len(tokens) >= verb_index + 2
+            and sentence.items[: verb_index + 2] == tokens[: verb_index + 2]
+            and _plural_subject(
+                tokens[verb_index].text.lower(), tokens[verb_index + 1].text.lower()
+            )
         ):
             reading = "вс+е"
         elif written == "самое" and following.endswith(("ое", "ее")):
@@ -220,6 +233,17 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         if "-" not in written:
             continue
         parts = written.split("-")
+        if (
+            len(parts) == 2
+            and parts[1] in {"таки", "ка"}
+            and token.stress is not None
+            and token.stress > len(parts[0])
+        ):
+            host = token.norm[: len(parts[0])]
+            aligned = align_marks(host, backend.accentuate(host))
+            restored, marks = aligned if aligned else (host, set())
+            token.norm = restored + "-" + parts[1]
+            token.stress = max(marks) if marks else fallback_stress(restored)
         if any(part in _BOUND_PARTS for part in parts):
             continue
         offsets = []
