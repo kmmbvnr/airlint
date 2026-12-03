@@ -114,7 +114,7 @@ def test_hyphenated_words(backend):
 
 
 def test_roman_numeral_and_percent(backend):
-    assert forms(backend, "В XX веке рост был 5%.")[1:3] == ["дв+адцать", "в+еке"]
+    assert forms(backend, "В XX веке рост был 5%.")[1:3] == ["двадц+атом", "в+еке"]
 
 
 def test_consonant_cluster_classes(backend):

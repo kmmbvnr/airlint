@@ -1,15 +1,14 @@
 """Turn written forms that are not plain Russian words into spoken Russian words.
 
 Numbers, times, versions, symbols, abbreviations and Latin words are expanded here, before
-stress placement, because the stress models leave them untouched (#2). Case agreement is
-not modelled: «в 2024 году» becomes «две тысячи двадцать четыре». For breath timing the
-syllable count matters, and the nominative is close enough.
+stress placement, because the stress models leave them untouched (#2).
 """
 
 from __future__ import annotations
 
 import itertools
 import re
+from datetime import date
 from decimal import Decimal, InvalidOperation
 
 from num2words import num2words
@@ -154,10 +153,39 @@ def number_words(digits: str) -> list[str]:
     return num2words(int(digits), lang="ru").split()
 
 
-def expand_number(text: str) -> list[str] | None:
+_MONTHS = frozenset(
+    "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+)
+_YEAR_CASES = {"год": "n", "года": "g", "году": "d", "годом": "i", "годе": "p"}
+_PREPOSITION_CASES = {"до": "g", "от": "g", "из": "g", "к": "d", "ко": "d", "около": "g"}
+_SUFFIX_CASES = {"го": "g", "му": "d", "м": "p", "х": "g", "ми": "i"}
+_CENTURY_CASES = {"век": "n", "века": "g", "веку": "d", "веке": "p", "веком": "i"}
+
+
+def _ordinal(n: int, case: str, *, plural: bool = False) -> list[str]:
+    return num2words(n, lang="ru", to="ordinal", case=case, plural=plural).split()
+
+
+def year_case(previous: str, noun: str) -> str:
+    if previous == "в" and noun in {"г", "году"}:
+        return "p"
+    if noun == "г":
+        return _PREPOSITION_CASES.get(previous, "g" if previous == "с" else "n")
+    return _YEAR_CASES[noun]
+
+
+def expand_number(
+    text: str, previous: str = "", following: str = "", *, during: bool = False
+) -> list[str] | None:
     """Spoken words for a numeric token, or None if ``text`` is not one."""
     if INTEGER.fullmatch(text):
-        return number_words(re.sub(r"\D", "", text))
+        n = int(re.sub(r"\D", "", text))
+        if following in _MONTHS and 1 <= n <= 31:
+            return _ordinal(n, "d" if previous == "к" else "g")
+        if len(text) == 4 and (following in _YEAR_CASES or following == "г"):
+            return _ordinal(n, year_case(previous, following))
+        case = "g" if during else _PREPOSITION_CASES.get(previous, "n")
+        return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")
         if minutes == "00":  # «9:00» is «девять», not «девять ноль» (#29)
@@ -169,10 +197,25 @@ def expand_number(text: str) -> list[str] | None:
         except InvalidOperation:  # pragma: no cover - the regex guarantees digits
             return None
     if DOTTED_DIGITS.fullmatch(text):
+        if re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", text):
+            day, month, year = map(int, text.split("."))
+            try:
+                date(year, month, day)
+            except ValueError:
+                pass  # Version-like dotted digits retain their component readings.
+            else:
+                return _ordinal(day, "g") + _ordinal(month, "g") + _ordinal(year, "g")
         return [w for part in text.split(".") for w in number_words(part)]
     m = ORDINAL.fullmatch(text)
     if m:
-        return num2words(int(m.group(1)), lang="ru", to="ordinal").split()
+        suffix = text.split("-")[1].lower()
+        return _ordinal(
+            int(m.group(1)), _SUFFIX_CASES.get(suffix, "n"), plural=suffix in {"х", "ми"}
+        )
+    if following in _CENTURY_CASES:
+        value = roman_value(text)
+        if value is not None:
+            return _ordinal(value, _CENTURY_CASES[following])
     return None
 
 
