@@ -15,6 +15,7 @@ from airlint.config import load_config
 from airlint.lang.ru import tts
 from airlint.phonetics import Pause, PauseKind
 from airlint.rules import REGISTRY, pro
+from airlint.sources import make_source
 
 MONOTONE = (
     "Компания открыла новый офис в центре города. Отдел запустил новый продукт для клиентов. "
@@ -233,3 +234,20 @@ def test_real_silero_model():
     total = sum(g.duration for g in a.breath_groups)
     assert 6 < total < 20
     assert all(abs(x - y) < 5 for x, y in itertools.pairwise(g.duration for g in a.breath_groups))
+
+
+def test_pro001_markdown_blocks_keep_independent_highlights(fake):
+    fake(FakePredictor())
+    sentence = "Компания открыла новый офис в центре города."
+    fence = "\n\n```sh\nbakup check\n```\n\n"
+    triple = " ".join([sentence] * 3)
+
+    def spans(text):
+        result = linter.lint(make_source("steps.md", text, "markdown"), tts_config())
+        return [(d.start, d.end) for d in result.diagnostics if d.rule_id == "PRO001"]
+
+    assert spans(f"1. {sentence}{fence}2. {sentence}{fence}3. {sentence}") == []
+    (control,) = spans(triple)
+    assert control == (0, len(triple) - 1)
+    report = f"{triple}{fence}{triple}"
+    assert spans(report) == [control, (report.rindex(triple), len(report) - 1)]
