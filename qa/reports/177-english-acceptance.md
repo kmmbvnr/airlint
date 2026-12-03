@@ -1,5 +1,7 @@
 # English prose acceptance
 
+**Integrated verdict: pass for the US English rules and optional Kokoro backends at [dee66e3](https://github.com/kmmbvnr/airlint/commit/dee66e35686997a5a10970165c7be4f82037a255).** A clean wheel passed the frozen TXT/Markdown, CLI/API, arrow-list and pronunciation controls. The repeated draft triggered the real-model pitch warning; its edit and the intentional commands stayed silent. The final suite passed 652 tests, including 108 golden controls.
+
 The rules wheel at [d442594](https://github.com/kmmbvnr/airlint/commit/d44259420f4b0022869fa9980617bfb53c499cb4) found both kinds of deliberately difficult draft. It recommended rewriting a long administrative request and flagged the repeated cadence of two six-sentence runs. The corresponding edits, the short emergency instructions and the human passage were silent. These are editorial judgments on a small, constructed sample.
 
 ## Inputs and checks
@@ -36,4 +38,26 @@ airlint check --lang en --backend tts --format json cases.txt
 python -c 'import airlint; print(airlint.check_text("The sixths sprang from the strings.", lang="en"))'
 ```
 
-At this rules-only revision English TTS exited 2 and explicitly identified Silero as Russian. Real English acoustic acceptance is tracked in #178.
+At this rules-only revision English TTS exited 2 and explicitly identified Silero as Russian. The integrated acoustic results follow.
+
+## Integrated real-model results
+
+Built the wheel from dee66e35686997a5a10970165c7be4f82037a255, installed its english-neural extra in a new Python 3.12.13 environment on macOS arm64, and ran outside the checkout. Installed versions were airlint 0.1.0, ONNX 1.23.2, ONNX Runtime 1.32.0, NumPy 2.5.5 and pySBD 0.3.4. Acquisition through the wheel CLI populated a fresh cache with the quantized graph, vocabulary and af_heart voice. Inference used those checked files offline. An empty offline cache exited 2 and named the acquisition command. English configuration via YAML matched explicit --lang en. Default Russian and explicit ru produced byte-identical JSON with the installed Russian parser available.
+
+| Passage | Rules speech | Kokoro speech | Editorial result |
+|---|---:|---:|---|
+| Repeated review draft | 7.565 s | 9.250 s | Kokoro gave PRO001 [0,139), six sentences, correlation 0.981. All 24 tokens received predicted durations and the API returned 45 pitch estimates. Both modes warned about the repeated cadence. |
+| Edited counterpart | 6.468 s | 7.275 s | No warning from either backend. |
+| Human Douglass excerpt | 5.915 s | 6.150 s | No warning from either backend. |
+| Three short arrows and following prose | 6.806 s | 6.975 s | Four separate sentences; neither backend flagged the list. |
+| Markdown with a genuinely long arrow item | 17.684 s | 20.500 s | AIR001 stayed at [30,277) in both modes. It includes only the long item. |
+
+Each backend processed all 52 frozen TXT/Markdown files. On each of the 26 TXT inputs, its CLI and Python API agreed exactly on rule IDs, offsets and messages. Relative to rules, Kokoro added one PRO001 and removed one RHY001, both on the repeated review draft. Every other TXT finding retained its rule and offsets. No unsuitable English warning appeared on either set of deliberate commands. The PRO001 negative controls include differing rhythms, a change of topic and list breaks. These results describe a single synthetic US voice and a small test set; they do not measure agreement with human listeners.
+
+To reproduce, install the wheel with its english-neural extra and run the following commands. Use an empty AIRLINT_CACHE with AIRLINT_OFFLINE=1 to check the missing-model error before acquisition. The fixture text and the historical rules results are linked above.
+
+```sh
+airlint models download kokoro-en-v1
+AIRLINT_OFFLINE=1 airlint check --lang en --backend tts --format json cases.txt cases.md
+airlint check --lang en --backend rules --format json cases.txt cases.md
+```
