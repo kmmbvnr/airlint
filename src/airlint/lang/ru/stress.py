@@ -150,16 +150,26 @@ def _finish_token(token: Token, piece: str, marks: set[int]) -> None:
     if len(norm) == len(token.norm):  # only ё restoration / case may differ
         token.norm = norm
     vowels_marked = [i for i in marks if i < len(token.norm) and token.norm[i] in CYRILLIC_VOWELS]
+    token.stress_unknown = token.stress_guessed = False
     if token.norm in CLITICS and not token.expanded:
         token.stress = None
     elif vowels_marked:
         token.stress = max(vowels_marked)  # compounds: the last stress is the primary one
     else:
-        token.stress = fallback_stress(token.norm)
+        vowels = sum(ch in CYRILLIC_VOWELS for ch in token.norm)
+        token.stress_unknown = vowels > 1 and "ё" not in token.norm
+        lexical = _LEXICAL.get(token.norm)
+        token.stress_guessed = token.stress_unknown and lexical is None
+        token.stress = lexical.index("+") if lexical else fallback_stress(token.norm)
 
 
 # Unambiguous lexical stresses also serve as readings of compound components.
 _LEXICAL = {
+    "это": "+это",
+    "только": "т+олько",
+    "или": "+или",
+    "даже": "д+аже",
+    "восемь": "в+осемь",
     "себе": "себ+е",
     "ноябрь": "но+ябрь",
     "своих": "сво+их",
