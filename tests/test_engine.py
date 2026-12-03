@@ -310,8 +310,16 @@ def tank6():
     )
 
 
-def test_partial_air_message_points_at_the_last_full_breath():
-    (diag,) = air001(PARTIAL, config=tank6())
+def test_partial_air_overflow_past_duration_limit_gives_one_finding():
+    config = tank6().with_overrides(
+        {"rules": {"AIR001": {"params": {"max_breath_seconds": 6.0}}}}, known_rules=set(REGISTRY)
+    )
+    first, second = airlint.analyze_text(PARTIAL, config=config).breath_groups
+    assert first.duration < 6.0 < second.duration
+    assert second.overflow_at is not None
+    (diag,) = air001(PARTIAL, config=config)
+    assert diag.metrics["duration"] == round(second.duration, 2)
+    assert diag.metrics["overflow_at"] == second.overflow_at
     assert "air runs out at «" in diag.message
     assert "after the semicolon at «спешки»" in diag.message
     assert "no full breath since «Первое предложение тут»" in diag.message
