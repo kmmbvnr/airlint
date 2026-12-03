@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import re
+from bisect import bisect_right
 from collections.abc import Iterator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 from airlint.diagnostics import Diagnostic, Severity
 from airlint.engine import BreathGroup
+from airlint.phonetics import Pause, PauseKind, Sentence
 from airlint.rules.registry import REGISTRY, Rule, register
 
 if TYPE_CHECKING:
@@ -39,50 +41,108 @@ def _first_words(text: str, offset: int, n: int = 3) -> str:
     return " ".join(_WORD.findall(text[offset : offset + 200])[:n])
 
 
-def _message(ctx: LintContext, g: BreathGroup, max_seconds: float) -> tuple[int, str]:
-    """(span start, message). A group that starts with partial air is explained by the
-    stretch since the last full breath, which is what the reader actually lives through."""
-    text = ctx.source.text
-    runs_out = ""
-    if g.overflow_token is not None:
-        a, b = g.overflow_token
-        runs_out = f"«{_quote(text[a:b])}»"
-    if g.air_at_start < 0.999 and g.overflow_token is not None:
-        pause = PAUSE_NAMES.get(g.after_pause or "", "pause")
-        after = _word_before(text, g.after_pause_at) if g.after_pause_at is not None else ""
-        return g.full_breath_start, (
-            f"Air runs out at {runs_out}: this breath group starts at "
-            f"{round(g.air_at_start * 100)}% air after the {pause} at «{after}», with no full "
-            f"breath since «{_first_words(text, g.full_breath_start)}» "
-            f"({g.seconds_since_full_breath:.1f} s ago)"
+_CLAUSE_START = re.compile(
+    r"\s*(?:и|а|но|зато|однако|кто|что|чтобы|где|когда|если|пока|потому|котор\w*)\b", re.I
+)
+
+
+def _split_hint(text: str, sentence: Sentence, group: BreathGroup) -> str:
+    limit = group.overflow_token[0] if group.overflow_token else group.end
+    candidate = None
+    best = (0, False)
+    for item in sentence.items:
+        if item.start >= limit:
+            break
+        if not isinstance(item, Pause) or item.start <= sentence.start:
+            continue
+        strong = item.kind in (PauseKind.SEMICOLON, PauseKind.COLON, PauseKind.DASH) or (
+            item.kind is PauseKind.COMMA and bool(item.refill)
         )
-    if g.overflow_token is not None:
-        return g.start, f"Breath group lasts {g.duration:.1f} s; air runs out at {runs_out}"
-    return g.start, f"Breath group lasts {g.duration:.1f} s (longer than {max_seconds:g} s)"
+        if strong or (item.kind is PauseKind.COMMA and _CLAUSE_START.match(text, item.end)):
+            coordinating = re.match(
+                r"\s*(?:а|но|однако|зато|и)\b", text[item.end : item.end + 24], re.I
+            )
+            # Prefer an independent clause to a nearby relative modifier («импорт, который…»).
+            rank = (3 if coordinating else 2 if strong else 1, item.start >= group.start)
+            if rank >= best:
+                best, candidate = rank, item
+    if candidate is not None:
+        words = _WORD.findall(text[max(sentence.start, candidate.start - 90) : candidate.start])
+        if words:
+            quote = " ".join(words[-3:]) + text[candidate.start : candidate.end]
+            if best[0] == 1:
+                return f"Rework the clause after «{quote}» as a separate sentence."
+            return f"Try a sentence break after «{quote}»."
+    if group.overflow_token:
+        a, b = group.overflow_token
+        return f"Rewrite the passage before «{_quote(text[a:b])}» as shorter sentences."
+    return "Split this passage into shorter sentences."
+
+
+def _duration(seconds: float) -> str:
+    return "over 60 s" if seconds > 60 else f"{seconds:.1f} s"
+
+
+def _message(
+    ctx: LintContext,
+    g: BreathGroup,
+    sentence: Sentence,
+    sentence_seconds: float,
+    max_seconds: float,
+) -> tuple[int, str]:
+    text = ctx.source.text
+    opening = _quote(text[sentence.start : min(sentence.start + 200, sentence.end)])
+    message = f"Sentence «{opening}» takes {_duration(sentence_seconds)} of speech. "
+    message += _split_hint(text, sentence, g)
+    start = g.start
+    if g.overflow_token:
+        a, b = g.overflow_token
+        detail = f"air runs out at «{_quote(text[a:b])}»"
+        if g.air_at_start < 0.999:
+            start = g.full_breath_start
+            pause = PAUSE_NAMES.get(g.after_pause or "", "pause")
+            after = _word_before(text, g.after_pause_at) if g.after_pause_at is not None else ""
+            detail += (
+                f" on {g.air_at_start:.0%} starting air after the {pause} at «{after}», "
+                f"with no full breath since «{_first_words(text, start)}»"
+            )
+        message += f" Model: {detail}."
+    else:
+        if round(g.duration, 1) == max_seconds:
+            message += f" This breath group is just over the {max_seconds:g} s limit."
+        else:
+            message += f" This breath group is longer than {max_seconds:g} s."
+    return start, message
 
 
 def check_breath_overflow(ctx: LintContext) -> Iterator[Diagnostic]:
     max_seconds = float(ctx.params["max_breath_seconds"])
     error_seconds = float(ctx.params["error_breath_seconds"])
+    sentences = list(ctx.analysis.text.sentences)
+    starts = [s.start for s in sentences]
+    speech = [0.0] * len(sentences)
+    for segment in ctx.analysis.reading.timeline:
+        if segment.pause is None:
+            speech[segment.sentence] += segment.duration
     for group in ctx.analysis.breath_groups:
         if group.overflow_at is None and group.duration <= max_seconds:
             continue
-        start, message = _message(ctx, group, max_seconds)
-        stretch = max(group.duration, group.seconds_since_full_breath)
+        index = bisect_right(starts, group.start) - 1
+        start, message = _message(ctx, group, sentences[index], speech[index], max_seconds)
         diag = ctx.diagnostic(
             start,
             group.end,
             message,
             {
                 "duration": round(group.duration, 2),
+                "sentence_seconds": round(speech[index], 2),
                 "air_used": round(group.air_used, 3),
                 "air_at_start": round(group.air_at_start, 3),
                 "seconds_since_full_breath": round(group.seconds_since_full_breath, 2),
                 "overflow_at": group.overflow_at,
             },
         )
-        # «error» for a long stretch without a full breath, unless the user pinned a severity.
-        if stretch >= error_seconds and ctx.rule_config.severity is None:
+        if speech[index] >= error_seconds and ctx.rule_config.severity is None:
             diag = replace(diag, severity=Severity.ERROR)
         yield diag
 
