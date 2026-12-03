@@ -240,3 +240,16 @@ def test_email_sign_off_keeps_pauses_and_skips_cadence():
         hits = fired(message, rule)
         assert hits
         assert all(d.end <= message.index("С уважением") for d in hits)
+
+
+def test_metronome_does_not_compare_independent_markdown_items():
+    from airlint.linter import lint
+    from airlint.sources import make_source
+
+    cfg = load_config(known_rules=set(REGISTRY))
+    menu = "\n".join("- " + sentence + "." for sentence in METRONOME.rstrip(".").split(". "))
+    assert all(
+        d.rule_id != "RHY004" for d in lint(make_source("x", menu, "markdown"), cfg).diagnostics
+    )
+    prose_item = lint(make_source("x", "- " + METRONOME, "markdown"), cfg)
+    assert any(d.rule_id == "RHY004" for d in prose_item.diagnostics)
