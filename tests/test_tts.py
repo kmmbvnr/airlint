@@ -128,6 +128,36 @@ def test_long_predicted_space_becomes_optional_inhale_candidate(fake):
     assert text[: cues[0].start].endswith("города")
 
 
+@pytest.mark.parametrize(
+    ("text", "left"),
+    [
+        (
+            "Вакцинация является наиболее эффективным методом "
+            "предотвращения инфекционных заболеваний.",
+            "предотвращения",
+        ),
+        ("Организм борется с естественным или «диким» патогеном.", "естественным"),
+    ],
+)
+def test_tts_long_space_inside_noun_phrase_stays_in_token_time(fake, text, left):
+    def read(predictor):
+        fake(predictor)
+        doc = airlint.analyze_text(text, config=tts_config()).text
+        token = next(t for t in doc.tokens if t.norm == left)
+        cues = [
+            item
+            for sentence in doc.sentences
+            for item in sentence.items
+            if isinstance(item, Pause) and item.kind is PauseKind.SYNTAX and item.start == token.end
+        ]
+        return token.tts_seconds, cues
+
+    normal, _ = read(FakePredictor())
+    stretched, cues = read(FakePredictor(long_space_after=left))
+    assert cues == []
+    assert stretched - normal == pytest.approx(0.4 - 0.02)
+
+
 def test_unknown_characters_are_dropped_and_counted():
     stats = tts.Prediction()
     doc = airlint.analyze_text("Кошка спит.").text
