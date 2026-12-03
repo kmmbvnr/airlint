@@ -90,7 +90,9 @@ _NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-
 
 
 # Razdel can keep a time unit and the next capitalised instruction in one span.
-_EXTRA_SENTENCE_END = re.compile(r"(?:(?<=\d)\s*(?:ч|мин|сек)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])")
+_EXTRA_SENTENCE_END = re.compile(
+    r"(?:(?<=\d)\s*(?:ч|мин|сек|см)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])"
+)
 
 
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
@@ -300,6 +302,14 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
+            if r.text.lower() == "см" and nz.INTEGER.fullmatch(previous):
+                value = int(re.sub(r"\D", "", previous))
+                expansion = "сантиметров"
+                if not 11 <= value % 100 <= 14:
+                    if value % 10 == 1:
+                        expansion = "сантиметр"
+                    elif 2 <= value % 10 <= 4:
+                        expansion = "сантиметра"
             if expansion == "год" and re.fullmatch(r"\d{4}", previous):
                 prep = raws[i - 2].text.lower() if i >= 2 else ""
                 case = nz.year_case(prep, "г")

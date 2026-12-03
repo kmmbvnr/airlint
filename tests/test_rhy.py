@@ -215,6 +215,33 @@ def test_band_unit_tank_still_available():
     assert fired(METRONOME, "RHY004", config=cfg)
 
 
+def test_pause_heavy_windows_are_contiguous_across_dialogue():
+    passage = "Тишина. Ветер. Никого."
+    text = passage + "\n— Вы здесь?\n" + passage
+    assert not fired(passage, "RHY002")
+    assert not fired(text, "RHY002")
+
+
+def test_cadence_highlight_covers_the_selected_window():
+    text = " ".join(["Сначала они вернулись в Москву."] * 30)
+    hits = fired(text, "RHY003")
+    assert hits
+    for d in hits:
+        assert text[d.start : d.end].count(".") == d.metrics["falls"]
+
+
+def test_email_sign_off_keeps_pauses_and_skips_cadence():
+    signature = "С уважением,\nДмитрий Колесов\nруководитель проекта"
+    groups = airlint.analyze_text(signature).breath_groups
+    assert len(groups) >= 3
+    assert not fired(signature, "RHY001")
+    message = CHOPPED + "\n\n" + signature
+    for rule in ("RHY001", "RHY003"):
+        hits = fired(message, rule)
+        assert hits
+        assert all(d.end <= message.index("С уважением") for d in hits)
+
+
 def test_metronome_does_not_compare_independent_markdown_items():
     from airlint.linter import lint
     from airlint.sources import make_source

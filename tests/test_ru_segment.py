@@ -44,6 +44,23 @@ def test_paragraphs_and_paragraph_pause():
     assert isinstance(last, Token)  # no pause after the final paragraph
 
 
+@pytest.mark.parametrize("prefix", ["", "issues, "])
+def test_digit_before_comma_and_separate_quantity(prefix):
+    text = prefix + "S3, 5 ГБ."
+    start = len(prefix)
+    result = [i for i in items(text) if i.start >= start]
+    assert [i.norm if isinstance(i, Token) else i.kind.value for i in result] == [
+        "эс",
+        "три",
+        "comma",
+        "пять",
+        "гигабайт",
+        "full_stop",
+    ]
+    assert [(i.start - start, i.end - start) for i in result[:3]] == [(0, 1), (1, 2), (2, 3)]
+    assert all(i.kind is not PauseKind.COMMA for i in items("3,5 ГБ") if isinstance(i, Pause))
+
+
 def test_numbers_share_source_offsets():
     text = "В 2024 году"
     tokens = [i for i in items(text) if isinstance(i, Token)]
@@ -137,18 +154,22 @@ def test_technical_readings(text, expected):
     assert all(text[t.start : t.end] == t.text for t in tokens)
 
 
-@pytest.mark.parametrize("prefix", ["", "issues, "])
-def test_digit_before_comma_and_separate_quantity(prefix):
-    text = prefix + "S3, 5 ГБ."
-    start = len(prefix)
-    result = [i for i in items(text) if i.start >= start]
-    assert [i.norm if isinstance(i, Token) else i.kind.value for i in result] == [
-        "эс",
-        "три",
-        "comma",
-        "пять",
-        "гигабайт",
-        "full_stop",
-    ]
-    assert [(i.start - start, i.end - start) for i in result[:3]] == [(0, 1), (1, 2), (2, 3)]
-    assert all(i.kind is not PauseKind.COMMA for i in items("3,5 ГБ") if isinstance(i, Pause))
+@pytest.mark.parametrize(
+    ("expression", "reading"),
+    [
+        ("20%-й", "двадцатипроцентный"),
+        ("10–20%-й", "десяти-двадцатипроцентный"),
+        ("2%-го", "двухпроцентного"),
+        ("100%-ая", "стопроцентная"),
+        ("21%-ую", "двадцатиоднопроцентную"),
+    ],
+)
+def test_inflected_percent_is_one_spoken_adjective(expression, reading):
+    text = "Берём " + expression + " раствор."
+    (token,) = [t for t in segment(text).tokens if t.expanded]
+    assert token.norm == reading
+    assert text[token.start : token.end] == expression
+
+
+def test_plain_percent_remains_a_quantity():
+    assert describe("20%") == ["двадцать*", "процентов*"]
