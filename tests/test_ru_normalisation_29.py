@@ -126,3 +126,24 @@ def test_clock_range_source_slices_and_reset():
         ("восемнадцати", "18:00"),
     ]
     assert [p.kind for p in sentence.items if isinstance(p, Pause)] == [PauseKind.FULL_STOP]
+
+
+def test_centimetres_at_sentence_end_and_see_reference():
+    first, second = read("Высота — 10 см. Потом измерьте ширину.")
+    assert first[-3:] == ["десять", "сантиметров", "<full_stop>"]
+    assert second[0] == "потом"
+    assert words("См. таблицу.") == "смотри таблицу"
+
+
+@pytest.mark.parametrize(
+    ("digits", "unit"),
+    [
+        ("1", "сантиметр"),
+        ("2", "сантиметра"),
+        ("5", "сантиметров"),
+        ("11", "сантиметров"),
+        ("21", "сантиметр"),
+    ],
+)
+def test_centimetre_agreement(digits, unit):
+    assert read(f"Высота — {digits} см. Потом продолжим.")[0][-2:] == [unit, "<full_stop>"]
