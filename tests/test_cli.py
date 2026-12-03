@@ -135,6 +135,22 @@ def test_empty_directory_exit_2(capsys, tmp_path):
     assert run(capsys, str(tmp_path))[0] == 2
 
 
+def test_long_plain_arrow_item_keeps_its_own_air001(capsys, tmp_path):
+    import json
+
+    path = tmp_path / "arrows.txt"
+    long_item = "→ " + "собрать подробные сведения о работе лаборатории " * 6
+    text = "→ Подготовить отчёт\n" + long_item.rstrip() + "\nКогда всё готово, начинаем."
+    path.write_text(text)
+    code, output, _ = run(capsys, "--format", "json", str(path))
+    assert code == 1
+    findings = [d for d in json.loads(output)["diagnostics"] if d["rule_id"] == "AIR001"]
+    assert findings
+    assert all(
+        text.index("собрать") <= d["start"] < d["end"] <= text.index("\nКогда") for d in findings
+    )
+
+
 def test_version(capsys):
     assert cli.main(["--version"]) == 0
 
@@ -178,22 +194,6 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     path.write_text(text)
     code, output, _ = run(capsys, "--backend", "rules", str(path))
     assert code == 1
-    assert f"{path}:1:1: AIR001" in output
-    assert "Rewrite the passage before «специалиста»" in output
-    assert f"line 1, column {text.index('специалиста') + 1}" in output
-
-
-def test_long_plain_arrow_item_keeps_its_own_air001(capsys, tmp_path):
-    import json
-
-    path = tmp_path / "arrows.txt"
-    long_item = "→ " + "собрать подробные сведения о работе лаборатории " * 6
-    text = "→ Подготовить отчёт\n" + long_item.rstrip() + "\nКогда всё готово, начинаем."
-    path.write_text(text)
-    code, output, _ = run(capsys, "--format", "json", str(path))
-    assert code == 1
-    findings = [d for d in json.loads(output)["diagnostics"] if d["rule_id"] == "AIR001"]
-    assert findings
-    assert all(
-        text.index("собрать") <= d["start"] < d["end"] <= text.index("\nКогда") for d in findings
-    )
+    assert f"{path}:1:{text.index('применяли') + 1}: AIR001" in output
+    assert "Rewrite the passage before «воздействию»" in output
+    assert f"line 1, column {text.index('воздействию') + 1}" in output
