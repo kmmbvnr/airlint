@@ -22,6 +22,9 @@ class RussianBackend(LanguageBackend):
         return segment(text)
 
     def stress(self, segmented: Text) -> Text:
+        if not any(segmented.tokens):
+            return segmented
+
         from airlint.lang.ru.stress import apply_stress, load_stress_backend
 
         if self._stress is None:
@@ -34,6 +37,9 @@ class RussianBackend(LanguageBackend):
         return phonemize(stressed)
 
     def parse(self, segmented: Text) -> Text:
+        if not any(segmented.tokens):
+            return segmented
+
         from airlint.lang.base import ParserUnavailable
         from airlint.lang.ru.parse import SpacyParser, parse
 

@@ -101,6 +101,15 @@ def _quote(ctx: LintContext, start: int, end: int, limit: int = 60) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
+def _accented_quote(ctx: LintContext, run: list[Token]) -> str:
+    start, end = run[0].start, run[-1].end
+    offsets = {t.start + i for t in run for i in (*t.secondary_stresses, t.stress) if i is not None}
+    return "".join(
+        ch + ("́" if i in offsets and ch.lower() != "ё" else "")
+        for i, ch in enumerate(ctx.source.text[start:end], start)
+    )
+
+
 def _ipa(phonemes: list[Phoneme]) -> str:
     return "".join(p.symbol for p in phonemes)
 
@@ -174,8 +183,10 @@ def check_consonant_cluster(ctx: LintContext) -> Iterator[Diagnostic]:
                     yield ctx.diagnostic(
                         left.start,
                         right.end,
-                        f"Hard junction /{_ipa(tail + head)}/ in "
-                        f"«{_quote(ctx, left.start, right.end)}»",
+                        f"Hard junction: {len(tail) + len(head)} consonants in "
+                        f"«{ctx.source.text[tail[0].start : head[-1].end]}» /{_ipa(tail + head)}/ "
+                        f"in «{_quote(ctx, left.start, right.end)}». "
+                        "Reorder the words or insert a word beginning with a vowel.",
                         {"score": round(score, 2), "phonemes": _ipa(tail + head)},
                     )
             for word in words:
@@ -185,7 +196,9 @@ def check_consonant_cluster(ctx: LintContext) -> Iterator[Diagnostic]:
                         yield ctx.diagnostic(
                             word.start,
                             word.end,
-                            f"Hard cluster /{_ipa(run)}/ in «{_quote(ctx, word.start, word.end)}»",
+                            f"Hard cluster: {len(run)} consonants in "
+                            f"«{ctx.source.text[run[0].start : run[-1].end]}» /{_ipa(run)}/ "
+                            f"in «{_quote(ctx, word.start, word.end)}». Try a synonym.",
                             {"score": round(score, 2), "phonemes": _ipa(run)},
                         )
 
@@ -235,7 +248,9 @@ def _onset_run(ctx: LintContext, phrase: list[Token]) -> Iterator[Diagnostic]:
             yield ctx.diagnostic(
                 start,
                 end,
-                f"Repeated onset /{onset}/ ×{len(run)} in «{_quote(ctx, start, end)}»",
+                f"Repeated onset: {len(run)} words begin with "
+                f"«{', '.join(w.head.text[0] for w in run)}» /{onset}/ "
+                f"in «{_quote(ctx, start, end)}». Try replacing one of the words.",
                 {"onset": onset, "count": len(run)},
             )
         run = [w] if w is not None else []
@@ -271,7 +286,9 @@ def _sibilant_run(
         yield ctx.diagnostic(
             start,
             end,
-            f"Sibilant run /{_ipa(sib)}/ in «{_quote(ctx, start, end)}»",
+            f"Sibilant run: {len(sib)} hissing sounds "
+            f"({', '.join(ctx.source.text[p.start : p.end] for p in sib)}) "
+            f"/{_ipa(sib)}/ in «{_quote(ctx, start, end)}». Try replacing one of the words.",
             {"sibilants": len(sib)},
         )
 
@@ -311,10 +328,16 @@ def check_stress_rhythm(ctx: LintContext) -> Iterator[Diagnostic]:
     chain_weak = frozenset(ctx.params["chain_weak_words"])
     for sentence in ctx.analysis.text.sentences:
         for phrase in phrases(sentence):
-            yield from _runs(
-                ctx, _rhythm(phrase, weak, chain_weak), stressed=True, minimum=chain_len
-            )
-            yield from _runs(ctx, _rhythm(phrase, weak), stressed=False, minimum=max_run)
+            for uncertain, group in itertools.groupby(
+                phrase, key=lambda t: t.stress_unknown or t.stress_guessed
+            ):
+                if uncertain:
+                    continue
+                tokens = list(group)
+                yield from _runs(
+                    ctx, _rhythm(tokens, weak, chain_weak), stressed=True, minimum=chain_len
+                )
+                yield from _runs(ctx, _rhythm(tokens, weak), stressed=False, minimum=max_run)
 
 
 def _runs(
@@ -332,7 +355,8 @@ def _runs(
             yield ctx.diagnostic(
                 start,
                 end,
-                f"{what}: {len(run)} {kind} syllables in a row in «{_quote(ctx, start, end)}»",
+                f"{what}: {len(run)} {kind} syllables in a row in «{_accented_quote(ctx, run)}». "
+                "Try changing the word order or replacing a word to vary the stresses.",
                 {"run": len(run), "stressed": stressed},
             )
         run = []

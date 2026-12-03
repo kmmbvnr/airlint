@@ -92,3 +92,16 @@ def test_download_unpacks_only_the_model_directory(monkeypatch, tmp_path):
     files = sorted(p.relative_to(path).as_posix() for p in path.rglob("*") if p.is_file())
     assert files == ["config.cfg", "parser/model"]
     assert [p.name for p in tmp_path.iterdir()] == ["ru_core_news_sm-3.8.0"]  # no .part left
+
+
+@pytest.mark.parametrize("text", ["", "   ", "..."])
+def test_wordless_input_skips_word_models(text, monkeypatch):
+    from airlint import analyze_text
+    from airlint.lang.ru import parse, stress
+
+    def unexpected(*args):
+        pytest.fail("Word models initialized on an input with no tokens")
+
+    monkeypatch.setattr(stress, "load_stress_backend", unexpected)
+    monkeypatch.setattr(parse, "SpacyParser", unexpected)
+    assert not list(analyze_text(text).text.tokens)

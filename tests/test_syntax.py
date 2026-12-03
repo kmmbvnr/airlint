@@ -244,3 +244,12 @@ def test_personal_name_belongs_to_subject():
     (diag,) = fired(text, "AIR002")
     assert diag.metrics["subject"] == "Иван Великопольский"
     assert "while «студент" in diag.message
+
+
+def test_deep_dependency_subtree_preserves_source_order():
+    from airlint.phonetics import Token
+    from airlint.syntax import Tree
+
+    tree = Tree([Token("дома", "дома", i, i + 1, head=i - 1 if i else None) for i in range(5000)])
+    assert tree.subtree(0) == list(range(5000))
+    assert tree.projective(1)
