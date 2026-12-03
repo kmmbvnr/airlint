@@ -49,7 +49,10 @@ def normalize(sentence, numbers):
 def espeak(text):
     result = subprocess.run(
         ["espeak-ng", "-q", "-v", "en-us", "--ipa", "--stdin"],
-        input=text, text=True, capture_output=True, check=True,
+        input=text,
+        text=True,
+        capture_output=True,
+        check=True,
     )
     return result.stdout.strip()
 
@@ -57,10 +60,17 @@ def espeak(text):
 def pronunciations(words, entries):
     # Resolve each unknown spelling once per document. Keep the source alphabet explicit.
     unknown = {w.casefold() for w in words if w.casefold() not in entries}
-    fallback = {w: espeak(w) for w in sorted(unknown)} if shutil.which("espeak-ng") else {}
-    return [("CMU", entries[w.casefold()]) if w.casefold() in entries else
-            ("IPA", [fallback[w.casefold()]]) if w.casefold() in fallback else
-            ("unknown", []) for w in words]
+    fallback = (
+        {w: espeak(w) for w in sorted(unknown)} if shutil.which("espeak-ng") else {}
+    )
+    return [
+        ("CMU", entries[w.casefold()])
+        if w.casefold() in entries
+        else ("IPA", [fallback[w.casefold()]])
+        if w.casefold() in fallback
+        else ("unknown", [])
+        for w in words
+    ]
 
 
 def bench(name, fn):
@@ -85,23 +95,36 @@ def main():
         for sentence in segment(paragraph):
             print(sentence.strip())
             words = normalize(sentence, numbers)
-            for word, (alphabet, variants) in zip(words, pronunciations(words, entries), strict=True):
+            for word, (alphabet, variants) in zip(
+                words, pronunciations(words, entries), strict=True
+            ):
                 print(f"  {word}: {alphabet} {' | '.join(variants)}")
     if args.bench:
-        for word, (alphabet, variants) in zip(HARD, pronunciations(HARD, entries), strict=True):
+        for word, (alphabet, variants) in zip(
+            HARD, pronunciations(HARD, entries), strict=True
+        ):
             print(f"{word}\t{alphabet}\t{' | '.join(variants)}")
         words = list(islice(cycle(" ".join(PARAGRAPHS).split()), 1000))
         text = " ".join(words)
         tokens = normalize(text, numbers)
         bench("pySBD", lambda: segment(text))
         bench("expansion + tokenization", lambda: normalize(text, numbers))
-        bench("dictionary probes, misses retained", lambda: [entries.get(w.lower()) for w in tokens])
+        bench(
+            "dictionary probes, misses retained",
+            lambda: [entries.get(w.lower()) for w in tokens],
+        )
         bench("dictionary + optional OOV", lambda: pronunciations(tokens, entries))
         if shutil.which("espeak-ng"):
             bench("eSpeak NG whole document", lambda: espeak(text))
         if flite := shutil.which("flite"):
-            bench("Flite whole document", lambda: subprocess.run(
-                [flite, "-psstress", "-t", text, "-o", "none"], capture_output=True, check=True))
+            bench(
+                "Flite whole document",
+                lambda: subprocess.run(
+                    [flite, "-psstress", "-t", text, "-o", "none"],
+                    capture_output=True,
+                    check=True,
+                ),
+            )
 
 
 if __name__ == "__main__":
