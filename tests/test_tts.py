@@ -320,3 +320,27 @@ def test_pro001_separates_paragraphs_and_dialogue_turns(fake, gap):
     (second_control,) = spans(gap.lstrip("\n") + triple)
     assert spans(text) == [control, (text.rindex(triple), len(text) - 1, second_control[2])]
     assert spans("— " + sentence + "\n" + sentence + " " + sentence) == []
+
+
+@pytest.mark.parametrize("source", ["25.11.2026", "1 234 567", "https://example.com", "10:30"])
+def test_optional_inhale_cannot_split_source_expansion(fake, source):
+    class LongSpaces(FakePredictor):
+        def predict(self, text):
+            seconds, pitch = super().predict(text)
+            return [
+                0.5 if char == " " else duration
+                for char, duration in zip(text, seconds, strict=True)
+            ], pitch
+
+    fake(LongSpaces())
+    text = f"Исх. № 147 от {source}."
+    for cfg in (None, tts_config()):
+        analysis = airlint.analyze_text(text, config=cfg)
+        for sentence in analysis.text.sentences:
+            for i, item in enumerate(sentence.items):
+                if isinstance(item, Pause) and item.kind == PauseKind.SYNTAX:
+                    prev = sentence.items[i - 1]
+                    next_word = sentence.items[i + 1]
+                    assert prev.end <= next_word.start
+        if cfg is None and source == "25.11.2026":
+            assert len(analysis.breath_groups) == 1

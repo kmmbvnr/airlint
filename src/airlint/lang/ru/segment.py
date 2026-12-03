@@ -73,7 +73,9 @@ _NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-
 
 
 # Razdel can keep a time unit and the next capitalised instruction in one span.
-_EXTRA_SENTENCE_END = re.compile(r"(?:(?<=\d)\s*(?:ч|мин|сек)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])")
+_EXTRA_SENTENCE_END = re.compile(
+    r"(?:(?<=\d)\s*(?:ч|мин|сек|см)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])"
+)
 
 
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
@@ -195,7 +197,7 @@ def _merge_source_expressions(raws: list[_Raw], text: str, start: int, end: int)
     """Keep punctuation inside addresses and inflected percentages in the same source span."""
     spans = [
         (m.start(), m.end())
-        for rx in (nz.URL, nz.EMAIL, nz.PERCENT_ADJECTIVE)
+        for rx in (nz.URL, nz.EMAIL, nz.PERCENT_ADJECTIVE, nz.KEY_COMBO)
         for m in rx.finditer(text, start, end)
     ]
     if not spans:
@@ -226,7 +228,7 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
         reading = nz.expand_latin(t)
         if nz.is_acronym(t) and reading == nz.spell(t):
             return [_spelled(t, start, end, reading)]
-        return _expanded(t, start, end, [reading])
+        return _expanded(t, start, end, reading.split())
     numeric = nz.expand_number(t)
     if numeric is not None:
         return _expanded(t, start, end, numeric)
@@ -235,6 +237,12 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
         for part in nz.address_parts(t):
             words.extend(w.norm for w in _tokens_for_word(part, start, end) if w.norm)
         return _expanded(t, start, end, words)
+    if nz.KEY_COMBO.fullmatch(t):
+        return [
+            token
+            for key in re.finditer(r"[^+]+", t)
+            for token in _tokens_for_word(key.group(), start + key.start(), start + key.end())
+        ]
     for sep in ("-", "_"):  # «CI-сервер», «5-летний», «pg_dump»: split, keep offsets
         if sep not in t:
             continue
@@ -270,6 +278,14 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
+            if r.text.lower() == "см" and nz.INTEGER.fullmatch(previous):
+                value = int(re.sub(r"\D", "", previous))
+                expansion = "сантиметров"
+                if not 11 <= value % 100 <= 14:
+                    if value % 10 == 1:
+                        expansion = "сантиметр"
+                    elif 2 <= value % 10 <= 4:
+                        expansion = "сантиметра"
             if expansion == "год" and re.fullmatch(r"\d{4}", previous):
                 prep = raws[i - 2].text.lower() if i >= 2 else ""
                 case = nz.year_case(prep, "г")
@@ -281,6 +297,19 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
             if i + n == len(raws) and last.text == ".":  # «и т. д.» ends the sentence too
                 items.append(Pause(PauseKind.FULL_STOP, last.start, last.end))
             i += n
+            continue
+        if r.text.lower() in nz.DATA_UNITS and previous.isdigit():
+            unit = nz.DATA_UNITS[r.text.lower()]
+            n = int(previous)
+            prep = raws[i - 2].text.lower() if i >= 2 else ""
+            if (
+                2 <= n % 10 <= 4
+                and not 12 <= n % 100 <= 14
+                and prep not in {"больше", "меньше", "до", "от", "из"}
+            ):
+                unit += "а"
+            items.extend(_expanded(r.text, r.start, r.end, [unit]))
+            i += 1
             continue
         kind = pause_kind(r.text)
         if kind is not None:

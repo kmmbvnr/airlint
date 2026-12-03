@@ -233,6 +233,9 @@ def test_compound_parts_carry_stress_into_the_reading(backend):
     ("text", "expected"),
     [
         ("Все включали камеру.", "вс+е"),
+        ("Все уже подписали заявку.", "вс+е"),
+        ("Все уже проверяли камеру.", "вс+е"),
+        ("Всё уже подписали.", "вс+ё"),
         ("Все включали лампу.", "вс+е"),
         ("Все включали фары.", "вс+е"),
         ("Все проверяли камеру.", "вс+е"),
@@ -245,3 +248,16 @@ def test_compound_parts_carry_stress_into_the_reading(backend):
 def test_plural_subject_and_everything_object(backend, text, expected):
     (word,) = (t for t in backend.analyze(text).tokens if t.text.lower() in {"все", "всё"})
     assert word.stressed_form == expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Ты всё-таки пришёл.", "вс+ё-таки"),
+        ("Скажи-ка мне правду.", "скаж+и-ка"),
+    ],
+)
+def test_enclitics_leave_stress_on_host(backend, text, expected):
+    (token,) = (t for t in backend.analyze(text).tokens if "-" in t.text)
+    assert token.stressed_form == expected
+    assert text[token.start : token.end] == token.text

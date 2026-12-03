@@ -12,10 +12,13 @@ tank share).
 
 from __future__ import annotations
 
+import itertools
 import re
 import statistics
+from bisect import bisect_right
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
+from itertools import groupby
 from typing import TYPE_CHECKING
 
 from airlint.diagnostics import Diagnostic
@@ -26,6 +29,11 @@ if TYPE_CHECKING:
     from airlint.linter import LintContext
 
 FULL_RESETS = frozenset({"full_stop", "question", "exclamation", "paragraph", None})
+_SIGN_OFF = re.compile(
+    r"^[ \t]*(?:с уважением|с наилучшими пожеланиями|всего доброго),?[ \t]*\r?\n"
+    r"(?:[^\r\n]+\r?\n){0,2}[^\r\n]+\s*\Z",
+    re.I | re.M,
+)
 _DIALOGUE_LINE = re.compile(r"^[ \t]*[—–]", re.MULTILINE)
 
 
@@ -68,11 +76,16 @@ def _excluded(ctx: LintContext) -> list[tuple[int, int]]:
     """Dialogue lines (D7); Markdown list items, table rows and headings when the rule skips
     list mode (#16)."""
     spans = dialogue_lines(ctx.source.text)
+    signature = _SIGN_OFF.search(ctx.text)
+    if signature is not None and all(
+        len(line.split()) <= 6 for line in signature[0].splitlines()[1:]
+    ):
+        spans.append(signature.span())
     if "list" in ctx.params.get("skip_in_modes", []):
         # +1: the pause that closes an item starts at its last character's end; it goes too,
         # or the prose around the list collects a stack of orphan pauses.
         spans = _merge([*spans, *((a, b + 1) for a, b in ctx.source.list_spans)])
-    return spans
+    return _merge(spans)
 
 
 def _prose_groups(ctx: LintContext) -> list[list[BreathGroup]]:
@@ -88,16 +101,18 @@ def _prose_groups(ctx: LintContext) -> list[list[BreathGroup]]:
     return [r for r in runs if r]
 
 
-def _prose_timeline(ctx: LintContext) -> list[Segment]:
-    """Timeline without dialogue lines and list items, re-timed so that the remaining segments
-    are contiguous."""
+def _prose_timelines(ctx: LintContext) -> Iterator[list[Segment]]:
+    """Each uninterrupted prose passage has its own window clock."""
     spans = _excluded(ctx)
-    kept = [s for s in ctx.analysis.reading.timeline if not _in_spans(s.start, spans)]
-    out, clock = [], 0.0
-    for s in kept:
-        out.append(Segment(clock, s.duration, s.pause, s.start, s.end, s.sentence))
-        clock += s.duration
-    return out
+    ends = [end for _, end in spans]
+    kept = (s for s in ctx.analysis.reading.timeline if not _in_spans(s.start, spans))
+    for _, passage in itertools.groupby(kept, key=lambda s: bisect_right(ends, s.start)):
+        timeline = []
+        clock = 0.0
+        for s in passage:
+            timeline.append(Segment(clock, s.duration, s.pause, s.start, s.end, s.sentence))
+            clock += s.duration
+        yield timeline
 
 
 # --- RHY001 telegraph --------------------------------------------------------------------
@@ -191,7 +206,11 @@ def pause_heavy_windows(
 def check_pause_heavy(ctx: LintContext) -> Iterator[Diagnostic]:
     if _skipped(ctx):
         return
-    timeline = _prose_timeline(ctx)
+    for timeline in _prose_timelines(ctx):
+        yield from _check_pause_window(ctx, timeline)
+
+
+def _check_pause_window(ctx: LintContext, timeline: list[Segment]) -> Iterator[Diagnostic]:
     while timeline and timeline[-1].pause is not None:  # the reader stops after the last word
         timeline.pop()
     windows = pause_heavy_windows(
@@ -271,14 +290,22 @@ def _falls(ctx: LintContext, timeline: Sequence[Segment], question_words: set[st
 def check_cadence_hammering(ctx: LintContext) -> Iterator[Diagnostic]:
     if _skipped(ctx):
         return
+    for timeline in _prose_timelines(ctx):
+        yield from _check_cadence_window(ctx, timeline)
+
+
+def _check_cadence_window(ctx: LintContext, timeline: list[Segment]) -> Iterator[Diagnostic]:
     window = float(ctx.params["window_seconds"])
     max_falls = int(ctx.params["max_falls_per_10s"])
-    falls = _falls(ctx, _prose_timeline(ctx), set(ctx.params["question_words"]))
+    falls = _falls(ctx, timeline, set(ctx.params["question_words"]))
     hits = hammering_windows(falls, window=window, max_falls=max_falls)
     spans = [(falls[i].start, falls[j].end, n, falls[j].speech_time - falls[i].speech_time)
              for i, j, n in hits]  # fmt: skip
-    for start, end in _merge([(a, b) for a, b, _, _ in spans]):
-        n, secs = max((n, secs) for a, b, n, secs in spans if start <= a < end)
+    for left, right in _merge([(a, b) for a, b, _, _ in spans]):
+        start, end, n, secs = max(
+            (span for span in spans if left <= span[0] < right),
+            key=lambda span: (span[2], -span[3]),
+        )
         yield ctx.diagnostic(
             start,
             end,
@@ -315,7 +342,15 @@ def metronome_windows(
 def check_metronome(ctx: LintContext) -> Iterator[Diagnostic]:
     p = ctx.params
     band = (float(p["band"][0]), float(p["band"][1]))
-    for groups in _prose_groups(ctx):
+    # A menu or table is not one continuous passage. Each entry can still
+    # contain enough prose to produce an independent metronome window.
+    edges = sorted(edge for span in ctx.source.list_spans for edge in span)
+    passages = (
+        list(passage)
+        for run in _prose_groups(ctx)
+        for _, passage in groupby(run, key=lambda g: bisect_right(edges, g.start))
+    )
+    for groups in passages:
         sizes = (
             [g.duration for g in groups]
             if p["band_unit"] == "seconds"

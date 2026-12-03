@@ -1,13 +1,18 @@
 # airlint
 
-A prose linter that reads aloud: it models the breath a speaker spends along each phrase
-and flags places where a reader would run out of air, stumble on consonants, or drone in
-an even, machine-like rhythm. It supports Russian and US English.
+Airlint checks **Russian and US English prose** for phrases that are hard to read aloud. It flags long
+stretches without a breath, awkward consonant clusters, and repetitive rhythms.
+
+**Language support.** Russian (`ru`) is the default. US English (`en`) has an experimental rules backend.
+The CLI displays its help and diagnostics in English.
 
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
-> Status: early. Level 1 works for Russian: AIR001–AIR002, RHY001–RHY004, ART001–ART003, with syntax-aware breathing. Level 2 (`--backend tts`: neural durations, pitch and PRO001) works with the `neural` extra. US English has an experimental Level 1 rules backend (below).
+Level 1 checks breathing, syntax, rhythm, and articulation with the default rules backend
+(AIR001–AIR002, RHY001–RHY004, ART001–ART003). Experimental Russian level 2 adds neural
+durations and pitch analysis (PRO001) with `--backend tts`, the `neural` extra, and the
+Silero model.
 
 ## Install
 
