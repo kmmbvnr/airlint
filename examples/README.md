@@ -67,3 +67,18 @@ lengths vary (for example, 2.7 to 11.7 s in `default-bicycle`). The most even 5-
 (`photosynthesis`, `chess`, coefficient of variation 0.06–0.09) are clause chunks inside long, varied
 sentences, so the silence is correct. These drafts are flat in vocabulary and content, which a rhythm
 linter can't see. No honest before/after exists for this case, so there isn't one here.
+
+
+## Record the terminal demo
+
+From the repository root, install VHS 0.11.0 with its browser, ttyd and FFmpeg dependencies.
+Render the checked-in example with the project's CLI:
+
+```sh
+uv sync --locked
+uv run vhs examples/demo.tape
+```
+
+The recording is written to `examples/demo.gif`. The Terminal demo workflow also renders it
+on tags, on changes to the tape or its inputs, and on manual runs. Download the
+`terminal-demo` artifact from that run for the release PR.

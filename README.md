@@ -9,6 +9,11 @@ an even, machine-like rhythm. Russian first; English later.
 
 > Status: early. Level 1 works for Russian: AIR001–AIR002, RHY001–RHY004, ART001–ART003, with syntax-aware breathing. Level 2 (`--backend tts`: neural durations, pitch and PRO001) works with the `neural` extra. English is not done yet.
 
+The terminal demo runs airlint on an AI-written landing page, shows the breath timeline for
+three short slogans, and checks the human edit. Download `terminal-demo` from a successful
+[Terminal demo workflow run](https://github.com/kmmbvnr/airlint/actions/workflows/demo.yml)
+or [render the GIF locally](examples/README.md#record-the-terminal-demo).
+
 ## Install
 
 Requires Python 3.12+. From a checkout, with [uv](https://docs.astral.sh/uv/):
