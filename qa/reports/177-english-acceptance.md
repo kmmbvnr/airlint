@@ -1,6 +1,6 @@
 # English prose acceptance
 
-**Integrated verdict: pass for the US English rules and optional Kokoro backends at [dee66e3](https://github.com/kmmbvnr/airlint/commit/dee66e35686997a5a10970165c7be4f82037a255).** A clean wheel passed the frozen TXT/Markdown, CLI/API, arrow-list and pronunciation controls. The repeated draft triggered the real-model pitch warning; its edit and the intentional commands stayed silent. The final suite passed 652 tests, including 108 golden controls.
+**The first 52-file English rules and Kokoro acceptance run passed at [dee66e3](https://github.com/kmmbvnr/airlint/commit/dee66e35686997a5a10970165c7be4f82037a255).** A clean wheel passed the frozen TXT/Markdown, CLI/API, arrow-list and pronunciation controls. The repeated draft triggered the real-model pitch warning; its edit and the intentional commands stayed silent. The final suite passed 652 tests, including 108 golden controls.
 
 The rules wheel at [d442594](https://github.com/kmmbvnr/airlint/commit/d44259420f4b0022869fa9980617bfb53c499cb4) found both kinds of deliberately difficult draft. It recommended rewriting a long administrative request and flagged the repeated cadence of two six-sentence runs. The corresponding edits, the short emergency instructions and the human passage were silent. These are editorial judgments on a small, constructed sample.
 
@@ -52,7 +52,7 @@ Built the wheel from dee66e35686997a5a10970165c7be4f82037a255, installed its eng
 | Three short arrows and following prose | 6.806 s | 6.975 s | Four separate sentences; neither backend flagged the list. |
 | Markdown with a genuinely long arrow item | 17.684 s | 20.500 s | AIR001 stayed at [30,277) in both modes. It includes only the long item. |
 
-Each backend processed all 52 frozen TXT/Markdown files. On each of the 26 TXT inputs, its CLI and Python API agreed exactly on rule IDs, offsets and messages. Relative to rules, Kokoro added one PRO001 and removed one RHY001, both on the repeated review draft. Every other TXT finding retained its rule and offsets. No unsuitable English warning appeared on either set of deliberate commands. The PRO001 negative controls include differing rhythms, a change of topic and list breaks. These results describe a single synthetic US voice and a small test set; they do not measure agreement with human listeners.
+Each backend processed all 52 frozen TXT/Markdown files. On each of the 26 TXT inputs, its CLI and Python API agreed exactly on rule IDs, offsets and messages. Relative to rules, Kokoro added one PRO001 and removed one RHY001, both on the repeated review draft. Every other TXT finding retained its rule and offsets. No unsuitable English warning appeared on either set of deliberate commands. The frozen PRO001 negatives cover differing rhythms and a change of topic. The initial list control was silent; the supplemental arrow case below exposes a separate failure. These results describe a single synthetic US voice and a small test set; they do not measure agreement with human listeners.
 
 To reproduce, install the wheel with its english-neural extra and run the following commands. Use an empty AIRLINT_CACHE with AIRLINT_OFFLINE=1 to check the missing-model error before acquisition. The fixture text and the historical rules results are linked above.
 
@@ -61,3 +61,17 @@ airlint models download kokoro-en-v1
 AIRLINT_OFFLINE=1 airlint check --lang en --backend tts --format json cases.txt cases.md
 airlint check --lang en --backend rules --format json cases.txt cases.md
 ```
+
+
+## Supplemental Markdown list regression
+
+The PM supplied a second arrow passage after the initial 52-file run. Prepend ten blank lines and save the following text as both TXT and Markdown. Run each format under rules and TTS. For the continuous positive, save the frozen QA review draft as one paragraph in each format.
+
+```text
+→ Compare the first set of results
+→ Review the second set with the team
+→ Write down the remaining differences
+When the problems recur, notify the editor.
+```
+
+At dee66e3, four distinct breath groups and no AIR001 were correct in both formats. Kokoro nevertheless raised PRO001 [12,164), correlation 0.928, across the three Markdown items and the following prose. The identical TXT was silent. The continuous review paragraph retained PRO001 [0,139), correlation 0.981, in both formats. Overall acceptance awaits a repair for the cross-item Markdown warning.
