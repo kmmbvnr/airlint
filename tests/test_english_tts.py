@@ -4,7 +4,9 @@ import pytest
 
 import airlint
 from airlint.lang.en import tts
+from airlint.linter import lint
 from airlint.models import KOKORO_FILES
+from airlint.sources import make_source
 
 
 class TimedVoice:
@@ -40,7 +42,8 @@ def test_russian_model_cannot_be_selected_for_english():
         )
 
 
-def test_real_kokoro_pitch_controls_when_cached():
+@pytest.mark.parametrize("kind", ["text", "markdown"])
+def test_real_kokoro_pitch_controls_when_cached(kind):
     if not all(tts.models.model_path(name).is_file() for name in KOKORO_FILES):
         pytest.skip("requires the optional downloaded Kokoro model")
     pytest.importorskip("onnx")
@@ -49,6 +52,18 @@ def test_real_kokoro_pitch_controls_when_cached():
     )
     sentence = "The editor approved the final document."
     positive = " ".join([sentence] * 4)
-    arrows = "\n".join(["→ " + sentence] * 4)
-    assert any(d.rule_id == "PRO001" for d in airlint.check_text(positive, config=cfg))
-    assert not any(d.rule_id == "PRO001" for d in airlint.check_text(arrows, config=cfg))
+    arrows = "\n" * 10 + (
+        "→ Compare the first set of results\n→ Review the second set with the team\n"
+        "→ Write down the remaining differences\nWhen the problems recur, notify the editor."
+    )
+
+    def pitch_spans(text):
+        return [
+            (d.start, d.end)
+            for d in lint(make_source("case", text, kind), cfg).diagnostics
+            if d.rule_id == "PRO001"
+        ]
+
+    assert pitch_spans(arrows) == []
+    assert pitch_spans(positive) == [(0, len(positive) - 1)]
+    assert pitch_spans("→ " + positive + "\n→ Check the file.") == [(2, len(positive) + 1)]
