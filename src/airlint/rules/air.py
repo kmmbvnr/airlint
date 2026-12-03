@@ -46,10 +46,17 @@ _CLAUSE_START = re.compile(
 )
 
 
+# A relative clause and additive list continuation cannot stand alone after a full stop.
+_DEPENDENT_CONTINUATION = re.compile(
+    r"\s*(?:(?:(?:и|а|но)\s+)?(?:котор\w*|чтобы|когда|поскольку)|а\s+также)\b", re.I
+)
+
+
 def _split_hint(ctx: LintContext, sentence: Sentence, group: BreathGroup) -> str:
     text = ctx.source.text
     limit = group.overflow_token[0] if group.overflow_token else group.end
     candidate = None
+    tokens = sentence.tokens
     best = (0, False)
     for item in sentence.items:
         if item.start >= limit:
@@ -63,8 +70,20 @@ def _split_hint(ctx: LintContext, sentence: Sentence, group: BreathGroup) -> str
             coordinating = re.match(
                 r"\s*(?:а|но|однако|зато|и)\b", text[item.end : item.end + 24], re.I
             )
+            if item.kind is PauseKind.DASH:
+                # A nominal definition («Ледник — масса льда…») has no complete
+                # clause on the left. With no parse, require overt coordination.
+                if any(t.pos for t in tokens):
+                    if not any(
+                        t.end <= item.start and t.feats.get("VerbForm") == "Fin" for t in tokens
+                    ):
+                        continue
+                elif not coordinating:
+                    continue
             # Prefer an independent clause to a nearby relative modifier («импорт, который…»).
             rank = (3 if coordinating else 2 if strong else 1, item.start >= group.start)
+            if _DEPENDENT_CONTINUATION.match(text, item.end):
+                rank = (1, rank[1])
             if rank >= best:
                 best, candidate = rank, item
     if candidate is not None:
