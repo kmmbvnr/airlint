@@ -178,6 +178,6 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     path.write_text(text)
     code, output, _ = run(capsys, "--backend", "rules", str(path))
     assert code == 1
-    assert f"{path}:1:1: AIR001" in output
-    assert "Rewrite the passage before «специалиста»" in output
-    assert f"line 1, column {text.index('специалиста') + 1}" in output
+    assert f"{path}:1:{text.index('применяли') + 1}: AIR001" in output
+    assert "Rewrite the passage before «воздействию»" in output
+    assert f"line 1, column {text.index('воздействию') + 1}" in output
