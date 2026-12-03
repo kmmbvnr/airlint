@@ -45,9 +45,9 @@ class LanguageBackend(ABC):
         from airlint.structure import apply_breaks, plain_line_pauses, plain_list
 
         segmented = self.segment(text)
-        numbered = plain_list(text)  # «1. …» lines in plain text (#29)
-        if breaks or numbered.markers:
-            segmented = apply_breaks(segmented, [*breaks, *numbered.breaks], numbered.markers)
+        items = plain_list(text)
+        if breaks or items.markers:
+            segmented = apply_breaks(segmented, [*breaks, *items.breaks], items.markers)
         if not breaks:
             plain_line_pauses(segmented)
         return self.phonemize(self.stress(segmented))

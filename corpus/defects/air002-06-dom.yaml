@@ -7,13 +7,9 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
-- AIR002
-tempts_rule: null
+- none
+tempts_rule: AIR002
 also_acceptable:
 - AIR001
-spans:
-- start: 10
-  end: 106
-  rule: AIR002
-  text: ', стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев,'
-note: everyday register, still suspended
+spans: []
+note: The house is the object of an indefinite-personal plural verb. The long modifier describes that object (#110).

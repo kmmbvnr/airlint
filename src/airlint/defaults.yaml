@@ -6,6 +6,7 @@
 # The numbers below are placeholders taken from docs/CONCEPT.md. They will be replaced by
 # docs/research/parameters.yaml (#1) and tuned in the issues that implement each rule.
 
+pronunciations: {}  # English author overrides as CMU ARPAbet, with vowel stress digits
 lang: ru      # language backend
 mode: prose   # prose | dialogue | list
 # Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),
@@ -156,10 +157,13 @@ rules:
     enabled: true
     params:
       clash_chain: 4             # adjacent stressed syllables (decision D13; was 3 in D4)
-      max_unstressed_run: 6      # adjacent unstressed syllables (to be tuned on the corpus, #12)
+      max_unstressed_run: 7      # #46 writer evaluation and run-of-seven control
       weak_function_words: true  # monosyllabic function words (как, что, вот) count as unstressed
       chain_weak_words:          # D13: pronouns, possessives and particles neither start nor
         [я, ты, он, мы, вы, их, им, нас, вас, нам, вам, мне, ей, мой, твой, наш, ваш, свой,
+         меня, тебя, его, него, её, нее, неё, ней, ему, нему, ним, них, нём,
+         мной, мною, тебе, тобой, тобою, нами, вами, ими, ними, собой, собою, себя, себе,
+         то, тот, та, те, того, тому, том, тем, тех, той, ту, тою, теми,
          моя, твоя, наша, ваша, моё, твоё, наше, ваше, мои, твои, наши, ваши, вот, вон, же,
          ли, бы, ведь, уж, лишь, ни, не, да, нет]   # extend a chain of stresses
   PRO001:   # pitch-monotony, level 2 (#10): needs --backend tts (predicted pitch)

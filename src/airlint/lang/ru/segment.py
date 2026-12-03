@@ -14,9 +14,7 @@ from razdel import sentenize, tokenize
 
 from airlint.lang.ru import normalize as nz
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text, Token
-
-# A blank line (only spaces/tabs on it) separates paragraphs.
-_PARAGRAPH_BREAK = re.compile(r"(?>\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
+from airlint.structure import split_paragraphs
 
 # Monosyllabic function words that are clitics: they carry no stress of their own.
 CLITICS = frozenset(
@@ -70,27 +68,14 @@ def pause_kind(text: str) -> PauseKind | None:
     return None
 
 
-def split_paragraphs(text: str) -> list[tuple[int, int]]:
-    spans: list[tuple[int, int]] = []
-    pos = 0
-    for m in [*_PARAGRAPH_BREAK.finditer(text), None]:
-        end = m.start() if m else len(text)
-        chunk = text[pos:end]
-        stripped = chunk.strip()
-        if stripped:
-            lead = len(chunk) - len(chunk.lstrip())
-            spans.append((pos + lead, pos + lead + len(stripped)))
-        if m:
-            pos = m.end()
-    return spans
-
-
 # «3. Потом…»: a number that ends one sentence while the next one starts in the same chunk.
 _NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-Z])")
 
 
 # Razdel can keep a time unit and the next capitalised instruction in one span.
-_EXTRA_SENTENCE_END = re.compile(r"(?:(?<=\d)\s*(?:ч|мин|сек)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])")
+_EXTRA_SENTENCE_END = re.compile(
+    r"(?:(?<=\d)\s*(?:ч|мин|сек|см)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])"
+)
 
 
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
@@ -212,7 +197,7 @@ def _merge_source_expressions(raws: list[_Raw], text: str, start: int, end: int)
     """Keep punctuation inside addresses and inflected percentages in the same source span."""
     spans = [
         (m.start(), m.end())
-        for rx in (nz.URL, nz.EMAIL, nz.PERCENT_ADJECTIVE)
+        for rx in (nz.URL, nz.EMAIL, nz.PERCENT_ADJECTIVE, nz.KEY_COMBO)
         for m in rx.finditer(text, start, end)
     ]
     if not spans:
@@ -243,7 +228,7 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
         reading = nz.expand_latin(t)
         if nz.is_acronym(t) and reading == nz.spell(t):
             return [_spelled(t, start, end, reading)]
-        return _expanded(t, start, end, [reading])
+        return _expanded(t, start, end, reading.split())
     numeric = nz.expand_number(t)
     if numeric is not None:
         return _expanded(t, start, end, numeric)
@@ -252,6 +237,12 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
         for part in nz.address_parts(t):
             words.extend(w.norm for w in _tokens_for_word(part, start, end) if w.norm)
         return _expanded(t, start, end, words)
+    if nz.KEY_COMBO.fullmatch(t):
+        return [
+            token
+            for key in re.finditer(r"[^+]+", t)
+            for token in _tokens_for_word(key.group(), start + key.start(), start + key.end())
+        ]
     for sep in ("-", "_"):  # «CI-сервер», «5-летний», «pg_dump»: split, keep offsets
         if sep not in t:
             continue
@@ -266,7 +257,14 @@ def _tokens_for_word(t: str, start: int, end: int) -> list[Token]:
 
 
 def segment_sentence(text: str, start: int, end: int) -> Sentence:
-    raws = [_Raw(r.text, start + r.start, start + r.stop) for r in tokenize(text[start:end])]
+    raws = []
+    for raw in tokenize(text[start:end]):
+        a, b = start + raw.start, start + raw.stop
+        if raw.text.endswith(",") and raw.text[:-1].isdigit():
+            # Razdel can emit «3,» when another quantity follows («S3, 5 ГБ»).
+            raws.extend((_Raw(raw.text[:-1], a, b - 1), _Raw(",", b - 1, b)))
+        else:
+            raws.append(_Raw(raw.text, a, b))
     raws = _merge_source_expressions(_merge_numbers(raws, text), text, start, end)
     items: list[Item] = []
     i = 0
@@ -287,6 +285,21 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
+            if r.text.lower() == "см" and nz.INTEGER.fullmatch(previous):
+                value = int(re.sub(r"\D", "", previous))
+                expansion = "сантиметров"
+                if not 11 <= value % 100 <= 14:
+                    if value % 10 == 1:
+                        expansion = "сантиметр"
+                    elif 2 <= value % 10 <= 4:
+                        expansion = "сантиметра"
+            if i >= 2 and previous.isdigit():
+                prep = raws[i - 2].text.lower()
+                singular = int(previous) % 10 == 1 and int(previous) % 100 != 11
+                if expansion == "листов" and prep == "на":
+                    expansion = "листе" if singular else "листах"
+                elif expansion == "экземпляров" and prep == "в":
+                    expansion = "экземпляре" if singular else "экземплярах"
             if expansion == "год" and re.fullmatch(r"\d{4}", previous):
                 prep = raws[i - 2].text.lower() if i >= 2 else ""
                 case = nz.year_case(prep, "г")
@@ -298,6 +311,19 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
             if i + n == len(raws) and last.text == ".":  # «и т. д.» ends the sentence too
                 items.append(Pause(PauseKind.FULL_STOP, last.start, last.end))
             i += n
+            continue
+        if r.text.lower() in nz.DATA_UNITS and previous.isdigit():
+            unit = nz.DATA_UNITS[r.text.lower()]
+            n = int(previous)
+            prep = raws[i - 2].text.lower() if i >= 2 else ""
+            if (
+                2 <= n % 10 <= 4
+                and not 12 <= n % 100 <= 14
+                and prep not in {"больше", "меньше", "до", "от", "из"}
+            ):
+                unit += "а"
+            items.extend(_expanded(r.text, r.start, r.end, [unit]))
+            i += 1
             continue
         kind = pause_kind(r.text)
         if kind is not None:

@@ -111,9 +111,9 @@ def test_inline_code_in_heading_and_list():
     assert mask_markdown(text) == "  Заголовок    \n\n  пункт     текст\n"
 
 
-def test_html_comment_block_blanked_other_html_kept():
+def test_html_comments_and_tags_blanked_visible_prose_kept():
     text = "<!-- блок\nкомментария -->\n\n<div>проза</div>\n"
-    assert mask_markdown(text) == "         \n               \n\n<div>проза</div>\n"
+    assert mask_markdown(text) == "         \n               \n\n     проза      \n"
 
 
 def test_form_feed_does_not_shift_lines():
@@ -141,3 +141,23 @@ def test_explicit_hidden_dir_is_still_searched(tmp_path):
     hidden.mkdir()
     (hidden / "a.md").write_text("x")
     assert expand_paths([str(hidden)]) == [str(hidden / "a.md")]
+
+
+def test_link_destinations_nested_images_and_reference_definitions_are_silent():
+    text = (
+        'См. [кнопку](https://example.org/a(b) "название") и [![схему](a.png)](b).\r\n'
+        '\r\n[сайт][метка].\r\n\r\n[метка]: <ссылка> "ещё текст"\r\n'
+    )
+    masked = mask_markdown(text)
+    assert masked.split() == ["См.", "кнопку", "и", "схему", ".", "сайт", "."]
+    assert len(text) == len(masked)
+    assert masked.index("схему") == text.index("схему")
+    assert masked.splitlines(keepends=True)[0].endswith("\r\n")
+
+
+def test_html_attributes_and_footnotes_preserve_offsets_and_prose():
+    text = '<div class="x>y">Видно слово.</div>\n\nТезис[^note].\n\n[^note]: <b>Примечание.</b>\n'
+    masked = mask_markdown(text)
+    assert masked.split() == ["Видно", "слово.", "Тезис", ".", "Примечание."]
+    assert masked.index("Примечание") == text.index("Примечание")
+    assert mask_markdown("Результат: 2 < 3 и 4 > 2.") == "Результат: 2 < 3 и 4 > 2."

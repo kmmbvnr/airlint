@@ -41,17 +41,24 @@ def structure_breaks(source: SourceText) -> list[tuple[int, PauseKind]]:
     ]
 
 
+def _backend(config: Config) -> LanguageBackend:
+    if config.lang == "en":
+        overrides = tuple(sorted((k.lower(), v) for k, v in config.raw["pronunciations"].items()))
+        return get_backend("en", pronunciations=overrides)
+    return get_backend(config.lang, stress_backend=config.stress_backend)
+
+
 def analyze(
     text: str,
     config: Config,
     backend: LanguageBackend | None = None,
     breaks: Sequence[tuple[int, PauseKind]] = (),
 ) -> Analysis:
-    backend = backend or get_backend(config.lang, stress_backend=config.stress_backend)
+    backend = backend or _backend(config)
     doc = backend.analyze(text, breaks)
     engine = EngineConfig.from_dict(config.engine)
     syntax = config.raw.get("syntax") or {}
-    if syntax.get("enabled"):
+    if syntax.get("enabled") and config.lang == "ru":
         from airlint import syntax as syntax_pass
 
         try:
@@ -60,10 +67,19 @@ def analyze(
             _warn_once(f"syntax model unavailable, running with --no-syntax ({exc})")
         else:
             syntax_pass.apply(doc, engine, syntax)
-    if config.raw.get("duration_backend") == "tts":
-        from airlint.lang.ru import tts
+    elif syntax.get("enabled") and config.lang == "en":
+        from airlint.lang.en.rules import syntax_pauses
 
-        tts.annotate(doc, tts_predictor(config), config.raw["tts"])
+        syntax_pauses(doc, syntax)
+    if config.raw.get("duration_backend") == "tts":
+        if config.lang == "en":
+            from airlint.lang.en.tts import annotate
+
+            annotate(doc)
+        else:
+            from airlint.lang.ru import tts
+
+            tts.annotate(doc, tts_predictor(config), config.raw["tts"])
     return Analysis(text=doc, reading=simulate(doc, engine))
 
 
@@ -169,19 +185,30 @@ def lint(source: SourceText, config: Config) -> LintResult:
     ctx = LintContext(
         source=source,
         config=config,
-        backend=get_backend(config.lang, stress_backend=config.stress_backend),
+        backend=_backend(config),
         index=LineIndex(source.text),
         summary={},
     )
     diagnostics: list[Diagnostic] = []
+    checks = {}
+    if config.lang == "en":
+        from airlint.lang.en.rules import CHECKS
+
+        checks = CHECKS
     for rule in all_rules():
         rule_config = config.rule(rule.id)
         if not rule_config.enabled or rule.check is None:
             continue
         ctx.rule, ctx.rule_config = rule, rule_config
-        diagnostics.extend(rule.check(ctx))
+        diagnostics.extend(checks.get(rule.id, rule.check)(ctx))
     diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
     summary = {**ctx.analysis.summary, **ctx.summary}
+    if config.lang == "en":
+        summary["pronunciation_uncertainties"] = [
+            {"text": t.text, "start": t.start, "end": t.end, "source": t.pronunciation_source}
+            for t in ctx.analysis.text.tokens
+            if t.pronunciation_source in {"unknown", "estimated", "variants"}
+        ]
     return LintResult(
         path=source.path,
         diagnostics=diagnostics,

@@ -22,7 +22,36 @@ TIME = re.compile(r"\d{1,2}:\d{2}")
 DECIMAL = re.compile(r"\d+,\d+")
 DOTTED_DIGITS = re.compile(r"\d+(?:\.\d+)+")  # versions 3.12, dates 01.02.2024
 ORDINAL = re.compile(rf"(\d+)-(?:[{_CYR}]{{1,3}})")  # 1-й, 2-го, 21-м
-PERCENT_ADJECTIVE = re.compile(r"(?<![\w,])(?:(\d+)[–—-])?(\d+)%-[а-яё]{1,3}\b", re.I)
+# Orthographic endings on an inflected percentage (20%-го раствора).
+_PERCENT_ENDINGS = {
+    "й": "ый",
+    "ый": "ый",
+    "ный": "ый",
+    "я": "ая",
+    "ая": "ая",
+    "ная": "ая",
+    "е": "ое",
+    "ое": "ое",
+    "ное": "ое",
+    "го": "ого",
+    "ого": "ого",
+    "му": "ому",
+    "ому": "ому",
+    "ой": "ой",
+    "ю": "ую",
+    "ую": "ую",
+    "ые": "ые",
+    "х": "ых",
+    "ых": "ых",
+    "ми": "ыми",
+    "ыми": "ыми",
+    "ом": "ом",
+    "ым": "ым",
+}
+PERCENT_ADJECTIVE = re.compile(
+    r"(?<![\w,])(?:(\d+)[–—-])?(\d+)%-(" + "|".join(_PERCENT_ENDINGS) + r")\b", re.I
+)
+
 ROMAN = re.compile(r"[IVX]{2,6}|[IVX]")
 # A URL or an e-mail address is read as one unit, with no pause inside (#29).
 URL = re.compile(r"(?:https?://|www\.)[^\s<>«»\"()]*[^\s<>«»\"().,;:!?]")
@@ -175,41 +204,53 @@ def year_case(previous: str, noun: str) -> str:
     return _YEAR_CASES[noun]
 
 
+def _compound_number(digits: str) -> str:
+    """Combining form in a numeral adjective: два → двух-, сто → сто-."""
+    forms = {"ноля": "нуле", "одного": "одно", "ста": "сто", "девяноста": "девяносто"}
+    return "".join(
+        forms.get(word, word) for word in num2words(int(digits), lang="ru", case="g").split()
+    )
+
+
 def expand_number(
     text: str, previous: str = "", following: str = "", *, during: bool = False
 ) -> list[str] | None:
     """Spoken words for a numeric token, or None if ``text`` is not one."""
     percentage = PERCENT_ADJECTIVE.fullmatch(text)
     if percentage:
-        low, high = percentage.groups()
+        low, high, suffix = percentage.groups()
+        stem = _compound_number(high)
         if low:
-            return [
-                "от",
-                *num2words(int(low), lang="ru", case="g").split(),
-                "до",
-                *num2words(int(high), lang="ru", case="g").split(),
-                "процентов",
-            ]
-        n = int(high)
-        unit = "процентов"
-        if not 11 <= n % 100 <= 14:
-            if n % 10 == 1:
-                unit = "процент"
-            elif 2 <= n % 10 <= 4:
-                unit = "процента"
-        return [*number_words(high), unit]
+            stem = _compound_number(low) + "-" + stem
+        return [stem + "процентн" + _PERCENT_ENDINGS[suffix.lower()]]
     if INTEGER.fullmatch(text):
         n = int(re.sub(r"\D", "", text))
+        if (previous, following) in {("на", "л"), ("в", "экз")}:
+            return num2words(n, lang="ru", case="p").split()
         if following in _MONTHS and 1 <= n <= 31:
             return _ordinal(n, "d" if previous == "к" else "g")
         if len(text) == 4 and (following in _YEAR_CASES or following == "г"):
             return _ordinal(n, year_case(previous, following))
-        case = "g" if during else _PREPOSITION_CASES.get(previous, "n")
+        case = (
+            "g"
+            if during or (following in DATA_UNITS and previous in {"больше", "меньше"})
+            else _PREPOSITION_CASES.get(previous, "n")
+        )
+        if previous == "перед" or (
+            previous == "с" and following.endswith(("ами", "ями", "ьми", "ом", "ем"))
+        ):
+            case = "i"
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")
         if minutes == "00":  # «9:00» is «девять», not «девять ноль» (#29)
-            return number_words(hours)
+            case = "g" if previous in {"с", "до", "от"} else "n"
+            return num2words(int(hours), lang="ru", case=case).split()
+        if previous in {"с", "до", "от"}:
+            return [
+                *num2words(int(hours), lang="ru", case="g").split(),
+                *num2words(int(minutes), lang="ru", case="g").split(),
+            ]
         return number_words(hours) + number_words(minutes)
     if DECIMAL.fullmatch(text):
         try:
@@ -295,7 +336,30 @@ def transliterate(word: str) -> str:
     return "".join(out)
 
 
+KEY_COMBO = re.compile(r"\b(?:ctrl|shift|alt|cmd)(?:\+[a-z0-9]+)+\b", re.I)
+TECH_READINGS = {
+    "postgresql": "постгрес",
+    "mysql": "май эс кью эль",
+    "sqlite": "эс кью лайт",
+    "mysqldump": "май эс кью эль дамп",
+    "ios": "ай о эс",
+    "ctrl": "контрол",
+    "shift": "шифт",
+    "issues": "ишьюз",
+    "yaml": "ямл",
+    "json": "джейсон",
+    "github": "гитхаб",
+}
+DATA_UNITS = {"кб": "килобайт", "мб": "мегабайт", "гб": "гигабайт", "тб": "терабайт"}
+
+
 def expand_latin(word: str) -> str:
+    key = word.lower()
+    if key in TECH_READINGS:
+        return TECH_READINGS[key]
+    if len(word) == 1:
+        return "икс" if key == "x" else LATIN_LETTER_NAMES[key]
+
     if is_acronym(word) and (len(word) <= 3 or not _pronounceable(word)):
         return spell(word)
     return transliterate(word)
@@ -303,6 +367,6 @@ def expand_latin(word: str) -> str:
 
 def expand_cyrillic_acronym(word: str) -> str | None:
     """Spelled form for an unpronounceable Cyrillic acronym, else None (read as a word)."""
-    if is_acronym(word) and not _pronounceable(word):
+    if is_acronym(word) and (word in {"ИП", "СУБД"} or not _pronounceable(word)):
         return spell(word)
     return None

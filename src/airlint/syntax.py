@@ -42,9 +42,14 @@ class Tree:
 
     def subtree(self, i: int) -> list[int]:
         if i not in self._subtree:
-            out = [i]
-            for c in self.children[i]:
-                out.extend(self.subtree(c))
+            # Only cache the requested subtree. Caching every suffix of a long
+            # dependency chain would materialise a quadratic number of indices.
+            out = []
+            pending = [i]
+            while pending:
+                node = pending.pop()
+                out.append(node)
+                pending.extend(self.children[node])
             self._subtree[i] = sorted(out)
         return self._subtree[i]
 
@@ -129,6 +134,36 @@ def verb_group_start(tree: Tree, v: int, max_child: int) -> int:
     return j + 1
 
 
+def joined_words(tree: Tree, right: int) -> bool:
+    """Keep a clitic, bound verbal complement or nominal modifier with its head."""
+    tokens = tree.tokens
+    left = right - 1
+    a, b = tokens[left], tokens[right]
+    if a.end > b.start:
+        return True
+    if a.pos == "PART" and b.pos in {"AUX", "VERB"}:
+        return True
+    if a.feats.get("VerbForm") == "Inf" and a.dep == "xcomp" and a.head in {right, right + 1}:
+        return True
+    if (
+        a.pos in {"NUM", "NOUN", "PROPN"}
+        and b.pos in {"NOUN", "PROPN"}
+        and (b.feats.get("Case") == "Gen" or a.dep in {"nummod", "nummod:gov"})
+    ):
+        return True
+    if b.feats.get("VerbForm") == "Part" and b.dep == "acl" and b.head == left:
+        return True
+    if b.pos == "CCONJ" and b.head is not None:
+        conjunct = tokens[b.head]
+        if (
+            conjunct.dep == "conj"
+            and conjunct.pos in {"NOUN", "PROPN"}
+            and tree.deps(b.head) <= {"cc"}
+        ):
+            return True
+    return False
+
+
 def _closed(tree: Tree, lo: int, boundary: int, v: int) -> bool:
     """Every token in [lo, boundary) attaches inside that range, to the verb, or above it."""
     ancestors = set()
@@ -166,6 +201,36 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
         if left is None or right is None:
             continue
         refill = comma_refill(tree, left, right, params)
+        first = tokens[right]
+        head = first.head
+        # A subordinate attached to the next predicate can reach to its left
+        # across this comma, so its subtree does not start at the subject.
+        if (
+            head is not None
+            and head > right
+            and first.norm not in params["subordinators"]
+            and first.dep in {"nsubj", "nsubj:pass"}
+            and tokens[head].dep in PREDICATE_DEPS
+            and tree.is_predicate(head)
+        ):
+            refill = float(params["clause_comma_refill"])
+        if (
+            first.dep == "mark"
+            and head is not None
+            and right + 1 < len(tokens)
+            and tokens[right + 1].dep in {"nsubj", "nsubj:pass"}
+            and any(
+                c < left
+                and tokens[c].dep == "mark"
+                and tokens[c].norm == first.norm
+                and tokens[c + 1].dep in {"nsubj", "nsubj:pass"}
+                and tokens[c + 1].head == head
+                for c in tree.children[head]
+            )
+        ):
+            # The parser can attach both repeated markers («что она…, что она…»)
+            # to a single shared predicate across an intervening nominal list.
+            refill = float(params["clause_comma_refill"])
         word = tokens[right].norm
         if refill is None and word in params["parallel_subordinators"] and word in seen_after_comma:
             refill = float(params["clause_comma_refill"])  # repeated parallel subordinate (D9)
@@ -194,7 +259,7 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
             if sum(_token_seconds(tokens[i], cfg) for i in span) >= cling:
                 break
             b = span[0]
-        if b > 0:
+        if b > 0 and not joined_words(tree, b):
             inserts[b] = v
     if not inserts:
         return

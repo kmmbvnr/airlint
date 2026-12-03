@@ -28,6 +28,7 @@ from typing import Any, Protocol
 
 from airlint.lang.ru.normalize import CYRILLIC_VOWELS
 from airlint.phonetics import Item, Pause, PauseKind, Sentence, Text, Token
+from airlint.syntax import Tree, joined_words
 
 FRAME_SECONDS = 0.0125  # 600 samples at 48 kHz (#2)
 # Our pause kinds as model symbols. Dashes and «!» are not in the model's training input.
@@ -100,7 +101,8 @@ def _token_chars(token: Token) -> str:
 def _attached_nominal_spaces(sentence: Sentence) -> set[int]:
     """Left tokens of spaces inside a modifier or genitive-complement attachment."""
     tokens = sentence.tokens
-    protected = set()
+    tree = Tree(tokens)
+    protected = {id(tokens[i - 1]) for i in range(1, len(tokens)) if joined_words(tree, i)}
     for i, word in enumerate(tokens):
         head = word.head
         if head is None or tokens[head].pos not in {"NOUN", "PROPN"}:
@@ -156,7 +158,13 @@ def annotate_sentence(
         if item is None:  # the space between two tokens
             if last_token is None:
                 continue
-            if per_piece[k] > cue and id(last_token) not in protected:
+            following = pieces[k + 1][1]
+            if (
+                per_piece[k] > cue
+                and isinstance(following, Token)
+                and last_token.end <= following.start
+                and id(last_token) not in protected
+            ):
                 cue_after[id(last_token)] = Pause(
                     PauseKind.SYNTAX,
                     last_token.end,

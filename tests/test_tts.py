@@ -320,3 +320,50 @@ def test_pro001_separates_paragraphs_and_dialogue_turns(fake, gap):
     (second_control,) = spans(gap.lstrip("\n") + triple)
     assert spans(text) == [control, (text.rindex(triple), len(text) - 1, second_control[2])]
     assert spans("— " + sentence + "\n" + sentence + " " + sentence) == []
+
+
+@pytest.mark.parametrize("source", ["25.11.2026", "1 234 567", "https://example.com", "10:30"])
+def test_optional_inhale_cannot_split_source_expansion(fake, source):
+    class LongSpaces(FakePredictor):
+        def predict(self, text):
+            seconds, pitch = super().predict(text)
+            return [
+                0.5 if char == " " else duration
+                for char, duration in zip(text, seconds, strict=True)
+            ], pitch
+
+    fake(LongSpaces())
+    text = f"Исх. № 147 от {source}."
+    for cfg in (None, tts_config()):
+        analysis = airlint.analyze_text(text, config=cfg)
+        for sentence in analysis.text.sentences:
+            for i, item in enumerate(sentence.items):
+                if isinstance(item, Pause) and item.kind == PauseKind.SYNTAX:
+                    prev = sentence.items[i - 1]
+                    next_word = sentence.items[i + 1]
+                    assert prev.end <= next_word.start
+        if cfg is None and source == "25.11.2026":
+            assert len(analysis.breath_groups) == 1
+
+
+@pytest.mark.parametrize(
+    ("file", "expected"),
+    [
+        ("air001-01-zakon", True),
+        ("air001-04-instrukciya", True),
+        ("none-05-long-ok", False),
+    ],
+)
+def test_real_tts_breath_control(file, expected):
+    from pathlib import Path
+
+    if not importlib.util.find_spec("torch"):
+        pytest.skip("install the neural extra for the real-model controls")
+    try:
+        models.require("silero-v5-cis-base")
+    except models.ModelError as exc:
+        pytest.skip(str(exc))
+    path = Path(__file__).parents[1] / "corpus" / "defects" / (file + ".txt")
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "tts"})
+    found = airlint.check_text(path.read_text(), config=cfg)
+    assert any(d.rule_id == "AIR001" for d in found) == expected

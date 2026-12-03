@@ -21,6 +21,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from markdown_it import MarkdownIt
+from markdown_it.common.html_re import HTML_TAG_RE
+from markdown_it.rules_inline import StateInline, image, link
+from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 
 STDIN = "-"
@@ -76,6 +79,39 @@ def _blank(chars: list[str], start: int, end: int) -> None:
             chars[i] = " "
 
 
+_INLINE_MARKER = re.compile(r"\\.|<|!?\[")
+_FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\]")
+
+
+def _mask_inline(text: str, chars: list[str], start: int, end: int, md: MarkdownIt, env: dict):
+    """Use markdown-it's link rules on the original spelling, preserving label offsets."""
+    for match in _INLINE_SKIP.finditer(text, start, end):
+        _blank(chars, match.start(), match.end())
+    source = text[start:end]
+    state = StateInline(source, md, env, [])
+    for match in _INLINE_MARKER.finditer(source):
+        pos = match.start()
+        marker = match.group()
+        if chars[start + pos] == " " or marker.startswith("\\"):
+            continue
+        if marker == "<":
+            tag = HTML_TAG_RE.match(source, pos)
+            if tag:
+                _blank(chars, start + pos, start + tag.end())
+            continue
+        note = _FOOTNOTE.match(source, pos)
+        if note and ":" + note[1] in env.get("footnotes", {}).get("refs", {}):
+            _blank(chars, start + pos, start + note.end())
+            continue
+        bracket = match.end() - 1
+        state.pos = pos
+        rule = image if marker == "![" else link
+        if rule(state, silent=True):
+            close = md.helpers.parseLinkLabel(state, bracket, marker == "[")
+            _blank(chars, start + pos, start + bracket + 1)
+            _blank(chars, start + close, start + state.pos)
+
+
 @dataclass(slots=True)
 class MarkdownLayout:
     lint_text: str
@@ -98,7 +134,12 @@ def markdown_layout(text: str) -> MarkdownLayout:
     thematic breaks, setext underlines and table delimiter rows. Inline: code spans and HTML
     comments. Markers: ATX ``#``, list markers, ``>`` and table pipes.
     """
-    md = MarkdownIt("commonmark").use(front_matter_plugin).enable("table")
+    md = (
+        MarkdownIt("commonmark")
+        .use(front_matter_plugin)
+        .use(footnote_plugin, move_to_end=False)
+        .enable("table")
+    )
     starts = [0] + [m.end() for m in _LINE_START.finditer(text)] + [len(text)]
 
     def line_span(first: int, last: int) -> tuple[int, int]:
@@ -125,7 +166,15 @@ def markdown_layout(text: str) -> MarkdownLayout:
     containers: list[str] = []  # list_item / blockquote, innermost last
     leaf = "paragraph"  # the leaf block being read: heading or paragraph
     in_table = False
-    for token in md.parse(text):
+    env: dict = {}
+    tokens = md.parse(text, env)
+    # Reference definitions have no inline token: their destinations are never spoken.
+    for ref in (*env.get("references", {}).values(), *env.get("duplicate_refs", [])):
+        _blank(chars, *line_span(*ref["map"]))
+    ranges = {tuple(t.map) for t in tokens if t.map and t.type in ("inline", "html_block")}
+    for lines in sorted(ranges):
+        _mask_inline(text, chars, *line_span(*lines), md, env)
+    for token in tokens:
         t = token.type
         if t in ("list_item_close", "blockquote_close"):
             containers.pop()
@@ -143,6 +192,11 @@ def markdown_layout(text: str) -> MarkdownLayout:
             or (t == "html_block" and token.content.lstrip().startswith("<!--"))
         ):
             _blank(chars, start, end)
+        elif t == "footnote_reference_open":
+            marker = "[^" + token.meta["label"] + "]:"
+            at = text.find(marker, start, starts[token.map[0] + 1])
+            if at >= 0:
+                _blank(chars, at, at + len(marker))
         elif t == "blockquote_open":
             containers.append("blockquote")
             for line in range(*token.map):
@@ -196,8 +250,6 @@ def markdown_layout(text: str) -> MarkdownLayout:
             # Closing emphasis after terminal punctuation can hide the end from razdel.
             for marker in re.finditer(r"(?<=[.!?…])(?:\*{1,3}|_{1,3})(?=\s|$)", text[start:end]):
                 _blank(chars, start + marker.start(), start + marker.end())
-            for m in _INLINE_SKIP.finditer(text, start, end):
-                _blank(chars, m.start(), m.end())
             if in_table:  # cells get their boundaries from the row (tr_open)
                 continue
             block_end = text_end(start, end)
