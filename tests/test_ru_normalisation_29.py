@@ -108,3 +108,9 @@ def test_fake_stop_no_longer_resets_the_breath():
     pauses = [i for s in airlint.analyze_text(text).text.sentences for i in s.items
               if isinstance(i, Pause)]  # fmt: skip
     assert [p.kind for p in pauses if p.kind is not PauseKind.SYNTAX] == [PauseKind.FULL_STOP]
+
+
+def test_time_unit_at_end_of_instruction():
+    first, second = read("Позвоните в 9 ч. Потом заберите ключи.")
+    assert first[-2:] == ["часов", "<full_stop>"]
+    assert second[0] == "потом"

@@ -89,6 +89,10 @@ def split_paragraphs(text: str) -> list[tuple[int, int]]:
 _NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-Z])")
 
 
+# Razdel can keep a time unit and the next capitalised instruction in one span.
+_TIME_UNIT_END = re.compile(r"(?<=\d)\s*(?:ч|мин|сек)\.(?=\s+[А-ЯЁA-Z])")
+
+
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
     """razdel sentences plus a post-filter: no split after «рис.», «табл.», «г.» + digit."""
     spans: list[tuple[int, int]] = []
@@ -105,7 +109,15 @@ def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
             spans[-1] = (spans[-1][0], s_end)  # «Исх. № 147», «на 12 л. в 1 экз.» (#29)
         else:
             spans.append((s_start, s_end))
-    return spans
+    result = []
+    for left, right in spans:
+        for match in _TIME_UNIT_END.finditer(text, left, right):
+            result.append((left, match.end()))
+            left = match.end()
+            while left < right and text[left].isspace():
+                left += 1
+        result.append((left, right))
+    return result
 
 
 def _continues_after_abbreviation(text: str, prev: tuple[int, int], s_start: int) -> bool:
