@@ -1,0 +1,187 @@
+document,rule,line,column,start,end,rating,comment
+code-review,ART002,46,294,1977,2004,debatable,"The sound recurs, but I would keep the wording in this context."
+code-review,ART002,77,32,3012,3028,debatable,"The sound recurs, but I would keep the wording in this context."
+code-review,AIR001,77,32,3012,3171,useful,The sentence accumulates detail before its endpoint.
+code-review,ART003,92,55,4111,4143,useful,The long run of weak syllables blurs the technical phrase.
+code-review,AIR001,92,176,4232,4377,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+code-review,ART002,92,188,4244,4268,debatable,"The sound recurs, but I would keep the wording in this context."
+code-review,ART003,92,214,4270,4300,right-place-bad-message,"A real repeated phrase, but formatting underscores appear in the span."
+code-review,ART003,92,274,4330,4357,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,ART003,93,60,4438,4462,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,AIR001,96,36,5070,5192,false-positive,The visible clauses provide a comfortable place to breathe.
+code-review,ART002,102,1,5482,5511,useful,The repeated onset or sibilant catches on consecutive words.
+code-review,ART001,102,31,5512,5524,debatable,"There is a consonant cluster, but the familiar expression remains readable."
+code-review,ART002,105,40,5692,5717,useful,The repeated onset or sibilant catches on consecutive words.
+code-review,ART003,113,87,6058,6086,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,ART003,113,163,6134,6159,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,ART003,114,80,6253,6277,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,ART003,114,201,6374,6398,false-positive,The lexical stresses are clear enough at a comfortable pace.
+code-review,AIR001,115,18,6417,6611,useful,The sentence accumulates detail before its endpoint.
+code-review,RHY002,120,96,6745,6881,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+code-review,ART002,126,24,6876,6902,useful,The repeated onset or sibilant catches on consecutive words.
+code-review,ART003,127,56,6965,6995,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+code-review,ART003,135,28,7190,7218,right-place-bad-message,The source highlight includes emphasis markup inside the reported junction.
+code-review,AIR001,146,4,7710,7799,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,AIR001,23,410,721,843,false-positive,The visible clauses provide a comfortable place to breathe.
+encoding,ART002,23,422,733,750,debatable,"The sound recurs, but I would keep the wording in this context."
+encoding,ART002,25,1,845,867,debatable,"The sound recurs, but I would keep the wording in this context."
+encoding,AIR001,25,1,845,1006,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,ART002,25,107,951,975,debatable,"The sound recurs, but I would keep the wording in this context."
+encoding,AIR001,25,163,1007,1138,useful,The sentence accumulates detail before its endpoint.
+encoding,ART002,29,115,1304,1327,false-positive,The words have distinct enough attacks in ordinary speech.
+encoding,AIR001,29,298,1487,1647,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+encoding,AIR001,31,1,1699,2007,useful,The sentence accumulates detail before its endpoint.
+encoding,ART002,31,106,1804,1833,useful,The repeated onset or sibilant catches on consecutive words.
+encoding,ART003,31,189,1887,1905,false-positive,The lexical stresses are clear enough at a comfortable pace.
+encoding,ART003,42,3,2337,2361,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,AIR001,42,113,2447,2571,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,AIR001,46,1,2583,2721,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+encoding,AIR001,48,5,2806,2974,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,ART003,51,61,3348,3371,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,ART003,52,13,3406,3437,useful,The long run of weak syllables blurs the technical phrase.
+encoding,ART003,58,33,3555,3575,false-positive,The lexical stresses are clear enough at a comfortable pace.
+encoding,AIR001,58,99,3621,4049,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,ART003,62,68,4166,4190,false-positive,The lexical stresses are clear enough at a comfortable pace.
+encoding,AIR001,65,166,4459,4602,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,AIR001,82,170,5223,5359,useful,The sentence accumulates detail before its endpoint.
+encoding,ART002,90,52,6290,6315,debatable,"The sound recurs, but I would keep the wording in this context."
+encoding,AIR001,99,1,6550,6728,useful,The sentence accumulates detail before its endpoint.
+encoding,ART002,99,135,6684,6716,debatable,"The sound recurs, but I would keep the wording in this context."
+encoding,ART003,101,4,6733,6759,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,AIR001,106,1,7107,7281,useful,The sentence accumulates detail before its endpoint.
+encoding,ART003,106,89,7195,7225,false-positive,The lexical stresses are clear enough at a comfortable pace.
+encoding,ART003,106,242,7348,7379,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,ART003,106,374,7480,7507,false-positive,The lexical stresses are clear enough at a comfortable pace.
+encoding,ART002,106,538,7644,7667,false-positive,The words have distinct enough attacks in ordinary speech.
+encoding,ART003,110,41,7771,7796,useful,The long run of weak syllables blurs the technical phrase.
+encoding,AIR001,110,82,7812,7991,useful,The sentence accumulates detail before its endpoint.
+encoding,ART003,110,156,7886,7913,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,ART001,116,1,8704,8738,useful,The adjoining consonants cause an audible catch.
+encoding,ART003,116,1,8704,8738,useful,The long run of weak syllables blurs the technical phrase.
+encoding,ART003,119,4,8878,8907,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,ART003,120,57,9061,9084,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+encoding,AIR001,123,79,9249,9416,false-positive,The visible clauses provide a comfortable place to breathe.
+encoding,ART002,129,60,9888,9914,useful,The repeated onset or sibilant catches on consecutive words.
+encoding,AIR001,145,137,10670,10847,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+encoding,AIR001,160,54,11379,11447,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+habr-outline-ru,AIR001,6,31,185,312,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+habr-outline-ru,RHY003,11,1,475,701,right-place-bad-message,The outline mixes hub names and metadata; the warning ranges across separate jobs.
+habr-outline-ru,RHY002,13,1,607,1027,right-place-bad-message,The quote crosses a heading and an ordered list.
+habr-outline-ru,ART001,17,34,759,770,useful,The adjoining consonants cause an audible catch.
+habr-outline-ru,ART001,20,12,963,980,useful,The adjoining consonants cause an audible catch.
+habr-outline-ru,AIR001,33,49,1688,1787,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+habr-outline-ru,ART001,61,4,3443,3458,useful,The adjoining consonants cause an audible catch.
+habr-outline-ru,ART002,62,4,3493,3523,useful,The repeated onset or sibilant catches on consecutive words.
+habr-outline-ru,AIR001,68,21,3837,3969,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+license,AIR001,3,8,35,258,useful,The sentence accumulates detail before its endpoint.
+license,RHY003,7,86,404,797,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+license,RHY002,11,43,565,695,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+license,AIR001,18,1,803,991,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+license,RHY003,18,1,803,1321,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+license,RHY002,22,67,1096,1226,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+license,AIR001,29,1,1327,1513,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+plan,RHY003,3,1,26,338,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,19,89,1087,1371,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,20,31,1404,1559,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,20,198,1571,1665,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,21,28,1695,1830,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+plan,AIR001,21,192,1859,1961,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,23,5,2168,2370,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,45,16,3643,3787,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+plan,AIR001,81,100,7530,7676,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,83,87,8633,8922,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,83,307,8853,9163,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,84,39,9471,9597,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,85,33,9812,10200,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,104,59,13657,13867,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,134,6,17622,17858,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,146,21,18478,18616,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+plan,AIR001,157,131,19490,19676,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,173,85,22718,22813,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,174,139,23090,23162,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+plan,AIR001,175,91,23293,23394,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,RHY003,254,21,30041,30275,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,RHY002,254,59,30079,30185,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+plan,AIR001,284,42,32776,32910,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+plan,AIR001,286,56,33165,33332,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+styleguide,ART003,3,19,42,74,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,ART002,17,1,529,556,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,ART003,30,183,1046,1071,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,ART003,44,1,1843,1869,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,AIR001,44,241,2083,2238,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,ART003,46,17,2277,2298,false-positive,The lexical stresses are clear enough at a comfortable pace.
+styleguide,ART001,46,73,2333,2344,debatable,"There is a consonant cluster, but the familiar expression remains readable."
+styleguide,AIR001,48,1,2525,2673,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART002,56,73,3128,3162,useful,The repeated onset or sibilant catches on consecutive words.
+styleguide,ART003,56,96,3151,3180,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,AIR001,60,5,3205,3434,useful,The sentence accumulates detail before its endpoint.
+styleguide,ART003,60,36,3236,3269,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,ART003,61,5,3439,3458,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,ART003,63,5,3600,3626,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,AIR001,64,5,3684,3796,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART003,70,110,3983,4003,false-positive,The lexical stresses are clear enough at a comfortable pace.
+styleguide,AIR001,72,1,4020,4160,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,AIR001,78,91,4365,4490,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,AIR001,80,1,4492,4615,false-positive,The visible clauses provide a comfortable place to breathe.
+styleguide,RHY001,115,44,5525,5571,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+styleguide,ART003,129,26,5834,5859,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,ART001,129,66,5874,5882,debatable,"There is a consonant cluster, but the familiar expression remains readable."
+styleguide,RHY002,131,98,6000,6597,right-place-bad-message,The warning extends from prose into an instructional list.
+styleguide,ART001,146,47,6760,6771,useful,The adjoining consonants cause an audible catch.
+styleguide,AIR001,191,16,7928,8043,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,AIR001,195,88,8241,8375,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART003,197,94,8470,8490,false-positive,The lexical stresses are clear enough at a comfortable pace.
+styleguide,ART003,219,15,8833,8852,false-positive,The lexical stresses are clear enough at a comfortable pace.
+styleguide,AIR001,219,89,8907,8989,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,ART003,225,34,9315,9340,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,RHY002,233,5,9535,9925,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+styleguide,ART002,305,272,11389,11416,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,ART002,305,274,11391,11416,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,AIR001,322,1,11664,11788,false-positive,The visible clauses provide a comfortable place to breathe.
+styleguide,ART003,322,18,11681,11709,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,RHY002,372,24,13066,13296,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+styleguide,ART001,418,72,14593,14615,useful,The adjoining consonants cause an audible catch.
+styleguide,AIR001,446,1,15214,15351,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,AIR001,446,170,15383,15512,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,ART003,454,46,16018,16043,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,AIR001,456,5,16050,16178,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,AIR001,458,5,16184,16354,useful,The sentence accumulates detail before its endpoint.
+styleguide,ART001,458,146,16325,16337,debatable,"There is a consonant cluster, but the familiar expression remains readable."
+styleguide,AIR001,460,44,16437,16882,useful,The sentence accumulates detail before its endpoint.
+styleguide,ART003,460,113,16506,16533,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+styleguide,ART002,460,429,16822,16840,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,AIR001,462,46,16929,17057,right-place-bad-message,The highlighted range ends at a list marker.
+styleguide,ART003,464,64,17116,17148,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,AIR001,466,5,17288,17442,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART003,470,120,17603,17631,useful,The long run of weak syllables blurs the technical phrase.
+styleguide,AIR001,480,1,18016,18151,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+styleguide,ART002,484,1,18264,18287,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,AIR001,484,1,18264,18586,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART002,494,493,19579,19602,debatable,"The sound recurs, but I would keep the wording in this context."
+styleguide,AIR001,500,206,20097,20327,debatable,I can breathe at a clause or item boundary; preserving the original phrasing is reasonable.
+styleguide,ART001,500,339,20230,20237,useful,The adjoining consonants cause an audible catch.
+styleguide,RHY003,504,264,20935,21234,right-place-bad-message,The warning crosses a standalone emphasized subheading.
+styleguide,RHY001,508,57,21113,21135,useful,The successive clipped beats are audible.
+telegram-post-ru,ART001,20,51,902,917,useful,The adjoining consonants cause an audible catch.
+telegram-post-ru,ART002,20,70,921,951,useful,The repeated onset or sibilant catches on consecutive words.
+telegram-post-ru,RHY003,25,1,1251,1495,right-place-bad-message,The passage changes register at the repository placeholder; the warning extends too far.
+telegram-post-ru,ART002,25,131,1381,1395,debatable,"The sound recurs, but I would keep the wording in this context."
+typograf,AIR001,5,4,126,236,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+typograf,AIR001,6,4,237,350,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+typograf,AIR001,7,4,351,480,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+typograf,AIR001,10,1,586,761,useful,The sentence accumulates detail before its endpoint.
+typograf,AIR001,28,6,1267,1372,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+typograf,RHY004,31,6,1466,1869,false-positive,"The highlighted source includes a destination, badge or link syntax that a reader skips."
+zz-project-readme,AIR001,3,34,44,218,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+zz-project-readme,AIR001,52,10,2252,2465,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+zz-project-readme,RHY002,59,55,2771,3305,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+zz-project-readme,ART002,122,78,5229,5256,useful,The repeated onset or sibilant catches on consecutive words.
+zz-project-readme,RHY002,123,82,5319,6991,false-positive,"The highlight joins distinct blocks, examples or markup into a single rhythm window."
+zz-project-readme,AIR001,185,23,7664,7811,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+zz-project-readme,AIR001,190,79,8151,8282,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+zz-project-readme,ART001,215,71,10222,10237,useful,The adjoining consonants cause an audible catch.
+zz-project-readme,AIR001,216,14,10254,10408,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
+zz-project-readme,ART002,216,73,10313,10348,useful,The repeated onset or sibilant catches on consecutive words.
+zz-project-readme,ART002,217,55,10388,10405,useful,The repeated onset or sibilant catches on consecutive words.
+zz-project-readme,ART003,218,46,10454,10471,debatable,The term is heavy but the surrounding emphasis makes it understandable.
+zz-project-readme,AIR001,221,36,10730,11008,false-positive,This English passage was processed by the Russian backend; its timing does not describe my reading.
