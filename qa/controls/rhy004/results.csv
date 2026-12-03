@@ -1,0 +1,18 @@
+id,label,five_windows,four_windows,aligned_windows,shipped,wide,extension
+brochure,unwanted repetition,0,1,1,,0:216,0:216
+membership,unwanted repetition,0,1,1,,0:194,0:194
+booking,unwanted repetition,0,1,1,,0:165,0:165
+platform,unwanted repetition,0,1,1,,0:214,0:214
+fieldwork,unwanted repetition,0,1,1,,0:190,0:190
+platform-night,unwanted repetition,0,1,1,,0:189,0:189
+backup,intentional parallelism,0,1,1,,0:174,0:174
+oven,intentional parallelism,0,1,1,,0:170,0:170
+inventory,intentional parallelism,0,1,1,,0:179,0:179
+staged-promises,intentional parallelism,0,1,1,,,
+refrain,intentional parallelism,0,1,1,,0:168,0:168
+messenger,intentional parallelism,0,1,1,,0:164,0:164
+calendar,uncertain,0,1,1,,0:175,0:175
+dawn,uncertain,0,1,1,,,
+short-instructions,intentional parallelism,0,1,1,,,
+interruption,unwanted repetition,0,1,1,,,
+short-ad,uncertain,0,0,0,,,
