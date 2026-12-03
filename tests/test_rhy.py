@@ -213,3 +213,16 @@ def test_band_unit_tank_still_available():
         known_rules=set(REGISTRY),
     )  # fmt: skip
     assert fired(METRONOME, "RHY004", config=cfg)
+
+
+def test_metronome_does_not_compare_independent_markdown_items():
+    from airlint.linter import lint
+    from airlint.sources import make_source
+
+    cfg = load_config(known_rules=set(REGISTRY))
+    menu = "\n".join("- " + sentence + "." for sentence in METRONOME.rstrip(".").split(". "))
+    assert all(
+        d.rule_id != "RHY004" for d in lint(make_source("x", menu, "markdown"), cfg).diagnostics
+    )
+    prose_item = lint(make_source("x", "- " + METRONOME, "markdown"), cfg)
+    assert any(d.rule_id == "RHY004" for d in prose_item.diagnostics)
