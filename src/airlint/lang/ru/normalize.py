@@ -200,6 +200,8 @@ def expand_number(
         return [*number_words(high), unit]
     if INTEGER.fullmatch(text):
         n = int(re.sub(r"\D", "", text))
+        if (previous, following) in {("на", "л"), ("в", "экз")}:
+            return num2words(n, lang="ru", case="p").split()
         if following in _MONTHS and 1 <= n <= 31:
             return _ordinal(n, "d" if previous == "к" else "g")
         if len(text) == 4 and (following in _YEAR_CASES or following == "г"):

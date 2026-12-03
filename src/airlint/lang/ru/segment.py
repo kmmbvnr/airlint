@@ -287,6 +287,13 @@ def segment_sentence(text: str, start: int, end: int) -> Sentence:
         abbr = _match_abbreviation(raws, i)
         if abbr is not None:
             n, expansion = abbr
+            if i >= 2 and previous.isdigit():
+                prep = raws[i - 2].text.lower()
+                singular = int(previous) % 10 == 1 and int(previous) % 100 != 11
+                if expansion == "листов" and prep == "на":
+                    expansion = "листе" if singular else "листах"
+                elif expansion == "экземпляров" and prep == "в":
+                    expansion = "экземпляре" if singular else "экземплярах"
             if expansion == "год" and re.fullmatch(r"\d{4}", previous):
                 prep = raws[i - 2].text.lower() if i >= 2 else ""
                 case = nz.year_case(prep, "г")
