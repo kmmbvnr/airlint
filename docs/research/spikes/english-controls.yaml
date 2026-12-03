@@ -1,0 +1,160 @@
+language: en-US
+offsets: Python Unicode code points, start inclusive and end exclusive, relative to text.
+judgments: Researcher (GPT-6) predictions for a neutral reading unless a context is specified. No human listener
+  ratings.
+sources:
+  douglass:
+    author: Frederick Douglass
+    source: https://raw.githubusercontent.com/standardebooks/frederick-douglass_narrative-of-the-life-of-frederick-douglass/0aa2e6434280bd6b7dc3a29f40863b77eb338110/src/epub/text/chapter-1.xhtml
+    license: US public domain; Standard Ebooks contributions CC0 1.0.
+    rights: https://raw.githubusercontent.com/standardebooks/frederick-douglass_narrative-of-the-life-of-frederick-douglass/0aa2e6434280bd6b7dc3a29f40863b77eb338110/src/epub/content.opf
+  originals:
+    model: GPT-6 (Codex)
+    date: '2026-12-03'
+    license: CC0 1.0
+    prompt: Design independent US English contrast cases for breath, rhythm, articulation, normalization and unresolved
+      readings, including an administrative draft and a shorter edit.
+cases:
+- id: human
+  source: douglass
+  text: I was born in Tuckahoe, near Hillsborough, and about twelve miles from Easton, in Talbot County, Maryland.
+  start: 24
+  end: 41
+  span: near Hillsborough
+  feature: breath
+  expect: permitted
+  reason: A parenthetic location can be phrased separately. Keep the name whole.
+- id: draft
+  source: originals
+  text: The county records office requires the submission of a certified copy of the original deed of transfer of
+    ownership of the property described in the application for the renewal of the permit for the operation of the
+    mill.
+  start: 0
+  end: 221
+  span: The county records office requires the submission of a certified copy of the original deed of transfer of
+    ownership of the property described in the application for the renewal of the permit for the operation of the
+    mill.
+  feature: AIR001
+  expect: positive
+  reason: One long nested request with no independent internal clause. Recommend recasting.
+- id: edited
+  source: originals
+  text: Send the county records office a certified copy of the deed. It shows who owns the mill. The office needs
+    it to renew your permit.
+  start: 0
+  end: 130
+  span: Send the county records office a certified copy of the deed. It shows who owns the mill. The office needs
+    it to renew your permit.
+  feature: AIR001
+  expect: negative
+  reason: Three complete sentences offer recovery.
+- id: chant
+  source: originals
+  text: We check the gate. We check the rope. We check the lock. We check the lamp. We check the line. We check
+    the net.
+  start: 0
+  end: 112
+  span: We check the gate. We check the rope. We check the lock. We check the lamp. We check the line. We check
+    the net.
+  feature: rhythm
+  expect: positive
+  reason: In routine narrative, audit the six nearly identical sentence shapes.
+- id: command
+  source: originals
+  text: Stop. Stay down. Wait for my signal.
+  start: 0
+  end: 16
+  span: Stop. Stay down.
+  feature: rhythm
+  expect: negative
+  reason: In emergency dialogue the deliberate short imperatives are useful.
+- id: cluster
+  source: originals
+  text: The sixths sprang from the strings.
+  start: 4
+  end: 17
+  span: sixths sprang
+  feature: articulation
+  expect: positive
+  reason: Inspect the written junction across the word boundary for several successive consonants.
+- id: smooth
+  source: originals
+  text: The notes rose from the strings.
+  start: 4
+  end: 14
+  span: notes rose
+  feature: articulation
+  expect: negative
+  reason: The edited junction removes the dense cluster.
+- id: title
+  source: originals
+  text: Dr. Lane can't meet the U.S. team.
+  start: 0
+  end: 3
+  span: Dr.
+  feature: abbreviation
+  expect: normalize
+  reason: Doctor before a name. No sentence reset.
+- id: contract
+  source: originals
+  text: Dr. Lane can't meet the U.S. team.
+  start: 9
+  end: 14
+  span: can't
+  feature: contraction
+  expect: retain
+  reason: One source span. A contracted pronunciation is valid.
+- id: initialism
+  source: originals
+  text: The FBI called twice.
+  start: 4
+  end: 7
+  span: FBI
+  feature: articulation
+  expect: negative
+  reason: Spelling three letters aloud alone must not create a clash.
+- id: noun
+  source: originals
+  text: They kept a record of the flood.
+  start: 12
+  end: 18
+  span: record
+  feature: heteronym
+  expect: resolve
+  reason: Initial stress for the count noun.
+- id: verb
+  source: originals
+  text: Please record the water level.
+  start: 7
+  end: 13
+  span: record
+  feature: heteronym
+  expect: resolve
+  reason: Final stress for the verb.
+- id: ambiguous
+  source: originals
+  text: I read the note.
+  start: 2
+  end: 6
+  span: read
+  feature: pronunciation
+  expect: abstain
+  reason: Present and past have different vowels. No tense cue selects one.
+- id: mixed
+  source: originals
+  text: Mira thanked Жанна before lunch.
+  start: 13
+  end: 18
+  span: Жанна
+  feature: pronunciation
+  expect: abstain
+  reason: Preserve the Cyrillic name as a single source span. A guess is insufficient for a warning.
+- id: override
+  source: originals
+  text: Please call Qelvyn today.
+  start: 12
+  end: 18
+  span: Qelvyn
+  feature: pronunciation
+  expect: abstain
+  reason: Invented name, no author pronunciation supplied.
