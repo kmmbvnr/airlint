@@ -6,8 +6,12 @@ Set Width 1200
 Set Height 620
 Set FontSize 20
 Set Framerate 12
+Set PlaybackSpeed 1.4
 Set TypingSpeed 35ms
 Hide
+# CI virtual PCI paths trigger a hardware-discovery warning in ONNX Runtime.
+Type "exec 2> >(grep --line-buffered -v 'Skipping pci_bus_id for PCI path' >&2)"
+Enter
 Type "cd examples/telegraph-landing && export PS1='$ ' && clear"
 Enter
 Wait@30s /^\$$/
