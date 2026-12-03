@@ -120,6 +120,10 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
             f"duration_backend must be one of {', '.join(DURATION_BACKENDS)}, "
             f"got {raw.get('duration_backend')!r}"
         )
+    if raw.get("parser") not in ("spacy", "stanza"):
+        raise ConfigError("parser must be spacy or stanza")
+    if raw["lang"] != "ru" and raw["parser"] == "stanza":
+        raise ConfigError("the Stanza parser supports Russian only")
     if raw.get("stress_backend") not in STRESS_BACKENDS:
         raise ConfigError(
             f"stress_backend must be one of {', '.join(STRESS_BACKENDS)}, "

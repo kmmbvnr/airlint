@@ -45,6 +45,8 @@ def _backend(config: Config) -> LanguageBackend:
     if config.lang == "en":
         overrides = tuple(sorted((k.lower(), v) for k, v in config.raw["pronunciations"].items()))
         return get_backend("en", pronunciations=overrides)
+    if config.raw["parser"] == "stanza":
+        return get_backend(config.lang, stress_backend=config.stress_backend, parser="stanza")
     return get_backend(config.lang, stress_backend=config.stress_backend)
 
 

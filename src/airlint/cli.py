@@ -31,6 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")
     check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
     check.add_argument("--mode", choices=MODES)
+    check.add_argument("--parser", choices=("spacy", "stanza"), help="Russian dependency parser")
     check.add_argument(
         "--stdin-format",
         choices=("text", "md"),
@@ -90,6 +91,7 @@ def run_check(args: argparse.Namespace) -> int:
             overrides={
                 "lang": args.lang,
                 "mode": args.mode,
+                "parser": args.parser,
                 "syntax": {"enabled": False} if args.no_syntax else None,
                 "duration_backend": args.backend,
             },

@@ -12,6 +12,7 @@ mode: prose   # prose | dialogue | list
 # Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),
 # auto = silero when installed, otherwise ruaccent.
 stress_backend: auto
+parser: spacy  # Russian syntax: spacy or stanza
 # Phoneme durations: rules (level 1) or tts (level 2, #10): Silero v5_cis_base duration and
 # pitch predictors, no audio. tts needs pip install 'airlint[neural]' and
 # `airlint models download silero-v5-cis-base`.
