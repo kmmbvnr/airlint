@@ -1,0 +1,30 @@
+# US read-speech estimates and provisional editorial thresholds from #70.
+engine:
+  durations: {vowel: 0.0539, voiced_stop: 0.0641, voiceless_stop: 0.0874, voiced_fricative: 0.0805, voiceless_fricative: 0.1030, affricate: 0.1098, nasal: 0.0663, liquid: 0.0587, glide: 0.0548}
+  pauses:
+    comma: {duration: 0.145, refill: 0}
+    colon: {duration: 0.336}
+    semicolon: {duration: 0.336}
+    full_stop: {duration: 0.598}
+    question: {duration: 0.598}
+    exclamation: {duration: 0.598}
+syntax:
+  subordinators: [who, whom, whose, which, that, when, because, although, if]
+  parallel_subordinators: []
+rules:
+  RHY001:
+    params: {unframed_short_run: false}
+  RHY003:
+    params:
+      max_falls_per_10s: 4
+      question_words: [who, whom, whose, what, which, where, when, why, how]
+  ART001:
+    severity: info
+    params: {junction_threshold: 6}
+  ART002:
+    severity: info
+    params: {min_onset_run: 5}
+  ART003:
+    severity: info
+    params: {clash_chain: 4, chain_weak_words: []}
+  PRO001: {enabled: false}

@@ -163,6 +163,8 @@ def check_telegraph(ctx: LintContext) -> Iterator[Diagnostic]:
             frame_seconds=float(p["frame_seconds"]),
         )
         for i, j in runs:
+            if j - i < p["telegraph_run"] and not p.get("unframed_short_run", True):
+                continue
             run = groups[i:j]
             start, end = run[0].start, run[-1].end
             longest = max(g.duration for g in run)
@@ -268,10 +270,20 @@ def _falls(ctx: LintContext, timeline: Sequence[Segment], question_words: set[st
             speech += s.duration
             sentence_start.setdefault(s.sentence, s.start)
         else:
-            is_fall = s.pause in ("full_stop", "exclamation") or (
-                s.pause == "question"
-                and any(t.norm in question_words for t in sentences[s.sentence].tokens)
-            )
+            is_fall = s.pause in ("full_stop", "exclamation")
+            if s.pause == "question":
+                sentence = sentences[s.sentence]
+                words = sentence.tokens
+                if ctx.config.lang == "en":
+                    # Embedded wh-words, single-word echoes and tagged questions
+                    # are insufficient evidence for an English terminal fall.
+                    is_fall = (
+                        len(words) > 1
+                        and words[0].norm in question_words
+                        and "," not in ctx.text[sentence.start : sentence.end]
+                    )
+                else:
+                    is_fall = any(t.norm in question_words for t in words)
             # A paragraph break is a fall only after unpunctuated text (a heading).
             is_fall |= s.pause == "paragraph" and prev is not None and prev.pause is None
             if is_fall:

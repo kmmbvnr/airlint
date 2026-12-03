@@ -84,6 +84,8 @@ class Token:
 
     stress_unknown: bool = False  # the model supplied no stress for a multisyllabic word
     stress_guessed: bool = False  # duration uses a heuristic rather than a lexical stress
+    pronunciations: tuple[tuple[str, ...], ...] = ()  # English ARPAbet, including stress 0/1/2
+    pronunciation_source: str | None = None
 
     @property
     def stressed_form(self) -> str:

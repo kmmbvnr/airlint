@@ -1,16 +1,16 @@
 # airlint
 
-Airlint checks **Russian prose** for phrases that are hard to read aloud. It flags long
+Airlint checks **Russian and US English prose** for phrases that are hard to read aloud. It flags long
 stretches without a breath, awkward consonant clusters, and repetitive rhythms.
 
-**Language support.** Russian (`ru`) is the only supported input language and the default.
-The CLI displays its help and diagnostics in English. English prose analysis is planned.
+**Language support.** Russian (`ru`) is the default. US English (`en`) has an experimental rules backend.
+The CLI displays its help and diagnostics in English.
 
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
 - How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
 
 Level 1 checks breathing, syntax, rhythm, and articulation with the default rules backend
-(AIR001–AIR002, RHY001–RHY004, ART001–ART003). Experimental level 2 adds neural
+(AIR001–AIR002, RHY001–RHY004, ART001–ART003). Experimental Russian level 2 adds neural
 durations and pitch analysis (PRO001) with `--backend tts`, the `neural` extra, and the
 Silero model.
 
@@ -40,10 +40,39 @@ with `airlint models download spacy-ru-core-news-sm`. If the parser is missing a
 downloaded, airlint prints one warning and runs as with `--no-syntax`. `AIRLINT_OFFLINE=1`
 turns the first-use download off. The level-2 model is never downloaded during `check`.
 
+## US English
+
+Run `airlint check draft.md --lang en` or call `airlint.check_text(text, lang="en")`.
+Set `lang: en` in a YAML config to use English by default. Russian remains the default for an
+unconfigured invocation. US English supports TXT and Markdown in prose, list and dialogue modes.
+
+English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
+dictionary with primary and secondary lexical stress. Source positions always refer to the
+original spelling, including contractions, initials, numbers and amounts. The rules backend uses
+the provisional US phone-class durations recorded in [English stack research](docs/research/stack-en.md).
+CMUdict is bundled under its [upstream license](src/airlint/lang/en/CMUdict-LICENSE).
+
+- AIR001 estimates breath demand. AIR002 times a comma- or dash-delimited modifier after a simple
+  subject and before a recognizable finite verb. This conservative English pattern covers a
+  subset of suspended predicates. `--no-syntax` disables it.
+- RHY001–004 examine voiced prose timing. English RHY001 requires four short groups. RHY003
+  treats clause-initial wh-questions as possible falls and leaves polar questions out.
+- ART001 highlights a dense coda–onset junction across two words. ART002 checks repeated stressed
+  onsets. ART003 checks adjacent primary lexical stresses. The thresholds are provisional.
+  English unstressed runs and Russian-specific consonant weights lack English validation.
+- The JSON summary lists variant, estimated and unknown pronunciations. A local `espeak-ng`
+  executable can estimate timings for an unknown Latin spelling. Without it, the unknown word
+  has no timed phones and passage duration can be underestimated. English articulation checks
+  abstain on guessed/unknown words and initialisms. Dictionary variants contribute only findings
+  supported by every reading. Supply a known reading under `pronunciations` in the YAML config,
+  for example `pronunciations: {qelvyn: "K EH1 L V IH0 N"}`.
+- English supports `--backend rules`. The Russian Silero duration/pitch backend and PRO001 are
+  unavailable in this implementation.
+
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
+uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
 uv run airlint models download|list
 ```
 
