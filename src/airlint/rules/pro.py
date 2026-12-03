@@ -26,6 +26,7 @@ from typing import TYPE_CHECKING
 
 from airlint.diagnostics import Diagnostic
 from airlint.rules.registry import REGISTRY, Rule, register
+from airlint.rules.rhy import dialogue_lines
 
 if TYPE_CHECKING:
     from airlint.linter import LintContext
@@ -83,10 +84,20 @@ def monotone_windows(
 
 def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
     # Source boundaries survive Markdown masking, including gaps with no spoken sentence.
-    ends = [b.offset for b in ctx.source.boundaries] if ctx.source.kind == "markdown" else []
-    blocks = itertools.groupby(
-        ctx.analysis.text.sentences, key=lambda s: bisect_right(ends, s.start)
-    )
+    if ctx.source.kind == "markdown":
+        ends = [b.offset for b in ctx.source.boundaries]
+    else:
+        # Paragraphs delimit prose passages. Each dash-led dialogue line is one turn.
+        cuts = {p.start for p in ctx.analysis.text.paragraphs}
+        for left, right in dialogue_lines(ctx.source.text.replace("\r", "\n")):
+            cuts.update((left, right))
+        ends = sorted(cuts)
+
+    def passage(s: Sentence) -> tuple[int, int]:
+        # A sentence spanning a turn boundary cannot join a window on either side.
+        return bisect_right(ends, s.start), bisect_right(ends, s.end - 1)
+
+    blocks = itertools.groupby(ctx.analysis.text.sentences, key=passage)
     for _, block in blocks:
         yield from _check_block(ctx, block)
 
