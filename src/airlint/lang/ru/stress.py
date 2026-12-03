@@ -14,6 +14,7 @@ from __future__ import annotations
 import importlib.util
 import os
 import warnings
+from functools import cache
 from typing import Protocol
 
 from airlint.config import STRESS_BACKENDS
@@ -157,6 +158,96 @@ def _finish_token(token: Token, piece: str, marks: set[int]) -> None:
         token.stress = fallback_stress(token.norm)
 
 
+# Unambiguous lexical stresses also serve as readings of compound components.
+_LEXICAL = {
+    "себе": "себ+е",
+    "ноябрь": "но+ябрь",
+    "своих": "сво+их",
+    "северный": "с+еверный",
+    "демо": "д+емо",
+    "эспрессо": "эспр+ессо",
+    "офлайн": "офл+айн",
+}
+_BOUND_PARTS = CLITICS | {"то", "ка", "либо", "нибудь", "таки"}
+
+
+@cache
+def _morphology():
+    from pymorphy3 import MorphAnalyzer
+
+    return MorphAnalyzer()
+
+
+def _plural_subject(verb: str, noun: str) -> bool:
+    """A plural transitive verb with an overt accusative noun supports subject «все»."""
+    morph = _morphology()
+    if not all({"VERB", "plur", "tran"} <= p.tag.grammemes for p in morph.parse(verb)):
+        return False
+    readings = morph.parse(noun)
+    # Forms like «фары» have several noun cases. An adverb reading («дома»)
+    # leaves the object role undecided, so retain the sentence model's reading.
+    return all(p.tag.POS == "NOUN" for p in readings) and any(
+        p.tag.case == "accs" for p in readings
+    )
+
+
+def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
+    tokens = sentence.tokens
+    for i, token in enumerate(tokens):
+        if token.expanded:
+            continue
+        written = token.text.lower()
+        following = tokens[i + 1].text.lower() if i + 1 < len(tokens) else ""
+        previous = tokens[i - 1].text.lower() if i else ""
+        reading = _LEXICAL.get(written)
+        if (
+            written == "все"
+            and i == 0
+            and len(tokens) >= 3
+            and sentence.items[:3] == tokens[:3]
+            and _plural_subject(following, tokens[2].text.lower())
+        ):
+            reading = "вс+е"
+        elif written == "самое" and following.endswith(("ое", "ее")):
+            reading = "с+амое"
+        elif written == "берег" and previous in {"укрепит", "укрепить", "укрепили", "на"}:
+            reading = "б+ерег"
+        elif written == "счета" and previous == "и" and i >= 2 and tokens[i - 2].norm == "оплата":
+            reading = "счет+а"
+        if reading:
+            token.norm = written
+            token.stress = reading.index("+")
+        if "-" not in written:
+            continue
+        parts = written.split("-")
+        if any(part in _BOUND_PARTS for part in parts):
+            continue
+        offsets = []
+        restored = []
+        start = 0
+        for index, part in enumerate(parts):
+            if not any(ch in CYRILLIC_VOWELS for ch in part):
+                restored.append(part)
+            elif index == len(parts) - 1 and token.stress is not None and token.stress >= start:
+                restored.append(token.norm[start:])
+                offsets.append(token.stress)
+            else:
+                marked = _LEXICAL.get(part)
+                if part == "счета" and parts[-1] == "фактуры":
+                    marked = "счет+а"
+                aligned = align_marks(part, marked or backend.accentuate(part))
+                norm, marks = aligned if aligned else (part, set())
+                stress = max(marks) if marks else fallback_stress(norm)
+                if stress is not None:
+                    offsets.append(start + stress)
+                restored.append(norm)
+            start += len(part) + 1
+        if offsets:
+            token.norm = "-".join(restored)
+            token.stress = offsets[-1]
+            token.secondary_stresses = tuple(offsets[:-1])
+
+
 def _sentence_input(text: Text, sentence: Sentence) -> tuple[str, list[tuple[Token, int, int]]]:
     parts: list[str] = []
     spans: list[tuple[Token, int, int]] = []
@@ -197,4 +288,5 @@ def stress_sentence(text: Text, sentence: Sentence, backend: StressBackend) -> N
 def apply_stress(text: Text, backend: StressBackend) -> Text:
     for sentence in text.sentences:
         stress_sentence(text, sentence, backend)
+        _refine_readings(sentence, backend)
     return text
