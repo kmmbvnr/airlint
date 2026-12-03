@@ -24,6 +24,7 @@ dependencies = [
 airlint = "airlint.cli:main"
 
 [project.optional-dependencies]
+english-neural = ["onnx>=1.17,<2", "onnxruntime>=1.20,<2", "numpy>=1.26"]
 neural = [
     "silero-stress>=1.5",
 ]

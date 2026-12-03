@@ -31,7 +31,48 @@ class ModelInfo:
     unpack: str | None = None  # directory inside a zip/wheel to keep; None = keep the file
 
 
+_KOKORO_URL = (
+    "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/"
+    "1939ad2a8e416c0acfeecc08a694d14ef25f2231/"
+)
+KOKORO = "kokoro-en-v1"
+KOKORO_FILES = (KOKORO, "kokoro-af-heart", "kokoro-tokenizer")
+
+
 MODELS: dict[str, ModelInfo] = {
+    name: ModelInfo(
+        name,
+        _KOKORO_URL + remote,
+        filename,
+        digest,
+        size,
+        "Apache-2.0",
+        "Kokoro US English durations and F0 (af_heart)",
+    )
+    for name, remote, filename, digest, size in [
+        (
+            KOKORO,
+            "onnx/model_quantized.onnx",
+            "kokoro-v1-quantized.onnx",
+            "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+            92,
+        ),
+        (
+            "kokoro-af-heart",
+            "voices/af_heart.bin",
+            "kokoro-af-heart.bin",
+            "d583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b",
+            1,
+        ),
+        (
+            "kokoro-tokenizer",
+            "tokenizer.json",
+            "kokoro-tokenizer.json",
+            "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+            1,
+        ),
+    ]
+} | {
     "silero-v5-cis-base": ModelInfo(
         name="silero-v5-cis-base",
         url="https://models.silero.ai/models/tts/ru/v5_cis_base.pt",
@@ -92,6 +133,9 @@ def _sha256(path: Path) -> str:
 
 
 def download(name: str, *, force: bool = False) -> Path:
+    if name == KOKORO:
+        for asset in KOKORO_FILES[1:]:
+            download(asset, force=force)
     info = MODELS.get(name)
     if info is None:
         raise ModelError(f"unknown model {name!r} (known: {', '.join(MODELS)})")

@@ -3,7 +3,7 @@
 Airlint checks **Russian and US English prose** for phrases that are hard to read aloud. It flags long
 stretches without a breath, awkward consonant clusters, and repetitive rhythms.
 
-**Language support.** Russian (`ru`) is the default. US English (`en`) has an experimental rules backend.
+**Language support.** Russian (`ru`) is the default. US English (`en`) has experimental rules and neural backends.
 The CLI displays its help and diagnostics in English.
 
 - Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
@@ -66,8 +66,16 @@ CMUdict is bundled under its [upstream license](src/airlint/lang/en/CMUdict-LICE
   abstain on guessed/unknown words and initialisms. Dictionary variants contribute only findings
   supported by every reading. Supply a known reading under `pronunciations` in the YAML config,
   for example `pronunciations: {qelvyn: "K EH1 L V IH0 N"}`.
-- English supports `--backend rules`. The Russian Silero duration/pitch backend and PRO001 are
-  unavailable in this implementation.
+- English `--backend tts` uses Kokoro v1.0 with the US voice af_heart (Apache 2.0, CPU).
+  Install `airlint[english-neural]` or run `uv sync --extra english-neural`, then run
+  `airlint models download kokoro-en-v1` once (93 MB). The command verifies the graph,
+  voice and vocabulary checksums. Checks run offline after download.
+- Run `airlint check draft.md --lang en --backend tts --explain` to inspect predicted
+  timings. PRO001 compares vowel pitch contours across consecutive sentences. Unknown
+  pronunciations interrupt that comparison. Inputs over 510 model symbols are split at
+  word boundaries. Terminal pauses use the engine defaults. The duration and pitch
+  predictions describe this synthetic voice. The independent two-recording comparison
+  and its limitations are in [the English acoustic report](docs/research/english-acoustics.md).
 
 ## Usage
 
