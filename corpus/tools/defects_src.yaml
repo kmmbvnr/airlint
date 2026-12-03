@@ -235,7 +235,7 @@ ART002:
 
 ART003:
   # Rewritten in #61. Clashes need >= 4 adjacent stresses with no comma and no chain-weak word (D13).
-  # Unstressed runs are >= 7 so they fire at max_unstressed_run 6 (default) and 7 (#51 proposal).
+  # The default is seven unstressed syllables. Six-syllable controls keep the editorial tradeoff visible (#196).
   # Syllable counts use dictionary stress; clitics (в, на, как, не) are unstressed.
   - id: art003-01-clash-snow
     note: "6 adjacent stresses, no commas: тот-год-снег-шёл-всю-ночь (D13 example)"
@@ -247,13 +247,16 @@ ART003:
     note: "4 stresses: злой-пёс-рвёт-шнур"
     text: "⟦Злой пёс рвёт шнур⟧ у двери."
   - id: art003-04-clash-grandpa
-    note: "5 stresses: дед-Пётр-(в)тот-день-ждал, then гос-ТЕЙ"
-    text: "⟦Дед Пётр в тот день ждал⟧ гостей."
+    control: true
+    tempts: ART003
+    also_acceptable: [ART003]
+    note: "Optional contrastive clash (#196). In a neutral reading тот is weak. Emphasizing ТОТ can place five successive stresses in Дед Пётр в тот день ждал."
+    text: "Дед Пётр в тот день ждал гостей."
   - id: art003-05-clash-rain
     note: "5 stresses: там-весь-день-лил-дождь"
     text: "⟦Там весь день лил дождь⟧, и дороги размыло."
   - id: art003-06-run-across
-    note: "run of 6: э́-то · то по пе ре о сви · де́ (fires at the default 6 only, not at 7)"
+    note: "Required editorial challenge (#196). Six weak syllables (то по пе ре о сви) precede stressed де́. The seven-syllable default misses the labored phrase."
     text: "Всё это ⟦по переосвидетельствованию⟧ решили позже."
   - id: art003-07-run-researchers
     note: "run of 10: иссле́дователями (до ва те ля ми) + как + недоразуме́ние (не до ра зу) (QA #61)"
@@ -262,8 +265,11 @@ ART003:
     note: "run of 8: переосвиде́тельствован (тель ство ван) + неудовлетвори́тельно (не у до вле тво)"
     text: "Он был ⟦переосвидетельствован неудовлетворительно⟧."
   - id: art003-09-unstressed-bureau
-    note: "run of 6: получи́ли (ли) + неудовлетвори́тельную (не у до вле тво) (fires at the default 6 only)"
-    text: "Мы получили ⟦неудовлетворительную⟧ оценку."
+    control: true
+    tempts: ART003
+    also_acceptable: [ART003]
+    note: "Six-syllable measurement control (#196). Count ли after получи́ли and не у до вле тво before the stress in неудовлетвори́тельную. The ordinary collocation permits a fluent reading."
+    text: "Мы получили неудовлетворительную оценку."
   - id: art003-10-run-users
     note: "run of 10: по́льзователями (зо ва те ля ми) + неудовлетвори́тельно (не у до вле тво)"
     text: "Новая версия была оценена ⟦пользователями неудовлетворительно⟧."

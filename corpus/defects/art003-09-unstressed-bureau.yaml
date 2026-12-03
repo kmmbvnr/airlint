@@ -7,12 +7,9 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
+- none
+tempts_rule: ART003
+also_acceptable:
 - ART003
-tempts_rule: null
-also_acceptable: []
-spans:
-- start: 12
-  end: 32
-  rule: ART003
-  text: неудовлетворительную
-note: 'run of 6: получи́ли (ли) + неудовлетвори́тельную (не у до вле тво) (fires at the default 6 only)'
+spans: []
+note: Six-syllable measurement control (#196). Count ли after получи́ли and не у до вле тво before the stress in неудовлетвори́тельную. The ordinary collocation permits a fluent reading.
