@@ -1,0 +1,22 @@
+id	source	label	construction	left	right	text
+n1	original	implausible	noun-genitive	проверки	городских	В отчёт включили новые результаты проверки городских мостов за минувшую зиму.
+n2	original	implausible	noun-genitive	устранения	серьёзных	Команда разработала программу устранения серьёзных неполадок в старых домах.
+n3	original	implausible	noun-genitive	хранения	музейных	На заседании обсуждали условия хранения музейных рукописей в летние месяцы.
+m1	original	implausible	coordinated-modifier	дневной	или	Посетитель может выбрать дневной или вечерний сеанс на следующей неделе.
+m2	original	implausible	coordinated-modifier	деревянной	или	Для ремонта потребуется небольшой набор с деревянной или пластиковой ручкой.
+m3	original	implausible	coordinated-modifier	внутренней	и	На столе оставили перечень дефектов внутренней и наружной отделки.
+c1	original	plausible	clause	поезд	и	К вечеру на запасной путь прибыл товарный поезд и дежурный открыл ворота.
+c2	original	plausible	clause	звёзды	и	К полуночи над полем погасли последние звёзды и от реки потянуло холодом.
+c3	original	plausible	clause	ветер	и	Утром на перевале стих ледяной ветер и проводники свернули палатки.
+u1	original	uncertain	heavy-coordination	кораблей	и	На выставке показали чертежи старых парусных кораблей и подробные карты торговых путей.
+u2	original	uncertain	subject-predicate	озером	оставался	Длинный деревянный мост над замёрзшим озером оставался единственной дорогой к деревне.
+f1	1652	implausible	modifier	православное	христианство
+f2	1551	plausible	clause	столкновение	и
+f3	1591	implausible	noun-genitive	спикер	палаты
+f4	1617	implausible	noun-genitive	парк	Крюгера
+f5	1625	implausible	noun-genitive	песни	преданности
+f6	1658	implausible	noun-genitive	пьедестале	почёта
+f7	1621	implausible	modifier	византийской	культуры
+f8	1592	uncertain	coordinated-nouns	терпением	и
+v1	vaccine	implausible	noun-genitive	предотвращения	инфекционных
+v2	vaccine	implausible	coordinated-modifier	естественным	или
