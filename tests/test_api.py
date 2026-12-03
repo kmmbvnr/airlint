@@ -87,3 +87,20 @@ def test_diagnostic_outside_rule_raises():
     )
     with pytest.raises(RuntimeError):
         ctx.diagnostic(0, 1, "x")
+
+
+@pytest.mark.parametrize(("lang", "word"), [("ru", "Документ"), ("en", "Document")])
+def test_plain_url_is_silent_in_both_public_apis(lang, word):
+    url = "https://example.org/" + "administration/configuration/" * 8 + "index?q=3#ref"
+    analysis = airlint.analyze_text(url, lang=lang)
+    assert analysis.summary["speech_seconds"] == 0
+    assert analysis.text.text == url
+    assert list(analysis.text.tokens) == []
+    assert airlint.check_text(url, lang=lang) == []
+
+    body = url + "\r\n" + " ".join([word] * 60) + "."
+    tokens = list(airlint.analyze_text(body, lang=lang).text.tokens)
+    assert tokens[0].start == len(url) + 2
+    assert all(body[t.start : t.end] == word for t in tokens)
+    findings = [d for d in airlint.check_text(body, lang=lang) if d.rule_id == "AIR001"]
+    assert findings and all(d.start >= len(url) + 2 and d.line == 2 for d in findings)

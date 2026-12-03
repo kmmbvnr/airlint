@@ -113,6 +113,8 @@ length and how much of the tank it uses (`!` = the reader runs out of air).
 - `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`, skipping
   dot-directories such as `.git`/`.venv` and `node_modules`, `__pycache__`, `venv`),
   or `-` for stdin (read as plain text).
+- In plain text and default stdin, explicit HTTP and HTTPS addresses are silent.
+  Surrounding punctuation is retained, and line and column numbers refer to the original text.
 - In Markdown, code blocks, inline code spans, HTML comments and YAML front matter are
   skipped. Offsets, lines and columns still refer to the original file.
 - `--mode dialogue` / `--mode list` relaxes the rhythm rules for dialogue and short lists.

@@ -212,3 +212,19 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     assert f"{path}:1:{text.index('применяли') + 1}: AIR001" in output
     assert "Rewrite the passage before «воздействию»" in output
     assert f"line 1, column {text.index('воздействию') + 1}" in output
+
+
+@pytest.mark.parametrize("stdin", [False, True])
+def test_plain_url_cli_has_no_spoken_text(tmp_path, monkeypatch, capsys, stdin):
+    import io
+    import sys
+
+    text = "https://example.org/" + "documentation/installation/" * 8 + "index"
+    path = tmp_path / "reference.txt"
+    path.write_text(text)
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(text.encode())))
+    code, output, _ = run(capsys, "--format", "json", "-" if stdin else str(path))
+    assert code == 0
+    result = json.loads(output)
+    assert result["diagnostics"] == []
+    assert result["texts"][0]["summary"]["speech_seconds"] == 0

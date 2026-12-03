@@ -3,7 +3,7 @@ import sys
 
 import pytest
 
-from airlint.sources import SourceError, expand_paths, mask_markdown, read_source
+from airlint.sources import SourceError, expand_paths, make_source, mask_markdown, read_source
 
 
 def test_fenced_code_and_front_matter_are_blanked():
@@ -161,3 +161,19 @@ def test_html_attributes_and_footnotes_preserve_offsets_and_prose():
     assert masked.split() == ["Видно", "слово.", "Тезис", ".", "Примечание."]
     assert masked.index("Примечание") == text.index("Примечание")
     assert mask_markdown("Результат: 2 < 3 и 4 > 2.") == "Результат: 2 < 3 и 4 > 2."
+
+
+@pytest.mark.parametrize(
+    ("prefix", "address", "suffix"),
+    [
+        ("См. (", "https://example.org/a_(b(c))?x=1&y=2#ref", "). Далее."),
+        ("«", "HTTP://example.org:8080/docs", "»!\r\nДалее."),
+        ("Email editor@example.org; ", "https://[::1]/read", ", then write."),
+        ("See '", "https://example.org/O'Reilly", "'."),
+    ],
+)
+def test_txt_url_keeps_original_coordinates_and_delimiters(prefix, address, suffix):
+    text = prefix + address + suffix
+    source = make_source("input.txt", text, "text")
+    assert source.text == text
+    assert source.lint_text == prefix + " " * len(address) + suffix
