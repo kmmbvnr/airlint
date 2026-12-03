@@ -225,6 +225,8 @@ def expand_number(
         return [stem + "процентн" + _PERCENT_ENDINGS[suffix.lower()]]
     if INTEGER.fullmatch(text):
         n = int(re.sub(r"\D", "", text))
+        if (previous, following) in {("на", "л"), ("в", "экз")}:
+            return num2words(n, lang="ru", case="p").split()
         if following in _MONTHS and 1 <= n <= 31:
             return _ordinal(n, "d" if previous == "к" else "g")
         if len(text) == 4 and (following in _YEAR_CASES or following == "г"):
@@ -234,6 +236,10 @@ def expand_number(
             if during or (following in DATA_UNITS and previous in {"больше", "меньше"})
             else _PREPOSITION_CASES.get(previous, "n")
         )
+        if previous == "перед" or (
+            previous == "с" and following.endswith(("ами", "ями", "ьми", "ом", "ем"))
+        ):
+            case = "i"
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")
