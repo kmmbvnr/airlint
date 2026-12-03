@@ -42,13 +42,14 @@ Licenses: mixed. Each text keeps its own license, recorded in its sidecar: CC BY
 | ART003 |  | 12 |
 | RHY001 |  | 10 |
 | RHY004 |  | 10 |
-| none | AIR001 | 3 |
+| none | AIR001 | 2 |
 | none | AIR002 | 1 |
 | none | ART001 | 1 |
 | none | ART003 | 9 |
 | none | RHY001 | 4 |
 | none | RHY003 | 1 |
 | none | RHY004 | 2 |
+| none |  | 1 |
 
 ## AI texts
 

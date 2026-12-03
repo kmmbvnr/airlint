@@ -8,8 +8,9 @@ prompt: null
 mode: prose
 expected_defects:
 - none
-tempts_rule: AIR001
+tempts_rule: null
 also_acceptable:
+- AIR001
 - AIR002
 spans: []
 note: Optional-inhale control (#100). The relative clause after холма permits a breath before где even without its comma. A continuous delivery can overrun; AIR001 is not required with syntax enabled.
