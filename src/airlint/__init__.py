@@ -19,7 +19,7 @@ from airlint.diagnostics import Diagnostic, Severity
 from airlint.lang import UnsupportedLanguageError
 from airlint.linter import Analysis, analyze, lint
 from airlint.rules import REGISTRY
-from airlint.sources import make_source
+from airlint.sources import make_source, mask_plain_urls
 
 
 def _config(lang: str | None, mode: str | None, config: Config | None) -> Config:
@@ -52,7 +52,9 @@ def analyze_text(
     pause where the reader inhales), ``duration`` (s), ``air_used`` (share of the tank),
     ``reset`` (the pause kind) and ``ends_in_inhale``.
     """
-    return analyze(text, _config(lang, mode, config))
+    analysis = analyze(mask_plain_urls(text), _config(lang, mode, config))
+    analysis.text.text = text  # The public API exposes the original for slicing token spans.
+    return analysis
 
 
 __all__ = [

@@ -269,12 +269,43 @@ def _decode(data: bytes, name: str) -> str:
         raise SourceError(f"{name}: not valid UTF-8 ({exc.reason} at byte {exc.start})") from exc
 
 
+_HTTP_SCHEME = re.compile(r"(?<!\w)https?://(?=[\w\[])", re.IGNORECASE)
+_URL_DELIMITERS = frozenset('<>"«»“”‘’')
+_CLOSING = {")": "(", "]": "[", "}": "{"}
+
+
+def mask_plain_urls(text: str) -> str:
+    """Blank explicit web addresses, retaining terminal punctuation and outer brackets."""
+    match = _HTTP_SCHEME.search(text)
+    if match is None:
+        return text
+    chars = list(text)
+    while match:
+        end = match.end()
+        opened = []
+        while end < len(text):
+            char = text[end]
+            if char.isspace() or char in _URL_DELIMITERS:
+                break
+            # Keep balanced paths like /wiki/Title_(film), but leave an outer ')' in prose.
+            if char in "([{":
+                opened.append(char)
+            elif char in _CLOSING and (not opened or opened.pop() != _CLOSING[char]):
+                break
+            end += 1
+        address = text[match.start() : end].rstrip(".,;:!?…'")
+        _blank(chars, match.start(), match.start() + len(address))
+        match = _HTTP_SCHEME.search(text, end)
+    return "".join(chars)
+
+
 def make_source(path: str, text: str, kind: str) -> SourceText:
     if kind != "markdown":
         from airlint.structure import plain_list
 
-        items = tuple(plain_list(text).items)  # numbered lines are read in list mode (#29)
-        return SourceText(path=path, text=text, lint_text=text, kind=kind, list_spans=items)
+        lint_text = mask_plain_urls(text)
+        items = tuple(plain_list(lint_text).items)
+        return SourceText(path=path, text=text, lint_text=lint_text, kind=kind, list_spans=items)
     layout = markdown_layout(text)
     return SourceText(
         path=path,
