@@ -41,11 +41,20 @@ AIR001:
     note: "official letter opening"
     text: "⟦Настоящим письмом сообщаем Вам о том что в связи с проведением плановых работ по техническому обслуживанию оборудования серверного центра доступ к информационной системе будет временно ограничен в период с двадцатого по двадцать второе число текущего месяца.⟧"
   - id: air001-09-split-contrast
-    note: "two long groups; the first is fine with a natural pause, the second overruns"
-    text: "Утром мы долго шли вдоль реки, разглядывая лодки и старые мостки. ⟦А потом без всякой остановки и без единой передышки пришлось подниматься по крутой тропе через весь сосновый лес до самой вершины холма где стояла старая пожарная вышка и откуда открывался вид на всю долину.⟧"
+    control: true
+    tempts: AIR001
+    note: "Optional-inhale control (#100). The relative clause after холма permits a breath before где even without its comma. A continuous delivery can overrun; AIR001 is not required with syntax enabled."
+    text: "Утром мы долго шли вдоль реки, разглядывая лодки и старые мостки. А потом без всякой остановки и без единой передышки пришлось подниматься по крутой тропе через весь сосновый лес до самой вершины холма где стояла старая пожарная вышка и откуда открывался вид на всю долину."
   - id: air001-10-reklama
     note: "advertising run-on"
     text: "⟦Только сейчас и только у нас вы можете приобрести новую модель смартфона с увеличенным экраном и улучшенной камерой по специальной цене со скидкой до тридцати процентов при оформлении заказа на сайте компании до конца этой недели.⟧"
+  - id: air001-11-pump-repair
+    source: "original Russian fixture for airlint #100"
+    author_or_model: "GPT-6 (Codex research session)"
+    date: "2026-12-03"
+    prompt: "Write an original Russian maintenance request with one long uninterrupted chain of noun complements, for checking AIR001 with syntax-aware breathing."
+    note: "One predicate governs an extended repair request. The nested noun complements offer no clause boundary; verify the overflow with both syntax settings."
+    text: "⟦Мы получили запрос на срочный ремонт запасного привода главного насоса старой станции подачи чистой воды в северные жилые кварталы нашего города.⟧"
 
 AIR002:
   - id: air002-01-otchet

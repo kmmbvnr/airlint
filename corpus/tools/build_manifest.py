@@ -113,7 +113,7 @@ def main():
         "",
         "- AI texts come from one model (claude-opus-5-5), generated in-session, not via a clean API call."
         " Other vendors can be added with `add_ai.py` (see #3).",
-        "- Defect texts were written by the same agent; QA should review the labels (#12).",
+        "- Defect texts are agent-written; each sidecar identifies its source. QA should review the labels (#12).",
         "- Breath points (#65): 5 texts carry a **reference** annotation, `breath_points` /"
         " `pauses_no_breath` offsets (`lit-bunin-dykhanie`, `lit-chekhov-toska`, `nf-aurora`,"
         " `nf-antibiotics`, `ai-claude-opus-5-5-infostyle-aurora`). Source: ai-annotator"
