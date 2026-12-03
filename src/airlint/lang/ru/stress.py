@@ -223,6 +223,17 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         if "-" not in written:
             continue
         parts = written.split("-")
+        if (
+            len(parts) == 2
+            and parts[1] in {"таки", "ка"}
+            and token.stress is not None
+            and token.stress > len(parts[0])
+        ):
+            host = token.norm[: len(parts[0])]
+            aligned = align_marks(host, backend.accentuate(host))
+            restored, marks = aligned if aligned else (host, set())
+            token.norm = restored + "-" + parts[1]
+            token.stress = max(marks) if marks else fallback_stress(restored)
         if any(part in _BOUND_PARTS for part in parts):
             continue
         offsets = []
