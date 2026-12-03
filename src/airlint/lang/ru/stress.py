@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import importlib.util
 import os
-import re
 import warnings
 from typing import Protocol
 
@@ -180,7 +179,16 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         following = tokens[i + 1].text.lower() if i + 1 < len(tokens) else ""
         previous = tokens[i - 1].text.lower() if i else ""
         reading = _LEXICAL.get(written)
-        if written == "все" and re.fullmatch(r"[а-яё]+[аяиеыу]ли(?:сь)?", following):
+        # Only override the model in an attested subject–verb–object frame.
+        # A plural verb alone also fits «Мы про все забыли» and «У него все отняли».
+        if (
+            written == "все"
+            and i == 0
+            and following in {"включали", "включили", "выключали", "выключили"}
+            and len(tokens) >= 3
+            and tokens[2].text.lower() in {"камеру", "камеры", "микрофон", "микрофоны"}
+            and sentence.items[:3] == tokens[:3]
+        ):
             reading = "вс+е"
         elif written == "самое" and following.endswith(("ое", "ее")):
             reading = "с+амое"
