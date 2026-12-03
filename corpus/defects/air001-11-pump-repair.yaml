@@ -1,0 +1,19 @@
+id: air001-11-pump-repair
+section: defects
+source: 'original Russian fixture for airlint #100'
+license: CC0 1.0
+author_or_model: GPT-6 (Codex research session)
+date: '2026-12-03'
+prompt: Write an original Russian maintenance request with one long uninterrupted chain of noun complements, for checking AIR001 with syntax-aware breathing.
+mode: prose
+expected_defects:
+- AIR001
+tempts_rule: null
+also_acceptable:
+- AIR002
+spans:
+- start: 0
+  end: 145
+  rule: AIR001
+  text: Мы получили запрос на срочный ремонт запасного привода главного насоса старой станции подачи чистой воды в северные жилые кварталы нашего города.
+note: One predicate governs an extended repair request. The nested noun complements offer no clause boundary; verify the overflow with both syntax settings.

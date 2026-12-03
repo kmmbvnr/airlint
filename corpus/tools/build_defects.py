@@ -74,18 +74,22 @@ def main():
             meta = {
                 "id": it["id"],
                 "section": "defects",
-                "source": "written for the airlint corpus (#3)",
+                "source": it.get("source", "written for the airlint corpus (#3)"),
                 "license": "CC0 1.0",
-                "author_or_model": "airlint research agent (claude-opus-5-5)",
-                "date": "2026-12-01",
-                "prompt": None,
+                "author_or_model": it.get(
+                    "author_or_model", "airlint research agent (claude-opus-5-5)"
+                ),
+                "date": it.get("date", "2026-12-01"),
+                "prompt": it.get("prompt"),
                 "mode": it.get("mode", "prose"),
                 "expected_defects": expected,
                 "tempts_rule": it.get("tempts") if is_control else None,
                 # Rules that may also fire without counting as a false positive (telegraph text is
                 # pause-heavy and full of terminal falls by nature).
                 "also_acceptable": sorted(
-                    set(ALSO_OK.get(rule, [])) | {s["rule"] for s in it.get("secondary", [])}
+                    set(ALSO_OK.get(rule, []))
+                    | set(it.get("also_acceptable", []))
+                    | {s["rule"] for s in it.get("secondary", [])}
                 ),
                 "spans": [{"start": a, "end": b, "rule": rule, "text": text[a:b]} for a, b in spans]
                 + secondary_spans(text, it),

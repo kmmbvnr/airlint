@@ -7,13 +7,10 @@ date: '2026-12-01'
 prompt: null
 mode: prose
 expected_defects:
-- AIR001
+- none
 tempts_rule: null
 also_acceptable:
+- AIR001
 - AIR002
-spans:
-- start: 66
-  end: 273
-  rule: AIR001
-  text: А потом без всякой остановки и без единой передышки пришлось подниматься по крутой тропе через весь сосновый лес до самой вершины холма где стояла старая пожарная вышка и откуда открывался вид на всю долину.
-note: two long groups; the first is fine with a natural pause, the second overruns
+spans: []
+note: Optional-inhale control (#100). The relative clause after холма permits a breath before где even without its comma. A continuous delivery can overrun; AIR001 is not required with syntax enabled.
