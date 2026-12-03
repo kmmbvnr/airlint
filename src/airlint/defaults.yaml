@@ -149,6 +149,8 @@ rules:
   ART002:   # consonant-repeat (#9): onset alliteration and sibilant runs (decision D3)
     enabled: true
     params:
+      liquid_alternation_window: 6
+      liquid_alternation_min_switches: 3
       min_onset_run: 3           # consecutive content words with the same onset consonant
       sibilant_window: 6         # syllables, inside one phrase (a pause breaks the run)
       min_sibilants: 5           # sibilants/affricates in the window

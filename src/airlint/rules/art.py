@@ -8,6 +8,7 @@ part of the next word (decision D2), so «в страну» is one word with an 
 from __future__ import annotations
 
 import itertools
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
@@ -293,10 +294,54 @@ def _sibilant_run(
         )
 
 
+def _liquid_alternations(ctx: LintContext, phrase: list[Token]) -> Iterator[Diagnostic]:
+    # Follow the research window from vowel to vowel across spoken word boundaries.
+    # Retain the first liquid and distinct obstruents in each interval.
+    intervals = []
+    liquid = None
+    anchors = set()
+    for token in phrase:
+        for phone in token.phonemes:
+            if phone.is_vowel:
+                intervals.append((liquid, anchors))
+                liquid, anchors = None, set()
+            elif phone.cls is PhonemeClass.LIQUID:
+                if liquid is None:
+                    liquid = (base_symbol(phone), token)
+            elif phone.cls not in SONORANTS and phone.cls is not PhonemeClass.GLIDE:
+                # The research anchor inventory excludes Russian в.
+                symbol = base_symbol(phone)
+                if symbol != "v":
+                    anchors.add(symbol)
+    if intervals and (liquid or anchors):
+        prev, obs = intervals[-1]
+        intervals[-1] = (prev or liquid, obs | anchors)
+    spans = []
+    window = int(ctx.params["liquid_alternation_window"])
+    for i in range(len(intervals)):
+        voiced = [(liq, obs) for liq, obs in intervals[i : i + window] if liq]
+        common = Counter(a for _, obs in voiced for a in obs)
+        if max(common.values(), default=0) < 3:
+            continue
+        changes = sum(a[0] != b[0] for (a, _), (b, _) in itertools.pairwise(voiced))
+        if changes >= ctx.params["liquid_alternation_min_switches"]:
+            spans.append((voiced[0][0][1].start, voiced[-1][0][1].end))
+    for start, end in _merge(spans):
+        yield ctx.diagnostic(
+            start,
+            end,
+            f"Alternating р and л around a repeated consonant in «{_quote(ctx, start, end)}». "
+            "Try replacing one of the words.",
+            {"liquid_alternation": True},
+        )
+
+
 def check_consonant_repeat(ctx: LintContext) -> Iterator[Diagnostic]:
     for sentence in ctx.analysis.text.sentences:
         yield from _onset_repeats(ctx, sentence)
         yield from _sibilant_runs(ctx, sentence)
+        for phrase in phrases(sentence):
+            yield from _liquid_alternations(ctx, phrase)
 
 
 # --- ART003 stress-rhythm -----------------------------------------------------------------
