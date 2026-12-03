@@ -1,6 +1,6 @@
 # English prose acceptance
 
-**The first 52-file English rules and Kokoro acceptance run passed at [dee66e3](https://github.com/kmmbvnr/airlint/commit/dee66e35686997a5a10970165c7be4f82037a255).** A clean wheel passed the frozen TXT/Markdown, CLI/API, arrow-list and pronunciation controls. The repeated draft triggered the real-model pitch warning; its edit and the intentional commands stayed silent. The final suite passed 652 tests, including 108 golden controls.
+**Final verdict: pass on [8bccba6](https://github.com/kmmbvnr/airlint/commit/8bccba68f6e2c899aa593d1ba8ba051b4a6ed3b7).** A fresh wheel passed rules and real offline Kokoro checks in TXT and Markdown. The cross-item warning is gone in both arrow fixtures. The continuous pitch positive and the positive inside a single item survive. The integrated suite passed 653 tests, including 108 golden controls.
 
 The rules wheel at [d442594](https://github.com/kmmbvnr/airlint/commit/d44259420f4b0022869fa9980617bfb53c499cb4) found both kinds of deliberately difficult draft. It recommended rewriting a long administrative request and flagged the repeated cadence of two six-sentence runs. The corresponding edits, the short emergency instructions and the human passage were silent. These are editorial judgments on a small, constructed sample.
 
@@ -52,7 +52,7 @@ Built the wheel from dee66e35686997a5a10970165c7be4f82037a255, installed its eng
 | Three short arrows and following prose | 6.806 s | 6.975 s | Four separate sentences; neither backend flagged the list. |
 | Markdown with a genuinely long arrow item | 17.684 s | 20.500 s | AIR001 stayed at [30,277) in both modes. It includes only the long item. |
 
-Each backend processed all 52 frozen TXT/Markdown files. On each of the 26 TXT inputs, its CLI and Python API agreed exactly on rule IDs, offsets and messages. Relative to rules, Kokoro added one PRO001 and removed one RHY001, both on the repeated review draft. Every other TXT finding retained its rule and offsets. No unsuitable English warning appeared on either set of deliberate commands. The frozen PRO001 negatives cover differing rhythms and a change of topic. The initial list control was silent; the supplemental arrow case below exposes a separate failure. These results describe a single synthetic US voice and a small test set; they do not measure agreement with human listeners.
+Each backend processed all 52 frozen TXT/Markdown files. On each of the 26 TXT inputs, its CLI and Python API agreed exactly on rule IDs, offsets and messages. Relative to rules, Kokoro added one PRO001 and removed one RHY001, both on the repeated review draft. Every other TXT finding retained its rule and offsets. No unsuitable English warning appeared on either set of deliberate commands. The frozen PRO001 negatives cover differing rhythms and a change of topic. The original plain-text arrow control was silent. The full per-format comparison below corrects the initial Markdown assessment. These results describe a single synthetic US voice and a small test set; they do not measure agreement with human listeners.
 
 To reproduce, install the wheel with its english-neural extra and run the following commands. Use an empty AIRLINT_CACHE with AIRLINT_OFFLINE=1 to check the missing-model error before acquisition. The fixture text and the historical rules results are linked above.
 
@@ -74,4 +74,16 @@ The PM supplied a second arrow passage after the initial 52-file run. Prepend te
 When the problems recur, notify the editor.
 ```
 
-At dee66e3, four distinct breath groups and no AIR001 were correct in both formats. Kokoro nevertheless raised PRO001 [12,164), correlation 0.928, across the three Markdown items and the following prose. The identical TXT was silent. The continuous review paragraph retained PRO001 [0,139), correlation 0.981, in both formats. Overall acceptance awaits a repair for the cross-item Markdown warning.
+At dee66e3, four distinct breath groups and no AIR001 were correct in both formats. Kokoro nevertheless raised PRO001 [12,164), correlation 0.928, across the three Markdown items and the following prose. The identical TXT was silent. The continuous review paragraph retained PRO001 [0,139), correlation 0.981, in both formats. The initial verdict also missed a distinct PRO001 on the original Markdown arrow control, [13,99). Its TXT counterpart was silent. The earlier aggregate rule table counts TXT, so it did not reveal the Markdown-only difference.
+
+## Final clean wheel after the Markdown repair
+
+Built and installed the wheel from 8bccba68f6e2c899aa593d1ba8ba051b4a6ed3b7 into another fresh Python 3.12 environment. Replayed the 52 frozen files under each backend, compared both public APIs, checked the empty-cache error, and verified default Russian against explicit ru. Replayed six supplemental files under each backend using the same cached real af_heart model offline.
+
+| Supplemental control | Final TXT | Final Markdown |
+|---|---|---|
+| Exact four lines after ten blank lines | Four groups; no AIR001 or PRO001 | Four groups; no AIR001 or PRO001 |
+| Continuous six-sentence review paragraph | PRO001 [0,139), correlation 0.981 | PRO001 [0,139), correlation 0.981 |
+| Same paragraph inside one arrow item | PRO001 [2,141), correlation 0.981 | PRO001 [2,141), correlation 0.981 |
+
+On the original 52 files the only change to the neural findings was removal of the false cross-item PRO001 [13,99) on the original Markdown arrow fixture. The original rules findings were unchanged. All 26 TXT comparisons matched their respective CLI/API outputs under both backends. The full suite passed all 653 tests, and the golden suite passed all 108 separately.
