@@ -221,3 +221,12 @@ def test_air002_preserves_suspension_after_colon():
     assert diag.metrics["subject"] == "Директор"
     assert diag.metrics["verb"] == "согласился"
     assert text[diag.start : diag.end] == CONVERB.rstrip(".")
+
+
+def test_deep_dependency_subtree_preserves_source_order():
+    from airlint.phonetics import Token
+    from airlint.syntax import Tree
+
+    tree = Tree([Token("дома", "дома", i, i + 1, head=i - 1 if i else None) for i in range(5000)])
+    assert tree.subtree(0) == list(range(5000))
+    assert tree.projective(1)

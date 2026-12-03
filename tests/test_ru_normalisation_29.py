@@ -91,7 +91,7 @@ def test_number_sign_and_time_keep_their_numbers():
 
 
 def test_whole_hours_drop_the_zero_minutes():
-    assert words("Работаем с 9:00 до 18:00.") == "работаем с девять до восемнадцать"
+    assert words("Работаем с 9:00 до 18:00.") == "работаем с девяти до восемнадцати"
 
 
 def test_underscore_word_does_not_vanish():
@@ -141,3 +141,15 @@ def test_inline_arrows_and_wrapped_prose_are_not_list_items():
 
     assert not plain_list("Маршрут А → Б\nпродолжается здесь.\n→ Один пример").items
     assert not plain_list("→ Один пример\nОбычный абзац.\n→ Другой пример").items
+
+
+def test_clock_range_source_slices_and_reset():
+    text = "С 9:00 до 18:00."
+    (sentence,) = get_backend("ru").analyze(text).sentences
+    assert [(t.norm, text[t.start : t.end]) for t in sentence.tokens] == [
+        ("с", "С"),
+        ("девяти", "9:00"),
+        ("до", "до"),
+        ("восемнадцати", "18:00"),
+    ]
+    assert [p.kind for p in sentence.items if isinstance(p, Pause)] == [PauseKind.FULL_STOP]

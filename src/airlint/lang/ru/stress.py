@@ -200,12 +200,15 @@ def _refine_readings(sentence: Sentence, backend: StressBackend) -> None:
         following = tokens[i + 1].text.lower() if i + 1 < len(tokens) else ""
         previous = tokens[i - 1].text.lower() if i else ""
         reading = _LEXICAL.get(written)
+        verb_index = 2 if following == "уже" else 1
         if (
             written == "все"
             and i == 0
-            and len(tokens) >= 3
-            and sentence.items[:3] == tokens[:3]
-            and _plural_subject(following, tokens[2].text.lower())
+            and len(tokens) >= verb_index + 2
+            and sentence.items[: verb_index + 2] == tokens[: verb_index + 2]
+            and _plural_subject(
+                tokens[verb_index].text.lower(), tokens[verb_index + 1].text.lower()
+            )
         ):
             reading = "вс+е"
         elif written == "самое" and following.endswith(("ое", "ее")):
