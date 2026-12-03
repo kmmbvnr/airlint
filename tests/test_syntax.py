@@ -221,3 +221,21 @@ def test_air002_preserves_suspension_after_colon():
     assert diag.metrics["subject"] == "Директор"
     assert diag.metrics["verb"] == "согласился"
     assert text[diag.start : diag.end] == CONVERB.rstrip(".")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Старый дом, стоявший на окраине деревни у самого леса и много лет пустовавший после смерти прежних хозяев, наконец купили.",
+        "Вязкая, кислая по составу, низкотемпературная магма, выдавливаясь из жерла, образует экструзивные купола (игла Монтань-Пеле, 1902 год).",
+    ],
+)
+def test_air002_rejects_unlicensed_subject_predicate(text):
+    assert not fired(text, "AIR002")
+
+
+def test_personal_name_belongs_to_subject():
+    text = "Иван Великопольский, студент духовной академии, сын дьячка, возвращаясь с тяги домой, шел всё время заливным лугом по тропинке."
+    (diag,) = fired(text, "AIR002")
+    assert diag.metrics["subject"] == "Иван Великопольский"
+    assert "while «студент" in diag.message

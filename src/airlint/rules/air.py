@@ -205,6 +205,14 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 v = converb
             if v <= s or not _verbal_predicate(tree, v):
                 continue
+            # A singular noun cannot alone control a finite plural verb. Russian
+            # inanimate accusatives often look identical to nominatives (#110).
+            if (
+                subj.feats.get("Number") == "Sing"
+                and tokens[v].feats.get("Number") == "Plur"
+                and not tree.deps(s) & {"conj", "nummod", "nummod:gov"}
+            ):
+                continue
             # A colon can introduce a new clause even when the parser attaches its
             # predicate to a subject in the preceding clause (#162).
             if any(subj.end <= colon < tokens[v].start for colon in colons):
@@ -224,18 +232,32 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 inserted = [i for i in range(s + 1, v) if i not in own]
             else:
                 inserted = sorted({i for c in parts for i in tree.subtree(c)} - own)
+            subject_end = s
+            if subj.pos == "PROPN":
+                while subject_end + 1 < v:
+                    following = tokens[subject_end + 1]
+                    gap = ctx.source.text[tokens[subject_end].end : following.start]
+                    if (
+                        following.pos not in {"PROPN", "ADJ"}
+                        or not following.text.istitle()
+                        or not gap.isspace()
+                    ):
+                        break
+                    subject_end += 1
+                inserted = [i for i in inserted if i > subject_end]
             if not inserted:
                 continue
             seconds = sum(token_seconds(tokens[i], cfg) for i in inserted)
             if seconds <= max_seconds:
                 continue
             a, b = tokens[inserted[0]].start, tokens[inserted[-1]].end
+            subject_text = ctx.source.text[subj.start : tokens[subject_end].end]
             yield ctx.diagnostic(
                 subj.start,
                 tokens[v].end,
-                f"Suspended predicate: «{subj.text}» waits {seconds:.1f} s for its verb "
+                f"Suspended predicate: «{subject_text}» waits {seconds:.1f} s for its verb "
                 f"«{tokens[v].text}» while «{_quote(ctx.source.text[a:b])}» is inserted",
-                {"seconds": round(seconds, 2), "subject": subj.text, "verb": tokens[v].text},
+                {"seconds": round(seconds, 2), "subject": subject_text, "verb": tokens[v].text},
             )
 
 
@@ -261,6 +283,10 @@ def _misattached_converb(
     h = tree.tokens[head]
     if head <= s or h.feats.get("VerbForm") != "Conv" or _has_aux(tree, head):
         return None
+    # A converb governed by a following finite predicate already provides
+    # a direct attachment. Other (misparsed) verbs may occur much later.
+    if h.head is not None and h.head > head and _verbal_predicate(tree, h.head):
+        return h.head
     # The converb is often parsed as the root, so its subtree swallows the real predicate:
     # take the next finite verb after it that is not the verb of a nested clause
     # («…, которые привели сотрудники, согласился»): no subject of its own, and no subordinator
