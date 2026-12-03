@@ -38,7 +38,7 @@ turns the first-use download off. The level-2 model is never downloaded during `
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
+uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
 uv run airlint models download|list
 ```
 
@@ -80,6 +80,13 @@ JSON output (`--format json`):
 
 `start`/`end` are character offsets (Unicode code points) into the file as read, with a
 UTF-8 BOM removed. Lines and columns are 1-based.
+
+Use `airlint check story.txt --format html > story.html` to inspect the original text,
+breath groups and underlined findings. Hover to read timing, tank levels and messages.
+For the timeline alone, use `--format svg`. Bar width shows duration, height shows air use,
+and the orange bars mark groups where the reader ran out of air.
+
+![Breath timeline of the sample landing-page paragraph](examples/breath-map.svg)
 
 ## Before / after
 

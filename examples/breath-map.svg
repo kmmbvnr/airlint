@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 60" role="img">
+<title>Breath timeline</title>
+<style>@media(prefers-color-scheme:dark){svg{color:white}}</style>
+<g><title>&lt;stdin&gt;</title>
+<rect x="0.0000" y="44.54" width="137.0317" height="13.46" fill="currentColor" fill-opacity="0.46"><title>Напоминания о звонках. · 1.44 s · air 100% → 83% · reset: full_stop</title></rect>
+<rect x="137.0317" y="41.93" width="148.4800" height="16.07" fill="currentColor" fill-opacity="0.49"><title>Автоматические письма. · 1.56 s · air 100% → 78% · reset: full_stop</title></rect>
+<rect x="285.5117" y="46.23" width="116.0828" height="11.77" fill="currentColor" fill-opacity="0.44"><title>Задачи для команды. · 1.22 s · air 100% → 86% · reset: full_stop</title></rect>
+<rect x="401.5946" y="35.05" width="328.6507" height="22.95" fill="currentColor" fill-opacity="0.58"><title>CRM берёт рутину на себя, а вы занимаетесь главным — · 3.44 s · air 100% → 64% · reset: dash</title></rect>
+<rect x="730.2453" y="49.02" width="69.7547" height="8.98" fill="currentColor" fill-opacity="0.40"><title>продажами. · 0.73 s · air 100% → 92% · reset: full_stop</title></rect>
+</g>
+</svg>

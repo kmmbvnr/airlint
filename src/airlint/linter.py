@@ -162,6 +162,7 @@ class LintResult:
     diagnostics: list[Diagnostic]
     summary: dict[str, Any] = field(default_factory=dict)
     analysis: Analysis | None = None
+    source_text: str = ""
 
 
 def lint(source: SourceText, config: Config) -> LintResult:
@@ -182,5 +183,9 @@ def lint(source: SourceText, config: Config) -> LintResult:
     diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
     summary = {**ctx.analysis.summary, **ctx.summary}
     return LintResult(
-        path=source.path, diagnostics=diagnostics, summary=summary, analysis=ctx.analysis
+        path=source.path,
+        diagnostics=diagnostics,
+        summary=summary,
+        analysis=ctx.analysis,
+        source_text=source.text,
     )

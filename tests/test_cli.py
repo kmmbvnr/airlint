@@ -137,3 +137,31 @@ def test_empty_directory_exit_2(capsys, tmp_path):
 
 def test_version(capsys):
     assert cli.main(["--version"]) == 0
+
+
+def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_path, fake_rule):
+    from html import unescape
+    from xml.etree import ElementTree
+
+    source = tmp_path / "пример.md"
+    source.write_text("Шаг `<x>&`. Кашшш.", encoding="utf-8")
+    other = tmp_path / "другой.txt"
+    other.write_text("Он вошёл.", encoding="utf-8")
+    code, svg, _ = run(capsys, str(source), str(other), "--format", "svg")
+    assert code == 1
+    root = ElementTree.fromstring(svg)
+    rows = root.findall("{*}g")
+    assert len(rows) == 2
+    bars = rows[0].findall("{*}rect")
+    assert len(bars) == 2
+    assert all(float(b.attrib["width"]) > 0 and float(b.attrib["height"]) > 0 for b in bars)
+    assert "AIR001 test finding" in bars[-1].findtext("{*}title")
+    assert rows[0].find("{*}path") is not None
+
+    code, html, _ = run(capsys, str(source), "--format", "html")
+    assert code == 1
+    assert "&lt;x&gt;&amp;" in html
+    assert "<x>" not in html
+    assert "<u " in html and "AIR001 test finding" in html
+    assert "air 100% →" in unescape(html)
+    assert 'src="http' not in html
