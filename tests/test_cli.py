@@ -152,9 +152,13 @@ def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_p
     root = ElementTree.fromstring(svg)
     rows = root.findall("{*}g")
     assert len(rows) == 2
-    bars = rows[0].findall("{*}rect")
+    bars = rows[0].findall('{*}g[@class="bar"]')
     assert len(bars) == 2
-    assert all(float(b.attrib["width"]) > 0 and float(b.attrib["height"]) > 0 for b in bars)
+    for bar in bars:
+        rect = bar.find("{*}rect")
+        assert float(rect.attrib["width"]) > 0 and float(rect.attrib["height"]) > 0
+        assert bar.attrib["tabindex"] == "0"
+        assert bar.find("{*}foreignObject/{*}div").text == bar.findtext("{*}title")
     assert "AIR001 test finding" in bars[-1].findtext("{*}title")
     assert rows[0].find("{*}path") is not None
 
@@ -181,3 +185,14 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     assert f"{path}:1:1: AIR001" in output
     assert "Rewrite the passage before «специалиста»" in output
     assert f"line 1, column {text.index('специалиста') + 1}" in output
+
+
+def test_breath_map_leaves_silent_fence_outside_group_markup(capsys, tmp_path):
+    from html import unescape
+
+    source = tmp_path / "план.md"
+    source.write_text("# План встреч\n\n```text\nкод встречи\n```\n\nГотово.\n")
+    _, html, _ = run(capsys, str(source), "--no-syntax", "--format", "html")
+    passage = unescape(html.split("<p>", 1)[1].split("</p>", 1)[0])
+    assert "</span>\n\n```text\nкод встречи\n```\n\n<span " in passage
+    assert 'tabindex="0"' in passage
