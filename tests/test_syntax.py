@@ -221,3 +221,32 @@ def test_air002_preserves_suspension_after_colon():
     assert diag.metrics["subject"] == "Директор"
     assert diag.metrics["verb"] == "согласился"
     assert text[diag.start : diag.end] == CONVERB.rstrip(".")
+
+
+@pytest.mark.parametrize(
+    ("file", "fragment"),
+    [
+        ("lit-pushkin-vystrel", "ни| было"),
+        ("lit-pushkin-metel", "дышать| не можем"),
+        ("ai-claude-opus-5-5-default-baikal", "рачка| эпишуры"),
+        ("ai-claude-opus-5-5-default-moon", "3474| километров"),
+    ],
+)
+def test_syntax_pause_preserves_dependent_phrases(file, fragment):
+    from pathlib import Path
+
+    path = next((Path(__file__).parents[1] / "corpus").rglob(file + ".txt"))
+    text = path.read_text()
+    before, after = fragment.split("|")
+    boundary = text.index(before + after) + len(before)
+    assert all(p.start != boundary for p in pauses(text) if p.kind is PauseKind.SYNTAX)
+
+
+def test_parallel_complements_after_an_intervening_list():
+    from pathlib import Path
+
+    text = (Path(__file__).parents[1] / "corpus/human/literary/lit-bunin-dykhanie.txt").read_text()
+    boundary = text.index(", что она способна")
+    comma = next(p for p in pauses(text) if p.kind is PauseKind.COMMA and p.start == boundary)
+    assert comma.optional and comma.refill
+    assert any(g.end == boundary + 1 for g in airlint.analyze_text(text).breath_groups)
