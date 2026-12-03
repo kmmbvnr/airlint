@@ -10,11 +10,14 @@
 #   source       literature.md entry id(s), or "CONCEPT" / "D<n>" for the decisions log
 #   config_path  where the value goes in src/airlint/defaults.yaml (#4/#6), if it maps 1:1
 #
+# English research decisions (#70) sit under en. A null value is inactive or unavailable.
+# See stack-en.md for primary sources, duration classes and evaluation limits.
 # STATUS: for review (#1). See parameters.md for the table and literature.md for sources.
 
 # --- speaking rate and the air tank -------------------------------------------------------
 
 speaking_rate_read_syl_per_s:
+  en: {value: 5.39, confidence: source, note: "English plain reading, Table 1 of Syllabic reduction; clear reading 4.19."}
   value: 5.5
   range: [4.8, 6.7]
   unit: syllables/s
@@ -23,6 +26,7 @@ speaking_rate_read_syl_per_s:
   note: articulation rate of read Russian prose, pauses excluded
 
 tank_seconds:
+  en: {value: 8, confidence: assumption, note: "Retain operational headroom. Wang reading mean 4.05 s, maximum 9.36 s; capacity is not a measured percentile."}
   value: 8.0
   previous_value: 6.0
   unit: s of neutral speech (air = 1.0)
@@ -32,6 +36,7 @@ tank_seconds:
   note: "Raised 6 -> 8 in #43. Read breath groups average 4.05 s (SD 1.5, max 9.36 s; wang2010), so 8 s is the ~99.6th percentile under a normal fit, and podcast speech has a 95th percentile of 7.9 s (szekely2020). With voiceless-fricative airflow at 1.4-1.5, a nominal 8 s tank empties after ~7-7.5 s of real Russian, which matches QA's finding that 30-38-syllable sentences (5.7-7.8 s) are read in one breath and real problems are >= 9 s. English breath data; no Russian breath-group durations found."
 
 max_breath_seconds:
+  en: {value: 8, confidence: assumption, note: "Start warning at the chosen tank duration; calibrate on English passages."}
   value: 8.0
   previous_value: 6.0
   unit: s
@@ -41,6 +46,7 @@ max_breath_seconds:
   note: "warning threshold, kept equal to tank_seconds (#43)"
 
 error_breath_seconds:
+  en: {value: 10, confidence: assumption, note: "Round above the longest group in the Wang reading sample; no clinical cutoff."}
   value: 10.0
   unit: s
   confidence: derived
@@ -51,6 +57,7 @@ error_breath_seconds:
 # --- pauses by boundary ------------------------------------------------------------------
 
 pause_comma_s:
+  en: {value: 0.145, confidence: derived, note: "Campione: proxy 0.433 times 0.336 s conditional geometric mean; approximation, not an observed arithmetic mean."}
   value: 0.175
   range: [0.15, 0.34]
   unit: s
@@ -59,6 +66,7 @@ pause_comma_s:
   note: "expected value 0.54 x 336 ms = 181 ms, which matches the CONCEPT value. Better model: pause in 54% of commas (outside tight-comma contexts), 336 ms when present"
   config_path: engine.pauses.comma.duration
 refill_comma:
+  en: {value: 0, confidence: assumption, note: "A printed comma alone provides no evidence of an inhale; handle clause boundaries separately."}
   value: 0.0
   unit: share of tank
   confidence: assumption
@@ -66,6 +74,7 @@ refill_comma:
   config_path: engine.pauses.comma.refill
 
 pause_semicolon_s:
+  en: {value: 0.336, confidence: assumption, note: "Use the pooled weak-mark geometric mean conditional on a pause (Campione); no separate English estimate."}
   value: 0.35
   range: [0.3, 0.4]
   unit: s
@@ -73,6 +82,7 @@ pause_semicolon_s:
   source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean)
   config_path: engine.pauses.semicolon.duration
 pause_colon_s:
+  en: {value: 0.336, confidence: assumption, note: "Same pooled weak-boundary proxy as semicolon (Campione)."}
   value: 0.35
   range: [0.3, 0.4]
   unit: s
@@ -80,6 +90,7 @@ pause_colon_s:
   source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean)
   config_path: engine.pauses.colon.duration
 pause_dash_s:
+  en: {value: 0.35, confidence: assumption, note: "Use the partial-boundary baseline; the dash was not separately measured."}
   value: 0.35
   range: [0.3, 0.4]
   unit: s
@@ -87,6 +98,7 @@ pause_dash_s:
   source: campione2002b (colon and semicolon are counted with "weak" punctuation, 336 ms geometric mean) ; dash not measured there
   config_path: engine.pauses.dash.duration
 refill_partial:
+  en: {value: 0.5, confidence: assumption, note: "Retain the partial-boundary tank rule; measured English volumes by mark are unavailable."}
   value: 0.5
   unit: share of tank
   confidence: assumption
@@ -94,6 +106,7 @@ refill_partial:
   config_path: engine.pauses.{semicolon,colon,dash}.refill
 
 pause_full_stop_s:
+  en: {value: 0.598, confidence: assumption, note: "Campione strong-mark geometric mean across five languages including English, conditional on a pause."}
   value: 0.6
   range: [0.5, 0.6]
   unit: s
@@ -101,6 +114,7 @@ pause_full_stop_s:
   source: campione2002b (strong punctuation 598 ms, read speech, 5 languages); zhemerova2009 citing Bondarko (514 ms mean pause in read Russian, secondary)
   config_path: engine.pauses.full_stop.duration
 pause_paragraph_s:
+  en: {value: 0.8, confidence: assumption, note: "Longer than an ordinary sentence boundary; retain engine default for initial QA."}
   value: 0.8
   unit: s
   confidence: assumption
@@ -108,18 +122,21 @@ pause_paragraph_s:
   config_path: engine.pauses.paragraph.duration
 
 inhale_min_pause_s:
+  en: {value: 0.25, confidence: source, note: "Wang: shortest measured inter-breath interval during reading, not a universal physiological minimum."}
   value: 0.25
   unit: s
   confidence: source
   source: wang2010 (minimum inter-breath pause 0.25 s in reading); kallay2019 (intakes 0.30-0.35 s)
 
 pause_share_natural:
+  en: {value: [0.15, 0.25], confidence: assumption, note: "Descriptive prior only; Wang inter-breath 0.64 s and group 4.05 s omit pauses inside a group."}
   value: [0.15, 0.25]
   unit: share of total time
   confidence: derived
   source: wang2010, werner2022, campione2002b
   note: "per breath cycle: breath group 4.05 s + inter-breath pause 0.64 s; plus 0.5 non-breath pause (werner2022 2:1 ratio) x ~0.34 s; pause share = (0.64 + 0.17) / (4.69 + 0.17) = 17%, inside the CONCEPT band"
 pause_share_max:
+  en: {value: 0.45, confidence: assumption, note: "Match active RHY002 configuration pending labelled English examples."}
   value: 0.35
   range: [0.35, 0.5]
   unit: share of total time
@@ -130,6 +147,7 @@ pause_share_max:
 # --- rhythm rules ------------------------------------------------------------------------
 
 idle_reset_air:
+  en: {value: null, confidence: assumption, note: "Inactive historical key. Use D14 idle_seconds 1.5 and frame_seconds 3.6 independently of tank size."}
   value: 0.75
   range: [0.75, 0.8]
   unit: share of tank left at a full stop
@@ -137,12 +155,14 @@ idle_reset_air:
   source: CONCEPT
   config_path: rules.RHY001.params.idle_reset_air
 telegraph_run:
+  en: {value: 4, confidence: assumption, note: "Preserve D6 framing and run logic as editorial heuristics."}
   value: 4
   unit: consecutive breath groups
   confidence: assumption
   source: D6
   config_path: rules.RHY001.params.min_run
 max_falls_per_10s:
+  en: {value: 4, confidence: assumption, note: "Retain initial cadence budget; exclude uncertain questions per English RHY003 proposal."}
   value: 4
   range: [4, 5]
   unit: terminal falls per 10 s of speech
@@ -150,11 +170,13 @@ max_falls_per_10s:
   source: CONCEPT
   config_path: rules.RHY003.params.max_falls_per_10s
 metronome_band:
+  en: {value: [3.6, 4.8], unit: s, confidence: assumption, note: "Seconds, per D14; supersedes the historical Russian share-of-tank field."}
   value: [0.6, 0.8]
   unit: share of tank per breath group
   confidence: assumption
   source: D10
 metronome_window:
+  en: {value: 5, confidence: assumption, note: "Keep window length comparable across language evaluations."}
   value: 5
   range: [4, 5]
   unit: breath groups
@@ -165,6 +187,7 @@ metronome_window:
 # --- phoneme durations and air cost ------------------------------------------------------
 
 stressed_to_unstressed_vowel_ratio:
+  en: {value: 1.75, confidence: assumption, note: "Provisional stress factor on schwa-like baseline; cmu_com_kal phone means do not control vowel identity for stress."}
   value: 1.75
   range: [1.5, 2.0]
   unit: ratio
@@ -173,6 +196,7 @@ stressed_to_unstressed_vowel_ratio:
   note: to be split into 1st pre-stressed and other unstressed positions
 
 max_unstressed_run:
+  en: {value: null, confidence: assumption, note: "Disable warnings during first English evaluation; log runs of 7 or more, treating secondary stress as a break."}
   value: 7
   previous_value: 6
   unit: syllables
@@ -182,11 +206,13 @@ max_unstressed_run:
   note: "raised to 7 in #51; no literature limit found (articulation.md section 3)"
 
 airflow_voiceless_vs_voiced_consonant:
+  en: {value: 2.7, confidence: assumption, note: "Retain relative volume prior from Russian research table; volume per consonant is not air per second."}
   value: 2.7
   unit: ratio of expelled air volume per consonant
   confidence: source
   source: vanhattum (28.9 ml vs 10.8 ml, 30 speakers)
 airflow_voiceless_fricative_vs_vowel:
+  en: {value: 2.0, confidence: assumption, note: "Same unmeasured multiplier as Russian; recheck effective tank on English readings."}
   value: 2.0
   unit: ratio of airflow rate
   confidence: assumption
@@ -194,6 +220,7 @@ airflow_voiceless_fricative_vs_vowel:
   note: use as the air-cost multiplier for voiceless fricatives/affricates; vowels = 1.0
 
 inhale_probability_by_boundary:
+  en: {value: null, confidence: assumption, note: "No English equivalent verified for the Russian four-way boundary table."}
   value: {paragraph: 1.0, sentence: 0.94, clause: 0.65, within_clause: 0.34}
   unit: share of boundaries with an inhale
   confidence: source
@@ -201,12 +228,14 @@ inhale_probability_by_boundary:
   note: candidate basis for refill amounts per boundary type
 
 pretonic1_to_stressed_vowel_ratio:
+  en: {value: null, confidence: assumption, note: "Disable positional reduction; encode the lexical vowel including schwa."}
   value: 0.47
   range: [0.45, 0.5]
   unit: ratio of durations
   confidence: source
   source: balsaityte (native /a/ 100/220 ms, /o/ 56/115 ms); Bondarko 1998 via balsaityte (100/200, secondary)
 pretonic2_to_stressed_vowel_ratio:
+  en: {value: null, confidence: assumption, note: "English reduction cannot be inferred from distance to the next stressed vowel alone."}
   value: 0.36
   range: [0.25, 0.41]
   unit: ratio of durations
@@ -214,18 +243,21 @@ pretonic2_to_stressed_vowel_ratio:
   source: balsaityte (/a/ 90/220, /o/ 41/115); Bondarko 1998 (50/200, secondary)
 
 pause_no_punctuation_s:
+  en: {value: 0.289, confidence: assumption, note: "Campione pooled conditional geometric mean, usable only after predicting an actual syntactic pause."}
   value: 0.29
   unit: s
   confidence: source
   source: campione2002b (289 ms geometric mean)
   note: duration for predicted syntactic pauses without punctuation (#8 inhale allowance)
 pause_share_outside_punctuation:
+  en: {value: [0.064, 0.075], confidence: source, note: "Campione Fig. 5 gives English 6.4%, adjacent prose 7.5%. Discrepancy, not a confidence interval; descriptive only."}
   value: 0.157
   range: [0.075, 0.337]
   unit: share of all pauses
   confidence: source
   source: campione2002b
 comma_pause_realisation_rate:
+  en: {value: 0.433, confidence: derived, note: "1 minus 0.567 for English weak marks in Campione. Comma proxy, not a comma-only observation."}
   value: 0.54
   unit: share of commas read with a pause
   confidence: source
@@ -235,6 +267,7 @@ comma_pause_realisation_rate:
 
 
 min_sibilants:
+  en: {value: 5, confidence: assumption, note: "Log as a candidate onset-run threshold; comparative English read-aloud QA needed."}
   value: 5
   unit: sibilant onsets
   confidence: derived
@@ -243,12 +276,14 @@ min_sibilants:
   note: "keep 5 with info severity; 6 loses «Шла Саша по шоссе»"
 
 liquid_alternation_min_switches:
+  en: {value: null, confidence: assumption, note: "Disable Russian liquid-alternation warning without English positive and negative controls."}
   value: 3
   unit: р<->л switches among anchored liquid syllables
   confidence: derived
   source: goldstein2007 (anchored alternation mechanism); articulation.md section 1 (Карл у Клары = 3, 0/405 literary sentences >= 3)
   config_path: rules.ART002.params.liquid_alternation_min_switches (proposed)
 liquid_alternation_window:
+  en: {value: null, confidence: assumption, note: "Inactive with the English liquid-alternation rule disabled."}
   value: 6
   unit: syllables
   confidence: assumption
