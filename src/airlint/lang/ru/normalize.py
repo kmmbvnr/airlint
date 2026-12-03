@@ -205,6 +205,10 @@ def expand_number(
         if len(text) == 4 and (following in _YEAR_CASES or following == "г"):
             return _ordinal(n, year_case(previous, following))
         case = "g" if during else _PREPOSITION_CASES.get(previous, "n")
+        if previous == "перед" or (
+            previous == "с" and following.endswith(("ами", "ями", "ьми", "ом", "ем"))
+        ):
+            case = "i"
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")

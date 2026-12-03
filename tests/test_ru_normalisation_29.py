@@ -114,3 +114,16 @@ def test_time_unit_at_end_of_instruction():
     first, second = read("Позвоните в 9 ч. Потом заберите ключи.")
     assert first[-2:] == ["часов", "<full_stop>"]
     assert second[0] == "потом"
+
+
+@pytest.mark.parametrize(
+    ("text", "spoken"),
+    [
+        ("С 7 детьми.", "с семью детьми"),
+        ("Работа с 21 сотрудником.", "работа с двадцатью одним сотрудником"),
+        ("Перед 5 участниками.", "перед пятью участниками"),
+        ("С 7 декабря.", "с седьмого декабря"),
+    ],
+)
+def test_instrumental_numerals(text, spoken):
+    assert words(text) == spoken
