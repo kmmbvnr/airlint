@@ -14,6 +14,11 @@ Level 1 checks breathing, syntax, rhythm, and articulation with the default rule
 durations and pitch analysis (PRO001) with `--backend tts`, the `neural` extra, and the
 Silero model.
 
+[![Terminal demo showing the before and after checks on an AI-written landing page](examples/demo.gif)](examples/demo.gif)
+
+The demo shows four findings in the original landing page, the breath timeline for three
+short slogans, and one finding after editing. [Regenerate the recording](examples/README.md#record-the-terminal-demo).
+
 ## Install
 
 Requires Python 3.12+. From a checkout, with [uv](https://docs.astral.sh/uv/):
