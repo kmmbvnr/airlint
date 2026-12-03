@@ -139,6 +139,17 @@ def test_version(capsys):
     assert cli.main(["--version"]) == 0
 
 
+def test_breath_map_leaves_silent_fence_outside_group_markup(capsys, tmp_path):
+    from html import unescape
+
+    source = tmp_path / "план.md"
+    source.write_text("# План встреч\n\n```text\nкод встречи\n```\n\nГотово.\n")
+    _, html, _ = run(capsys, str(source), "--no-syntax", "--format", "html")
+    passage = unescape(html.split("<p>", 1)[1].split("</p>", 1)[0])
+    assert "</span>\n\n```text\nкод встречи\n```\n\n<span " in passage
+    assert 'tabindex="0"' in passage
+
+
 def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_path, fake_rule):
     from html import unescape
     from xml.etree import ElementTree
@@ -182,17 +193,6 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     path.write_text(text)
     code, output, _ = run(capsys, "--backend", "rules", str(path))
     assert code == 1
-    assert f"{path}:1:1: AIR001" in output
-    assert "Rewrite the passage before «специалиста»" in output
-    assert f"line 1, column {text.index('специалиста') + 1}" in output
-
-
-def test_breath_map_leaves_silent_fence_outside_group_markup(capsys, tmp_path):
-    from html import unescape
-
-    source = tmp_path / "план.md"
-    source.write_text("# План встреч\n\n```text\nкод встречи\n```\n\nГотово.\n")
-    _, html, _ = run(capsys, str(source), "--no-syntax", "--format", "html")
-    passage = unescape(html.split("<p>", 1)[1].split("</p>", 1)[0])
-    assert "</span>\n\n```text\nкод встречи\n```\n\n<span " in passage
-    assert 'tabindex="0"' in passage
+    assert f"{path}:1:{text.index('применяли') + 1}: AIR001" in output
+    assert "Rewrite the passage before «воздействию»" in output
+    assert f"line 1, column {text.index('воздействию') + 1}" in output

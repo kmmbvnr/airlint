@@ -117,3 +117,42 @@ def test_number_agreement(written, spoken):
     tokens = [item for item in items(written) if isinstance(item, Token)]
     assert [t.norm for t in tokens] == spoken.split()
     assert all(written[t.start : t.end] == t.text for t in tokens)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (
+            "PostgreSQL MySQL SQLite mysqldump",
+            "постгрес май эс кью эль эс кью лайт май эс кью эль дамп",
+        ),
+        ("iOS Ctrl+Shift+X issues S3", "ай о эс контрол шифт икс ишьюз эс три"),
+        ("5 ГБ больше 5 ГБ", "пять гигабайт больше пяти гигабайт"),
+        ("ИП СУБД YAML", "ипэ эсубэдэ ямл"),
+    ],
+)
+def test_technical_readings(text, expected):
+    tokens = list(segment(text).tokens)
+    assert " ".join(t.norm for t in tokens) == expected
+    assert all(text[t.start : t.end] == t.text for t in tokens)
+
+
+@pytest.mark.parametrize(
+    ("expression", "reading"),
+    [
+        ("20%-й", "двадцатипроцентный"),
+        ("10–20%-й", "десяти-двадцатипроцентный"),
+        ("2%-го", "двухпроцентного"),
+        ("100%-ая", "стопроцентная"),
+        ("21%-ую", "двадцатиоднопроцентную"),
+    ],
+)
+def test_inflected_percent_is_one_spoken_adjective(expression, reading):
+    text = "Берём " + expression + " раствор."
+    (token,) = [t for t in segment(text).tokens if t.expanded]
+    assert token.norm == reading
+    assert text[token.start : token.end] == expression
+
+
+def test_plain_percent_remains_a_quantity():
+    assert describe("20%") == ["двадцать*", "процентов*"]
