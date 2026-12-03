@@ -20,7 +20,8 @@ from __future__ import annotations
 
 import itertools
 import statistics
-from collections.abc import Iterator, Sequence
+from bisect import bisect_right
+from collections.abc import Iterable, Iterator, Sequence
 from typing import TYPE_CHECKING
 
 from airlint.diagnostics import Diagnostic
@@ -28,6 +29,7 @@ from airlint.rules.registry import REGISTRY, Rule, register
 
 if TYPE_CHECKING:
     from airlint.linter import LintContext
+    from airlint.phonetics import Sentence
 
 
 def contour(values: Sequence[float], points: int) -> list[float]:
@@ -80,10 +82,20 @@ def monotone_windows(
 
 
 def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
+    # Source boundaries survive Markdown masking, including gaps with no spoken sentence.
+    ends = [b.offset for b in ctx.source.boundaries] if ctx.source.kind == "markdown" else []
+    blocks = itertools.groupby(
+        ctx.analysis.text.sentences, key=lambda s: bisect_right(ends, s.start)
+    )
+    for _, block in blocks:
+        yield from _check_block(ctx, block)
+
+
+def _check_block(ctx: LintContext, block: Iterable[Sentence]) -> Iterator[Diagnostic]:
     p = ctx.params
     min_vowels = int(p["min_vowels"])
     sentences = []
-    for s in ctx.analysis.text.sentences:
+    for s in block:
         tokens = s.tokens
         contour = [v for t in tokens for v in t.pitch]
         seconds = sum(t.tts_seconds or 0.0 for t in tokens)
