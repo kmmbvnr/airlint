@@ -209,7 +209,13 @@ def expand_number(
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")
         if minutes == "00":  # «9:00» is «девять», not «девять ноль» (#29)
-            return number_words(hours)
+            case = "g" if previous in {"с", "до", "от"} else "n"
+            return num2words(int(hours), lang="ru", case=case).split()
+        if previous in {"с", "до", "от"}:
+            return [
+                *num2words(int(hours), lang="ru", case="g").split(),
+                *num2words(int(minutes), lang="ru", case="g").split(),
+            ]
         return number_words(hours) + number_words(minutes)
     if DECIMAL.fullmatch(text):
         try:
