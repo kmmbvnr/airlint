@@ -1,0 +1,72 @@
+kind,id,start,end,message,rating,comment
+old endpoint gone,lit-bunin-antonovskie,0,134,Breath group lasts 8.8 s (longer than 8 s),false-positive,The two parallel когда clauses give the reader predictable places to breathe.
+old endpoint gone,lit-bunin-gospodin,116,271,Breath group lasts 10.2 s; air runs out at «пятьдесят»,false-positive,The firstly/secondly contrast divides the argument naturally.
+old endpoint gone,lit-bunin-gospodin,508,635,Breath group lasts 8.5 s (longer than 8 s),false-positive,The parallel что clauses provide steps before the decision.
+old endpoint gone,lit-chekhov-futlyar,242,441,"Air runs out at «воздухом»: this breath group starts at 70% air after the semicolon at «отчеству», with no full breath since «Чимша-Гималайский которая совсем» (12.9 s ago)",false-positive,The semicolon closes the introduction before the biographical detail.
+old endpoint gone,lit-chekhov-futlyar,766,1041,Breath group lasts 17.7 s; air runs out at «села»,debatable,"The portrait of Mavra is intentionally one long inventory, although its last clause adds strain."
+old endpoint gone,lit-chekhov-kryzhovnik,905,1124,Breath group lasts 14.7 s; air runs out at «плотину»,false-positive,Feet growing heavy starts a new clause and changes the focus.
+old endpoint gone,lit-chekhov-skripka,220,350,Breath group lasts 8.7 s (longer than 8 s),false-positive,The hypothetical town and its consequence can be read on separate breaths.
+old endpoint gone,lit-chekhov-skripka,220,437,"Air runs out at «почему-то»: this breath group starts at 56% air after the semicolon at «Матвеичем», with no full breath since «Если бы Яков» (14.1 s ago)",false-positive,The semicolon turns from the imagined town to the real one.
+old endpoint gone,lit-chekhov-skripka,671,839,Breath group lasts 10.5 s; air runs out at «хотя»,false-positive,The reason and the concession each have a clear entrance.
+old endpoint gone,lit-chekhov-skripka,926,1069,Breath group lasts 9.3 s; air runs out at «говорил»,false-positive,The coordination before и всякий раз opens a fresh action.
+old endpoint gone,lit-chekhov-student,597,763,Breath group lasts 11.1 s; air runs out at «вечерние»,false-positive,Repeated что marks the second impression.
+old endpoint gone,lit-chekhov-student,1184,1472,Breath group lasts 19.8 s; air runs out at «них»,debatable,The litany of poverty feels oppressive by design; the list also offers breaths.
+old endpoint gone,lit-chekhov-toska,596,715,Breath group lasts 8.1 s (longer than 8 s),false-positive,The cabman's successive gestures each have a short pause.
+old endpoint gone,lit-chekhov-toska,1147,1286,Breath group lasts 9.5 s; air runs out at «здесь»,false-positive,The driver's actions give several places to release and restart.
+old endpoint gone,lit-dostoevsky-nochi,656,905,"Air runs out at «еще»: this breath group starts at 73% air after the semicolon at «неряшество», with no full breath since «Я даже вздумал» (13.1 s ago)",false-positive,The semicolon and the change of actor provide a strong reset.
+old endpoint gone,lit-dostoevsky-nochi,1399,1599,"Air runs out at «дачу»: this breath group starts at 58% air after the colon at «встречному», with no full breath since «потому что у» (13.2 s ago)",false-positive,The colon sets off the imagined quotation.
+old endpoint gone,lit-garshin-attalea,307,435,Breath group lasts 8.7 s (longer than 8 s),false-positive,The contrast at но supplies a natural breath.
+old endpoint gone,lit-garshin-attalea,1282,1512,Breath group lasts 14.4 s; air runs out at «своего»,false-positive,The director's second predicate and the concession give a natural division.
+old endpoint gone,lit-garshin-cvetok,764,919,Breath group lasts 10.5 s; air runs out at «направо»,false-positive,The action resumes at он вышел after the description of the gait.
+old endpoint gone,lit-garshin-cvetok,1593,1732,Breath group lasts 8.5 s; air runs out at «трёхсот»,false-positive,The contrast at но and the delayed то separate the counts.
+old endpoint gone,lit-garshin-cvetok,1789,1927,Breath group lasts 8.6 s (longer than 8 s),false-positive,The return from the winter aside to в больнице is audible.
+old endpoint gone,lit-kuprin-olesya,739,997,"Air runs out at «снимали»: this breath group starts at 60% air after the dash at «дело», with no full breath since «или перебродские крестьяне» (13.7 s ago)",false-positive,The two alternatives and the dash separate causes from consequences.
+old endpoint gone,lit-kuprin-olesya,1051,1213,Breath group lasts 9.9 s; air runs out at «целовать»,false-positive,A brief breath fits between the coordinated reactions.
+old endpoint gone,lit-kuprin-olesya,1381,1627,Breath group lasts 15.7 s; air runs out at «органиста»,debatable,Keeping track of which official belongs to whom takes effort even with list pauses.
+old endpoint gone,lit-lermontov-taman,844,1067,Breath group lasts 14.1 s; air runs out at «сторонам»,false-positive,The return to мы подъехали provides a breath after the lane description.
+old endpoint gone,lit-pushkin-metel,627,839,Breath group lasts 14.4 s; air runs out at «склонность»,false-positive,The parallel subordinate clauses are individually comfortable.
+old endpoint gone,lit-pushkin-metel,1039,1285,"Air runs out at «благополучию»: this breath group starts at 68% air after the colon at «рассуждения», with no full breath since «Переписываясь и разговаривая» (13.5 s ago)",useful,The question holds its consequence until то нельзя ли; I would split the explanation.
+old endpoint gone,lit-pushkin-metel,1286,1437,Breath group lasts 9.6 s; air runs out at «Марьи»,false-positive,Repeated и что introduces a separate judgement about the idea.
+old endpoint gone,lit-pushkin-metel,1514,1768,Breath group lasts 16.5 s; air runs out at «родителей»,debatable,The accumulating imperatives work as breathless persuasion; I would preserve the effect.
+old endpoint gone,lit-pushkin-smotritel,186,309,Breath group lasts 8.3 s (longer than 8 s),false-positive,The change to the narrator at и часто бирал gives a comfortable reset.
+old endpoint gone,lit-pushkin-smotritel,1430,1557,Breath group lasts 8.7 s; air runs out at «обитель»,false-positive,The actors switch at а я; no need to rewrite.
+old endpoint gone,lit-pushkin-vystrel,720,953,"Air runs out at «стол»: this breath group starts at 51% air after the colon at «расточительно», with no full breath since «никто не знал» (12.9 s ago)",false-positive,The colon opens a separate description of his habits.
+old endpoint gone,lit-pushkin-vystrel,1550,1729,Breath group lasts 11.4 s; air runs out at «полку»,debatable,"The conditional has a genuine load, but the simulated split inside кого б то ни было is unusable."
+old endpoint gone,lit-pushkin-vystrel,1830,1980,Breath group lasts 10.3 s; air runs out at «вопросы»,false-positive,The contrast before но and the change to и видно make this easy to phrase.
+old endpoint gone,lit-tolstoy-posle-bala,109,252,Breath group lasts 9.8 s; air runs out at «догадливость»,false-positive,Repeated и introduces successive gestures.
+old endpoint gone,lit-tolstoy-posle-bala,253,411,Breath group lasts 10.7 s; air runs out at «утешения»,false-positive,The nested asides have audible entrances and exits.
+old endpoint gone,lit-tolstoy-posle-bala,593,707,Breath group lasts 8.4 s (longer than 8 s),false-positive,Reported speech has natural hesitation around я думаю.
+old endpoint gone,lit-tolstoy-posle-bala,957,1086,Breath group lasts 8.7 s (longer than 8 s),false-positive,The parenthetical quotation breaks the address.
+old endpoint gone,lit-tolstoy-posle-bala,1382,1612,Breath group lasts 16.0 s; air runs out at «из»,debatable,Multiple simultaneous actions crowd the ballroom scene; some readers will want a break.
+old endpoint gone,lit-tolstoy-sevastopol,231,422,Breath group lasts 12.5 s; air runs out at «раскатистыми»,false-positive,The contrast at но and the new subject гул divide the scene.
+old endpoint gone,lit-tolstoy-sevastopol,1110,1280,Breath group lasts 12.1 s; air runs out at «пароход»,false-positive,The soldiers' movements make a natural list after the description.
+old endpoint gone,lit-turgenev-bezhin,383,603,Breath group lasts 14.0 s; air runs out at «низенькой»,debatable,The long intervening landscape obscures увидал; a pause inside the landscape is a poor remedy.
+old endpoint gone,lit-turgenev-khor,727,900,Breath group lasts 11.5 s; air runs out at «изменении»,false-positive,The relative clause turns from the kitchen to the cook's theory.
+old endpoint gone,lit-turgenev-mumu,542,685,Breath group lasts 9.2 s (longer than 8 s),false-positive,The asides about where he lived give ample breathing space.
+old endpoint gone,lit-turgenev-mumu,740,1182,Breath group lasts 28.0 s; air runs out at «лошаденки»,debatable,"The repeated либо arms sustain a deliberate sweep, though the details tax the reader."
+old endpoint gone,lit-turgenev-mumu,1260,1500,"Air runs out at «и»: this breath group starts at 81% air after the ellipsis at «замуж», with no full breath since «Славный он был» (13.8 s ago)",false-positive,A full change of scene precedes the list of clothes.
+syntax on,lit-bunin-antonovskie,747,938,Breath group lasts 12.2 s; air runs out at «горизонту»,false-positive,The change from flame to echo invites an inhale.
+syntax on,lit-bunin-dykhanie,0,277,"Air runs out at «способна»: this breath group starts at 91% air after the colon at «платьиц», with no full breath since «Девочкой она ничем» (12.7 s ago)",useful,The parallel second что offers relief; the very long second group deserves attention.
+syntax on,lit-bunin-gospodin,0,115,Breath group lasts 8.0 s (longer than 8 s),false-positive,The repeated на items are easily distributed over a breath.
+syntax on,lit-chekhov-futlyar,766,959,Breath group lasts 12.8 s; air runs out at «села»,debatable,"The nested portrait is long, but the list of things Mavra has never seen is intentional."
+syntax on,lit-chekhov-kryzhovnik,905,1081,Breath group lasts 11.8 s; air runs out at «плотину»,false-positive,The shift from the travellers to their feet is a clear clause boundary.
+syntax on,lit-chekhov-skripka,0,121,Breath group lasts 8.1 s (longer than 8 s),false-positive,The relative clauses and the comic payoff fit an ordinary reading.
+syntax on,lit-chekhov-student,414,541,Breath group lasts 8.6 s (longer than 8 s),false-positive,"The name, apposition and action can be voiced separately."
+AIR002,lit-chekhov-student,414,503,"Suspended predicate: «Иван» waits 4.3 s for its verb «шел» while «Великопольский, студент духовной академ…» is inserted",right-place-bad-message,"The intervening titles delay шел; Великопольский belongs to the name, so the quoted insertion starts too early."
+syntax on,lit-chekhov-toska,1011,1146,Breath group lasts 8.5 s; air runs out at «лошаденки»,false-positive,The cabman and passer-by are separate actors with separate actions.
+syntax on,lit-dostoevsky-nochi,294,506,Breath group lasts 14.4 s; air runs out at «Матрена»,debatable,The inventory mirrors the narrator's anxiety; the relative clause still adds weight.
+syntax on,lit-garshin-cvetok,406,567,Breath group lasts 10.2 s; air runs out at «взглядывая»,false-positive,The gerunds lead from walking to looking without forcing the pace.
+syntax on,lit-kuprin-braslet,186,335,Breath group lasts 9.1 s; air runs out at «цвет»,debatable,The parallel colours make one sustained image and permit a small pause between them.
+syntax on,lit-kuprin-olesya,0,160,Breath group lasts 10.2 s; air runs out at «занятием»,false-positive,The second location is an aside and и охота introduces a new thought.
+syntax on,lit-lermontov-taman,844,1015,Breath group lasts 11.0 s; air runs out at «сторонам»,debatable,"The detour through the alleys is long, but the relative clause offers relief."
+syntax on,lit-pushkin-metel,0,108,Breath group lasts 8.5 s (longer than 8 s),false-positive,The date and subsequent time phrase have natural pauses.
+syntax on,lit-pushkin-smotritel,0,105,Breath group lasts 9.0 s; air runs out at «уничтоженному»,false-positive,"The date, month and obsolete road are short successive units."
+syntax on,lit-pushkin-vystrel,720,849,Breath group lasts 8.2 s (longer than 8 s),false-positive,The relative clause gives room to breathe before the description of his circumstances.
+syntax on,lit-tolstoy-posle-bala,1382,1575,Breath group lasts 13.2 s; air runs out at «из»,debatable,"The scene is crowded, but the beginning of the second clause gives relief."
+syntax on,lit-tolstoy-sevastopol,624,759,Breath group lasts 8.9 s (longer than 8 s),false-positive,"The actions of washing, turning and crossing himself invite separate beats."
+syntax on,lit-turgenev-bezhin,179,382,Breath group lasts 13.4 s; air runs out at «разливаться»,debatable,The delayed shadows create suspense; the interrupted main clause is still demanding.
+syntax on,lit-turgenev-khor,0,184,Breath group lasts 12.7 s; air runs out at «Полутыкиным»,false-positive,The name and profession are an introduction with normal appositive pauses.
+syntax on,lit-turgenev-mumu,0,167,Breath group lasts 11.0 s; air runs out at «многочисленною»,false-positive,The opening address narrows from street to house before the widow appears.
+AIR002,nf-antibiotics,572,627,Suspended predicate: «определение» waits 3.8 s for its verb «гласит» while «предложенное Ваксманом в 1947 году» is inserted,debatable,"The author and date briefly delay гласит, but that attribution is useful before a definition."
+AIR002,nf-moon,439,530,Suspended predicate: «Освещённость» waits 4.1 s for its verb «составляет» while «создаваемая полной Луной возле поверхно…» is inserted,useful,The reader waits for составляет through several conditions; the quoted verb identifies the fix.
+AIR002,nf-volcano,983,1047,"Suspended predicate: «магма» waits 3.1 s for its verb «игла» while «выдавливаясь из жерла, образует экструз…» is inserted",false-positive,"Игла names a volcanic formation; the actual verb образует follows a short, comfortable aside."
