@@ -344,3 +344,26 @@ def test_optional_inhale_cannot_split_source_expansion(fake, source):
                     assert prev.end <= next_word.start
         if cfg is None and source == "25.11.2026":
             assert len(analysis.breath_groups) == 1
+
+
+@pytest.mark.parametrize(
+    ("file", "expected"),
+    [
+        ("air001-01-zakon", True),
+        ("air001-04-instrukciya", True),
+        ("none-05-long-ok", False),
+    ],
+)
+def test_real_tts_breath_control(file, expected):
+    from pathlib import Path
+
+    if not importlib.util.find_spec("torch"):
+        pytest.skip("install the neural extra for the real-model controls")
+    try:
+        models.require("silero-v5-cis-base")
+    except models.ModelError as exc:
+        pytest.skip(str(exc))
+    path = Path(__file__).parents[1] / "corpus" / "defects" / (file + ".txt")
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "tts"})
+    found = airlint.check_text(path.read_text(), config=cfg)
+    assert any(d.rule_id == "AIR001" for d in found) == expected
