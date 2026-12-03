@@ -14,8 +14,10 @@ from __future__ import annotations
 
 import re
 import statistics
+from bisect import bisect_right
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
+from itertools import groupby
 from typing import TYPE_CHECKING
 
 from airlint.diagnostics import Diagnostic
@@ -308,7 +310,15 @@ def metronome_windows(
 def check_metronome(ctx: LintContext) -> Iterator[Diagnostic]:
     p = ctx.params
     band = (float(p["band"][0]), float(p["band"][1]))
-    for groups in _prose_groups(ctx):
+    # A menu or table is not one continuous passage. Each entry can still
+    # contain enough prose to produce an independent metronome window.
+    edges = sorted(edge for span in ctx.source.list_spans for edge in span)
+    passages = (
+        list(passage)
+        for run in _prose_groups(ctx)
+        for _, passage in groupby(run, key=lambda g: bisect_right(edges, g.start))
+    )
+    for groups in passages:
         sizes = (
             [g.duration for g in groups]
             if p["band_unit"] == "seconds"
