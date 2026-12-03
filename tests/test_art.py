@@ -1,6 +1,8 @@
 """Articulation rules (#9): 10+ positive and 10+ negative sentences per rule, plus the
 decisions D1 (weighted junction score), D2 (vowelless proclitics), D3, D4."""
 
+from pathlib import Path
+
 import pytest
 
 import airlint
@@ -246,3 +248,15 @@ def test_unmarked_multisyllabic_words_interrupt_stress_runs(word, monkeypatch):
 )
 def test_d13_oblique_pronouns_and_demonstratives(text):
     assert not fired(text, "ART003")
+
+
+def test_anchored_liquids_and_literary_controls():
+    def alternations(text):
+        return [d for d in fired(text, "ART002") if d.metrics.get("liquid_alternation")]
+
+    (finding,) = alternations("Карл у Клары украл кораллы.")
+    assert finding.severity == "info"
+    files = sorted((Path(__file__).resolve().parents[1] / "corpus/human/literary").glob("*.txt"))
+    assert files
+    for path in files:
+        assert not alternations(path.read_text()), path.name
