@@ -50,7 +50,7 @@ def test_plain_numbered_list_is_read_in_list_mode():
     ("text", "expected"),
     [
         ("Исх. № 147 от 25.11.2026", "исходящий номер сто сорок семь от"),
-        ("на 12 л. в 1 экз.", "на двенадцать листов в один экземпляров"),
+        ("на 12 л. в 1 экз.", "на двенадцати листах в одном экземпляре"),
         ("напр. в 3-м квартале", "например в третьем квартале"),
         ("в 9 ч. утра", "в девять часов утра"),
     ],
@@ -60,6 +60,13 @@ def test_abbreviation_is_expanded_and_ends_no_sentence(text, expected):
     assert len(sentences) == 1
     assert " ".join(w for w in sentences[0] if not w.startswith("<")).startswith(expected)
     assert "<full_stop>" not in sentences[0][:-1]
+
+
+def test_attachment_quantity_agreement():
+    assert (
+        words("Приложение: на 1 л. в 12 экз.")
+        == "приложение на одном листе в двенадцати экземплярах"
+    )
 
 
 def test_initial_is_not_taken_for_an_abbreviation():
