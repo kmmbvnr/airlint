@@ -196,9 +196,9 @@ BUREAUCRATIC = (
 
 
 def test_bureaucratic_sentence_with_syntax_is_still_flagged():
-    # With syntax the reader may breathe before «генеральному директору поручается», so the
-    # stretch is shorter than 16 s: still AIR001, now a warning instead of an error (#8).
+    # A syntax inhale can shorten the group. Severity follows the whole sentence (#42).
     (diag,) = fired(BUREAUCRATIC, "AIR001")
-    assert diag.severity == "warning"
+    assert diag.metrics["sentence_seconds"] >= 10
+    assert diag.severity == "error"
     (punct,) = fired(BUREAUCRATIC, "AIR001", config=no_syntax())
     assert punct.severity == "error"

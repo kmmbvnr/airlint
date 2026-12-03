@@ -98,7 +98,7 @@ rules:
     params:
       max_breath_seconds: 8.0    # warn on a group longer than this: the tank (D12). A lower value
                                  # ([max_breath_seconds] = 6) would undo D12 for groups with air left
-      error_breath_seconds: 16.0 # error from 2x the tank without a full breath (QA, #42)
+      error_breath_seconds: 10.0 # docs/research/parameters.yaml: error_breath_seconds (#43)
   AIR002:   # suspended-predicate (#8, D8): material inserted between subject group and verb
     enabled: true
     params:

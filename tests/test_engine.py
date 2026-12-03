@@ -320,7 +320,7 @@ def test_partial_air_overflow_past_duration_limit_gives_one_finding():
     (diag,) = air001(PARTIAL, config=config)
     assert diag.metrics["duration"] == round(second.duration, 2)
     assert diag.metrics["overflow_at"] == second.overflow_at
-    assert diag.message.startswith("Air runs out at «")
+    assert "air runs out at «" in diag.message
     assert "after the semicolon at «спешки»" in diag.message
     assert "no full breath since «Первое предложение тут»" in diag.message
     assert diag.start == 0  # the span covers the stretch since the last full breath
@@ -399,3 +399,20 @@ def test_cascade_regressions_from_user_texts(text, phrase):
         if (d.metrics["overflow_at"] if d.metrics["overflow_at"] is not None else d.start) >= start
     ]
     assert late == []
+
+
+def test_air001_suggests_a_clause_split_before_overflow():
+    text = "Мы вышли на улицу, но " + "дальше " * 30 + "идти было трудно."
+    (diag,) = air001(text, config=no_syntax())
+    assert "Try a sentence break after «вышли на улицу,»" in diag.message
+    assert diag.metrics["overflow_at"] > text.index("но")
+
+
+def test_air001_caps_extreme_duration_in_message_only():
+    text = "Подготовка " * 160 + "завершена."
+    (diag,) = air001(text, config=no_syntax())
+    assert "over 60 s" in diag.message
+    first_word = text.rfind(" ", 0, diag.metrics["overflow_at"]) + 1
+    assert f"line 1, column {first_word + 1}" in diag.message
+    assert diag.metrics["sentence_seconds"] > 60
+    assert diag.metrics["duration"] > 60
