@@ -416,3 +416,9 @@ def test_air001_caps_extreme_duration_in_message_only():
     assert f"line 1, column {first_word + 1}" in diag.message
     assert diag.metrics["sentence_seconds"] > 60
     assert diag.metrics["duration"] > 60
+
+
+def test_air001_quotes_percentage_and_external_dash_verbatim():
+    text = "Раствор был 10–20%-й — но " + "дальше " * 30 + "идти было трудно."
+    (diag,) = air001(text, config=no_syntax())
+    assert "Try a sentence break after «Раствор был 10–20%-й —»" in diag.message

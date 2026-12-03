@@ -165,3 +165,19 @@ def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_p
     assert "<u " in html and "AIR001 test finding" in html
     assert "air 100% →" in unescape(html)
     assert 'src="http' not in html
+
+
+@pytest.mark.parametrize("extension", ["txt", "md"])
+@pytest.mark.parametrize("opening", ["В одном из экспериментов 20%-й", "В исследовании 10–20%-й"])
+def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, opening):
+    text = (
+        opening + " раствор кислоты применяли ежедневно в течение нескольких недель под "
+        "наблюдением специалиста для определения устойчивости образцов к повторному воздействию."
+    )
+    path = tmp_path / f"sample.{extension}"
+    path.write_text(text)
+    code, output, _ = run(capsys, "--backend", "rules", str(path))
+    assert code == 1
+    assert f"{path}:1:1: AIR001" in output
+    assert "Rewrite the passage before «специалиста»" in output
+    assert f"line 1, column {text.index('специалиста') + 1}" in output

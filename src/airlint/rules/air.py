@@ -68,9 +68,9 @@ def _split_hint(ctx: LintContext, sentence: Sentence, group: BreathGroup) -> str
             if rank >= best:
                 best, candidate = rank, item
     if candidate is not None:
-        words = _WORD.findall(text[max(sentence.start, candidate.start - 90) : candidate.start])
+        words = list(re.finditer(r"\S+", text[sentence.start : candidate.start]))
         if words:
-            quote = " ".join(words[-3:]) + text[candidate.start : candidate.end]
+            quote = text[sentence.start + words[-3:][0].start() : candidate.end]
             if best[0] == 1:
                 return f"Rework the clause after «{quote}» as a separate sentence."
             return f"Try a sentence break after «{quote}»."
