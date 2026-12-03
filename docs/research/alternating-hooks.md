@@ -1,0 +1,5 @@
+# Alternating short hooks in Russian landing-page prose
+
+The candidate for #93 examines every seven adjacent modelled breath groups ending at literal full stops. Groups 1, 3, 5 and 7 must be shorter than 1.5 s. The intervening three must each last at least 1.5 s. Scan each plain-text paragraph independently. Blank lines, dialogue lines and non-period resets interrupt a possible match. Single line wraps within prose preserve continuity.
+
+The [spike](spikes/alternating_hooks.py) contains three original landing-page passages and deliberately parallel controls. Source: Codex research session for airlint #93, GPT-6, 2026-12-03. Generation instruction: “Write three Russian landing-page passages with four short promotional hooks and longer explanations, two deliberately parallel non-promotional passages, and one isolated punchline.” License: CC0 1.0 for the new diagnostic passages. Paragraph and dialogue variants reuse the seasons control. These designed cases test whether the acoustic pattern distinguishes editorial intent. Published-page observations below are separate from these fixtures.
