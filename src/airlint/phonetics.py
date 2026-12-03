@@ -80,12 +80,17 @@ class Token:
     pitch: list[float] = field(default_factory=list)  # predicted pitch per vowel (#10)
     syllables: list[Syllable] = field(default_factory=list)
 
+    secondary_stresses: tuple[int, ...] = ()  # vowel offsets in preceding compound parts
+
     @property
     def stressed_form(self) -> str:
         """``norm`` with "+" before the stressed vowel, e.g. "зам+ок"."""
         if self.stress is None:
             return self.norm
-        return self.norm[: self.stress] + "+" + self.norm[self.stress :]
+        form = self.norm[: self.stress] + "+" + self.norm[self.stress :]
+        for offset in reversed(self.secondary_stresses):
+            form = form[:offset] + "+" + form[offset:]
+        return form
 
     @property
     def phonemes(self) -> list[Phoneme]:

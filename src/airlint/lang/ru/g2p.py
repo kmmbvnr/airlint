@@ -241,13 +241,15 @@ def _merge_geminates(phs: list[_Ph]) -> list[_Ph]:
     return out
 
 
-def word_phonemes(norm: str, stress: int | None, *, devoice_final: bool = True) -> list[_Ph]:
+def word_phonemes(
+    norm: str, stress: int | None, *, devoice_final: bool = True, secondary: tuple[int, ...] = ()
+) -> list[_Ph]:
     """Phonemes of one word; hyphenated parts are phonemised separately and joined."""
     result: list[_Ph] = []
     pos = 0
     for part in norm.split("-"):
         letters = [
-            _Letter(ch, pos + k, stressed=(pos + k == stress))
+            _Letter(ch, pos + k, stressed=(pos + k == stress or pos + k in secondary))
             for k, ch in enumerate(part)
             if ch.isalpha()
         ]
@@ -293,7 +295,9 @@ def _to_phonemes(token: Token, phs: list[_Ph]) -> list[Phoneme]:
 def phonemize_token(token: Token) -> None:
     vowelless = not any(ch in VOWEL_LETTERS for ch in token.norm)
     # A vowelless proclitic (в, с, к) keeps its voicing until the junction pass sees the next word.
-    phs = word_phonemes(token.norm, token.stress, devoice_final=not vowelless)
+    phs = word_phonemes(
+        token.norm, token.stress, devoice_final=not vowelless, secondary=token.secondary_stresses
+    )
     phonemes = _to_phonemes(token, phs)
     token.syllables = [
         Syllable(

@@ -184,3 +184,46 @@ def test_junction_assimilation(backend, text, word, symbols):
 def test_pause_blocks_assimilation(backend):
     t = tokens(backend, "Это был год, был трудный.")
     assert t["год"].phonemes[-1].symbol == "t"
+
+
+def test_contextual_stress_and_explicit_yo(backend):
+    text = (
+        "Все включали камеру. Самое долгожданное. Оплата и счета. Он укрепит берег. "
+        "Он берёг письмо. Ноябрь выдался насыщенным. Почти себе под нос. "
+        "Уверены в своих силах. Северный терминал. Всё включено."
+    )
+    marked = {token.text: token.stressed_form for token in backend.analyze(text).tokens}
+    for word, expected in {
+        "Все": "вс+е",
+        "Самое": "с+амое",
+        "счета": "счет+а",
+        "берег": "б+ерег",
+        "берёг": "бер+ёг",
+        "Ноябрь": "но+ябрь",
+        "себе": "себ+е",
+        "своих": "сво+их",
+        "Северный": "с+еверный",
+        "Всё": "вс+ё",
+    }.items():
+        assert marked[word] == expected
+
+
+def test_compound_parts_carry_stress_into_the_reading(backend):
+    text = "Демо-встреча, месяц-полтора, эспрессо-машина, офлайн-режим, один-два, счета-фактуры."
+    tokens = list(backend.analyze(text).tokens)
+    assert [t.stressed_form for t in tokens] == [
+        "д+емо-встр+еча",
+        "м+есяц-полтор+а",
+        "эспр+ессо-маш+ина",
+        "офл+айн-реж+им",
+        "од+ин-дв+а",
+        "счет+а-факт+уры",
+    ]
+    for token in tokens:
+        assert text[token.start : token.end] == token.text
+        assert sum(s.stressed for s in token.syllables) == 2
+        stressed = [p for p in token.phonemes if p.stressed]
+        assert [p.start - token.start for p in stressed] == [
+            *token.secondary_stresses,
+            token.stress,
+        ]
