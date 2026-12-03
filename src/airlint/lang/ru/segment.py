@@ -16,7 +16,7 @@ from airlint.lang.ru import normalize as nz
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text, Token
 
 # A blank line (only spaces/tabs on it) separates paragraphs.
-_PARAGRAPH_BREAK = re.compile(r"(?:\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
+_PARAGRAPH_BREAK = re.compile(r"(?>\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
 
 # Monosyllabic function words that are clitics: they carry no stress of their own.
 CLITICS = frozenset(
@@ -103,7 +103,18 @@ def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
                 spans.append((split_at + rest, s_end))
         else:
             spans.append((s_start, s_end))
-    return spans
+    result = []
+    for left, right in spans:
+        # A blanked inline-code span can leave punctuation detached from its word.
+        cursor = left
+        for stop in re.finditer(r"(?<=[ \t])[.!?]+(?=\s+[А-ЯЁA-Z])", text[left:right]):
+            cut = left + stop.end()
+            result.append((cursor, cut))
+            cursor = cut
+            while cursor < right and text[cursor].isspace():
+                cursor += 1
+        result.append((cursor, right))
+    return result
 
 
 def _ends_with_number_abbreviation(text: str, start: int, end: int) -> bool:

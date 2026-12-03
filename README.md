@@ -99,9 +99,9 @@ Before (excerpt):
 ```
 
 ```
-before.txt:1:1: RHY003 Cadence hammering: 6 sentence-final falls within 8.7 s of speech (more than 5 per 10 s): «CRM, которая работает на вас Больше продаж. Меньш…»
+before.txt:1:1: RHY003 Cadence hammering: 6 sentence-final falls within 8.7 s of speech (more than 5 per 10 s): «CRM, которая работает на вас ¶ Больше продаж. Мен…»
 before.txt:3:1: RHY001 Telegraph: 3 short sentences in a row, each under 0.9 s, reset the breath every time: «Больше продаж. Меньше рутины. Полный контроль.»
-before.txt:11:1: RHY003 Cadence hammering: 9 sentence-final falls within 9.7 s of speech (more than 5 per 10 s): «Автоматизация, которая экономит время Напоминания…»
+before.txt:11:1: RHY003 Cadence hammering: 9 sentence-final falls within 9.7 s of speech (more than 5 per 10 s): «Автоматизация, которая экономит время ¶ Напоминан…»
 before.txt:17:1: RHY001 Telegraph: 3 short sentences in a row, each under 1.3 s, reset the breath every time: «Понятные отчёты. Наглядные графики. Точные прогно…»
 ```
 

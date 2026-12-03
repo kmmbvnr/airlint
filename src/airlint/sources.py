@@ -193,6 +193,9 @@ def markdown_layout(text: str) -> MarkdownLayout:
             # The delimiter row is not a tr; blank it (the line after the header row).
             _blank(chars, *line_span(token.map[1], token.map[1] + 1))
         elif t == "inline":
+            # Closing emphasis after terminal punctuation can hide the end from razdel.
+            for marker in re.finditer(r"(?<=[.!?…])(?:\*{1,3}|_{1,3})(?=\s|$)", text[start:end]):
+                _blank(chars, start + marker.start(), start + marker.end())
             for m in _INLINE_SKIP.finditer(text, start, end):
                 _blank(chars, m.start(), m.end())
             if in_table:  # cells get their boundaries from the row (tr_open)

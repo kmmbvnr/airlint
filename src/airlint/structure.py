@@ -9,6 +9,7 @@ full stop unless the sentence already ends with one («Пункт один» in 
 from __future__ import annotations
 
 import itertools
+import re
 from collections.abc import Iterable
 
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text
@@ -92,3 +93,44 @@ def apply_breaks(doc: Text, breaks: Iterable[tuple[int, PauseKind]]) -> Text:
             last.items.append(Pause(PauseKind.FULL_STOP, b, b))
     doc.paragraphs[:] = paragraphs
     return doc
+
+
+def plain_line_pauses(doc: Text) -> None:
+    """Read consecutive short lines as separate utterances and longer wraps with a pause."""
+    for para in doc.paragraphs:
+        lines = doc.text[para.start:para.end].splitlines(keepends=True)
+        if len(lines) < 2:
+            continue
+        pauses = {}
+        offset = para.start
+        for line, following in itertools.pairwise(lines):
+            offset += len(line)
+            stop = (
+                max(len(line.split()), len(following.split())) <= 5
+                or re.match(r"\s*\d+[.)]\s", following)
+            )
+            pauses[offset] = PauseKind.FULL_STOP if stop else PauseKind.COMMA
+
+        sentences = []
+        for sentence in para.sentences:
+            pieces: list[Item] = []
+            previous = None
+            for item in sentence.items:
+                if previous is not None and previous.end <= item.start:
+                    # Only inspect the gap between spoken items, never split an expansion.
+                    gap = doc.text[previous.end:item.start]
+                    if "\n" in gap or "\r" in gap:
+                        at = previous.end + max(gap.rfind("\n"), gap.rfind("\r")) + 1
+                        kind = pauses.get(at)
+                        if kind is PauseKind.FULL_STOP:
+                            if not _ends_with_terminal(pieces):
+                                pieces.append(Pause(kind, previous.end, previous.end))
+                            sentences.append(Sentence(pieces, pieces[0].start, previous.end))
+                            pieces = []
+                        elif kind is PauseKind.COMMA and not isinstance(previous, Pause):
+                            pieces.append(Pause(kind, previous.end, previous.end))
+                pieces.append(item)
+                previous = item
+            if pieces:
+                sentences.append(Sentence(pieces, pieces[0].start, sentence.end))
+        para.sentences[:] = sentences
