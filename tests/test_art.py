@@ -82,11 +82,11 @@ ART003_POSITIVE = [
     "Интернационализация производства продолжалась.",
     "Снег шёл всю ночь.",
     "Кот спал весь день.",
-    "Высококвалифицированный специалист пришёл.",
     "Сто лет жил дуб.",
 ]
 
 ART003_NEGATIVE = [
+    "Высококвалифицированный специалист пришёл.",  # six unstressed syllables, below seven
     "Над рекою поднимался утренний туман.",
     "Это было по-настоящему интересно.",
     "Я пришёл, чтобы помочь.",
@@ -132,7 +132,8 @@ def test_enough_examples():
 def test_junction_message_shows_phonemes_and_span():
     text = "В этом месяце у нас было много встреч с шестью новыми партнёрами."
     (diag,) = fired(text, "ART001")
-    assert diag.message == "Hard junction /tɕʂʂ/ in «встреч с шестью»"
+    assert "3 consonants in «ч с ш» /tɕʂʂ/" in diag.message
+    assert "Reorder the words" in diag.message
     assert text[diag.start : diag.end] == "встреч с шестью"
     assert diag.metrics["score"] >= 5.0
 
@@ -174,7 +175,9 @@ def test_d3_dlya_togo_chtoby_out_of_scope():
 
 def test_onset_run_message():
     (diag,) = fired("Мы оптимизировали процесс производства продуктов питания.", "ART002")
-    assert diag.message == "Repeated onset /p/ ×4 in «процесс производства продуктов питания»"
+    assert "4 words begin with «п, п, п, п» /p/" in diag.message
+    assert "replacing one of the words" in diag.message
+    assert diag.severity == "info"
 
 
 def test_sibilant_run_does_not_cross_a_pause():
@@ -184,7 +187,7 @@ def test_sibilant_run_does_not_cross_a_pause():
 
 def test_clash_chain_and_unstressed_run_messages():
     (clash,) = fired("В тот год снег шёл всю ночь.", "ART003")
-    assert clash.message.startswith("Stress clash: 6 stressed syllables in a row in «тот год")
+    assert clash.message.startswith("Stress clash: 5 stressed syllables in a row in «го́д сне́г шёл")
     (run,) = fired("Эти данные рассматривались исследователями как случайные.", "ART003")
     assert run.message.startswith("Long unstressed stretch: 7 unstressed syllables in a row")
 
@@ -198,7 +201,9 @@ def test_d13_three_stresses_are_not_a_clash():
 def test_d13_pronouns_and_particles_do_not_extend_a_chain():
     assert not fired("Вот мой дом.", "ART003")
     assert not fired("Он шёл в лес, где рос гриб.", "ART003")
-    assert fired("В тот год снег шёл всю ночь.", "ART003")  # тот, всю are not in the list
+    assert fired(
+        "В тот год снег шёл всю ночь.", "ART003"
+    )  # five stressed syllables remain after the demonstrative
 
 
 def test_weak_function_words_switch():
@@ -209,3 +214,35 @@ def test_weak_function_words_switch():
     )
     assert fired(text, "ART003")
     assert not fired(text, "ART003", config=cfg)  # «как» stressed: the run is 5
+
+
+@pytest.mark.parametrize("word", ["Это", "только", "или", "даже", "восемь", "молоко"])
+def test_unmarked_multisyllabic_words_interrupt_stress_runs(word, monkeypatch):
+    from airlint.lang.ru import RussianBackend
+
+    class NoMarks:
+        def accentuate(self, text):
+            return text.lower()
+
+    ru = RussianBackend()
+    ru._stress = NoMarks()
+    text = "по " * 4 + word + " по" * 4
+    doc = ru.analyze(text)
+    uncertain = next(t for t in doc.tokens if t.text == word)
+    assert uncertain.stress_unknown
+    assert uncertain.stress_guessed == (word == "молоко")
+    assert uncertain.stress is not None
+    monkeypatch.setattr("airlint.linter.get_backend", lambda *args, **kwargs: ru)
+    assert not fired(text, "ART003")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Без всяких её забот пришло к ней всё то, что отличало её.",
+        "У него был тот довод.",
+        "До меня верст пять будет.",
+    ],
+)
+def test_d13_oblique_pronouns_and_demonstratives(text):
+    assert not fired(text, "ART003")
