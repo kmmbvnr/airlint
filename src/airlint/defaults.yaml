@@ -6,6 +6,7 @@
 # The numbers below are placeholders taken from docs/CONCEPT.md. They will be replaced by
 # docs/research/parameters.yaml (#1) and tuned in the issues that implement each rule.
 
+pronunciations: {}  # English author overrides as CMU ARPAbet, with vowel stress digits
 lang: ru      # language backend
 mode: prose   # prose | dialogue | list
 # Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),

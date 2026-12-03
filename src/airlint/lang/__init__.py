@@ -6,9 +6,10 @@ from collections.abc import Callable
 from typing import Any
 
 from airlint.lang.base import LanguageBackend
+from airlint.lang.en import EnglishBackend
 from airlint.lang.ru import RussianBackend
 
-_BACKENDS: dict[str, Callable[..., LanguageBackend]] = {"ru": RussianBackend}
+_BACKENDS: dict[str, Callable[..., LanguageBackend]] = {"ru": RussianBackend, "en": EnglishBackend}
 _cache: dict[tuple[str, tuple[tuple[str, Any], ...]], LanguageBackend] = {}
 
 

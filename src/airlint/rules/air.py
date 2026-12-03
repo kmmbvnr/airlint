@@ -63,6 +63,12 @@ def _split_hint(ctx: LintContext, sentence: Sentence, group: BreathGroup) -> str
             break
         if not isinstance(item, Pause) or item.start <= sentence.start:
             continue
+        if ctx.config.lang == "en":
+            # Commas around English modifiers and a dash introducing an aside do not
+            # license a full stop. An independent semicolon is a safe editorial hint.
+            if item.kind is PauseKind.SEMICOLON:
+                candidate, best = item, (2, item.start >= group.start)
+            continue
         strong = item.kind in (PauseKind.SEMICOLON, PauseKind.COLON, PauseKind.DASH) or (
             item.kind is PauseKind.COMMA and bool(item.refill)
         )

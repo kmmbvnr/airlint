@@ -36,13 +36,14 @@ class Config:
     engine: dict[str, Any]
     rules: dict[str, RuleConfig]
     raw: dict[str, Any]
+    settings: dict[str, Any]
 
     def rule(self, rule_id: str) -> RuleConfig:
         return self.rules[rule_id]
 
     def with_overrides(self, overrides: dict[str, Any], *, known_rules: set[str]) -> Config:
         """A new validated config with ``overrides`` merged over this one."""
-        return build(merge(self.raw, overrides), known_rules)
+        return _configured(merge(self.settings, overrides), known_rules)
 
 
 def load_defaults() -> dict[str, Any]:
@@ -81,7 +82,32 @@ def _check_keys(data: dict[str, Any], allowed: dict[str, Any], where: str) -> No
         raise ConfigError(f"unknown key(s) in {where}: {', '.join(map(str, unknown))}")
 
 
-def build(raw: dict[str, Any], known_rules: set[str]) -> Config:
+def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
+    defaults = load_defaults()
+    if settings.get("lang", defaults["lang"]) == "en":
+        english = resources.files("airlint.lang.en").joinpath("defaults.yaml").read_text("utf-8")
+        defaults = merge(defaults, yaml.safe_load(english))
+    raw = merge(defaults, settings)
+    if raw["lang"] == "en":
+        from airlint.lang.en.pronunciation import ARPABET
+
+        if raw["duration_backend"] == "tts":
+            raise ConfigError("English supports --backend rules. The Silero TTS model is Russian.")
+        if raw["stress_backend"] != "auto":
+            raise ConfigError("English uses CMUdict lexical stress; set stress_backend: auto")
+        prons = raw.get("pronunciations")
+        if not isinstance(prons, dict) or any(
+            not isinstance(k, str)
+            or not isinstance(v, str)
+            or not v.split()
+            or any(p not in ARPABET for p in v.split())
+            or not any(p[-1].isdigit() for p in v.split())
+            for k, v in prons.items()
+        ):
+            raise ConfigError(
+                "pronunciations must map spellings to ARPAbet phones with stressed vowels"
+            )
+
     if raw.get("mode") not in MODES:
         raise ConfigError(f"mode must be one of {', '.join(MODES)}, got {raw.get('mode')!r}")
     if not isinstance(raw.get("lang"), str):
@@ -129,6 +155,7 @@ def build(raw: dict[str, Any], known_rules: set[str]) -> Config:
         engine=raw.get("engine") or {},
         rules=rules,
         raw=raw,
+        settings=settings,
     )
 
 
@@ -139,12 +166,11 @@ def load_config(
     overrides: dict[str, Any] | None = None,
 ) -> Config:
     """Defaults < user file < ``overrides`` (CLI flags)."""
-    defaults = load_defaults()
-    raw = defaults
+    settings = {}
     if path is not None:
         user = _read_user_file(path)
-        _check_keys(user, defaults, path)
-        raw = merge(raw, user)
+        _check_keys(user, load_defaults(), path)
+        settings = user
     if overrides:
-        raw = merge(raw, {k: v for k, v in overrides.items() if v is not None})
-    return build(raw, known_rules)
+        settings = merge(settings, {k: v for k, v in overrides.items() if v is not None})
+    return _configured(settings, known_rules)
