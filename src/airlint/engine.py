@@ -78,11 +78,13 @@ class BreathGroup:
     full_breath_start: int = 0  # where speech resumed after the last full breath
     seconds_since_full_breath: float = 0.0  # at the overflow point, else at the group end
     text: str = ""
+    air_at_end: float = 0.0  # before the closing inhale
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
         data["duration"] = round(self.duration, 3)
         data["air_used"] = round(self.air_used, 3)
+        data["air_at_end"] = round(self.air_at_end, 3)
         data["air_at_start"] = round(self.air_at_start, 3)
         data["min_air"] = round(self.min_air, 3)
         return data
@@ -168,6 +170,7 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
     def close(end: int, reset: PauseKind | None, inhale: bool) -> None:
         nonlocal group
         if group is not None:
+            group.air_at_end = air
             group.end = end
             group.reset = reset.value if reset else None
             group.ends_in_inhale = inhale

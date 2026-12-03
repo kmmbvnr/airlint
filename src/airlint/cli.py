@@ -9,6 +9,7 @@ import argparse
 import sys
 
 from airlint import __version__
+from airlint.breath_map import format_html, format_svg
 from airlint.config import MODES, ConfigError, load_config
 from airlint.lang import UnsupportedLanguageError, available_languages, get_backend
 from airlint.linter import LintResult, lint
@@ -26,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser("check", help="lint .txt/.md files, directories, or stdin (-)")
     check.add_argument("paths", nargs="+", metavar="PATH")
-    check.add_argument("--format", choices=("text", "json"), default="text")
+    check.add_argument("--format", choices=("text", "json", "html", "svg"), default="text")
     check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")
     check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
     check.add_argument("--mode", choices=MODES)
@@ -117,8 +118,8 @@ def run_check(args: argparse.Namespace) -> int:
 
     if args.explain and args.format == "text":
         sys.stdout.write(format_explain(results))
-    output = format_json(results) if args.format == "json" else format_text(results)
-    sys.stdout.write(output)
+    render = {"text": format_text, "json": format_json, "html": format_html, "svg": format_svg}
+    sys.stdout.write(render[args.format](results))
     if had_error:
         return EXIT_ERROR
     return EXIT_FINDINGS if any(r.diagnostics for r in results) else EXIT_CLEAN
