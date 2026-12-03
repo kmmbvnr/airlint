@@ -135,3 +135,20 @@ def test_technical_readings(text, expected):
     tokens = list(segment(text).tokens)
     assert " ".join(t.norm for t in tokens) == expected
     assert all(text[t.start : t.end] == t.text for t in tokens)
+
+
+@pytest.mark.parametrize("prefix", ["", "issues, "])
+def test_digit_before_comma_and_separate_quantity(prefix):
+    text = prefix + "S3, 5 ГБ."
+    start = len(prefix)
+    result = [i for i in items(text) if i.start >= start]
+    assert [i.norm if isinstance(i, Token) else i.kind.value for i in result] == [
+        "эс",
+        "три",
+        "comma",
+        "пять",
+        "гигабайт",
+        "full_stop",
+    ]
+    assert [(i.start - start, i.end - start) for i in result[:3]] == [(0, 1), (1, 2), (2, 3)]
+    assert all(i.kind is not PauseKind.COMMA for i in items("3,5 ГБ") if isinstance(i, Pause))
