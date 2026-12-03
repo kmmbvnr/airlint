@@ -422,3 +422,32 @@ def test_air001_quotes_percentage_and_external_dash_verbatim():
     text = "Раствор был 10–20%-й — но " + "дальше " * 30 + "идти было трудно."
     (diag,) = air001(text, config=no_syntax())
     assert "Try a sentence break after «Раствор был 10–20%-й —»" in diag.message
+
+
+@pytest.mark.parametrize(
+    ("file", "fragment"),
+    [
+        ("qa/user-texts/fiction-dacha-dialogue.txt", "и обливая футболку,"),
+        ("qa/user-texts/letter-procurement-clarification.txt", "заявки копий удостоверений,"),
+        ("corpus/human/nonfiction/nf-glacier.txt", "Ледник —"),
+        ("corpus/human/nonfiction/nf-sleep.txt", "Сон —"),
+        ("corpus/human/nonfiction/nf-vaccine.txt", "Вакцина —"),
+    ],
+)
+def test_sentence_break_hints_keep_dependent_phrases_together(file, fragment):
+    from pathlib import Path
+
+    diagnostics = air001((Path(__file__).parents[1] / file).read_text())
+    assert diagnostics
+    assert all(f"Try a sentence break after «{fragment}»" not in d.message for d in diagnostics)
+
+
+def test_sentence_break_allowed_between_independent_dash_clauses():
+    text = (
+        "Мы собирались закончить проверку документов к четвергу — сотрудники лаборатории "
+        "обнаружили расхождения и попросили провести дополнительные испытания перед "
+        "отправкой образцов заказчику."
+    )
+    assert any(
+        "Try a sentence break after «документов к четвергу —»" in d.message for d in air001(text)
+    )

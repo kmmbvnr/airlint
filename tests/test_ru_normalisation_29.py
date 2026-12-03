@@ -62,6 +62,13 @@ def test_abbreviation_is_expanded_and_ends_no_sentence(text, expected):
     assert "<full_stop>" not in sentences[0][:-1]
 
 
+def test_attachment_quantity_agreement():
+    assert (
+        words("Приложение: на 1 л. в 12 экз.")
+        == "приложение на одном листе в двенадцати экземплярах"
+    )
+
+
 def test_initial_is_not_taken_for_an_abbreviation():
     assert len(read("Это написал Л. Толстой. Потом пришёл другой.")) == 2
 
@@ -128,8 +135,22 @@ def test_clock_range_source_slices_and_reset():
     assert [p.kind for p in sentence.items if isinstance(p, Pause)] == [PauseKind.FULL_STOP]
 
 
-def test_attachment_quantity_agreement():
-    assert (
-        words("Приложение: на 1 л. в 12 экз.")
-        == "приложение на одном листе в двенадцати экземплярах"
-    )
+def test_centimetres_at_sentence_end_and_see_reference():
+    first, second = read("Высота — 10 см. Потом измерьте ширину.")
+    assert first[-3:] == ["десять", "сантиметров", "<full_stop>"]
+    assert second[0] == "потом"
+    assert words("См. таблицу.") == "смотри таблицу"
+
+
+@pytest.mark.parametrize(
+    ("digits", "unit"),
+    [
+        ("1", "сантиметр"),
+        ("2", "сантиметра"),
+        ("5", "сантиметров"),
+        ("11", "сантиметров"),
+        ("21", "сантиметр"),
+    ],
+)
+def test_centimetre_agreement(digits, unit):
+    assert read(f"Высота — {digits} см. Потом продолжим.")[0][-2:] == [unit, "<full_stop>"]

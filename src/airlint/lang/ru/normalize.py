@@ -22,7 +22,36 @@ TIME = re.compile(r"\d{1,2}:\d{2}")
 DECIMAL = re.compile(r"\d+,\d+")
 DOTTED_DIGITS = re.compile(r"\d+(?:\.\d+)+")  # versions 3.12, dates 01.02.2024
 ORDINAL = re.compile(rf"(\d+)-(?:[{_CYR}]{{1,3}})")  # 1-й, 2-го, 21-м
-PERCENT_ADJECTIVE = re.compile(r"(?<![\w,])(?:(\d+)[–—-])?(\d+)%-[а-яё]{1,3}\b", re.I)
+# Orthographic endings on an inflected percentage (20%-го раствора).
+_PERCENT_ENDINGS = {
+    "й": "ый",
+    "ый": "ый",
+    "ный": "ый",
+    "я": "ая",
+    "ая": "ая",
+    "ная": "ая",
+    "е": "ое",
+    "ое": "ое",
+    "ное": "ое",
+    "го": "ого",
+    "ого": "ого",
+    "му": "ому",
+    "ому": "ому",
+    "ой": "ой",
+    "ю": "ую",
+    "ую": "ую",
+    "ые": "ые",
+    "х": "ых",
+    "ых": "ых",
+    "ми": "ыми",
+    "ыми": "ыми",
+    "ом": "ом",
+    "ым": "ым",
+}
+PERCENT_ADJECTIVE = re.compile(
+    r"(?<![\w,])(?:(\d+)[–—-])?(\d+)%-(" + "|".join(_PERCENT_ENDINGS) + r")\b", re.I
+)
+
 ROMAN = re.compile(r"[IVX]{2,6}|[IVX]")
 # A URL or an e-mail address is read as one unit, with no pause inside (#29).
 URL = re.compile(r"(?:https?://|www\.)[^\s<>«»\"()]*[^\s<>«»\"().,;:!?]")
@@ -175,29 +204,25 @@ def year_case(previous: str, noun: str) -> str:
     return _YEAR_CASES[noun]
 
 
+def _compound_number(digits: str) -> str:
+    """Combining form in a numeral adjective: два → двух-, сто → сто-."""
+    forms = {"ноля": "нуле", "одного": "одно", "ста": "сто", "девяноста": "девяносто"}
+    return "".join(
+        forms.get(word, word) for word in num2words(int(digits), lang="ru", case="g").split()
+    )
+
+
 def expand_number(
     text: str, previous: str = "", following: str = "", *, during: bool = False
 ) -> list[str] | None:
     """Spoken words for a numeric token, or None if ``text`` is not one."""
     percentage = PERCENT_ADJECTIVE.fullmatch(text)
     if percentage:
-        low, high = percentage.groups()
+        low, high, suffix = percentage.groups()
+        stem = _compound_number(high)
         if low:
-            return [
-                "от",
-                *num2words(int(low), lang="ru", case="g").split(),
-                "до",
-                *num2words(int(high), lang="ru", case="g").split(),
-                "процентов",
-            ]
-        n = int(high)
-        unit = "процентов"
-        if not 11 <= n % 100 <= 14:
-            if n % 10 == 1:
-                unit = "процент"
-            elif 2 <= n % 10 <= 4:
-                unit = "процента"
-        return [*number_words(high), unit]
+            stem = _compound_number(low) + "-" + stem
+        return [stem + "процентн" + _PERCENT_ENDINGS[suffix.lower()]]
     if INTEGER.fullmatch(text):
         n = int(re.sub(r"\D", "", text))
         if (previous, following) in {("на", "л"), ("в", "экз")}:
