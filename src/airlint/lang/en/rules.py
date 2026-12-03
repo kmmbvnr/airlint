@@ -90,9 +90,23 @@ def stress_clashes(ctx):
                 if token
                 else set()
             )
-            pattern = (
-                patterns.pop() if len(patterns) == 1 and not token.is_function_word else ("0",)
-            )
+            if not patterns or token.is_function_word:
+                pattern = ("0",)
+            elif len(patterns) == 1:
+                pattern = patterns.pop()
+            else:
+                # Keep stress evidence shared by all readings at the word edges.
+                # A difference in the middle must not suppress an agreed edge run.
+                leading = min(
+                    sum(1 for _ in itertools.takewhile(lambda v: v == "1", r)) for r in patterns
+                )
+                trailing = min(
+                    sum(1 for _ in itertools.takewhile(lambda v: v == "1", reversed(r)))
+                    for r in patterns
+                )
+                pattern = ("1",) * leading
+                if not all(all(v == "1" for v in r) for r in patterns):
+                    pattern += ("0",) + ("1",) * trailing
             for stress in pattern:
                 if stress == "1":
                     run.append(token)

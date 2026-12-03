@@ -101,10 +101,17 @@ def test_en_articulation_depends_on_all_readings():
 
 
 def test_en_breath_rhythm_and_syntax_controls():
-    long = "The county records office requires the submission of a certified copy of the original deed of transfer of ownership of the property described in the application for the renewal of the permit for the operation of the mill."
+    long = (
+        "The county records office requires the submission of a certified copy of the original "
+        "deed of transfer of ownership of the property described in the application for the "
+        "renewal of the permit for the operation of the mill."
+    )
     assert fired(long, "AIR001")
     assert not fired("Send the office a copy of the deed. It shows who owns the mill.", "AIR001")
-    delayed = "The inspector, after reviewing the invoices from every supplier and comparing each amount with the figures in the original contract, signed the form."
+    delayed = (
+        "The inspector, after reviewing the invoices from every supplier and comparing each "
+        "amount with the figures in the original contract, signed the form."
+    )
     (d,) = fired(delayed, "AIR002")
     assert (d.metrics["subject"], d.metrics["verb"]) == ("inspector", "signed")
     assert not fired(delayed, "AIR002", config=english_config(syntax={"enabled": False}))

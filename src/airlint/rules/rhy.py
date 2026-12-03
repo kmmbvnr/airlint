@@ -270,15 +270,20 @@ def _falls(ctx: LintContext, timeline: Sequence[Segment], question_words: set[st
             speech += s.duration
             sentence_start.setdefault(s.sentence, s.start)
         else:
-            is_fall = s.pause in ("full_stop", "exclamation") or (
-                s.pause == "question"
-                and (
-                    any(t.norm in question_words for t in sentences[s.sentence].tokens)
-                    if ctx.config.lang != "en"
-                    else bool(sentences[s.sentence].tokens)
-                    and sentences[s.sentence].tokens[0].norm in question_words
-                )
-            )
+            is_fall = s.pause in ("full_stop", "exclamation")
+            if s.pause == "question":
+                sentence = sentences[s.sentence]
+                words = sentence.tokens
+                if ctx.config.lang == "en":
+                    # Embedded wh-words, single-word echoes and tagged questions
+                    # are insufficient evidence for an English terminal fall.
+                    is_fall = (
+                        len(words) > 1
+                        and words[0].norm in question_words
+                        and "," not in ctx.text[sentence.start : sentence.end]
+                    )
+                else:
+                    is_fall = any(t.norm in question_words for t in words)
             # A paragraph break is a fall only after unpunctuated text (a heading).
             is_fall |= s.pause == "paragraph" and prev is not None and prev.pause is None
             if is_fall:
