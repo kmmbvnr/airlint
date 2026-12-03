@@ -56,6 +56,7 @@ def monotone_windows(
     durations: Sequence[float],
     *,
     window: int,
+    min_vowels: int = 1,
     points: int,
     min_correlation: float,
     min_range_ratio: float,
@@ -65,6 +66,8 @@ def monotone_windows(
     out = []
     for i in range(len(contours) - window + 1):
         chunk = contours[i : i + window]
+        if any(len(c) < min_vowels for c in chunk):
+            continue
         shapes = [contour(c, points) for c in chunk]
         corr = statistics.fmean(correlation(a, b) for a, b in itertools.combinations(shapes, 2))
         ranges = [max(c) - min(c) for c in chunk]
@@ -83,34 +86,34 @@ def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
     for s in ctx.analysis.text.sentences:
         tokens = s.tokens
         contour = [v for t in tokens for v in t.pitch]
-        if not tokens or len(contour) < min_vowels:
-            continue
         seconds = sum(t.tts_seconds or 0.0 for t in tokens)
-        sentences.append((tokens[0].start, tokens[-1].end, contour, seconds))
+        start = tokens[0].start if tokens else s.start
+        end = tokens[-1].end if tokens else s.end
+        sentences.append((start, end, contour, seconds))
     if len(sentences) < int(p["window"]):
         return  # no pitch (rules backend) or too few sentences
     hits = monotone_windows(
         [c for _, _, c, _ in sentences],
         [d for _, _, _, d in sentences],
         window=int(p["window"]),
+        min_vowels=min_vowels,
         points=int(p["points"]),
         min_correlation=float(p["min_correlation"]),
         min_range_ratio=float(p["min_range_ratio"]),
         max_length_cv=float(p["max_length_cv"]),
     )
-    merged: list[list[float]] = []  # [start, end, best correlation, sentence count]
+    merged: list[tuple[int, int, float]] = []
     for i, j, corr in hits:
-        start, end = sentences[i][0], sentences[j - 1][1]
-        if merged and start <= merged[-1][1]:
-            merged[-1][1] = max(merged[-1][1], end)
-            merged[-1][2] = max(merged[-1][2], corr)
+        if merged and i < merged[-1][1]:
+            first, _, best = merged[-1]
+            merged[-1] = (first, j, max(best, corr))
         else:
-            merged.append([start, end, corr])
-    for start, end, corr in merged:
-        n = sum(1 for s in sentences if start <= s[0] < end)
+            merged.append((i, j, corr))
+    for i, j, corr in merged:
+        n = j - i
         yield ctx.diagnostic(
-            int(start),
-            int(end),
+            sentences[i][0],
+            sentences[j - 1][1],
             f"Pitch monotony: {n} sentences in a row with the same melody (contour correlation "
             f"{corr:.2f}) and similar length; vary sentence shape",
             {"sentences": n, "correlation": round(corr, 3)},
