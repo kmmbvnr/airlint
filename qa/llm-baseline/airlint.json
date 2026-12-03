@@ -1,0 +1,555 @@
+{
+  "command": "airlint check --format json corpus/defects",
+  "seconds": 3.7259745839983225,
+  "texts": 92,
+  "diagnostics": 91,
+  "revision": "cd3b206f3d7a86a5a22095ce00b23227c9feeb3c",
+  "findings": [
+    {
+      "path": "corpus/defects/air001-01-zakon.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 303
+    },
+    {
+      "path": "corpus/defects/air001-01-zakon.txt",
+      "rule_id": "ART001",
+      "start": 51,
+      "end": 66
+    },
+    {
+      "path": "corpus/defects/air001-01-zakon.txt",
+      "rule_id": "ART003",
+      "start": 252,
+      "end": 281
+    },
+    {
+      "path": "corpus/defects/air001-02-prikaz.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 294
+    },
+    {
+      "path": "corpus/defects/air001-02-prikaz.txt",
+      "rule_id": "ART003",
+      "start": 193,
+      "end": 222
+    },
+    {
+      "path": "corpus/defects/air001-03-otchet.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 261
+    },
+    {
+      "path": "corpus/defects/air001-03-otchet.txt",
+      "rule_id": "ART003",
+      "start": 31,
+      "end": 55
+    },
+    {
+      "path": "corpus/defects/air001-03-otchet.txt",
+      "rule_id": "ART003",
+      "start": 75,
+      "end": 106
+    },
+    {
+      "path": "corpus/defects/air001-04-instrukciya.txt",
+      "rule_id": "AIR001",
+      "start": 33,
+      "end": 275
+    },
+    {
+      "path": "corpus/defects/air001-05-nauka.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 264
+    },
+    {
+      "path": "corpus/defects/air001-05-nauka.txt",
+      "rule_id": "ART002",
+      "start": 72,
+      "end": 106
+    },
+    {
+      "path": "corpus/defects/air001-05-nauka.txt",
+      "rule_id": "ART003",
+      "start": 113,
+      "end": 145
+    },
+    {
+      "path": "corpus/defects/air001-06-dogovor.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 161
+    },
+    {
+      "path": "corpus/defects/air001-07-novost.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 197
+    },
+    {
+      "path": "corpus/defects/air001-07-novost.txt",
+      "rule_id": "ART001",
+      "start": 149,
+      "end": 165
+    },
+    {
+      "path": "corpus/defects/air001-08-pismo.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 258
+    },
+    {
+      "path": "corpus/defects/air001-08-pismo.txt",
+      "rule_id": "ART003",
+      "start": 94,
+      "end": 119
+    },
+    {
+      "path": "corpus/defects/air001-09-split-contrast.txt",
+      "rule_id": "ART002",
+      "start": 108,
+      "end": 138
+    },
+    {
+      "path": "corpus/defects/air001-10-reklama.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 230
+    },
+    {
+      "path": "corpus/defects/air002-01-otchet.txt",
+      "rule_id": "AIR002",
+      "start": 0,
+      "end": 135
+    },
+    {
+      "path": "corpus/defects/air002-01-otchet.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 148
+    },
+    {
+      "path": "corpus/defects/air002-01-otchet.txt",
+      "rule_id": "ART003",
+      "start": 22,
+      "end": 53
+    },
+    {
+      "path": "corpus/defects/air002-02-direktor.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 146
+    },
+    {
+      "path": "corpus/defects/air002-03-proekt.txt",
+      "rule_id": "ART002",
+      "start": 109,
+      "end": 154
+    },
+    {
+      "path": "corpus/defects/air002-04-zakon.txt",
+      "rule_id": "AIR002",
+      "start": 0,
+      "end": 125
+    },
+    {
+      "path": "corpus/defects/air002-04-zakon.txt",
+      "rule_id": "ART003",
+      "start": 66,
+      "end": 91
+    },
+    {
+      "path": "corpus/defects/air002-05-uchenye.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 144
+    },
+    {
+      "path": "corpus/defects/air002-05-uchenye.txt",
+      "rule_id": "ART002",
+      "start": 67,
+      "end": 92
+    },
+    {
+      "path": "corpus/defects/air002-06-dom.txt",
+      "rule_id": "AIR002",
+      "start": 7,
+      "end": 121
+    },
+    {
+      "path": "corpus/defects/air002-07-parenthetical.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 140
+    },
+    {
+      "path": "corpus/defects/air002-07-parenthetical.txt",
+      "rule_id": "ART003",
+      "start": 25,
+      "end": 52
+    },
+    {
+      "path": "corpus/defects/air002-08-kompaniya.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 149
+    },
+    {
+      "path": "corpus/defects/air002-09-kniga.txt",
+      "rule_id": "AIR002",
+      "start": 0,
+      "end": 110
+    },
+    {
+      "path": "corpus/defects/air002-09-kniga.txt",
+      "rule_id": "AIR001",
+      "start": 0,
+      "end": 121
+    },
+    {
+      "path": "corpus/defects/air002-10-contrast.txt",
+      "rule_id": "AIR002",
+      "start": 33,
+      "end": 134
+    },
+    {
+      "path": "corpus/defects/art001-01-vstrech.txt",
+      "rule_id": "ART001",
+      "start": 11,
+      "end": 23
+    },
+    {
+      "path": "corpus/defects/art001-01-vstrech.txt",
+      "rule_id": "ART001",
+      "start": 17,
+      "end": 32
+    },
+    {
+      "path": "corpus/defects/art001-01-vstrech.txt",
+      "rule_id": "ART002",
+      "start": 17,
+      "end": 44
+    },
+    {
+      "path": "corpus/defects/art001-02-tekst-pstr.txt",
+      "rule_id": "ART001",
+      "start": 5,
+      "end": 21
+    },
+    {
+      "path": "corpus/defects/art001-03-agentstv.txt",
+      "rule_id": "ART001",
+      "start": 11,
+      "end": 29
+    },
+    {
+      "path": "corpus/defects/art001-04-chuvstv.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 27
+    },
+    {
+      "path": "corpus/defects/art001-04-chuvstv.txt",
+      "rule_id": "ART001",
+      "start": 11,
+      "end": 27
+    },
+    {
+      "path": "corpus/defects/art001-05-kontrast.txt",
+      "rule_id": "ART001",
+      "start": 0,
+      "end": 15
+    },
+    {
+      "path": "corpus/defects/art001-06-ishchezt.txt",
+      "rule_id": "ART001",
+      "start": 19,
+      "end": 34
+    },
+    {
+      "path": "corpus/defects/art001-07-sredstv.txt",
+      "rule_id": "ART001",
+      "start": 4,
+      "end": 17
+    },
+    {
+      "path": "corpus/defects/art001-08-v-strane.txt",
+      "rule_id": "ART001",
+      "start": 6,
+      "end": 20
+    },
+    {
+      "path": "corpus/defects/art001-09-gosudarstv.txt",
+      "rule_id": "ART001",
+      "start": 7,
+      "end": 29
+    },
+    {
+      "path": "corpus/defects/art001-10-bezumstv.txt",
+      "rule_id": "ART001",
+      "start": 11,
+      "end": 28
+    },
+    {
+      "path": "corpus/defects/art002-01-process.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 38
+    },
+    {
+      "path": "corpus/defects/art002-02-shipyashchie.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 34
+    },
+    {
+      "path": "corpus/defects/art002-03-predpriyatie.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 40
+    },
+    {
+      "path": "corpus/defects/art002-04-svoevremennoe.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 26
+    },
+    {
+      "path": "corpus/defects/art002-04-svoevremennoe.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 54
+    },
+    {
+      "path": "corpus/defects/art002-05-vzaimodeystvie.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 29
+    },
+    {
+      "path": "corpus/defects/art002-05-vzaimodeystvie.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 36
+    },
+    {
+      "path": "corpus/defects/art002-05-vzaimodeystvie.txt",
+      "rule_id": "ART001",
+      "start": 42,
+      "end": 56
+    },
+    {
+      "path": "corpus/defects/art002-06-shchedro.txt",
+      "rule_id": "ART002",
+      "start": 6,
+      "end": 26
+    },
+    {
+      "path": "corpus/defects/art002-09-tsentr.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 29
+    },
+    {
+      "path": "corpus/defects/art002-10-sostav.txt",
+      "rule_id": "ART002",
+      "start": 0,
+      "end": 39
+    },
+    {
+      "path": "corpus/defects/art003-01-clash-snow.txt",
+      "rule_id": "ART003",
+      "start": 2,
+      "end": 27
+    },
+    {
+      "path": "corpus/defects/art003-02-clash-forest.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 29
+    },
+    {
+      "path": "corpus/defects/art003-03-clash-dog.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 18
+    },
+    {
+      "path": "corpus/defects/art003-04-clash-grandpa.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 24
+    },
+    {
+      "path": "corpus/defects/art003-05-clash-rain.txt",
+      "rule_id": "ART003",
+      "start": 0,
+      "end": 23
+    },
+    {
+      "path": "corpus/defects/art003-06-run-across.txt",
+      "rule_id": "ART003",
+      "start": 4,
+      "end": 34
+    },
+    {
+      "path": "corpus/defects/art003-06-run-across.txt",
+      "rule_id": "ART003",
+      "start": 11,
+      "end": 41
+    },
+    {
+      "path": "corpus/defects/art003-07-run-researchers.txt",
+      "rule_id": "ART003",
+      "start": 26,
+      "end": 59
+    },
+    {
+      "path": "corpus/defects/art003-08-run-reexamined.txt",
+      "rule_id": "ART003",
+      "start": 7,
+      "end": 48
+    },
+    {
+      "path": "corpus/defects/art003-09-unstressed-bureau.txt",
+      "rule_id": "ART003",
+      "start": 3,
+      "end": 32
+    },
+    {
+      "path": "corpus/defects/art003-10-run-users.txt",
+      "rule_id": "ART003",
+      "start": 26,
+      "end": 60
+    },
+    {
+      "path": "corpus/defects/art003-11-run-uneven.txt",
+      "rule_id": "ART003",
+      "start": 20,
+      "end": 48
+    },
+    {
+      "path": "corpus/defects/art003-12-run-gradually.txt",
+      "rule_id": "ART003",
+      "start": 22,
+      "end": 48
+    },
+    {
+      "path": "corpus/defects/none-01-punchline.txt",
+      "rule_id": "ART001",
+      "start": 149,
+      "end": 162
+    },
+    {
+      "path": "corpus/defects/none-09-question-rise.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 37
+    },
+    {
+      "path": "corpus/defects/rhy001-01-reklama.txt",
+      "rule_id": "RHY001",
+      "start": 26,
+      "end": 71
+    },
+    {
+      "path": "corpus/defects/rhy001-02-produkt.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 74
+    },
+    {
+      "path": "corpus/defects/rhy001-02-produkt.txt",
+      "rule_id": "RHY003",
+      "start": 0,
+      "end": 74
+    },
+    {
+      "path": "corpus/defects/rhy001-03-motivaciya.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 72
+    },
+    {
+      "path": "corpus/defects/rhy001-03-motivaciya.txt",
+      "rule_id": "RHY003",
+      "start": 0,
+      "end": 72
+    },
+    {
+      "path": "corpus/defects/rhy001-04-kofe.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 55
+    },
+    {
+      "path": "corpus/defects/rhy001-05-servis.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 85
+    },
+    {
+      "path": "corpus/defects/rhy001-06-news.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 86
+    },
+    {
+      "path": "corpus/defects/rhy001-07-mixed.txt",
+      "rule_id": "RHY001",
+      "start": 106,
+      "end": 136
+    },
+    {
+      "path": "corpus/defects/rhy001-08-blog.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 57
+    },
+    {
+      "path": "corpus/defects/rhy001-09-fitness.txt",
+      "rule_id": "RHY001",
+      "start": 0,
+      "end": 56
+    },
+    {
+      "path": "corpus/defects/rhy001-10-ai-style.txt",
+      "rule_id": "RHY001",
+      "start": 96,
+      "end": 149
+    },
+    {
+      "path": "corpus/defects/rhy004-01-even.txt",
+      "rule_id": "ART001",
+      "start": 25,
+      "end": 46
+    },
+    {
+      "path": "corpus/defects/rhy004-01-even.txt",
+      "rule_id": "ART001",
+      "start": 58,
+      "end": 70
+    },
+    {
+      "path": "corpus/defects/rhy004-02-ai-lecture.txt",
+      "rule_id": "ART003",
+      "start": 134,
+      "end": 162
+    },
+    {
+      "path": "corpus/defects/rhy004-07-product.txt",
+      "rule_id": "ART001",
+      "start": 113,
+      "end": 132
+    },
+    {
+      "path": "corpus/defects/rhy004-10-contrast-ok.txt",
+      "rule_id": "ART001",
+      "start": 50,
+      "end": 62
+    }
+  ]
+}
