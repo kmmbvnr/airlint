@@ -166,6 +166,23 @@ def test_pro001_fires_on_same_melody_with_tts(fake):
     assert found[0].start == 0
 
 
+def test_pro001_short_sentence_breaks_windows_and_highlights(fake):
+    fake(FakePredictor())
+    sentence = "Компания открыла новый офис в центре города."
+    triple = " ".join([sentence] * 3)
+
+    def findings(text):
+        return [d for d in airlint.check_text(text, config=tts_config()) if d.rule_id == "PRO001"]
+
+    assert findings(f"{sentence} Да. {sentence} {sentence}") == []
+    (control,) = findings(triple)
+    text = f"{triple} Да. {triple}"
+    left, right = findings(text)
+    for diagnostic, offset in ((left, 0), (right, text.rindex(triple))):
+        assert diagnostic.metrics == control.metrics
+        assert (diagnostic.start, diagnostic.end) == (offset + control.start, offset + control.end)
+
+
 def test_pro001_silent_under_rules_backend():
     assert [d for d in airlint.check_text(MONOTONE) if d.rule_id == "PRO001"] == []
     rule = REGISTRY["PRO001"]
