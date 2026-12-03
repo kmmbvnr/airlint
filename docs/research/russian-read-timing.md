@@ -1,0 +1,11 @@
+# Russian read-speech timing check
+
+## Protocol fixed before backend evaluation
+
+Use the first 40 distinct prompt IDs in file order in Google's Russian FLEURS development TSV, taking the first recording per prompt. Use the raw punctuated text exactly as recorded in the TSV. Pin release revision `70bb2e84b976b7e960aa89f1c648e09c59f894dd`. Evaluate both shipped timing backends on each identical text at airlint `cb28d3c`, RUAccent stress and default syntax, with the default Dmitriy voice and time scale for TTS. Do not tune rates, pause gates or alignment parameters on this sample.
+
+Use Vosk 0.3.45 and its small Russian 0.22 recognizer on the original 16 kHz audio, unconstrained by the written prompt. Word start/end estimates from this independent recognizer serve as a silver timing reference. They have no manual boundary validation. Align the recognizer words to written tokens by exact monotonic matching blocks (SequenceMatcher with autojunk off). Written tokens are contiguous Unicode letters/digits; lowercase and fold ё to е for matching. Retain a token only when its written offsets also match exactly one spoken timeline segment from each backend. Report all attrition. Use pooled word MAE and signed bias in ms, plus the number of recordings with smaller MAE under each backend. The spoken duration is the token's emitted timeline duration, including the level-2 convention for short following spaces.
+
+For pauses, score pairs consecutive in the written tokens, recognizer output and both spoken timelines, separated solely by whitespace in the source. A reference event is an interword alignment gap ≥150 ms. A prediction is an emitted pause ≥150 ms between those tokens. Report events, true/false positives and false negatives, precision and recall. This measures alignment gaps; the recordings have no respiration channel or expert inhalation labels.
+
+For context, choose the first matched spelling of at least four letters that occurs twice within the same recording with different immediate written neighbours (file/token order). Compare its observed and predicted durations and the signed change. If unavailable, compare across recordings and identify the speaker confound. Count improved, worsened and tied token errors overall.
