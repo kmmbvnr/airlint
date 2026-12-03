@@ -28,7 +28,7 @@ TERMINAL = frozenset(
 
 # «1. Сдать…», «2) Проверить…» at a line start in plain text (#29). One or two digits, so a
 # year («2026. Год…») is not a marker.
-_LIST_MARKER = re.compile(r"(?m)^[ \t]*\d{1,2}[.)](?=[ \t]+\S)")
+_LIST_MARKER = re.compile(r"[ \t]*(\d{1,2}[.)]|→)(?=[ \t]+\S)")
 
 
 @dataclass(slots=True)
@@ -39,25 +39,39 @@ class PlainList:
 
 
 def plain_list(text: str) -> PlainList:
-    """Numbered list items in plain text: two or more lines that start with «N.» or «N)».
-
-    The marker is not read; the end of the item's line is a full stop (an item boundary).
-    """
-    found = list(_LIST_MARKER.finditer(text))
+    """Find numbered items and consecutive arrow bullets, preserving source offsets."""
+    numbered = []
+    arrow_runs: list[list[tuple[int, int, int, int]]] = []
+    offset = 0
+    for line_no, line in enumerate(text.splitlines(keepends=True)):
+        marker = _LIST_MARKER.match(line)
+        if marker:
+            item = (
+                line_no,
+                offset + marker.start(1),
+                offset + marker.end(1),
+                offset + len(line.rstrip()),
+            )
+            if marker[1] == "→":
+                if not arrow_runs or arrow_runs[-1][-1][0] + 1 != line_no:
+                    arrow_runs.append([])
+                arrow_runs[-1].append(item)
+            else:
+                numbered.append(item)
+        offset += len(line)
+    items = numbered if len(numbered) >= 2 else []
+    items.extend(item for run in arrow_runs if len(run) >= 2 for item in run)
     out = PlainList()
-    if len(found) < 2:
-        return out
-    intro_end = len(text[: found[0].start()].rstrip())
-    if intro_end > 0:  # the line before the list («Нужно:») ends there
-        out.breaks.append((intro_end, PauseKind.FULL_STOP))
-    for m in found:
-        line_end = text.find("\n", m.end())
-        line_end = len(text) if line_end < 0 else line_end
-        item_end = m.end() + len(text[m.end() : line_end].rstrip())
-        marker_start = m.start() + len(m.group()) - len(m.group().lstrip())
-        out.markers.append((marker_start, m.end()))
+    previous_line = -1
+    for line_no, marker_start, marker_end, item_end in sorted(items):
+        if line_no != previous_line + 1:
+            intro_end = len(text[:marker_start].rstrip())
+            if intro_end:
+                out.breaks.append((intro_end, PauseKind.FULL_STOP))
+        out.markers.append((marker_start, marker_end))
         out.breaks.append((item_end, PauseKind.FULL_STOP))
         out.items.append((marker_start, item_end))
+        previous_line = line_no
     return out
 
 

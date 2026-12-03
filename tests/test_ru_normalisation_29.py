@@ -114,3 +114,30 @@ def test_time_unit_at_end_of_instruction():
     first, second = read("Позвоните в 9 ч. Потом заберите ключи.")
     assert first[-2:] == ["часов", "<full_stop>"]
     assert second[0] == "потом"
+
+
+@pytest.mark.parametrize("ending", ["", "."])
+def test_plain_arrow_items_and_following_prose_have_independent_bounds(ending):
+    from airlint.structure import plain_list
+
+    bodies = [
+        "Собрать сведения об участниках научной конференции",
+        "Передать итоговый отчёт всем коллегам из лаборатории",
+        "Обсудить план на ближайшие несколько недель",
+    ]
+    text = (
+        "\r\n".join("  → " + item + ending for item in bodies) + "\r\nКогда всё готово, начинаем."
+    )
+    structure = plain_list(text)
+    assert [text[a:b] for a, b in structure.items] == ["→ " + item + ending for item in bodies]
+    assert [text[a:b] for a, b in structure.markers] == ["→"] * 3
+    sentences = read(text)
+    assert [s[0] for s in sentences] == ["собрать", "передать", "обсудить", "когда"]
+    assert all(s.count("<full_stop>") == 1 for s in sentences)
+
+
+def test_inline_arrows_and_wrapped_prose_are_not_list_items():
+    from airlint.structure import plain_list
+
+    assert not plain_list("Маршрут А → Б\nпродолжается здесь.\n→ Один пример").items
+    assert not plain_list("→ Один пример\nОбычный абзац.\n→ Другой пример").items
