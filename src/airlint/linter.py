@@ -72,9 +72,14 @@ def analyze(
 
         syntax_pauses(doc, syntax)
     if config.raw.get("duration_backend") == "tts":
-        from airlint.lang.ru import tts
+        if config.lang == "en":
+            from airlint.lang.en.tts import annotate
 
-        tts.annotate(doc, tts_predictor(config), config.raw["tts"])
+            annotate(doc)
+        else:
+            from airlint.lang.ru import tts
+
+            tts.annotate(doc, tts_predictor(config), config.raw["tts"])
     return Analysis(text=doc, reading=simulate(doc, engine))
 
 

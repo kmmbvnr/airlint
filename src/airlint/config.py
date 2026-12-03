@@ -91,8 +91,11 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
     if raw["lang"] == "en":
         from airlint.lang.en.pronunciation import ARPABET
 
-        if raw["duration_backend"] == "tts":
-            raise ConfigError("English supports --backend rules. The Silero TTS model is Russian.")
+        if raw["duration_backend"] == "tts" and (raw["tts"]["model"], raw["tts"]["speaker"]) != (
+            "kokoro-en-v1",
+            "af_heart",
+        ):
+            raise ConfigError("English TTS requires kokoro-en-v1 and speaker af_heart")
         if raw["stress_backend"] != "auto":
             raise ConfigError("English uses CMUdict lexical stress; set stress_backend: auto")
         prons = raw.get("pronunciations")

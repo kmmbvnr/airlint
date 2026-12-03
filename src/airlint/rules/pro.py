@@ -91,6 +91,8 @@ def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
         cuts = {p.start for p in ctx.analysis.text.paragraphs}
         for left, right in dialogue_lines(ctx.source.text.replace("\r", "\n")):
             cuts.update((left, right))
+        if ctx.config.lang == "en":
+            cuts.update(edge for span in ctx.source.list_spans for edge in span)
         ends = sorted(cuts)
 
     def passage(s: Sentence) -> tuple[int, int]:
@@ -109,6 +111,8 @@ def _check_block(ctx: LintContext, block: Iterable[Sentence]) -> Iterator[Diagno
     for s in block:
         tokens = s.tokens
         contour = [v for t in tokens for v in t.pitch]
+        if ctx.config.lang == "en" and any(t.tts_seconds is None for t in tokens):
+            contour = []  # Incomplete sentences cannot establish a repeated melody.
         seconds = sum(t.tts_seconds or 0.0 for t in tokens)
         start = tokens[0].start if tokens else s.start
         end = tokens[-1].end if tokens else s.end

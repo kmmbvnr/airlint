@@ -122,7 +122,7 @@ def test_en_breath_rhythm_and_syntax_controls():
     assert not fired(" ".join(["Do you know where it went?"] * 6), "RHY003")
 
 
-def test_config_file_and_cli_modes(tmp_path, capsys):
+def test_config_file_and_cli_modes(tmp_path, capsys, monkeypatch):
     cfg = tmp_path / "english.yaml"
     cfg.write_text("lang: en\nengine: {tank_seconds: 9}\n")
     data = airlint.load_config(str(cfg), known_rules=set(airlint.REGISTRY))
@@ -133,7 +133,8 @@ def test_config_file_and_cli_modes(tmp_path, capsys):
     warnings = json.loads(capsys.readouterr().out)["diagnostics"]
     d = next(d for d in warnings if d["rule_id"] == "ART001")
     assert p.read_text()[d["start"] : d["end"]] == "sixths sprang"
+    monkeypatch.setenv("AIRLINT_CACHE", str(tmp_path / "empty-cache"))
     assert cli.main(["check", str(p), "--lang", "en", "--backend", "tts"]) == 2
-    assert "English supports --backend rules" in capsys.readouterr().err
+    assert "airlint models download kokoro-en-v1" in capsys.readouterr().err
     with pytest.raises(airlint.ConfigError, match="ARPAbet"):
         english_config(pronunciations={"bad": "not a phone"})
