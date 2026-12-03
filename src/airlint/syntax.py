@@ -199,7 +199,7 @@ def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, A
             if sum(_token_seconds(tokens[i], cfg) for i in span) >= cling:
                 break
             b = span[0]
-        if b > 0:
+        if b > 0 and tokens[b - 1].end <= tokens[b].start:
             inserts[b] = v
     if not inserts:
         return

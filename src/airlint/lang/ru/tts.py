@@ -156,7 +156,13 @@ def annotate_sentence(
         if item is None:  # the space between two tokens
             if last_token is None:
                 continue
-            if per_piece[k] > cue and id(last_token) not in protected:
+            following = pieces[k + 1][1]
+            if (
+                per_piece[k] > cue
+                and isinstance(following, Token)
+                and last_token.end <= following.start
+                and id(last_token) not in protected
+            ):
                 cue_after[id(last_token)] = Pause(
                     PauseKind.SYNTAX,
                     last_token.end,
