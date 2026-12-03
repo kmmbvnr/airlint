@@ -254,3 +254,11 @@ liquid_alternation_window:
   confidence: assumption
   source: articulation.md section 1 (prototype setting)
   config_path: rules.ART002.params.liquid_alternation_window (proposed)
+
+# --- PRO001 (#80), proposed eligibility correction; see prosody-monotony.md -----------------
+pro001_break_on_ineligible_sentence:
+  value: true
+  unit: boolean
+  confidence: derived
+  source: "#80 two-voice corpus spike and #89 PM question"
+  note: "Proposed: preserve sentence adjacency when windowing. All 20 none-* controls combined had two filtered triples but zero adjacent eligible triples. The ru_ekaterina baseline emitted one diagnostic across a gap. Numeric scoring thresholds remain provisional."
