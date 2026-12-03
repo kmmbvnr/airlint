@@ -1,0 +1,67 @@
+passage,rule,backend,start,end,original_rating,present_789393e,present_5dbd241,final_rating,editorial_note
+ai-claude-opus-5-5-default-aurora,PRO001,tts,452,764,false-positive,True,False,,The paragraph break resets the voice before the collision and light-emission sequence.
+ai-claude-opus-5-5-default-bicycle,PRO001,tts,764,946,false-positive,True,False,,The social-history paragraph starts with a new emphasis after the tyre history.
+ai-claude-opus-5-5-default-black-hole,PRO001,tts,62,318,false-positive,True,False,,"Definition, name and origin have distinct intonation, with a paragraph break."
+ai-claude-opus-5-5-default-coffee,PRO001,tts,1000,1331,debatable,True,True,debatable,"Three explanatory sentences have a steady cadence, but the contrast on Однако carries the risk."
+ai-claude-opus-5-5-default-glacier,PRO001,tts,0,245,useful,True,True,useful,Each sentence introduces the next process in a similar declarative fall.
+ai-claude-opus-5-5-default-glacier,PRO001,tts,826,1139,false-positive,True,False,,Geological effects and freshwater storage belong to separate paragraphs.
+ai-claude-opus-5-5-default-internet,PRO001,tts,324,677,false-positive,True,False,,An explicit paragraph shift introduces the protocols; the quotation spans two topics.
+ai-claude-opus-5-5-default-moscow-metro,PRO001,tts,0,266,false-positive,True,False,,The first line of the historical paragraph starts a new contour with a date.
+ai-claude-opus-5-5-default-neuron,PRO001,tts,984,1281,false-positive,True,False,,The shifts from inhibition to connectivity and strengthening to weakening change the emphasis.
+ai-claude-opus-5-5-default-solar-power,PRO001,tts,535,815,false-positive,True,False,,The thermal process and the benefit of solar energy are separate paragraphs.
+ai-claude-opus-5-5-default-thunderstorm,PRO001,tts,56,373,false-positive,True,False,,The transition from a description of a storm to its formation resets the delivery.
+ai-claude-opus-5-5-default-vaccine,PRO001,tts,229,550,useful,True,True,useful,The immune system and vaccine repeatedly appear in the same expository sentence frame.
+ai-claude-opus-5-5-infostyle-antibiotics,PRO001,tts,1022,1138,false-positive,True,False,,A warning to finish treatment ends before a new paragraph and a metaphor.
+ai-claude-opus-5-5-infostyle-aurora,PRO001,tts,60,110,debatable,True,True,debatable,The three coloured images repeat one beat intentionally; the parallel is vivid.
+ai-claude-opus-5-5-infostyle-bicycle,PRO001,tts,495,567,debatable,True,True,debatable,Three telegraphic parts of a bicycle are easy to scan as an inventory.
+ai-claude-opus-5-5-infostyle-bicycle,PRO001,tts,934,1000,useful,True,True,useful,Three consecutive slogan beats make every benefit sound interchangeable.
+ai-claude-opus-5-5-infostyle-bread,PRO001,tts,913,1021,false-positive,True,True,false-positive,The proverb provides a recognisable final cadence.
+ai-claude-opus-5-5-infostyle-chess,PRO001,tts,288,374,useful,True,True,useful,The repeated short count-and-label sentences drone when spoken.
+ai-claude-opus-5-5-infostyle-chess,PRO001,tts,526,674,false-positive,True,False,,The isolated word Терпение breaks the longer phrases; the next paragraph changes subject.
+ai-claude-opus-5-5-infostyle-dinosaurs,PRO001,tts,0,148,false-positive,True,False,,The numerical comparison sets up a contrast; the next paragraph moves back in time.
+ai-claude-opus-5-5-infostyle-dinosaurs,PRO001,tts,790,866,false-positive,True,False,,The passage changes from list to consequence to question across a paragraph break.
+ai-claude-opus-5-5-infostyle-internet,PRO001,tts,169,316,false-positive,True,False,,The punchline about two letters closes the anecdote before the technical explanation begins.
+ai-claude-opus-5-5-infostyle-printing,PRO001,tts,114,164,debatable,True,True,debatable,The short escalating statements deliberately set up the price comparison.
+ai-claude-opus-5-5-infostyle-sleep,PRO001,tts,0,109,false-positive,True,False,,The opening inversion and final explanation sit across a paragraph boundary.
+ai-claude-opus-5-5-infostyle-tea,PRO001,tts,330,538,right-place-bad-message,True,False,,"There is repetitive contrast in the processing steps, but the highlight continues into world history."
+ai-claude-opus-5-5-infostyle-tea,PRO001,tts,938,1044,useful,True,True,useful,The slogans announcing what tea means repeat a familiar advertising cadence.
+lit-bunin-antonovskie,PRO001,tts,135,311,false-positive,True,False,,A character speaks a question after two sentences of narration; I hear a different voice.
+lit-kuprin-braslet,PRO001,tts,824,1023,false-positive,True,True,false-positive,Wonder gives way to pressure and boredom; the trailing ellipsis changes the cadence.
+lit-pushkin-metel,PRO001,tts,370,625,false-positive,True,False,,A paragraph break and ironic narrative emphasis separate the descriptions.
+lit-tolstoy-posle-bala,PRO001,tts,793,886,debatable,True,True,debatable,The speaker is scolding; the repeated accusations are deliberate.
+nf-baikal,PRO001,tts,0,321,useful,True,True,useful,A run of geographical measurements has the same descriptive fall throughout.
+nf-bicycle,PRO001,tts,1475,1730,false-positive,True,False,,A new paragraph introduces a different bicycle and its name.
+nf-coffee,PRO001,tts,406,581,debatable,True,True,debatable,The chronology repeats a frame but the dates are easy to follow this way.
+nf-coffee,PRO001,tts,583,878,useful,True,True,useful,"Repeated dates, agents and transfers produce an audible catalogue."
+nf-coffee,PRO001,tts,1015,1670,false-positive,False,False,,A long anecdote and a change to England mark a clear restart.
+nf-glacier,PRO001,tts,0,525,false-positive,True,False,,The definition and international-policy paragraph have distinct functions and emphasis.
+nf-moon,PRO001,tts,376,601,false-positive,True,False,,The numeric brightness measures and the origin story belong to different paragraphs.
+nf-moscow-metro,PRO001,tts,1518,1845,false-positive,True,False,,The registry and train intervals are separate topics and paragraphs.
+nf-neuron,PRO001,tts,794,1080,debatable,True,False,,"A few similarly paced historical milestones are audible, but the paragraph gives a restart."
+nf-tunguska,PRO001,tts,708,1111,debatable,True,True,debatable,Dates and observations sound measured; the forest image changes the ending.
+ai-blog-remote-team,PRO001,tts,823,954,useful,True,True,useful,Three declarative claims about decisions and outcomes have a predictable fall.
+ai-landing-crm,PRO001,tts,502,566,debatable,True,True,debatable,The short feature names work as a spoken list.
+ai-landing-crm,PRO001,tts,663,714,useful,True,True,useful,Three matched adjective-noun promises sound mechanical.
+ai-readme-cli-tool,PRO001,tts,740,974,false-positive,True,False,,The highlighted Markdown includes two code blocks between separate setup steps.
+ai-claude-opus-5-5-default-chess,AIR001,rules,725,853,false-positive,True,True,false-positive,A breath at the transition from the size of the space to the comparison is natural.
+ai-claude-opus-5-5-default-printing,AIR001,rules,956,1084,debatable,True,True,debatable,"The proper names and date demand care, but a pause before the attribution works."
+ai-claude-opus-5-5-default-solar-power,AIR001,rules,83,211,false-positive,True,True,false-positive,The relative pronoun introduces a natural second group.
+ai-claude-opus-5-5-infostyle-bread,RHY002,rules,34,138,debatable,True,True,debatable,The clipped recipe images are a deliberate sequence; the warning crosses a paragraph.
+ai-claude-opus-5-5-infostyle-coffee,RHY002,rules,1017,1107,false-positive,True,True,false-positive,The dash introduces a payoff and a new paragraph begins the next thought.
+ai-claude-opus-5-5-infostyle-glacier,RHY003,rules,447,670,useful,True,True,useful,Several short subject-verb declarations about what glaciers do sound hammered.
+ai-claude-opus-5-5-infostyle-honey-bee,RHY003,rules,138,374,debatable,True,True,debatable,"The short assertions have a rhythm, but the new paragraph restarts the voice."
+ai-claude-opus-5-5-infostyle-internet,RHY002,rules,712,799,useful,True,True,useful,Five list-like technology names produce audible starts and stops.
+ai-claude-opus-5-5-infostyle-solar-power,RHY002,rules,619,706,useful,True,True,useful,The three one-word obstacles make the voice stop repeatedly.
+ai-claude-opus-5-5-infostyle-thunderstorm,RHY001,rules,62,119,false-positive,True,True,false-positive,The question opens a fresh paragraph after the hail fragment.
+ai-claude-opus-5-5-default-glacier,AIR001,tts,356,474,false-positive,True,True,false-positive,The commas before даже and например provide comfortable breaths.
+ai-claude-opus-5-5-default-neuron,AIR001,tts,707,821,false-positive,True,True,false-positive,The relative clause beginning которая supplies a natural break.
+ai-claude-opus-5-5-default-volcano,AIR001,tts,873,999,debatable,True,True,debatable,The geographic name is long; the comma before особенно gives room to breathe.
+ai-claude-opus-5-5-infostyle-black-hole,RHY001,tts,58,115,debatable,True,True,debatable,The two statements sound clipped but the new question is a fresh start.
+ai-claude-opus-5-5-infostyle-tunguska,RHY001,tts,961,1026,false-positive,True,True,false-positive,Two brief conclusions in a new paragraph are easy to read.
+lit-bunin-dykhanie,AIR001,tts,698,823,false-positive,True,True,false-positive,The repeated ни enumerates items with natural breaths.
+lit-chekhov-student,AIR001,tts,597,763,false-positive,True,True,false-positive,The repeated что clauses give a comfortable restart.
+lit-turgenev-mumu,AIR001,tts,740,858,debatable,True,True,debatable,"The long account of Gerasim's work is intentionally sustained, with a pause before the participial phrase."
+nf-bicycle,AIR001,tts,1054,1218,debatable,True,True,debatable,The two dates bracket separate actions and the relative clause gives an additional pause.
+nf-honey-bee,AIR001,tts,561,678,false-positive,True,True,false-positive,The clause at что gives a natural restart before the geographical origin.
+ai-claude-opus-5-5-default-aurora,PRO001,tts,534,764,,False,True,false-positive,The first two sentences move from collision to emission and the third turns to colour. Their phrasing and emphasis already change naturally.
+ai-claude-opus-5-5-infostyle-tea,PRO001,tts,330,440,,False,True,useful,Four clipped statements contrast the manufacturing steps. Combining the parallel green and black tea clauses would vary the pace without losing the distinction.
