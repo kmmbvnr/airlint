@@ -34,6 +34,7 @@ source: "CONCEPT.md, chopped telegraph"
 qa_note: "What I heard reading it aloud."
 ```
 
+- **Optional TTS cases.** Set `backend: tts` to run with Silero durations and pitch. These cases skip when torch or the cached model is missing. The default backend is `rules`.
 - **Implemented rules.** The runner reads `airlint.rules.REGISTRY[rule].implemented`. Expectations
   about unimplemented rules are pending. A case with pending parts is `xfail`, but its implemented
   parts are still checked, and a failure there fails the test.

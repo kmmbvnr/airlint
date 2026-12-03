@@ -1,6 +1,7 @@
 id: pro001-varied-intonation
 text: "Ты правда думаешь, что он вернётся? Я — нет! Он уехал так далеко и так надолго, что успел забыть даже наш адрес."
 mode: prose
+backend: tts
 expect_not: [PRO001]
 source: "CONCEPT.md, level 2 negative: question, exclamation, long declarative"
 qa_note: "Three different intonation contours. Level 2 (#10)."
