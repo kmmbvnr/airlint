@@ -206,12 +206,22 @@ def expand_number(
             return _ordinal(n, "d" if previous == "к" else "g")
         if len(text) == 4 and (following in _YEAR_CASES or following == "г"):
             return _ordinal(n, year_case(previous, following))
-        case = "g" if during else _PREPOSITION_CASES.get(previous, "n")
+        case = (
+            "g"
+            if during or (following in DATA_UNITS and previous in {"больше", "меньше"})
+            else _PREPOSITION_CASES.get(previous, "n")
+        )
         return num2words(n, lang="ru", case=case).split()
     if TIME.fullmatch(text):
         hours, minutes = text.split(":")
         if minutes == "00":  # «9:00» is «девять», not «девять ноль» (#29)
-            return number_words(hours)
+            case = "g" if previous in {"с", "до", "от"} else "n"
+            return num2words(int(hours), lang="ru", case=case).split()
+        if previous in {"с", "до", "от"}:
+            return [
+                *num2words(int(hours), lang="ru", case="g").split(),
+                *num2words(int(minutes), lang="ru", case="g").split(),
+            ]
         return number_words(hours) + number_words(minutes)
     if DECIMAL.fullmatch(text):
         try:
@@ -297,7 +307,30 @@ def transliterate(word: str) -> str:
     return "".join(out)
 
 
+KEY_COMBO = re.compile(r"\b(?:ctrl|shift|alt|cmd)(?:\+[a-z0-9]+)+\b", re.I)
+TECH_READINGS = {
+    "postgresql": "постгрес",
+    "mysql": "май эс кью эль",
+    "sqlite": "эс кью лайт",
+    "mysqldump": "май эс кью эль дамп",
+    "ios": "ай о эс",
+    "ctrl": "контрол",
+    "shift": "шифт",
+    "issues": "ишьюз",
+    "yaml": "ямл",
+    "json": "джейсон",
+    "github": "гитхаб",
+}
+DATA_UNITS = {"кб": "килобайт", "мб": "мегабайт", "гб": "гигабайт", "тб": "терабайт"}
+
+
 def expand_latin(word: str) -> str:
+    key = word.lower()
+    if key in TECH_READINGS:
+        return TECH_READINGS[key]
+    if len(word) == 1:
+        return "икс" if key == "x" else LATIN_LETTER_NAMES[key]
+
     if is_acronym(word) and (len(word) <= 3 or not _pronounceable(word)):
         return spell(word)
     return transliterate(word)
@@ -305,6 +338,6 @@ def expand_latin(word: str) -> str:
 
 def expand_cyrillic_acronym(word: str) -> str | None:
     """Spelled form for an unpronounceable Cyrillic acronym, else None (read as a word)."""
-    if is_acronym(word) and not _pronounceable(word):
+    if is_acronym(word) and (word in {"ИП", "СУБД"} or not _pronounceable(word)):
         return spell(word)
     return None
