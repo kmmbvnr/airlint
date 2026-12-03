@@ -49,6 +49,7 @@ ENGINE_RULE = "AIR001"
 
 REQUIRED_KEYS = {"id", "text", "source"}
 OPTIONAL_KEYS = {
+    "backend",
     "lang",
     "mode",
     "expect",
@@ -117,7 +118,7 @@ def _import(name: str) -> Any:
 AIRLINT = _import("airlint")
 
 
-def _implemented_rules() -> frozenset[str]:
+def _implemented_rules(backend: str) -> frozenset[str]:
     rules_mod = _import("airlint.rules") if AIRLINT is not None else None
     registry = getattr(rules_mod, "REGISTRY", None)
     if registry is None:
@@ -126,25 +127,36 @@ def _implemented_rules() -> frozenset[str]:
         items: Iterable[tuple[Any, Any]] = registry.items()
     else:
         items = ((_field(rule, "id", "rule_id"), rule) for rule in registry)
-    return frozenset(str(rid) for rid, rule in items if _field(rule, "implemented") is True)
-
-
-IMPLEMENTED = _implemented_rules()
-
-
-def _check_text(case: dict[str, Any]) -> list[Any]:
-    return list(
-        AIRLINT.check_text(
-            case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose")
-        )
+    return frozenset(
+        str(rid)
+        for rid, rule in items
+        if _field(rule, "implemented") is True
+        or (_field(rule, "backend") == backend and _field(rule, "check") is not None)
     )
 
 
-def _breath_groups(case: dict[str, Any]) -> list[Any] | None:
+def _options(case: dict[str, Any]) -> dict[str, Any]:
+    options = {"lang": case.get("lang", "ru"), "mode": case.get("mode", "prose")}
+    if case.get("backend") == "tts":
+        from airlint.models import ModelError, require
+        from airlint.rules import REGISTRY
+
+        pytest.importorskip("torch", reason="TTS golden cases require torch")
+        try:
+            require("silero-v5-cis-base")
+        except ModelError as exc:
+            pytest.skip(str(exc))
+        options["config"] = AIRLINT.load_config(
+            known_rules=set(REGISTRY), overrides={"duration_backend": "tts"}
+        )
+    return options
+
+
+def _breath_groups(case: dict[str, Any], options: dict[str, Any]) -> list[Any] | None:
     analyze = getattr(AIRLINT, "analyze_text", None)
     if analyze is None:
         return None
-    result = analyze(case["text"], lang=case.get("lang", "ru"), mode=case.get("mode", "prose"))
+    result = analyze(case["text"], **options)
     groups = _field(result, "breath_groups")
     if groups is None:
         summary = _field(result, "summary")
@@ -214,11 +226,13 @@ def test_golden(case: dict[str, Any]) -> None:
 
     if AIRLINT is None or not hasattr(AIRLINT, "check_text"):
         pytest.xfail("airlint.check_text is not available yet")
-    missing_required = sorted(requires - IMPLEMENTED)
+    implemented = _implemented_rules(case.get("backend", "rules"))
+    missing_required = sorted(requires - implemented)
     if missing_required:
         pytest.xfail(f"case requires rules not implemented yet: {', '.join(missing_required)}")
 
-    diags = _check_text(case)
+    options = _options(case)
+    diags = AIRLINT.check_text(text, **options)
     failures: list[tuple[str, str]] = []  # (rule or "breath" or "span", message)
     pending: set[str] = set()
 
@@ -229,20 +243,20 @@ def test_golden(case: dict[str, Any]) -> None:
 
     for exp in _expect(case):
         rule = exp["rule"]
-        if rule not in IMPLEMENTED:
+        if rule not in implemented:
             pending.add(rule)
         elif not any(_matches(exp, d, text) for d in diags):
             where = {k: v for k, v in exp.items() if k != "rule"}
             failures.append((rule, f"expected {rule} {where or ''} but it did not fire"))
 
     for rule in _expect_not(case):
-        if rule not in IMPLEMENTED:
+        if rule not in implemented:
             pending.add(rule)
         elif any(_diag_rule(d) == rule for d in diags):
             failures.append((rule, f"{rule} fired but must not"))
 
     if _has_breath_checks(case):
-        groups = _breath_groups(case) if ENGINE_RULE in IMPLEMENTED else None
+        groups = _breath_groups(case, options) if ENGINE_RULE in implemented else None
         if groups is None:
             pending.add("breath groups (airlint.analyze_text)")
         else:
@@ -279,6 +293,7 @@ def test_case_schema(case: dict[str, Any]) -> None:
     assert case["id"] == path.stem, "id must equal the file name"
     text = case["text"]
     assert isinstance(text, str) and text.strip()
+    assert case.get("backend", "rules") in {"rules", "tts"}
     assert case.get("mode", "prose") in MODES
     assert _expect(case) or _expect_not(case) or _has_breath_checks(case), "case checks nothing"
 
