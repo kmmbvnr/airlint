@@ -11,9 +11,10 @@ from airlint.phonetics import Text
 class RussianBackend(LanguageBackend):
     code = "ru"
 
-    def __init__(self, stress_backend: str = "auto") -> None:
+    def __init__(self, stress_backend: str = "auto", parser: str = "spacy") -> None:
         self.stress_backend_name = stress_backend
         self._stress: Any = None  # loaded on first use, then reused
+        self.parser_name = parser
         self._parser: Any = None
 
     def segment(self, text: str) -> Text:
@@ -41,13 +42,13 @@ class RussianBackend(LanguageBackend):
             return segmented
 
         from airlint.lang.base import ParserUnavailable
-        from airlint.lang.ru.parse import SpacyParser, parse
+        from airlint.lang.ru.parse import SpacyParser, StanzaParser, parse
 
         if self._parser is False:  # failed before: do not retry (or warn) for every file
             raise ParserUnavailable("syntax model unavailable")
         if self._parser is None:
             try:
-                self._parser = SpacyParser()
+                self._parser = StanzaParser() if self.parser_name == "stanza" else SpacyParser()
             except ParserUnavailable:
                 self._parser = False
                 raise

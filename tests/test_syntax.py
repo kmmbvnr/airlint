@@ -282,3 +282,52 @@ def test_deep_dependency_subtree_preserves_source_order():
     tree = Tree([Token("дома", "дома", i, i + 1, head=i - 1 if i else None) for i in range(5000)])
     assert tree.subtree(0) == list(range(5000))
     assert tree.projective(1)
+
+
+def test_stanza_uses_pretokenized_words_and_maps_ud(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+
+    from airlint.lang.ru.parse import StanzaParser
+    from airlint.lang.ru.segment import segment
+
+    text = "5 документов."
+    tokens = list(segment(text).tokens)
+
+    def pipeline(lang, **opts):
+        assert lang == "ru" and opts["tokenize_pretokenized"]
+        assert opts["download_method"] is None
+
+        def process(sentences):
+            assert sentences == [["пять", "документов"]]
+            words = [
+                SimpleNamespace(upos="NUM", deprel="nummod", head=2, feats=None),
+                SimpleNamespace(upos="NOUN", deprel="root", head=0, feats="Case=Gen|Number=Plur"),
+            ]
+            return SimpleNamespace(sentences=[SimpleNamespace(words=words)])
+
+        return process
+
+    monkeypatch.setitem(sys.modules, "stanza", SimpleNamespace(Pipeline=pipeline))
+    StanzaParser().parse_tokens(tokens)
+    assert [(t.pos, t.dep, t.head) for t in tokens] == [
+        ("NUM", "nummod", 1),
+        ("NOUN", "root", None),
+    ]
+    assert tokens[1].feats == {"Case": "Gen", "Number": "Plur"}
+    assert all(text[t.start : t.end] == t.text for t in tokens)
+
+
+def test_requested_stanza_parser_reaches_cli(capsys, tmp_path, monkeypatch):
+    from airlint.lang.ru import parse
+    from airlint.models import ModelError
+
+    def missing():
+        raise ModelError("missing Stanza test model")
+
+    monkeypatch.setattr(parse, "StanzaParser", missing)
+    p = tmp_path / "doc.txt"
+    p.write_text("Редактор подписал документы.")
+    assert cli.main(["check", "--parser", "stanza", str(p)]) == 2
+    assert "missing Stanza test model" in capsys.readouterr().err
+    assert cli.main(["check", "--parser", "stanza", "--no-syntax", str(p)]) == 0

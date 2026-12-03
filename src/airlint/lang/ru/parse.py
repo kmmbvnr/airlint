@@ -80,7 +80,46 @@ class SpacyParser:
             token.feats = sp.morph.to_dict()
 
 
-def parse(text: Text, parser: SpacyParser) -> Text:
+class StanzaParser:
+    """SynTagRus CPU pipeline consuming airlint's existing sentence and token boundaries."""
+
+    def __init__(self) -> None:
+        from airlint.models import ModelError
+
+        try:
+            import stanza
+        except ImportError as exc:
+            raise ModelError("--parser stanza needs pip install 'airlint[stanza]'") from exc
+        processors = dict.fromkeys(("pos", "lemma", "depparse"), "syntagrus_nocharlm")
+        try:
+            self.pipeline = stanza.Pipeline(
+                "ru",
+                package=None,
+                processors={"tokenize": "default", **processors},
+                tokenize_pretokenized=True,
+                download_method=None,
+                use_gpu=False,
+                verbose=False,
+            )
+        except OSError as exc:
+            raise ModelError(
+                "Stanza Russian models unavailable; install the SynTagRus processors "
+                "as described in the README"
+            ) from exc
+
+    def parse_tokens(self, tokens: list[Token]) -> None:
+        if not tokens:
+            return
+        source = [t.norm if t.expanded else t.text for t in tokens]
+        (sentence,) = self.pipeline([source]).sentences
+        for token, word in zip(tokens, sentence.words, strict=True):
+            token.pos = word.upos
+            token.dep = word.deprel
+            token.head = word.head - 1 if word.head else None
+            token.feats = dict(part.split("=", 1) for part in (word.feats or "").split("|") if part)
+
+
+def parse(text: Text, parser: SpacyParser | StanzaParser) -> Text:
     for sentence in text.sentences:
         parser.parse_tokens(sentence.tokens)
     return text

@@ -40,6 +40,20 @@ with `airlint models download spacy-ru-core-news-sm`. If the parser is missing a
 downloaded, airlint prints one warning and runs as with `--no-syntax`. `AIRLINT_OFFLINE=1`
 turns the first-use download off. The level-2 model is never downloaded during `check`.
 
+## Optional Russian parser
+
+spaCy is the default. To use the CPU Stanza parser with SynTagRus weights, install
+`airlint[stanza]` (or `uv sync --extra stanza` in a checkout) and download the models once:
+
+```sh
+python -c "import stanza; stanza.download('ru', package=None, processors=dict.fromkeys(('pos', 'lemma', 'depparse'), 'syntagrus_nocharlm'))"
+airlint check --parser stanza draft.txt
+```
+
+Set `parser: stanza` in YAML for the same behavior. Stanza uses airlint's existing tokens
+and sentence boundaries. Model loading during checks is offline. Set `STANZA_RESOURCES_DIR`
+to use the same custom model directory for download and analysis.
+
 ## US English
 
 Run `airlint check draft.md --lang en` or call `airlint.check_text(text, lang="en")`.
