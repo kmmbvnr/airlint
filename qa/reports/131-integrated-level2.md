@@ -37,18 +37,25 @@ The legal and safety instructions still miss AIR001 with TTS. In the safety inst
 
 ## Verification
 
-From the integrated checkout, with the neural extra and Silero model installed, use a fresh output directory. Repeat the engine archive and commands for each revision. The four-fix checkout passed all 554 tests, including both neural golden controls. Running the golden suite separately passed all 108.
+Run from the checkout containing the #159 evaluator fix, with the neural extra and Silero model installed. The frozen runs use the historical evaluator and all 187 frozen texts on both engines. The revised runs use the fixed evaluator, the four-fix engine, and the defect labels archived at 5dbd241. The four-fix checkout passed all 554 tests, including both neural golden controls. Running the golden suite separately passed all 108.
 
 ```sh
 run=$(mktemp -d)
-mkdir "$run/input" "$run/engine" "$run/harness"
+mkdir "$run/input" "$run/harness" "$run/revised-input"
 git archive 3e5b794 corpus qa/user-texts | tar -x -C "$run/input"
 git archive 26f9414 qa/evaluate.py | tar -x -C "$run/harness"
-git archive 5dbd241 src | tar -x -C "$run/engine"
-export PYTHONPATH="$run/engine/src"
+git archive 5dbd241 corpus/defects | tar -x -C "$run/revised-input"
+for rev in 789393e 5dbd241; do
+  mkdir "$run/$rev"
+  git archive "$rev" src | tar -x -C "$run/$rev"
+  export PYTHONPATH="$run/$rev/src"
+  for b in rules tts; do
+    .venv/bin/python "$run/harness/qa/evaluate.py" --corpus "$run/input/corpus" --backend "$b" --label frozen --out "$run/$rev/frozen-$b"
+  done
+done
+export PYTHONPATH="$run/5dbd241/src"
 for b in rules tts; do
-  .venv/bin/python "$run/harness/qa/evaluate.py" --corpus "$run/input/corpus" --backend "$b" --label frozen --out "$run/frozen-$b"
-  .venv/bin/python "$run/harness/qa/evaluate.py" --corpus corpus/defects --backend "$b" --label revised --out "$run/revised-$b"
+  .venv/bin/python qa/evaluate.py --corpus "$run/revised-input/corpus/defects" --backend "$b" --label revised --out "$run/5dbd241/revised-$b"
 done
 .venv/bin/python -m airlint check --backend tts --format json "$run/input/qa/user-texts"
 for speaker in ru_dmitriy ru_ekaterina; do
