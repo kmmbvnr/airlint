@@ -97,6 +97,24 @@ def _token_chars(token: Token) -> str:
     return token.stressed_form.lower()
 
 
+def _attached_nominal_spaces(sentence: Sentence) -> set[int]:
+    """Left tokens of spaces inside a modifier or genitive-complement attachment."""
+    tokens = sentence.tokens
+    protected = set()
+    for i, word in enumerate(tokens):
+        head = word.head
+        if head is None or tokens[head].pos not in {"NOUN", "PROPN"}:
+            continue
+        if word.dep != "amod" and not (word.dep == "nmod" and word.feats.get("Case") == "Gen"):
+            continue
+        left, right = sorted((i, head))
+        # An intervening adjective (including coordinated adjectives) belongs with
+        # the noun. Avoid extending the veto across an embedded clause.
+        if all(t.pos in {"ADJ", "DET", "CCONJ", "NUM"} for t in tokens[left + 1 : right]):
+            protected.update(id(t) for t in tokens[left:right])
+    return protected
+
+
 def annotate_sentence(
     sentence: Sentence, predictor: Predictor, params: dict[str, Any], stats: Prediction
 ) -> None:
@@ -131,13 +149,14 @@ def annotate_sentence(
             pitch_piece[k].append(p)
 
     cue = float(params["pause_cue_seconds"])
+    protected = _attached_nominal_spaces(sentence)
     cue_after: dict[int, Pause] = {}  # id(token) -> inhale candidate right after it
     last_token: Token | None = None
     for k, (_, item) in enumerate(pieces):
         if item is None:  # the space between two tokens
             if last_token is None:
                 continue
-            if per_piece[k] > cue:
+            if per_piece[k] > cue and id(last_token) not in protected:
                 cue_after[id(last_token)] = Pause(
                     PauseKind.SYNTAX,
                     last_token.end,
