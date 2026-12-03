@@ -219,7 +219,10 @@ def _decode(data: bytes, name: str) -> str:
 
 def make_source(path: str, text: str, kind: str) -> SourceText:
     if kind != "markdown":
-        return SourceText(path=path, text=text, lint_text=text, kind=kind)
+        from airlint.structure import plain_list
+
+        items = tuple(plain_list(text).items)  # numbered lines are read in list mode (#29)
+        return SourceText(path=path, text=text, lint_text=text, kind=kind, list_spans=items)
     layout = markdown_layout(text)
     return SourceText(
         path=path,

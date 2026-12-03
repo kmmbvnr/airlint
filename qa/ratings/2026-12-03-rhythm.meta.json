@@ -1,0 +1,26 @@
+{
+  "feature": "rhythm",
+  "date": "2026-12-03",
+  "airlint_version": "0.1.0",
+  "git_head": "cd3b206",
+  "folder": "qa/user-texts",
+  "airlint_args": [],
+  "texts": {
+    "ai-blog-remote-team": 224,
+    "ai-email-client-delay": 158,
+    "ai-landing-crm": 175,
+    "ai-newsletter-product-update": 167,
+    "ai-readme-cli-tool": 188,
+    "blog-remote-team": 261,
+    "docs-faq-billing": 241,
+    "email-client-delay": 211,
+    "essay-read-aloud": 224,
+    "fiction-chekhov-chameleon": 419,
+    "fiction-dacha-dialogue": 192,
+    "landing-coffee-subscription": 195,
+    "letter-procurement-clarification": 196,
+    "news-embankment": 184,
+    "newsletter-product-update": 208,
+    "readme-cli-tool": 215
+  }
+}

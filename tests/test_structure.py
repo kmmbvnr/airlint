@@ -130,15 +130,16 @@ def test_short_plain_lines_end_an_utterance(newline):
     result = lint(make_source("signature.txt", text, "text"), config())
     first, second = result.analysis.text.sentences
     assert first.items[-1].kind is PauseKind.FULL_STOP
-    assert text[second.start:second.end] == "руководитель проекта"
+    assert text[second.start : second.end] == "руководитель проекта"
 
 
 def test_long_wrapped_line_keeps_sentence_with_a_pause():
     text = "Мы доставим все документы в течение недели\nпо указанному адресу."
     result = lint(make_source("letter.txt", text, "text"), config())
-    sentence, = result.analysis.text.sentences
+    (sentence,) = result.analysis.text.sentences
     assert [p.kind for p in sentence.items if isinstance(p, Pause)] == [
-        PauseKind.COMMA, PauseKind.FULL_STOP
+        PauseKind.COMMA,
+        PauseKind.FULL_STOP,
     ]
 
 
