@@ -16,7 +16,7 @@ from airlint.lang.ru import normalize as nz
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text, Token
 
 # A blank line (only spaces/tabs on it) separates paragraphs.
-_PARAGRAPH_BREAK = re.compile(r"(?:\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
+_PARAGRAPH_BREAK = re.compile(r"(?>\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
 
 # Monosyllabic function words that are clitics: they carry no stress of their own.
 CLITICS = frozenset(
@@ -90,7 +90,7 @@ _NUMBER_THEN_SENTENCE = re.compile(r"\d+[.!?…]+(?=\s+[«\"(—–-]?[А-ЯЁA-
 
 
 # Razdel can keep a time unit and the next capitalised instruction in one span.
-_TIME_UNIT_END = re.compile(r"(?<=\d)\s*(?:ч|мин|сек)\.(?=\s+[А-ЯЁA-Z])")
+_EXTRA_SENTENCE_END = re.compile(r"(?:(?<=\d)\s*(?:ч|мин|сек)\.|(?<=[ \t])[.!?]+)(?=\s+[А-ЯЁA-Z])")
 
 
 def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
@@ -111,7 +111,7 @@ def split_sentences(text: str, start: int, end: int) -> list[tuple[int, int]]:
             spans.append((s_start, s_end))
     result = []
     for left, right in spans:
-        for match in _TIME_UNIT_END.finditer(text, left, right):
+        for match in _EXTRA_SENTENCE_END.finditer(text, left, right):
             result.append((left, match.end()))
             left = match.end()
             while left < right and text[left].isspace():

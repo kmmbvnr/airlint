@@ -122,3 +122,39 @@ def test_stdin_format_md_masks_code(monkeypatch, capsys):
         assert cli.main(["check", "-", "--stdin-format", fmt, "--explain"]) in (0, 1)
         out = capsys.readouterr().out
         assert ("шшшш" in out) is not masked
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"])
+def test_short_plain_lines_end_an_utterance(newline):
+    text = f"Дмитрий Колесов{newline}руководитель проекта"
+    result = lint(make_source("signature.txt", text, "text"), config())
+    first, second = result.analysis.text.sentences
+    assert first.items[-1].kind is PauseKind.FULL_STOP
+    assert text[second.start : second.end] == "руководитель проекта"
+
+
+def test_long_wrapped_line_keeps_sentence_with_a_pause():
+    text = "Мы доставим все документы в течение недели\nпо указанному адресу."
+    result = lint(make_source("letter.txt", text, "text"), config())
+    (sentence,) = result.analysis.text.sentences
+    assert [p.kind for p in sentence.items if isinstance(p, Pause)] == [
+        PauseKind.COMMA,
+        PauseKind.FULL_STOP,
+    ]
+
+
+def test_bold_faq_and_masked_code_end_sentences():
+    text = "**Как восстановить копию?**\nВведите команду — `bakup restore`. По умолчанию готово."
+    sentences = list(md(text).analysis.text.sentences)
+    assert [s.tokens[0].norm for s in sentences] == ["как", "введите", "по"]
+    assert sentences[0].items[-1].kind is PauseKind.QUESTION
+    assert sentences[1].items[-1].kind is PauseKind.FULL_STOP
+
+
+def test_plain_heading_before_blank_line_resets_air():
+    text = "CRM, которая работает на вас\n\nБольше продаж."
+    r = lint(make_source("landing.txt", text, "text"), config())
+    first, second = r.analysis.text.sentences
+    assert first.items[-1].kind is PauseKind.PARAGRAPH
+    assert second.tokens[0].norm == "больше"
+    assert r.analysis.breath_groups[1].air_at_start == pytest.approx(1.0)

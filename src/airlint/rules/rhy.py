@@ -60,7 +60,7 @@ def _skipped(ctx: LintContext) -> bool:
 
 
 def _quote(ctx: LintContext, start: int, end: int, limit: int = 50) -> str:
-    text = " ".join(ctx.text[start:end].split())  # lint_text: no Markdown markers (#16)
+    text = " ¶ ".join(" ".join(p.split()) for p in re.split(r"\n\s*\n", ctx.text[start:end]))
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
