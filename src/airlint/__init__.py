@@ -22,15 +22,17 @@ from airlint.rules import REGISTRY
 from airlint.sources import make_source
 
 
-def _config(lang: str, mode: str, config: Config | None) -> Config:
-    overrides = {"lang": lang, "mode": mode}
+def _config(lang: str | None, mode: str | None, config: Config | None) -> Config:
+    overrides = {
+        key: value for key, value in {"lang": lang, "mode": mode}.items() if value is not None
+    }
     if config is None:
         return load_config(known_rules=set(REGISTRY), overrides=overrides)
     return config.with_overrides(overrides, known_rules=set(REGISTRY))
 
 
 def check_text(
-    text: str, lang: str = "ru", mode: str = "prose", config: Config | None = None
+    text: str, lang: str | None = None, mode: str | None = None, config: Config | None = None
 ) -> list[Diagnostic]:
     """Lint a plain-text string and return its diagnostics, sorted by offset.
 
@@ -42,7 +44,7 @@ def check_text(
 
 
 def analyze_text(
-    text: str, lang: str = "ru", mode: str = "prose", config: Config | None = None
+    text: str, lang: str | None = None, mode: str | None = None, config: Config | None = None
 ) -> Analysis:
     """Read a plain-text string aloud: ``.breath_groups`` and ``.summary`` (#6).
 

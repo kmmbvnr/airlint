@@ -82,6 +82,9 @@ class Token:
 
     secondary_stresses: tuple[int, ...] = ()  # vowel offsets in preceding compound parts
 
+    pronunciations: tuple[tuple[str, ...], ...] = ()  # English ARPAbet, including stress 0/1/2
+    pronunciation_source: str | None = None
+
     @property
     def stressed_form(self) -> str:
         """``norm`` with "+" before the stressed vowel, e.g. "зам+ок"."""

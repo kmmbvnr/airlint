@@ -1,14 +1,16 @@
 [project]
 name = "airlint"
 version = "0.1.0"
-description = "A prose linter that reads aloud: breath, articulation and rhythm checks for Russian text"
+description = "A prose linter that reads aloud: breath, articulation and rhythm checks for Russian and US English text"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "src/airlint/lang/en/CMUdict-LICENSE"]
 authors = [{ name = "Mikhail Podgurskiy" }]
 requires-python = ">=3.12"
 dependencies = [
     "markdown-it-py>=3.0",
+    "inflect>=7.6",
+    "pysbd>=0.3.4",
     "mdit-py-plugins>=0.4",
     "num2words>=0.5.14",
     "pymorphy3>=2.0",

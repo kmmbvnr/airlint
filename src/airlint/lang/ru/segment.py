@@ -14,9 +14,7 @@ from razdel import sentenize, tokenize
 
 from airlint.lang.ru import normalize as nz
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text, Token
-
-# A blank line (only spaces/tabs on it) separates paragraphs.
-_PARAGRAPH_BREAK = re.compile(r"(?>\r\n|\r|\n)[ \t\f\v]*(?:\r\n|\r|\n)\s*")
+from airlint.structure import split_paragraphs
 
 # Monosyllabic function words that are clitics: they carry no stress of their own.
 CLITICS = frozenset(
@@ -68,21 +66,6 @@ def pause_kind(text: str) -> PauseKind | None:
     if text and set(text) <= _BRACKETS:
         return PauseKind.BRACKET
     return None
-
-
-def split_paragraphs(text: str) -> list[tuple[int, int]]:
-    spans: list[tuple[int, int]] = []
-    pos = 0
-    for m in [*_PARAGRAPH_BREAK.finditer(text), None]:
-        end = m.start() if m else len(text)
-        chunk = text[pos:end]
-        stripped = chunk.strip()
-        if stripped:
-            lead = len(chunk) - len(chunk.lstrip())
-            spans.append((pos + lead, pos + lead + len(stripped)))
-        if m:
-            pos = m.end()
-    return spans
 
 
 # «3. Потом…»: a number that ends one sentence while the next one starts in the same chunk.
