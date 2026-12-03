@@ -1,0 +1,20 @@
+[
+  {
+    "start": 33,
+    "end": 82,
+    "kind": "rhythm",
+    "note": "The opening echoes the previous sentence, and «работ» returns almost immediately in «работник», giving the lead-in a repetitive beat."
+  },
+  {
+    "start": 90,
+    "end": 171,
+    "kind": "breath",
+    "note": "From «проверить» through «приспособлений», the long words leave little room for a breath without splitting a phrase."
+  },
+  {
+    "start": 184,
+    "end": 261,
+    "kind": "syntax",
+    "note": "By «и в наличии», the listener has to reach back past the description of the work area to reconnect the second check with «убедиться»."
+  }
+]

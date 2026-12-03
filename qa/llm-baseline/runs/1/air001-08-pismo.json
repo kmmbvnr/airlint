@@ -1,0 +1,14 @@
+[
+  {
+    "start": 33,
+    "end": 40,
+    "kind": "rhythm",
+    "note": "The missing comma after «том» leaves the reader without a cue for the slight pause before «что»."
+  },
+  {
+    "start": 41,
+    "end": 137,
+    "kind": "syntax",
+    "note": "The listener has to follow a long explanation of the maintenance work before hearing what will happen to access."
+  }
+]
