@@ -160,3 +160,33 @@ def test_cli_reports_actual_syntax_backend(tmp_path, monkeypatch, capsys):
         ).summary["syntax_backend"]
         == "disabled"
     )
+
+
+@pytest.mark.parametrize("kind", ["rst", "markdown", "text"])
+@pytest.mark.parametrize("prefix", ["", "fallback|default:"])
+def test_django_lookups_keep_spoken_names_and_only_the_real_full_stop(kind, prefix):
+    text = (
+        "The current site and application are available as *{{ request.resolver_match.site }}* "
+        "and *{{ request.resolver_match.app }}* in the template context."
+    )
+    text = text.replace("{{ request.", "{{ " + prefix + "request.")
+    result = lint(make_source("guide", text, kind), english_config(duration_backend="rules"))
+    stops = [
+        (item.start, item.end)
+        for sentence in result.analysis.text.sentences
+        for item in sentence.items
+        if isinstance(item, Pause) and item.kind == PauseKind.FULL_STOP
+    ]
+    assert stops == [(len(text) - 1, len(text))]
+    assert "RHY003" not in {diagnostic.rule_id for diagnostic in result.diagnostics}
+    for name in ("site", "app"):
+        start = text.index("." + name) + 1
+        assert any(
+            (token.start, token.end, token.text) == (start, start + len(name), name)
+            for token in result.analysis.text.tokens
+        )
+
+
+def test_genuine_staccato_after_django_variable_still_fires():
+    text = "Open {{ page.title }}. We check the gate. " + "We check the gate. " * 5
+    assert fired(text, "RHY003", config=english_config(duration_backend="rules"))

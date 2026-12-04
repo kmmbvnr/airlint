@@ -349,8 +349,36 @@ _ADDRESS = re.compile(
 )
 
 
+# A Django variable and its filter arguments can each be lookups or constants.
+# Match complete single-line expressions before touching punctuation. Quoted strings
+# and numbers have their own spelling, including dots that are not lookup separators.
+_TEMPLATE_STRING = r"""(?:"(?:\\[^\r\n]|[^"\\\r\n])*"|'(?:\\[^\r\n]|[^'\\\r\n])*')"""
+_TEMPLATE_LOOKUP = r"[^\W\d]\w*(?:\.\w+)*"
+_TEMPLATE_NUMBER = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
+_TEMPLATE_LITERAL = rf"(?:{_TEMPLATE_STRING}|_\({_TEMPLATE_STRING}\))"
+_TEMPLATE_ATOM = rf"(?:{_TEMPLATE_LITERAL}|{_TEMPLATE_NUMBER}|{_TEMPLATE_LOOKUP})"
+_TEMPLATE_VARIABLE = re.compile(
+    r"\{\{[ \t]*"
+    + _TEMPLATE_ATOM
+    + rf"(?:[ \t]*\|[ \t]*\w+(?:[ \t]*:[ \t]*{_TEMPLATE_ATOM})?)*[ \t]*"
+    + r"\}\}"
+)
+_TEMPLATE_TOKEN = re.compile(
+    rf"{_TEMPLATE_STRING}|{_TEMPLATE_NUMBER}|(?P<lookup>{_TEMPLATE_LOOKUP})"
+)
+
+
+def _mask_lookup_dots(variable: re.Match[str]) -> str:
+    def spoken(token: re.Match[str]) -> str:
+        return token[0].replace(".", " ") if token["lookup"] else token[0]
+
+    return _TEMPLATE_TOKEN.sub(spoken, variable[0])
+
+
 def mask_identifiers(text: str) -> str:
-    """Blank web addresses and DOI identifiers at their original offsets."""
+    """Mask addresses, DOIs and template lookup separators at their original offsets."""
+    if "{{" in text:
+        text = _TEMPLATE_VARIABLE.sub(_mask_lookup_dots, text)
     match = _ADDRESS.search(text)
     if match is None:
         return text

@@ -272,3 +272,25 @@ def test_version_context_preserves_measurements_dates_and_ordinary_numbers(kind)
     assert source.lint_text == text
     control = "10.123/42, 10.1234/, 10.1159 percent and 01.02.2024."
     assert make_source("input", control, kind).lint_text == control
+
+
+def test_template_dots_preserve_surrounding_punctuation_and_ignore_unclosed_input():
+    text = (
+        "Résumé {{ entrée.0.nom|default:'a.b' }}. {{ a.b }}?\r\n"
+        "{{ unclosed.path. Keep the next stop.\r\n"
+        "This sentence ends here. }} Outside.name. {{ 2.75 }}. {{ total|add:2.75 }}."
+    )
+    expected = text.replace("entrée.0.nom", "entrée 0 nom").replace("{{ a.b }}", "{{ a b }}")
+    assert make_source("sample.txt", text, "text").lint_text == expected
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ('_("Use the default.")|default:page.title', '_("Use the default.")|default:page title'),
+        ('page.title|default:_("Use the default.")', 'page title|default:_("Use the default.")'),
+    ],
+)
+def test_translated_django_literals_retain_their_punctuation(expression, expected):
+    text = "{{ " + expression + " }}."
+    assert make_source("sample.txt", text, "text").lint_text == "{{ " + expected + " }}."
