@@ -6,13 +6,14 @@ Exit codes: 0 = no findings, 1 = findings, 2 = error (bad config, unreadable inp
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from airlint import __version__
 from airlint.breath_map import format_html, format_svg
-from airlint.config import MODES, ConfigError, load_config
+from airlint.config import DURATION_BACKENDS, MODES, ConfigError, load_config
 from airlint.lang import UnsupportedLanguageError, available_languages, get_backend
-from airlint.linter import LintResult, lint
+from airlint.linter import LintResult, lint, resolve_duration_backend
 from airlint.models import ModelError
 from airlint.report import format_explain, format_json, format_text
 from airlint.rules import REGISTRY
@@ -50,8 +51,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     check.add_argument(
         "--backend",
-        choices=("rules", "tts"),
-        help="speech durations from rules or TTS (English Kokoro, Russian Silero)",
+        choices=DURATION_BACKENDS,
+        help="duration model: auto (prefer installed TTS), rules, or tts (require Silero/Kokoro)",
     )
     check.add_argument(
         "--explain", action="store_true", help="print the breath-group timeline of each text"
@@ -88,6 +89,11 @@ def _error(message: str) -> None:
     print(f"airlint: error: {message}", file=sys.stderr)
 
 
+def _offer_download(model: str) -> bool:
+    print(f"Download {model} for TTS? [y/N] ", file=sys.stderr, end="", flush=True)
+    return sys.stdin.readline().strip().lower() in {"y", "yes"}
+
+
 def run_check(args: argparse.Namespace) -> int:
     try:
         config = load_config(
@@ -110,6 +116,22 @@ def run_check(args: argparse.Namespace) -> int:
     if not paths:
         _error("no .txt or .md files found")
         return EXIT_ERROR
+
+    interactive = (
+        "-" not in paths
+        and sys.stdin.isatty()
+        and sys.stderr.isatty()
+        and sys.stdout.isatty()
+        and not os.environ.get("CI")
+        and not os.environ.get("AIRLINT_OFFLINE")
+    )
+    if config.raw["duration_backend"] == "auto":
+        selected = resolve_duration_backend(
+            config,
+            offer_download=_offer_download if interactive else None,
+            warn=lambda message: print(f"airlint: warning: {message}", file=sys.stderr),
+        )
+        config = config.with_overrides({"duration_backend": selected}, known_rules=set(REGISTRY))
 
     results: list[LintResult] = []
     had_error = False

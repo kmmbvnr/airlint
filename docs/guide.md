@@ -26,7 +26,32 @@ Models download on first use: the stress models from Hugging Face (cached in
 `~/.cache/airlint`; `AIRLINT_CACHE` overrides). On a machine without network, fetch it ahead
 with `airlint models download spacy-ru-core-news-sm`. If the parser is missing and cannot be
 downloaded, airlint prints one warning and runs as with `--no-syntax`. `AIRLINT_OFFLINE=1`
-turns the first-use download off. The level-2 model is never downloaded during `check`.
+turns the first-use download off.
+
+### Choosing a timing backend
+
+The default `--backend auto` uses Kokoro for US English or Silero for Russian when the
+matching runtime and cached model are available. Otherwise it prints setup instructions
+to stderr and uses rules. To prepare an installation:
+
+```sh
+python -m pip install 'airlint[english-neural]'
+airlint models download kokoro-en-v1
+# Russian:
+python -m pip install 'airlint[neural]'
+airlint models download silero-v5-cis-base
+```
+
+When checking files at an interactive terminal, Airlint can offer to download the missing
+model if the runtime is installed. Press Enter to continue with rules or type `y` to
+download. Piped input, stdin documents (`-`), redirected output, CI, library calls and
+offline runs skip the prompt. A failed automatic download or model load falls back to rules.
+
+Choose `--backend rules` to force rule timing. Choose `--backend tts` to require a working
+speech model and receive an error when it is unavailable. The same values work under
+`duration_backend` in a YAML config. CLI flags override the file. JSON reports the effective
+backend in each text's `summary.duration_backend`; the Python analysis summary and the
+`--explain` timeline also identify it.
 
 ## Optional Russian parser
 
@@ -91,7 +116,7 @@ CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airli
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
+uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend auto|rules|tts] [--stdin-format text|md]
 uv run airlint models download|list
 ```
 
@@ -183,7 +208,7 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 | ART001 | consonant-cluster | Hard consonant cluster at a word junction |
 | ART002 | consonant-repeat | Repeated same-place consonants |
 | ART003 | stress-rhythm | Long unstressed run or stress clash |
-| PRO001 | pitch-monotony | Same pitch melody across sentences (needs `--backend tts`) |
+| PRO001 | pitch-monotony | Same pitch melody across sentences (requires an active TTS model) |
 
 ## Scientific basis
 
@@ -276,9 +301,8 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    by the rule proportions, scaled by `tts.time_scale` to the tempo the tank is calibrated
    on), commas take their predicted length, and a long silence the model puts between two
    words becomes an optional breath. PRO001 then compares the pitch melody of 3 sentences in a
-   row and fires when shape, pitch range and length are all alike. The model is never
-   downloaded during `check`; it lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
-   With the default `rules` backend, PRO001 finds nothing.
+   row and fires when shape, pitch range and length are all alike. The cached model lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
+   With the `rules` backend, PRO001 finds nothing.
 
 In Markdown, code and block markers (`#`, `-`, `1.`, `>`, table pipes) are not read. A heading,
 paragraph or quote ends with a full breath even without a full stop; a list item or table cell

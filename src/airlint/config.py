@@ -14,7 +14,7 @@ from airlint.diagnostics import Severity
 
 MODES = ("prose", "dialogue", "list")
 STRESS_BACKENDS = ("auto", "ruaccent", "silero")
-DURATION_BACKENDS = ("rules", "tts")
+DURATION_BACKENDS = ("auto", "rules", "tts")
 
 
 class ConfigError(Exception):
@@ -91,7 +91,8 @@ def _configured(settings: dict[str, Any], known_rules: set[str]) -> Config:
     if raw["lang"] == "en":
         from airlint.lang.en.pronunciation import ARPABET
 
-        if raw["duration_backend"] == "tts" and (raw["tts"]["model"], raw["tts"]["speaker"]) != (
+        voice = (raw["tts"]["model"], raw["tts"]["speaker"])
+        if raw["duration_backend"] in ("auto", "tts") and voice != (
             "kokoro-en-v1",
             "af_heart",
         ):

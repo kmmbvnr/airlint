@@ -13,10 +13,9 @@ mode: prose   # prose | dialogue | list
 # auto = silero when installed, otherwise ruaccent.
 stress_backend: auto
 parser: spacy  # Russian syntax: spacy or stanza
-# Phoneme durations: rules (level 1) or tts (level 2, #10): Silero v5_cis_base duration and
-# pitch predictors, no audio. tts needs pip install 'airlint[neural]' and
-# `airlint models download silero-v5-cis-base`.
-duration_backend: rules
+# Prefer the installed language-specific TTS predictor; fall back to rule durations.
+# Set rules or tts explicitly for a reproducible choice.
+duration_backend: auto
 tts:
   model: silero-v5-cis-base
   speaker: ru_dmitriy            # one of the model's ru_* speakers (MIT, LICENSE_CIS)
