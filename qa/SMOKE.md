@@ -7,7 +7,7 @@ git fetch && git switch --detach origin/main && uv sync
 uv run python qa/smoke.py        # ~2 s today; must stay under 2 minutes
 ```
 
-`qa/smoke.py` writes each input to a temp folder, runs `airlint check` with `--format text` and
+`qa/smoke.py` writes each input to a temp folder, runs `airlint check --lang ru` with `--format text` and
 `--format json`, and checks:
 
 - the exit code (0 or 1 is fine for normal inputs; specific codes for error inputs);
@@ -36,7 +36,8 @@ It prints `ok`/`FAIL` per case and exits 1 if any case fails. A failure is a `bu
 | Markdown | front matter, inline code, HTML comment, fenced code, nested lists, quoted dialogue, indented block, table | no crash; no finding inside code or front matter |
 | dialogue lines | narration + «—» and indented «–» lines | no crash |
 | `--mode dialogue` / `--mode list` | short texts | no crash |
-| unsupported extension | `notes.rst` | exit 2, `unsupported file type` |
+| reStructuredText | heading and Russian paragraph | no crash, valid spans |
+| unsupported extension | `notes.pdf` | exit 2, `unsupported file type` |
 
 When a feature lands, also skim the text output of the Markdown and 5k-word cases by eye: findings
 inside code blocks, or a single finding spanning 5000 words, are bugs even if the script says `ok`.

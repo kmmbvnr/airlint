@@ -111,9 +111,10 @@ CASES = [
     ),
     Case("--mode dialogue", "mode.txt", u("— Ты где?\n— Дома."), args=["--mode", "dialogue"]),
     Case("--mode list", "list.txt", u("Молоко. Хлеб. Яйца."), args=["--mode", "list"]),
+    Case("reStructuredText", "notes.rst", u("Заметки\n=======\n\nРабота завершена.")),
     Case(
         "unsupported extension",
-        "notes.rst",
+        "notes.pdf",
         u("Текст."),
         exits=(2,),
         stderr_contains="unsupported file type",
