@@ -11,6 +11,12 @@ session reviews their work and creates new issues.
 | Marketing | `role:marketing` | Launch drafts in `docs/marketing/` and assigned public-facing copy. The owner controls external publication. |
 | PM | — | issues, reviews, merges, `docs/` top level |
 
+## Scope and decisions
+
+Anyone may investigate read-only and open proposals. Before editing code, docs or fixtures, or doing release work, identify the GitHub issue and its PM-authorized scope. A PM-authored or PM-triaged ready issue with scoped acceptance criteria is sufficient. Executors choose how to implement and commit within scope. If the work expands, record the proposed change and obtain the PM decision in the issue before the additional edits. Urgent fixes follow the same rule. For an owner-authorized release, the PM records the target and authorization in the release issue before publishing.
+
+Issues are the canonical living specification. Keep the current behaviour in the issue body or a clearly linked decision comment. Link dependencies, the implementation PR and validation. Mark superseding decisions in both directions and retain the history. CONCEPT, research and parameter documents provide context and measurements.
+
 ## Picking up work
 
 1. List your queue: `gh issue list --label role:<you> --label status:ready`.
@@ -47,7 +53,7 @@ rebuild the context from the issue alone, without the chat that produced the wor
 - The PM decides whether to merge based on code review, CI and acceptance checks. For a
   reproducible bug, QA can independently replay the original input and controls on the PR head.
   Record the tested SHA and verdict. A failed check on a claimed PR goes back to the developer
-  as `status:in-progress` for rework in the same PR. A new, unclaimed actionable bug goes into
+  as `status:in-progress` for rework in the same PR. After PM triage, a new, unclaimed actionable bug goes into
   the developer queue with `bug`, `role:dev` and `status:ready`.
 - Questions to the PM: comment on the issue and add label `question`. The PM answers there.
 
@@ -55,7 +61,7 @@ rebuild the context from the issue alone, without the chat that produced the wor
 
 QA evaluates how well the linter works for a writer.
 After each user-visible feature lands on `main`, the PM opens a concrete QA issue
-"[qa] Evaluate <feature> on real texts" with a checklist. QA runs the released `main` on real
+"[qa] Evaluate <feature> on real texts" with a checklist. QA runs the integrated revision on `main` on real
 texts, reads every finding aloud, and rates it with the rubric in `qa/RUBRIC.md` (useful / false
 positive / right place but bad message / missed). Results go into `qa/reports/` plus `bug`
 (role:dev) and tuning (role:research) issues with the exact text and expected behaviour.

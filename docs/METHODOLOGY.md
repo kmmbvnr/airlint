@@ -6,7 +6,8 @@ The project manager (PM) coordinates development, QA, research and marketing. Ea
 
 - **Use the issue as the log.** Record the plan, commits, decisions and reasons. When a command fails, give the command and the relevant error.
 - **Give each issue one deliverable and a completion condition.** For example, ask QA to replay a reported bug on a named PR and post a verdict. The PM adds work to the ready queue when there is a concrete assignment.
-- **Record decisions where people will find them.** The PM answers questions in the issue. For a change to the product design, record the decision and its evidence in the [concept decision log](CONCEPT.md#decisions-log) and link the affected issues.
+- **Get scope from the issue before editing.** Anyone can investigate read-only or open a proposal. Code, docs, fixtures and release changes need a GitHub issue with PM authorization. A PM-authored or PM-triaged ready issue with scoped acceptance criteria is sufficient. The executor chooses implementation details and commits within scope. If a finding requires broader changes, record the proposal and wait for the PM to authorize the new scope in the issue before making those edits.
+- **Keep the current specification in the issue.** Update the issue body or link prominently to the decision comment that states the current behaviour. Link dependencies, the implementation PR and validation evidence. When a decision changes, link the new and old issues in both directions (“supersedes” and “superseded by”). Preserve the earlier rationale. The [concept log](CONCEPT.md#decisions-log), research reports and parameter tables supply historical context and measurements.
 - **Separate the author's experience from the implementation claim.** A green test can establish that a rule fired at the specified span. QA reads the passage and asks whether the warning helps the author. Use those observations or a verified research source when changing thresholds.
 
 ## Roles and handoffs
@@ -32,7 +33,7 @@ When marketing rewrites the same file developers use for a regression test, iden
 
 ### Accepting work and publishing a release
 
-The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)
+The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. If the owner directly authorizes a release, the PM records the target, scope and authorization in its issue before execution. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)
 
 ## Working with Git
 
@@ -101,7 +102,9 @@ Read docs/CONCEPT.md and docs/WORKFLOW.md. Work in <repo>/.worktrees/<role>.
 Main is checked out in the PM's folder. Leave other worktrees alone.
 Check review feedback on your claimed PR first. For new work, list the queue:
 gh issue list --label role:<role> --label status:ready
-Take the lowest-numbered issue whose dependencies are closed. Claim it and post your plan.
+Take the lowest-numbered PM-authorized ready issue whose dependencies are closed. Claim it and post your plan.
+Investigate read-only or propose work freely. Before editing, confirm scope in the issue. If scope changes,
+get the PM decision recorded there. Keep the current behaviour, supersession links and evidence in the issue.
 Start a branch with git fetch && git switch -c <role>/<N>-<slug> origin/main.
 Prefix commits with #N: and push your named branch. Log meaningful steps on the issue:
 commit links, decisions with reasons, exact commands and failures.
@@ -121,6 +124,7 @@ question label. Never push to main or merge. Write in the language of the assign
 
 ```markdown
 Depends on: #A, #B
+Supersedes: #C (when applicable; link back from #C)
 
 ## Goal
 Who needs the result and why?
@@ -138,7 +142,7 @@ State the test, command, report or PR that demonstrates completion.
 Read first: docs/CONCEPT.md, docs/WORKFLOW.md.
 ```
 
-Typical follow-ups include a real-text QA evaluation after a feature merge, a developer bug or research calibration issue after a QA report, and a numbered design decision with links back to the affected work.
+Typical follow-ups include a real-text QA evaluation after a feature merge, a developer bug or research calibration issue after a QA report, and a PM decision recorded in the relevant issue with links back to the affected work.
 
 ## Starting another project
 
@@ -155,5 +159,5 @@ Typical follow-ups include a real-text QA evaluation after a feature merge, a de
 - Some model-suggested citations failed verification. Research marked unsupported parameter values as assumptions. Code, model weights and training data needed separate license checks; the project used a subprocess boundary for the GPL engine.
 - Tying rhythm thresholds to tank capacity changed two behaviours whenever capacity was tuned. Decision D14 kept rhythm in seconds and tank capacity separately configurable.
 - The owner retained API keys and ran external services when needed. Preparing a release or a draft did not transfer those credentials.
-- Session limits and restarts interrupted work. In the early loop, thirty minutes of silence prompted the PM to ask the owner to restart the executor. When a small formatting fix blocked CI, the PM could fix the branch and record the change in the issue.
+- Session limits and restarts interrupted work. In the early loop, thirty minutes of silence prompted the PM to ask the owner to restart the executor. The PM sometimes fixed formatting that blocked CI and recorded the change in the issue. Today an urgent fix follows the same scope rule: use an existing authorized issue if it covers the fix, or have the PM scope one before editing.
 - One PR merged while the executor was still pushing changes and the issue was `in-progress`. Two commits needed a second PR. Set `status:review` after the final push, and check the status and head SHA before merging.
