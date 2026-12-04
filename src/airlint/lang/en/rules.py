@@ -336,6 +336,7 @@ def delay(ctx) -> Iterator[Diagnostic]:
     if not ctx.config.raw["syntax"]["enabled"]:
         return
     engine = EngineConfig.from_dict(ctx.config.engine)
+    from airlint.lang.en.syntax import restrictive_relative_insertion
     from airlint.rules.air import check_suspended_predicate
 
     reported = set()
@@ -343,7 +344,10 @@ def delay(ctx) -> Iterator[Diagnostic]:
         reported.add(finding.end)
         yield finding
     for sentence in ctx.analysis.text.sentences:
-        for subject, inserted, verb, _ in _insertions(sentence):
+        delimited = ((s, words, v) for s, words, v, _ in _insertions(sentence))
+        for subject, inserted, verb in itertools.chain(
+            delimited, restrictive_relative_insertion(sentence)
+        ):
             if verb.end in reported:
                 continue
             duration = sum(

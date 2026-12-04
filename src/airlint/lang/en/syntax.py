@@ -105,6 +105,71 @@ def prepositional_asides(sentence: Sentence):
                 yield subject, tokens[first : last + 1], tokens[v], after
 
 
+# These event heads can end a temporal PP but cannot literally perform the personal
+# actions below. Unknown heads and verbs keep the original (ambiguous) parse.
+_EVENT_HEADS = frozenset(
+    (
+        "blizzard ceremony drought earthquake eclipse election eruption fire flood hearing "
+        "hurricane outage referendum storm tornado"
+    ).split()
+)
+_PERSONAL_VERBS = frozenset(
+    "apologize apologizes apologized apologise apologises apologised "
+    "confess confesses confessed resign resigns resigned testify testifies testified "
+    "volunteer volunteers volunteered".split()
+)
+
+
+def restrictive_relative_insertion(sentence: Sentence):
+    """Recover a stranded nominal root in 'the author who … before the storm resigned'."""
+    tokens = sentence.tokens
+    if not tokens or tokens[-1].dep != "advcl" or tokens[-1].norm not in _PERSONAL_VERBS:
+        return
+    verb = tokens[-1]
+    if verb.feats.get("VerbForm") != "Fin" or verb.head is None:
+        return
+    relative = tokens[verb.head]
+    if relative.dep != "acl:relcl" or relative.head is None:
+        return
+    s = relative.head
+    subject = tokens[s]
+    if (
+        subject.head is not None
+        or subject.pos not in {"NOUN", "PROPN"}
+        or s + 1 >= verb.head
+        or tokens[s + 1].norm not in {"who", "whose"}
+        or any(isinstance(i, Pause) and subject.end <= i.start < verb.start for i in sentence.items)
+    ):
+        return
+    tree = Tree(tokens)
+    v = len(tokens) - 1
+    if tree.subtree(verb.head) != list(range(s + 1, len(tokens))):
+        return
+    if not tree.deps(verb.head) & {"nsubj", "nsubj:pass"}:
+        return
+    # Reject a new subordinate subject (e.g. "before the mayor resigned") and
+    # a phrase merely containing an event ("before the flood victims resigned").
+    if tree.deps(v) - {"mark", "nsubj", "advmod"}:
+        return
+    markers = [i for i in tree.children[v] if tokens[i].dep == "mark"]
+    subjects = [i for i in tree.children[v] if tokens[i].dep == "nsubj"]
+    if len(markers) != 1 or len(subjects) != 1:
+        return
+    marker, event = markers[0], subjects[0]
+    if not (
+        verb.head < marker < event < v
+        and tokens[marker].norm in {"after", "before", "since"}
+        and tokens[event].norm in _EVENT_HEADS
+        and tokens[event].pos == "NOUN"
+        and tree.deps(event) <= {"det", "amod"}
+    ):
+        return
+    # The temporal noun phrase belongs to the relative. A following adverb such as
+    # "finally" belongs to the main verb and does not count as inserted speech.
+    end = tree.subtree(event)[-1] + 1
+    yield subject, tokens[s + 1 : end], verb
+
+
 def _clause_ends(sentence: Sentence, tree: Tree, settings) -> None:
     """Allow a breath after a fronted or parenthetical clause, and between clauses."""
     tokens = tree.tokens
