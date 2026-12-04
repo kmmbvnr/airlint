@@ -1,5 +1,7 @@
 # Airlint
 
+[![PyPI version](https://img.shields.io/pypi/v/airlint.svg)](https://pypi.org/project/airlint/) [![CI status on main](https://github.com/kmmbvnr/airlint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kmmbvnr/airlint/actions/workflows/ci.yml?query=branch%3Amain)
+
 Airlint finds phrases that may be hard to read aloud. Give it a script or a Markdown draft
 and it marks the words where you might stumble, run short of breath or fall into a repetitive rhythm.
 
