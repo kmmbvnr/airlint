@@ -46,7 +46,7 @@ to use the same custom model directory for download and analysis.
 
 Run `airlint check draft.md --lang en` or call `airlint.check_text(text, lang="en")`.
 Set `lang: en` in a YAML config to use English by default. Russian remains the default for an
-unconfigured invocation. US English supports TXT and Markdown in prose, list and dialogue modes.
+unconfigured invocation. US English supports TXT, Markdown and reStructuredText in prose, list and dialogue modes.
 
 English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
 dictionary with primary and secondary lexical stress. Source positions always refer to the
@@ -82,7 +82,7 @@ CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airli
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
+uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md|rst]
 uv run airlint models download|list
 ```
 
@@ -275,6 +275,14 @@ In Markdown, code and block markers (`#`, `-`, `1.`, `>`, table pipes) are not r
 paragraph or quote ends with a full breath even without a full stop; a list item or table cell
 ends with a full stop. List items, table rows and headings are read in `list` mode (no
 RHY001–RHY003). Use `--stdin-format md` to read stdin as Markdown.
+
+For Sphinx documentation, run `airlint check --lang en docs/`. Airlint discovers
+`.rst` files recursively. To check a pipe, use `airlint check --lang en --stdin-format rst -`.
+Headings, paragraphs, bullets, admonitions and list-table cells keep their reading
+boundaries. Explicit link and role captions are read at their original source positions.
+Code, directive options, reference targets and generated API names are silent.
+Airlint does not load Sphinx extensions, execute directives or follow includes.
+Unrecognised directives and their bodies are skipped.
 
 Columns and offsets count Unicode code points; editors that count UTF-16 units may differ
 after emoji.
