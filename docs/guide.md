@@ -166,7 +166,7 @@ JSON output (`--format json`):
 
 ```json
 {
-  "version": "0.1.0",
+  "version": "0.2.0",
   "diagnostics": [
     {"rule_id": "AIR001", "severity": "warning", "message": "…", "path": "story.md",
      "start": 210, "end": 388, "line": 12, "column": 5, "end_line": 13, "end_column": 40,

@@ -1,6 +1,6 @@
 [project]
 name = "airlint"
-version = "0.1.0"
+version = "0.2.0"
 description = "A prose linter that reads aloud: breath, articulation and rhythm checks for Russian and US English text"
 readme = "README.md"
 license = "MIT"
