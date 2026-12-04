@@ -62,7 +62,9 @@ class Kokoro:
             {
                 "input_ids": np.array([[0, *ids, 0]], dtype=np.int64),
                 "speed": np.ones(1, dtype=np.float32),
-                "style": self.voices[len(ids)],
+                # The pinned ONNX recipe indexes by length. Its 510-row voice
+                # table ends at row 509 even though the encoder accepts 510 symbols.
+                "style": self.voices[min(len(ids), len(self.voices) - 1)],
             },
         )
         frames = durations.reshape(-1).astype(int)

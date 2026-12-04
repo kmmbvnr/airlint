@@ -116,8 +116,17 @@ def _check_block(ctx: LintContext, block: Iterable[Sentence]) -> Iterator[Diagno
     for s in block:
         tokens = s.tokens
         contour = [v for t in tokens for v in t.pitch]
-        if ctx.config.lang == "en" and any(t.tts_seconds is None for t in tokens):
-            contour = []  # Incomplete sentences cannot establish a repeated melody.
+        if ctx.config.lang == "en":
+            from airlint.lang.en.pronunciation import syllable_counts
+
+            if any(
+                t.tts_seconds is None
+                or t.pronunciation_source == "estimated"
+                or (t.pronunciation_source == "variants" and len(syllable_counts(t)) > 1)
+                for t in tokens
+            ):
+                # A guessed pronunciation or ambiguous syllable count changes the F0 contour.
+                contour = []
         seconds = sum(t.tts_seconds or 0.0 for t in tokens)
         start = tokens[0].start if tokens else s.start
         end = tokens[-1].end if tokens else s.end

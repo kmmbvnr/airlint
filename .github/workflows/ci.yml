@@ -104,3 +104,40 @@ jobs:
           test "$code" -le 1
           ! grep -q "syntax model unavailable" err.txt
           test -f /tmp/model/ru_core_news_sm-3.8.0/config.cfg
+      - name: Cache pinned English parser and Kokoro models
+        uses: actions/cache@v4
+        with:
+          path: /tmp/en-models
+          key: en-models-${{ hashFiles('src/airlint/models.py') }}
+      - name: Prepare English models
+        env:
+          AIRLINT_CACHE: /tmp/en-models
+        run: |
+          wheel=(dist/*.whl)
+          /tmp/clean/bin/pip install --quiet "${wheel[0]}[english-neural]"
+          /tmp/clean/bin/airlint models download spacy-en-core-web-sm
+          /tmp/clean/bin/airlint models download kokoro-en-v1
+      - name: Run the English parser and Kokoro from the installed wheel offline
+        env:
+          AIRLINT_OFFLINE: '1'
+          AIRLINT_CACHE: /tmp/en-models
+        working-directory: /tmp
+        run: |
+          /tmp/clean/bin/python - <<'PYCODE'
+          import sys
+
+          def offline(event, args):
+              if event == "socket.connect":
+                  raise AssertionError("Cached English analysis attempted a network connection")
+
+          sys.addaudithook(offline)
+          import airlint
+
+          config = airlint.load_config(
+              known_rules=set(airlint.REGISTRY),
+              overrides={"lang": "en", "duration_backend": "tts"},
+          )
+          tokens = list(airlint.analyze_text("The editor approved the plan.", config=config).text.tokens)
+          assert any(t.dep == "nsubj" for t in tokens)
+          assert all(t.tts_seconds and t.tts_seconds > 0 for t in tokens)
+          PYCODE

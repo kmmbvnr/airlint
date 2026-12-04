@@ -233,9 +233,16 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
             # to their rule durations.
             scale = item.tts_seconds / sum(rule)
             rule = [d * scale for d in rule]
-        for p, d in zip(item.phonemes, rule, strict=True):
+        # An unknown spelling still occupies speech time. A neutral airflow multiplier
+        # accounts for that time without inventing consonants, vowels, or lexical stress.
+        costs = (
+            (p.start, d, cfg.airflow[p.cls.value]) for p, d in zip(item.phonemes, rule, strict=True)
+        )
+        if item.estimated_seconds is not None and not rule:
+            costs = iter([(item.start, item.estimated_seconds, 1.0)])
+        for offset, d, airflow in costs:
             token_seconds += d
-            cost = d * cfg.airflow[p.cls.value] / cfg.tank_seconds
+            cost = d * airflow / cfg.tank_seconds
             air -= cost
             since_full += d
             group.duration += d
@@ -245,7 +252,7 @@ def simulate(text: Text, cfg: EngineConfig) -> Reading:
                 group.min_air = air
             if air < 0:
                 if group.overflow_at is None:
-                    group.overflow_at = p.start
+                    group.overflow_at = offset
                     group.overflow_token = (item.start, item.end)
                     group.seconds_since_full_breath = since_full
                 # The reader gasps right here and goes on (#41): later groups must not

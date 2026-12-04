@@ -86,6 +86,7 @@ class Token:
     stress_guessed: bool = False  # duration uses a heuristic rather than a lexical stress
     pronunciations: tuple[tuple[str, ...], ...] = ()  # English ARPAbet, including stress 0/1/2
     pronunciation_source: str | None = None
+    estimated_seconds: float | None = None  # duration-only fallback when no phones are known
 
     @property
     def stressed_form(self) -> str:

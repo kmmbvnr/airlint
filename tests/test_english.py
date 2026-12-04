@@ -138,3 +138,24 @@ def test_config_file_and_cli_modes(tmp_path, capsys, monkeypatch):
     assert "airlint models download kokoro-en-v1" in capsys.readouterr().err
     with pytest.raises(airlint.ConfigError, match="ARPAbet"):
         english_config(pronunciations={"bad": "not a phone"})
+
+
+def test_cli_reports_actual_syntax_backend(tmp_path, monkeypatch, capsys):
+    from airlint.lang.en import syntax
+
+    monkeypatch.setattr(syntax, "_parser", lambda: None)
+    path = tmp_path / "note.md"
+    path.write_text("The gate is open.")
+    assert cli.main(["check", str(path), "--lang", "en", "--format", "json"]) == 0
+    assert (
+        json.loads(capsys.readouterr().out)["texts"][0]["summary"]["syntax_backend"]
+        == "english-rules"
+    )
+    assert cli.main(["check", str(path), "--lang", "en", "--explain"]) == 0
+    assert "airlint models download spacy-en-core-web-sm" in capsys.readouterr().out
+    assert (
+        airlint.analyze_text(
+            "The gate is open.", config=english_config(syntax={"enabled": False})
+        ).summary["syntax_backend"]
+        == "disabled"
+    )
