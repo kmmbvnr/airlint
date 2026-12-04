@@ -13,7 +13,7 @@ Install Airlint in a virtual environment with Python 3.12 or newer.
 
 ```sh
 python -m pip install airlint
-echo "The sixth strict test starts at six." | airlint check --lang en -
+echo "The sixth strict test starts at six." | airlint check --lang en --backend rules -
 ```
 
 ```text
@@ -34,8 +34,8 @@ To see where a narrator might pause, check a script with the breath timeline tur
 airlint check draft.md --lang en --explain
 ```
 
-The default check estimates timing from pronunciation rules. For timing and pitch from a synthetic voice,
-follow the [English setup guide for Kokoro](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md#us-english).
+Airlint uses the installed speech model when available. Otherwise it estimates timing from pronunciation rules.
+For timing and pitch from a synthetic voice, follow the [English setup guide for Kokoro](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md#us-english).
 
 ## Scientific foundations
 

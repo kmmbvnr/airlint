@@ -17,6 +17,7 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 @dataclass(frozen=True, slots=True)
@@ -143,23 +144,27 @@ def download(name: str, *, force: bool = False) -> Path:
     if path.exists() and not force:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(path.name + ".part")
+    # Concurrent CLI processes can accept the same download. Publish only a complete asset.
+    with TemporaryDirectory(dir=path.parent) as directory:
+        return _fetch(info, path, Path(directory))
+
+
+def _fetch(info: ModelInfo, path: Path, directory: Path) -> Path:
+    name = info.name
+    part = directory / "download.part"
     try:
         with urllib.request.urlopen(info.url, timeout=60) as response, part.open("wb") as out:
             while chunk := response.read(1 << 20):
                 out.write(chunk)
     except OSError as exc:
-        part.unlink(missing_ok=True)
         raise ModelError(f"download of {name} failed: {exc}") from exc
     digest = _sha256(part)
     if digest != info.sha256:
-        part.unlink(missing_ok=True)
         raise ModelError(f"{name}: SHA-256 mismatch (got {digest}, expected {info.sha256})")
     if info.unpack is None:
         part.replace(path)
         return path
-    staging = path.with_name(path.name + ".unpack")
-    shutil.rmtree(staging, ignore_errors=True)
+    staging = directory / "unpack"
     with zipfile.ZipFile(part) as archive:
         for member in archive.namelist():
             if member.startswith(info.unpack) and not member.endswith("/"):
@@ -168,7 +173,6 @@ def download(name: str, *, force: bool = False) -> Path:
                     raise ModelError(f"{name}: unsafe path in archive: {member}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(archive.read(member))
-    part.unlink()
     if not staging.is_dir():
         raise ModelError(f"{name}: {info.unpack} not found in the archive")
     shutil.rmtree(path, ignore_errors=True)
