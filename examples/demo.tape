@@ -16,12 +16,12 @@ Type "cd examples/telegraph-landing && export PS1='$ ' && clear"
 Enter
 Wait@30s /^\$$/
 Show
-Type "airlint check before.txt"
+Type "airlint check --lang ru --backend rules before.txt"
 Enter
 Wait@60s /^\$$/
 Sleep 4s
 Ctrl+L
-Type "sed -n '3p' before.txt | airlint check --explain -"
+Type "sed -n '3p' before.txt | airlint check --lang ru --backend rules --explain -"
 Enter
 Wait@60s /^\$$/
 Sleep 5s
@@ -29,7 +29,7 @@ Ctrl+L
 Type "sed -n '3p' after.txt"
 Enter
 Wait@10s /^\$$/
-Type "airlint check after.txt"
+Type "airlint check --lang ru --backend rules after.txt"
 Enter
 Wait@60s /^\$$/
 Sleep 4s

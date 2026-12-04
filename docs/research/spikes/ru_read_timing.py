@@ -71,7 +71,7 @@ def run(root):
     configs = [
         load_config(
             known_rules=set(REGISTRY),
-            overrides={"stress_backend": "ruaccent", "duration_backend": backend},
+            overrides={"lang": "ru", "stress_backend": "ruaccent", "duration_backend": backend},
         )
         for backend in ("rules", "tts")
     ]

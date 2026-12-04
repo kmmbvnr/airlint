@@ -19,16 +19,16 @@ CONVERB = (
 
 
 def pauses(text, **kw):
-    return [i for s in airlint.analyze_text(text, **kw).text.sentences for i in s.items
+    return [i for s in airlint.analyze_text(text, lang="ru", **kw).text.sentences for i in s.items
             if isinstance(i, Pause)]  # fmt: skip
 
 
 def fired(text, rule, **kw):
-    return [d for d in airlint.check_text(text, **kw) if d.rule_id == rule]
+    return [d for d in airlint.check_text(text, lang="ru", **kw) if d.rule_id == rule]
 
 
 def no_syntax():
-    return load_config(known_rules=set(REGISTRY)).with_overrides(
+    return load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"syntax": {"enabled": False}}, known_rules=set(REGISTRY)
     )
 
@@ -39,14 +39,14 @@ def no_syntax():
 def test_tight_comma_before_chto_has_no_refill():
     (comma,) = [p for p in pauses("Я знаю, что он придёт.") if p.kind is PauseKind.COMMA]
     assert not comma.refill
-    assert len(airlint.analyze_text("Я знаю, что он придёт.").breath_groups) == 1
+    assert len(airlint.analyze_text("Я знаю, что он придёт.", lang="ru").breath_groups) == 1
 
 
 def test_long_subject_without_comma_allows_an_inhale_before_the_verb():
     text = LONG_SUBJECT
     (syn,) = [p for p in pauses(text) if p.kind is PauseKind.SYNTAX]
     assert text[: syn.end].endswith("в центре города")
-    first, _ = airlint.analyze_text(text).breath_groups
+    first, _ = airlint.analyze_text(text, lang="ru").breath_groups
     assert first.reset == "syntax" and first.ends_in_inhale
 
 
@@ -127,7 +127,7 @@ def test_d9_repeated_parallel_subordinator():
 
 
 def test_veni_vidi_vici_stays_one_breath():
-    assert len(airlint.analyze_text("Пришёл, увидел, победил.").breath_groups) == 1
+    assert len(airlint.analyze_text("Пришёл, увидел, победил.", lang="ru").breath_groups) == 1
 
 
 def test_short_subject_stays_with_its_verb():
@@ -159,9 +159,9 @@ def test_no_syntax_config_is_punctuation_only():
 def test_cli_no_syntax_flag(capsys, tmp_path):
     p = tmp_path / "a.txt"
     p.write_text(CONVERB, encoding="utf-8")
-    cli.main(["check", str(p)])
+    cli.main(["check", "--lang", "ru", str(p)])
     assert "AIR002" in capsys.readouterr().out
-    cli.main(["check", str(p), "--no-syntax"])
+    cli.main(["check", "--lang", "ru", str(p), "--no-syntax"])
     assert "AIR002" not in capsys.readouterr().out
 
 
@@ -249,7 +249,7 @@ def test_parallel_complements_after_an_intervening_list():
     boundary = text.index(", что она способна")
     comma = next(p for p in pauses(text) if p.kind is PauseKind.COMMA and p.start == boundary)
     assert comma.optional and comma.refill
-    assert any(g.end == boundary + 1 for g in airlint.analyze_text(text).breath_groups)
+    assert any(g.end == boundary + 1 for g in airlint.analyze_text(text, lang="ru").breath_groups)
 
 
 @pytest.mark.parametrize(
@@ -328,6 +328,6 @@ def test_requested_stanza_parser_reaches_cli(capsys, tmp_path, monkeypatch):
     monkeypatch.setattr(parse, "StanzaParser", missing)
     p = tmp_path / "doc.txt"
     p.write_text("Редактор подписал документы.")
-    assert cli.main(["check", "--parser", "stanza", str(p)]) == 2
+    assert cli.main(["check", "--lang", "ru", "--parser", "stanza", str(p)]) == 2
     assert "missing Stanza test model" in capsys.readouterr().err
-    assert cli.main(["check", "--parser", "stanza", "--no-syntax", str(p)]) == 0
+    assert cli.main(["check", "--lang", "ru", "--parser", "stanza", "--no-syntax", str(p)]) == 0

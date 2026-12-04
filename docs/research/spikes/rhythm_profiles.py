@@ -27,7 +27,7 @@ plt.rcParams.update({"svg.hashsalt": "airlint-37", "svg.fonttype": "none"})
 def measure(path):
     meta = yaml.safe_load(path.with_suffix(".yaml").read_text())
     text = path.read_text()
-    reading = analyze_text(text).reading
+    reading = analyze_text(text, lang="ru").reading
     groups = reading.breath_groups
     durations = np.array([g.duration for g in groups])
     cv = [

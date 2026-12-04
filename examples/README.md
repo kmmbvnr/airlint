@@ -1,12 +1,12 @@
 # Before / after examples (#36)
 
-Each case has `before.txt`, `after.txt` (edited by hand, reading aloud) and the real output of
-`airlint check <file> --explain` on `main` (`before.out`, `after.out`: breath-group timeline first,
-then the findings). Re-create the outputs from inside the case folder:
+Each case contains a Russian draft, its read-aloud edit and the output recorded for
+[#36](https://github.com/kmmbvnr/airlint/issues/36) in `before.out` and `after.out`.
+To compare the current version with that recording, run these commands inside the case folder:
 
 ```sh
-uv run airlint check before.txt --explain > before.out
-uv run airlint check after.txt --explain > after.out
+uv run airlint check --lang ru --backend rules before.txt --explain
+uv run airlint check --lang ru --backend rules after.txt --explain
 ```
 
 Every before-finding was rated with [`qa/RUBRIC.md`](../qa/RUBRIC.md) by reading the text aloud.

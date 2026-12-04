@@ -96,6 +96,7 @@ def main():
         config = load_config(
             known_rules=set(REGISTRY),
             overrides={
+                "lang": "ru",
                 "duration_backend": "tts",
                 "stress_backend": "ruaccent",
                 "tts": {"speaker": speaker},

@@ -2,7 +2,7 @@
 
 Two commands:
 
-    uv run python qa/rate.py sheet qa/user-texts --feature air001
+    uv run python qa/rate.py sheet --feature air001 qa/user-texts -- --lang ru
         Runs ``airlint check --format json`` on the folder and writes
         ``qa/ratings/<date>-<feature>.csv``: one row per finding with empty ``rating`` and
         ``comment`` columns, plus ``<same name>.meta.json`` with word counts per text.

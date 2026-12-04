@@ -32,7 +32,7 @@ def run(capsys, *argv):
 def test_readme_json_is_valid(capsys, monkeypatch):
     monkeypatch.chdir(ROOT)
     code, out, _ = run(capsys, "README.md", "--format", "json")
-    assert code in (0, 1)  # README is English; lang=ru may find long phrases
+    assert code in (0, 1)
     data = json.loads(out)
     (text,) = data["texts"]
     assert text["path"] == "README.md"
@@ -43,13 +43,13 @@ def test_readme_json_is_valid(capsys, monkeypatch):
 def test_clean_russian_text_exits_0(capsys, tmp_path):
     p = tmp_path / "a.txt"
     p.write_text("Он вошёл в комнату. На улице начинался дождь.", encoding="utf-8")
-    assert run(capsys, str(p))[0] == 0
+    assert run(capsys, "--lang", "ru", str(p))[0] == 0
 
 
 def test_findings_exit_1_text_format(capsys, tmp_path, fake_rule):
     p = tmp_path / "a.txt"
     p.write_text("Первая строка.\nКашшш.\n", encoding="utf-8")
-    code, out, _ = run(capsys, str(p))
+    code, out, _ = run(capsys, "--lang", "ru", str(p))
     assert code == 1
     assert out == f"{p}:2:3: AIR001 test finding\n"
 
@@ -57,7 +57,7 @@ def test_findings_exit_1_text_format(capsys, tmp_path, fake_rule):
 def test_findings_json(capsys, tmp_path, fake_rule):
     p = tmp_path / "a.txt"
     p.write_text("шш", encoding="utf-8")
-    code, out, _ = run(capsys, str(p), "--format", "json")
+    code, out, _ = run(capsys, "--lang", "ru", str(p), "--format", "json")
     assert code == 1
     (diag,) = json.loads(out)["diagnostics"]
     assert diag == {
@@ -78,7 +78,7 @@ def test_findings_json(capsys, tmp_path, fake_rule):
 def test_markdown_code_block_is_not_linted(capsys, tmp_path, fake_rule):
     p = tmp_path / "a.md"
     p.write_text("```\nшш\n```\nТекст.\n", encoding="utf-8")
-    assert run(capsys, str(p))[0] == 0
+    assert run(capsys, "--lang", "ru", str(p))[0] == 0
 
 
 def test_disabled_rule_and_severity_override(capsys, tmp_path, fake_rule):
@@ -86,10 +86,10 @@ def test_disabled_rule_and_severity_override(capsys, tmp_path, fake_rule):
     p.write_text("шш", encoding="utf-8")
     off = tmp_path / "off.yaml"
     off.write_text("rules: {AIR001: {enabled: false}}\n")
-    assert run(capsys, str(p), "--config", str(off))[0] == 0
+    assert run(capsys, "--lang", "ru", str(p), "--config", str(off))[0] == 0
     err = tmp_path / "err.yaml"
     err.write_text("rules: {AIR001: {severity: error}}\n")
-    _, out, _ = run(capsys, str(p), "--config", str(err), "--format", "json")
+    _, out, _ = run(capsys, "--lang", "ru", str(p), "--config", str(err), "--format", "json")
     assert json.loads(out)["diagnostics"][0]["severity"] == "error"
 
 
@@ -98,14 +98,14 @@ def test_stdin(capsys, monkeypatch, fake_rule):
     import sys
 
     monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO("ашш".encode())))
-    code, out, _ = run(capsys, "-")
+    code, out, _ = run(capsys, "--lang", "ru", "-")
     assert (code, out) == (1, "<stdin>:1:2: AIR001 test finding\n")
 
 
 def test_missing_file_exit_2_but_other_files_reported(capsys, tmp_path, fake_rule):
     p = tmp_path / "a.txt"
     p.write_text("шш", encoding="utf-8")
-    code, out, err = run(capsys, str(tmp_path / "missing.txt"), str(p))
+    code, out, err = run(capsys, "--lang", "ru", str(tmp_path / "missing.txt"), str(p))
     assert code == 2
     assert "missing.txt" in err
     assert "AIR001" in out
@@ -142,7 +142,7 @@ def test_long_plain_arrow_item_keeps_its_own_air001(capsys, tmp_path):
     long_item = "→ " + "собрать подробные сведения о работе лаборатории " * 6
     text = "→ Подготовить отчёт\n" + long_item.rstrip() + "\nКогда всё готово, начинаем."
     path.write_text(text)
-    code, output, _ = run(capsys, "--format", "json", str(path))
+    code, output, _ = run(capsys, "--lang", "ru", "--format", "json", str(path))
     assert code == 1
     findings = [d for d in json.loads(output)["diagnostics"] if d["rule_id"] == "AIR001"]
     assert findings
@@ -160,7 +160,7 @@ def test_breath_map_leaves_silent_fence_outside_group_markup(capsys, tmp_path):
 
     source = tmp_path / "план.md"
     source.write_text("# План встреч\n\n```text\nкод встречи\n```\n\nГотово.\n")
-    _, html, _ = run(capsys, str(source), "--no-syntax", "--format", "html")
+    _, html, _ = run(capsys, "--lang", "ru", str(source), "--no-syntax", "--format", "html")
     passage = unescape(html.split("<p>", 1)[1].split("</p>", 1)[0])
     assert "</span>\n\n```text\nкод встречи\n```\n\n<span " in passage
     assert 'tabindex="0"' in passage
@@ -174,7 +174,7 @@ def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_p
     source.write_text("Шаг `<x>&`. Кашшш.", encoding="utf-8")
     other = tmp_path / "другой.txt"
     other.write_text("Он вошёл.", encoding="utf-8")
-    code, svg, _ = run(capsys, str(source), str(other), "--format", "svg")
+    code, svg, _ = run(capsys, "--lang", "ru", str(source), str(other), "--format", "svg")
     assert code == 1
     root = ElementTree.fromstring(svg)
     rows = root.findall("{*}g")
@@ -189,7 +189,7 @@ def test_breath_map_formats_keep_original_text_and_report_findings(capsys, tmp_p
     assert "AIR001 test finding" in bars[-1].findtext("{*}title")
     assert rows[0].find("{*}path") is not None
 
-    code, html, _ = run(capsys, str(source), "--format", "html")
+    code, html, _ = run(capsys, "--lang", "ru", str(source), "--format", "html")
     assert code == 1
     assert "&lt;x&gt;&amp;" in html
     assert "<x>" not in html
@@ -207,7 +207,7 @@ def test_air001_keeps_percentage_adjective_intact(capsys, tmp_path, extension, o
     )
     path = tmp_path / f"sample.{extension}"
     path.write_text(text)
-    code, output, _ = run(capsys, "--backend", "rules", str(path))
+    code, output, _ = run(capsys, "--lang", "ru", "--backend", "rules", str(path))
     assert code == 1
     assert f"{path}:1:{text.index('применяли') + 1}: AIR001" in output
     assert "Rewrite the passage before «воздействию»" in output

@@ -79,16 +79,16 @@ jobs:
           from airlint import analyze_text, check_text
 
           text = "Meet Siobhán at 9:05."
-          analysis = analyze_text(text, lang="en")
+          analysis = analyze_text(text)
           assert analysis.summary["speech_seconds"] > 0
           assert all(text[t.start:t.end] == t.text for t in analysis.text.tokens)
-          assert check_text("The gate is open.", lang="en") == []
+          assert check_text("The gate is open.") == []
           PYCODE
       - name: Without the parser model (offline fallback)
         run: |
           set +e
           echo 'Решение о строительстве нового моста через реку в центре города было принято ещё в прошлый вторник.' \
-            | AIRLINT_OFFLINE=1 AIRLINT_CACHE=/tmp/no-model /tmp/clean/bin/airlint check - 2> err.txt
+            | AIRLINT_OFFLINE=1 AIRLINT_CACHE=/tmp/no-model /tmp/clean/bin/airlint check --lang ru - 2> err.txt
           code=$?
           set -e
           cat err.txt
@@ -97,7 +97,7 @@ jobs:
       - name: With the parser model (first-use download)
         run: |
           set +e
-          echo 'Текст.' | AIRLINT_CACHE=/tmp/model /tmp/clean/bin/airlint check - 2> err.txt
+          echo 'Текст.' | AIRLINT_CACHE=/tmp/model /tmp/clean/bin/airlint check --lang ru - 2> err.txt
           code=$?
           set -e
           cat err.txt

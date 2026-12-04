@@ -13,7 +13,7 @@ from airlint.rules.art import cluster_score, phonological_words, phrases
 
 
 def fired(text, rule, **kw):
-    return [d for d in airlint.check_text(text, **kw) if d.rule_id == rule]
+    return [d for d in airlint.check_text(text, lang="ru", **kw) if d.rule_id == rule]
 
 
 ART001_POSITIVE = [
@@ -141,7 +141,7 @@ def test_junction_message_shows_phonemes_and_span():
 
 
 def test_d1_place_change_between_sibilants_weighs_more():
-    params = load_config(known_rules=set(REGISTRY)).rule("ART001").params
+    params = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).rule("ART001").params
     doc = get_backend("ru").analyze("встреч с шестью. текст был.")
     t = {tok.text: tok for tok in doc.tokens}
     hard = [t["встреч"].phonemes[-1], *t["с"].phonemes, t["шестью"].phonemes[0]]
@@ -164,7 +164,7 @@ def test_glide_breaks_the_cluster():
 
 def test_thresholds_come_from_config():
     text = "Текст был готов к утру."
-    cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"rules": {"ART001": {"params": {"junction_threshold": 3.0}}}}, known_rules=set(REGISTRY)
     )
     assert not fired(text, "ART001")
@@ -210,7 +210,7 @@ def test_d13_pronouns_and_particles_do_not_extend_a_chain():
 
 def test_weak_function_words_switch():
     text = "Эти данные рассматривались исследователями как случайные."
-    cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"rules": {"ART003": {"params": {"weak_function_words": False}}}},
         known_rules=set(REGISTRY),
     )

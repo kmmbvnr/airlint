@@ -4,7 +4,7 @@ Public API (agreed in #4; announce changes on #4 and #11)::
 
     import airlint
     diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[Diagnostic]
-    reading = airlint.analyze_text("Текст.")  # .breath_groups, .summary
+    reading = airlint.analyze_text("The gate is open.")  # .breath_groups, .summary
 
     from airlint.rules import REGISTRY
     REGISTRY["AIR001"].implemented  # False while the rule is a reserved no-op

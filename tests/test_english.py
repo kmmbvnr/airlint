@@ -86,7 +86,8 @@ def test_oov_abstention_override_and_ru_default(tmp_path, monkeypatch):
     )
     assert override.pronunciation_source == "override" and len(override.syllables) == 2
     assert not any(
-        t.pronunciation_source for t in airlint.analyze_text("Короткое слово.").text.tokens
+        t.pronunciation_source
+        for t in airlint.analyze_text("Короткое слово.", lang="ru").text.tokens
     )
 
 

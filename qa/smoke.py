@@ -111,9 +111,10 @@ CASES = [
     ),
     Case("--mode dialogue", "mode.txt", u("— Ты где?\n— Дома."), args=["--mode", "dialogue"]),
     Case("--mode list", "list.txt", u("Молоко. Хлеб. Яйца."), args=["--mode", "list"]),
+    Case("reStructuredText", "notes.rst", u("Заметки\n=======\n\nРабота завершена.")),
     Case(
         "unsupported extension",
-        "notes.rst",
+        "notes.pdf",
         u("Текст."),
         exits=(2,),
         stderr_contains="unsupported file type",
@@ -122,7 +123,8 @@ CASES = [
 
 
 def run(path: Path, args: list[str], fmt: str) -> tuple[int, str, str, float]:
-    cmd = [sys.executable, "-m", "airlint", "check", str(path), "--format", fmt, *args]
+    cmd = [sys.executable, "-m", "airlint", "check", "--lang", "ru"]
+    cmd.extend([str(path), "--format", fmt, *args])
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return proc.returncode, proc.stdout, proc.stderr, time.perf_counter() - t0

@@ -20,10 +20,13 @@ from rhy004_calibration import guarded  # noqa: E402
 
 def evaluate():
     cases = yaml.safe_load((HERE / "validation.yaml").read_text())["cases"]
-    default = load_config(known_rules=set(REGISTRY))
+    default = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"})
     wide = load_config(
         known_rules=set(REGISTRY),
-        overrides={"rules": {"RHY004": {"params": {"window": 4, "band": [2.5, 5.0]}}}},
+        overrides={
+            "lang": "ru",
+            "rules": {"RHY004": {"params": {"window": 4, "band": [2.5, 5.0]}}},
+        },
     )
     backend = get_backend("ru", stress_backend=default.stress_backend)
     rule = REGISTRY["RHY004"]
