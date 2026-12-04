@@ -34,7 +34,7 @@ def no_parser(monkeypatch, tmp_path):
     monkeypatch.setenv("AIRLINT_CACHE", str(tmp_path))
     monkeypatch.setenv("AIRLINT_OFFLINE", "1")
     monkeypatch.setattr(linter, "_warned", set())
-    config = load_config(known_rules=set(REGISTRY))
+    config = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"})
     backend = get_backend(config.lang, stress_backend=config.stress_backend)
     monkeypatch.setattr(backend, "_parser", None)  # forget a parser loaded by earlier tests
     return backend
@@ -46,11 +46,11 @@ def test_locate_prefers_installed_package():
 
 
 def test_missing_model_falls_back_to_no_syntax_with_one_warning(no_parser, capsys):
-    with_fallback = [d.rule_id for d in airlint.check_text(LONG_SUBJECT)]
-    again = [d.rule_id for d in airlint.check_text(LONG_SUBJECT)]
+    with_fallback = [d.rule_id for d in airlint.check_text(LONG_SUBJECT, lang="ru")]
+    again = [d.rule_id for d in airlint.check_text(LONG_SUBJECT, lang="ru")]
     err = capsys.readouterr().err
     assert err.count("syntax model unavailable, running with --no-syntax") == 1
-    no_syntax = load_config(known_rules=set(REGISTRY)).with_overrides(
+    no_syntax = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"syntax": {"enabled": False}}, known_rules=set(REGISTRY)
     )
     expected = [d.rule_id for d in airlint.check_text(LONG_SUBJECT, config=no_syntax)]
@@ -103,4 +103,4 @@ def test_wordless_input_skips_word_models(text, monkeypatch):
 
     monkeypatch.setattr(stress, "load_stress_backend", unexpected)
     monkeypatch.setattr(parse, "SpacyParser", unexpected)
-    assert not list(analyze_text(text).text.tokens)
+    assert not list(analyze_text(text, lang="ru").text.tokens)

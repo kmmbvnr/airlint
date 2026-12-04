@@ -1,13 +1,13 @@
 # airlint default configuration.
 #
-# Every numeric threshold lives in this file. A user config (--config FILE) is merged over it
-# key by key, so it only needs the values it changes.
+# Shared settings and Russian calibration. English applies lang/en/defaults.yaml over this
+# base before overrides from --config FILE and the command line.
 #
 # The numbers below are placeholders taken from docs/CONCEPT.md. They will be replaced by
 # docs/research/parameters.yaml (#1) and tuned in the issues that implement each rule.
 
 pronunciations: {}  # English author overrides as CMU ARPAbet, with vowel stress digits
-lang: ru      # language backend
+lang: en      # language backend
 mode: prose   # prose | dialogue | list
 # Russian stress model: ruaccent (base install), silero (pip install 'airlint[neural]'),
 # auto = silero when installed, otherwise ruaccent.

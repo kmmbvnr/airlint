@@ -17,7 +17,7 @@ GOLDEN = Path(__file__).parent / "golden" / "cases"
 
 
 def config(**overrides):
-    return load_config(known_rules=set(REGISTRY), overrides=overrides or None)
+    return load_config(known_rules=set(REGISTRY), overrides={"lang": "ru", **overrides})
 
 
 def md(text):
@@ -119,7 +119,8 @@ def test_stdin_format_md_masks_code(monkeypatch, capsys):
     text = "# Заголовок\n\n```\nшшшш кода\n```\n\n- пункт\n"
     for fmt, masked in (("md", True), ("text", False)):
         monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(text.encode())))
-        assert cli.main(["check", "-", "--stdin-format", fmt, "--explain"]) in (0, 1)
+        args = ["check", "--lang", "ru", "-", "--stdin-format", fmt, "--explain"]
+        assert cli.main(args) in (0, 1)
         out = capsys.readouterr().out
         assert ("шшшш" in out) is not masked
 

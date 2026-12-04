@@ -31,7 +31,7 @@ def run(root):
     model = Model(str(root / "vosk-model-small-ru-0.22"))
     cfg = airlint.load_config(
         known_rules=set(airlint.REGISTRY),
-        overrides={"stress_backend": "ruaccent", "duration_backend": "tts"},
+        overrides={"lang": "ru", "stress_backend": "ruaccent", "duration_backend": "tts"},
     )
     prompts = {}
     for line in (root / "dev.tsv").read_text().splitlines():

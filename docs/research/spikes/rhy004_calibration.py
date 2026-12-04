@@ -72,7 +72,7 @@ def main():
     configs = [
         load_config(
             known_rules=set(REGISTRY),
-            overrides={"rules": {"RHY004": {"params": {"window": w, "band": b}}}},
+            overrides={"lang": "ru", "rules": {"RHY004": {"params": {"window": w, "band": b}}}},
         )
         for w, b in SETTINGS
     ]

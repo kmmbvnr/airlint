@@ -18,7 +18,7 @@ uv run --with pytest --with pyyaml pytest tests/golden -rxXf
 ```yaml
 id: rhy001-telegraph-concept          # must equal the file name
 text: "Это не просто инструмент. Это свобода. Быстро. Точно. Без компромиссов."
-lang: ru                              # optional, default ru
+lang: ru                              # optional, corpus default ru
 mode: prose                           # prose | dialogue | list, default prose
 expect:                               # each entry must be matched by at least one diagnostic
   - rule: RHY001

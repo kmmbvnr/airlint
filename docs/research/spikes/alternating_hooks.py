@@ -28,7 +28,7 @@ def windows(text):
             start = hi
             if not prose:
                 continue
-            groups = analyze_text(prose).breath_groups
+            groups = analyze_text(prose, lang="ru").breath_groups
             for i in range(len(groups) - 6):
                 run = groups[i : i + 7]
                 if all(g.reset == "full_stop" for g in run):

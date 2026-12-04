@@ -8,7 +8,7 @@ from airlint.rules import REGISTRY, Rule
 
 
 def test_check_text_clean():
-    assert airlint.check_text("Текст.") == []
+    assert airlint.check_text("Text.") == []
 
 
 def test_check_text_unknown_lang_raises():
@@ -18,7 +18,7 @@ def test_check_text_unknown_lang_raises():
 
 def test_check_text_unknown_mode_raises():
     with pytest.raises(airlint.ConfigError):
-        airlint.check_text("Текст.", mode="poetry")
+        airlint.check_text("Текст.", lang="ru", mode="poetry")
 
 
 IMPLEMENTED = {
@@ -51,7 +51,7 @@ def test_check_text_returns_diagnostics_with_offsets(monkeypatch):
 
     monkeypatch.setitem(REGISTRY, "AIR001", Rule("AIR001", "x", Severity.WARNING, "x", check))
     text = "Строка\nаашш"
-    (d,) = airlint.check_text(text)
+    (d,) = airlint.check_text(text, lang="ru")
     assert isinstance(d, airlint.Diagnostic)
     assert (d.rule_id, d.start, d.end, d.line, d.column) == ("AIR001", 9, 11, 2, 3)
     assert text[d.start : d.end] == "шш"
@@ -69,7 +69,7 @@ def test_check_text_config_and_mode(monkeypatch, tmp_path):
     cfg_file = tmp_path / "c.yaml"
     cfg_file.write_text("rules: {RHY004: {enabled: false}}\n")
     cfg = airlint.load_config(str(cfg_file), known_rules=set(REGISTRY))
-    airlint.check_text("Текст.", mode="dialogue", config=cfg)
+    airlint.check_text("Текст.", lang="ru", mode="dialogue", config=cfg)
     assert seen["mode"] == "dialogue"
 
 
@@ -177,3 +177,29 @@ def test_versions_keep_spoken_duration_without_numeric_stress_clashes(lang):
             "kilograms",
         ]
         assert spoken("3.12 cm") == ["three", "point", "one", "two", "centimeters"]
+
+
+def test_default_language_and_config_override(tmp_path, capsys):
+    from airlint.cli import main
+
+    english = "The sixth strict test is over."
+    assert airlint.analyze_text(english).summary == airlint.analyze_text(english, lang="en").summary
+    assert airlint.check_text(english) == airlint.check_text(english, lang="en")
+
+    path = tmp_path / "draft.txt"
+    path.write_text(english)
+    config = tmp_path / "airlint.yaml"
+    config.write_text("lang: ru\nduration_backend: rules\n")
+    russian = airlint.load_config(str(config), known_rules=set(REGISTRY))
+    assert russian.raw["tts"]["model"] == "silero-v5-cis-base"
+    (word,) = airlint.analyze_text("Дождь.", config=russian).text.tokens
+    assert word.pronunciation_source is None
+    assert airlint.check_text(english, config=russian, lang="en") == airlint.check_text(
+        english, config=russian.with_overrides({"lang": "en"}, known_rules=set(REGISTRY))
+    )
+
+    args = ["check", "--backend", "rules", "--format", "json", str(path)]
+    assert main(args) == 1
+    implicit = capsys.readouterr().out
+    assert main([*args, "--config", str(config), "--lang", "en"]) == 1
+    assert capsys.readouterr().out == implicit

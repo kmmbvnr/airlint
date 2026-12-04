@@ -19,7 +19,8 @@ def test_defaults_cover_every_registered_rule():
 
 def test_defaults_load():
     cfg = load_config(known_rules=RULES)
-    assert cfg.lang == "ru" and cfg.mode == "prose"
+    assert cfg.lang == "en" and cfg.mode == "prose"
+    assert cfg.raw["tts"]["model"] == "kokoro-en-v1"
     assert cfg.rule("AIR001").enabled
     assert cfg.rule("AIR001").params["max_breath_seconds"] == 8.0  # = the tank (D12)
     assert cfg.engine["tank_seconds"] == 8.0  # decision D12
@@ -49,7 +50,7 @@ def test_cli_overrides_win_over_file(tmp_path):
     path = write(tmp_path, "mode: list\n")
     assert load_config(path, known_rules=RULES).mode == "list"
     cfg = load_config(path, known_rules=RULES, overrides={"mode": "dialogue", "lang": None})
-    assert cfg.mode == "dialogue" and cfg.lang == "ru"
+    assert cfg.mode == "dialogue" and cfg.lang == "en"
 
 
 def test_empty_file_is_fine(tmp_path):

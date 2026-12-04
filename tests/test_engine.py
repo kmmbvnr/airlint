@@ -104,7 +104,7 @@ def test_refill_rule_for_every_pause_kind(kind):
 
 
 def test_default_config_covers_every_pause_kind():
-    engine = load_config(known_rules=set(REGISTRY)).engine
+    engine = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).engine
     assert set(engine["pauses"]) == {k.value for k in PauseKind}
     assert {k: v["refill"] for k, v in engine["pauses"].items()} == DEFAULT_REFILL
     assert engine["tank_seconds"] == 8.0  # decision D12
@@ -229,20 +229,20 @@ BUREAUCRATIC = (
 
 def test_sixty_words_without_punctuation_fire_air001():
     assert len(SIXTY_WORDS.split()) == 60
-    (diag,) = [d for d in airlint.check_text(SIXTY_WORDS) if d.rule_id == "AIR001"]
+    (diag,) = [d for d in airlint.check_text(SIXTY_WORDS, lang="ru") if d.rule_id == "AIR001"]
     assert "air runs out at «" in diag.message
     assert (diag.start, diag.end) == (0, len(SIXTY_WORDS))
 
 
 def no_syntax():
     """Punctuation-only breathing: these tests check the engine, not the syntax pass (#8)."""
-    return load_config(known_rules=set(REGISTRY)).with_overrides(
+    return load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"syntax": {"enabled": False}}, known_rules=set(REGISTRY)
     )
 
 
 def test_same_sixty_words_in_three_sentences_do_not_fire():
-    assert [d for d in airlint.check_text(SPLIT) if d.rule_id == "AIR001"] == []
+    assert [d for d in airlint.check_text(SPLIT, lang="ru") if d.rule_id == "AIR001"] == []
     analysis = airlint.analyze_text(SPLIT, config=no_syntax())
     assert [g.reset for g in analysis.breath_groups] == ["full_stop"] * 3
     assert all(g.ends_in_inhale for g in analysis.breath_groups)
@@ -258,24 +258,25 @@ def test_bureaucratic_sentence_is_an_error():
 
 def test_paragraph_break_resets_without_full_stop():
     text = "Как мы переехали в другой город\n\nМы собрали вещи за два дня и уехали рано утром."
-    groups = airlint.analyze_text(text).breath_groups
+    groups = airlint.analyze_text(text, lang="ru").breath_groups
     assert groups[0].reset == "paragraph"
     assert text[: groups[0].end].rstrip().endswith("город")
 
 
 def test_comma_does_not_end_a_breath_group():
-    groups = airlint.analyze_text("Я точно знаю, что он придёт завтра утром.").breath_groups
+    text = "Я точно знаю, что он придёт завтра утром."
+    groups = airlint.analyze_text(text, lang="ru").breath_groups
     assert len(groups) == 1
 
 
 def air001(text, **kw):
-    return [d for d in airlint.check_text(text, **kw) if d.rule_id == "AIR001"]
+    return [d for d in airlint.check_text(text, lang="ru", **kw) if d.rule_id == "AIR001"]
 
 
 def test_warning_then_error_by_stretch_length_and_pinned_severity():
     text = "Он долго шёл по пустой дороге мимо старых домов и заброшенных садов к реке."
-    cfg = load_config(known_rules=set(REGISTRY))
-    (group,) = airlint.analyze_text(text).breath_groups
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"})
+    (group,) = airlint.analyze_text(text, lang="ru").breath_groups
     assert group.duration < cfg.rule("AIR001").params["error_breath_seconds"]
     air_seconds = group.air_used * cfg.engine["tank_seconds"]
     # A tank that holds 1/1.2 of what the phrase needs: overflow in a short group -> warning.
@@ -305,7 +306,7 @@ PARTIAL = (
 def tank6():
     """The partial-air tests need a clearly partial tank; at the default 8 s the group after
     «;» starts at ~97%, too close to full to be stable across stress models."""
-    return load_config(known_rules=set(REGISTRY)).with_overrides(
+    return load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"engine": {"tank_seconds": 6.0}}, known_rules=set(REGISTRY)
     )
 
@@ -341,13 +342,13 @@ def test_full_breath_tracking():
 
 def test_partial_refill_that_tops_up_counts_as_full_breath():
     # Short clauses: half a tank after «;» is enough to be full again.
-    groups = airlint.analyze_text("Он пришёл; сел.").breath_groups
+    groups = airlint.analyze_text("Он пришёл; сел.", lang="ru").breath_groups
     assert [g.full_breath_start for g in groups] == [0, 11]
 
 
 def test_max_breath_seconds_fires_even_with_air_left():
     text = "Он вошёл в комнату и сел."
-    cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"rules": {"AIR001": {"params": {"max_breath_seconds": 0.5}}}}, known_rules=set(REGISTRY)
     )
     (diag,) = air001(text, config=cfg)

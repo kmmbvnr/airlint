@@ -52,7 +52,7 @@ class FakePredictor:
 
 
 def tts_config(**overrides):
-    return load_config(known_rules=set(REGISTRY)).with_overrides(
+    return load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"duration_backend": "tts", "tts": {"time_scale": 1.0}, **overrides},
         known_rules=set(REGISTRY),
     )
@@ -94,7 +94,9 @@ def test_token_time_is_its_letters_plus_following_space(fake):
 
 def test_engine_uses_predicted_token_time():
     text = "Кошка спит на окне."
-    rules_config = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    rules_config = load_config(
+        known_rules=set(REGISTRY), overrides={"lang": "ru", "duration_backend": "rules"}
+    )
     rules = airlint.analyze_text(text, config=rules_config).breath_groups[0].duration
     cfg = tts_config()
     key = (str(models.model_path(cfg.raw["tts"]["model"])), cfg.raw["tts"]["speaker"])
@@ -161,7 +163,7 @@ def test_tts_long_space_inside_noun_phrase_stays_in_token_time(fake, text, left)
 
 def test_unknown_characters_are_dropped_and_counted():
     stats = tts.Prediction()
-    doc = airlint.analyze_text("Кошка спит.").text
+    doc = airlint.analyze_text("Кошка спит.", lang="ru").text
     p = FakePredictor()
     p.known = lambda ch: ch != "ш"  # type: ignore[method-assign]
     for s in doc.sentences:
@@ -215,7 +217,9 @@ def test_pro001_short_sentence_breaks_windows_and_highlights(fake):
 
 
 def test_pro001_silent_under_rules_backend():
-    config = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    config = load_config(
+        known_rules=set(REGISTRY), overrides={"lang": "ru", "duration_backend": "rules"}
+    )
     assert [d for d in airlint.check_text(MONOTONE, config=config) if d.rule_id == "PRO001"] == []
     rule = REGISTRY["PRO001"]
     assert rule.check is not None and rule.backend == "tts"
@@ -247,7 +251,7 @@ def test_check_backend_tts_without_model_exits_2(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(linter, "_predictors", {})
     path = tmp_path / "a.txt"
     path.write_text("Кошка спит.", encoding="utf-8")
-    assert cli.main(["check", str(path), "--backend", "tts"]) == 2
+    assert cli.main(["check", "--lang", "ru", str(path), "--backend", "tts"]) == 2
     assert "airlint models download" in capsys.readouterr().err
 
 
@@ -336,7 +340,9 @@ def test_optional_inhale_cannot_split_source_expansion(fake, source):
 
     fake(LongSpaces())
     text = f"Исх. № 147 от {source}."
-    rules = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    rules = load_config(
+        known_rules=set(REGISTRY), overrides={"lang": "ru", "duration_backend": "rules"}
+    )
     for cfg in (rules, tts_config()):
         analysis = airlint.analyze_text(text, config=cfg)
         for sentence in analysis.text.sentences:
@@ -367,6 +373,8 @@ def test_real_tts_breath_control(file, expected):
     except models.ModelError as exc:
         pytest.skip(str(exc))
     path = Path(__file__).parents[1] / "corpus" / "defects" / (file + ".txt")
-    cfg = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "tts"})
+    cfg = load_config(
+        known_rules=set(REGISTRY), overrides={"lang": "ru", "duration_backend": "tts"}
+    )
     found = airlint.check_text(path.read_text(), config=cfg)
     assert any(d.rule_id == "AIR001" for d in found) == expected

@@ -147,7 +147,8 @@ def _options(case: dict[str, Any]) -> dict[str, Any]:
         except ModelError as exc:
             pytest.skip(str(exc))
         options["config"] = AIRLINT.load_config(
-            known_rules=set(REGISTRY), overrides={"duration_backend": "tts"}
+            known_rules=set(REGISTRY),
+            overrides={"lang": options["lang"], "duration_backend": "tts"},
         )
     return options
 

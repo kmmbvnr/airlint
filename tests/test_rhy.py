@@ -20,7 +20,7 @@ TELEGRAPH = {"idle_seconds": 1.5, "run": 4, "frame_seconds": 3.6}  # D14
 
 
 def fired(text, rule, **kw):
-    return [d for d in airlint.check_text(text, **kw) if d.rule_id == rule]
+    return [d for d in airlint.check_text(text, lang="ru", **kw) if d.rule_id == rule]
 
 
 # --- RHY001 telegraph on synthetic timelines ----------------------------------------------
@@ -199,7 +199,7 @@ def test_pause_heavy_paragraph():
 
 def test_d14_rhythm_does_not_depend_on_the_tank():
     for tank in (6.0, 8.0, 10.0):
-        cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+        cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
             {"engine": {"tank_seconds": tank}}, known_rules=set(REGISTRY)
         )
         assert fired(METRONOME, "RHY004", config=cfg), tank
@@ -207,7 +207,7 @@ def test_d14_rhythm_does_not_depend_on_the_tank():
 
 
 def test_band_unit_tank_still_available():
-    cfg = load_config(known_rules=set(REGISTRY)).with_overrides(
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"}).with_overrides(
         {"engine": {"tank_seconds": 6.0},
          "rules": {"RHY004": {"params": {"band_unit": "tank", "band": [0.6, 0.8]}}}},
         known_rules=set(REGISTRY),
@@ -232,7 +232,7 @@ def test_cadence_highlight_covers_the_selected_window():
 
 def test_email_sign_off_keeps_pauses_and_skips_cadence():
     signature = "С уважением,\nДмитрий Колесов\nруководитель проекта"
-    groups = airlint.analyze_text(signature).breath_groups
+    groups = airlint.analyze_text(signature, lang="ru").breath_groups
     assert len(groups) >= 3
     assert not fired(signature, "RHY001")
     message = CHOPPED + "\n\n" + signature
@@ -246,7 +246,7 @@ def test_metronome_does_not_compare_independent_markdown_items():
     from airlint.linter import lint
     from airlint.sources import make_source
 
-    cfg = load_config(known_rules=set(REGISTRY))
+    cfg = load_config(known_rules=set(REGISTRY), overrides={"lang": "ru"})
     menu = "\n".join("- " + sentence + "." for sentence in METRONOME.rstrip(".").split(". "))
     assert all(
         d.rule_id != "RHY004" for d in lint(make_source("x", menu, "markdown"), cfg).diagnostics

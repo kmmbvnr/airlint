@@ -92,13 +92,14 @@ def load_corpus(corpus: Path) -> list[tuple[str, dict[str, Any], str]]:
 
 
 def run(corpus: Path, config_path: str | None, backend: str | None = None) -> list[TextResult]:
+    base = load_config(config_path, known_rules=set(REGISTRY))
     results = []
     for tid, meta, text in load_corpus(corpus):
         mode = meta.get("mode") or "prose"
-        overrides = {"mode": mode}
+        overrides = {"lang": base.settings.get("lang", meta.get("lang", "ru")), "mode": mode}
         if backend:
             overrides["duration_backend"] = backend
-        cfg = load_config(config_path, known_rules=set(REGISTRY), overrides=overrides)
+        cfg = base.with_overrides(overrides, known_rules=set(REGISTRY))
         res = lint(make_source(tid, text, "text"), cfg)
         s = res.summary
         r = TextResult(

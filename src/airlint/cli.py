@@ -35,7 +35,7 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("paths", nargs="+", metavar="PATH")
     check.add_argument("--format", choices=("text", "json", "html", "svg"), default="text")
     check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")
-    check.add_argument("--lang", help=f"language ({', '.join(available_languages())})")
+    check.add_argument("--lang", help=f"language ({', '.join(available_languages())}; default: en)")
     check.add_argument("--mode", choices=MODES)
     check.add_argument("--parser", choices=("spacy", "stanza"), help="Russian dependency parser")
     check.add_argument(

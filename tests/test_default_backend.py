@@ -53,7 +53,7 @@ def test_terminal_offer_once(answer, cache, monkeypatch, capsys):
 
     monkeypatch.setattr(models, "download", download)
     monkeypatch.setattr(tts, "_predictor", lambda *_: Voice())
-    assert cli.main(["check", "--lang", "en", "--format", "json", str(path), str(path)]) == 0
+    assert cli.main(["check", "--format", "json", str(path), str(path)]) == 0
     out, err = capsys.readouterr()
     assert err.count("Download kokoro-en-v1") == 1
     accepted = answer == "yes\n"
@@ -76,7 +76,7 @@ def test_no_prompt_for_automation(environment, cache, monkeypatch, capsys):
     if environment in {"CI", "AIRLINT_OFFLINE"}:
         monkeypatch.setenv(environment, "1")
     target = "-" if environment == "stdin" else str(path)
-    assert cli.main(["check", "--lang", "en", "--format", "json", target]) == 0
+    assert cli.main(["check", "--format", "json", target]) == 0
     out, err = capsys.readouterr()
     summary = json.loads(out)["texts"][0]["summary"]
     assert summary["duration_backend"] == "rules" and summary["speech_seconds"] > 0

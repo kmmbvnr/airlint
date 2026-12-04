@@ -98,7 +98,7 @@ def report_spans(text: str, inhales: list[int], limit: float) -> None:
 
     bounds = [0, *inhales, len(text.rstrip())]
     for a, b in itertools.pairwise(bounds):
-        seconds = analyze_text(text[a:b]).summary.get("speech_seconds", 0.0)
+        seconds = analyze_text(text[a:b], lang="ru").summary.get("speech_seconds", 0.0)
         if seconds > limit:
             snippet = " ".join(text[a:b].split())
             print(f"    {seconds:4.1f} s without a reference inhale: «{snippet[:160]}»")

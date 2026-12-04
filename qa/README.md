@@ -6,7 +6,7 @@ QA judges how well airlint works for a writer on real texts (see `docs/WORKFLOW.
 ```sh
 git fetch && git switch --detach origin/main && uv sync
 uv run python qa/smoke.py                                      # 1. edge inputs, < 2 min
-uv run python qa/rate.py sheet qa/user-texts --feature air001  # 2. findings → ratings sheet
+uv run python qa/rate.py sheet --feature air001 qa/user-texts -- --lang ru  # 2. findings → ratings sheet
 # 3. read every finding aloud, fill `rating` + `comment` (qa/RUBRIC.md); add `missed` rows
 uv run python qa/rate.py summary qa/ratings/<date>-air001.csv  # 4. Markdown summary
 # 5. write qa/reports/<date>-<feature>.md; file bug (role:dev) / tuning (role:research) issues

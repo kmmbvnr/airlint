@@ -112,7 +112,7 @@ def test_underscore_word_does_not_vanish():
 
 def test_fake_stop_no_longer_resets_the_breath():
     text = "Исх. № 147 от 25.11.2026 на 12 л. в 1 экз. направляем ответ на ваш запрос."
-    pauses = [i for s in airlint.analyze_text(text).text.sentences for i in s.items
+    pauses = [i for s in airlint.analyze_text(text, lang="ru").text.sentences for i in s.items
               if isinstance(i, Pause)]  # fmt: skip
     assert [p.kind for p in pauses if p.kind is not PauseKind.SYNTAX] == [PauseKind.FULL_STOP]
 

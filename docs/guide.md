@@ -8,7 +8,7 @@ Requires Python 3.12 or newer. Install in a virtual environment:
 
 ```sh
 python -m pip install airlint
-echo "The gate is open." | airlint check --lang en -
+echo "The gate is open." | airlint check -
 ```
 
 From a source checkout, use [uv](https://docs.astral.sh/uv/):
@@ -16,12 +16,12 @@ From a source checkout, use [uv](https://docs.astral.sh/uv/):
 ```sh
 git clone https://github.com/kmmbvnr/airlint.git
 cd airlint
-uv sync                  # base install: RUAccent stress model (onnxruntime, no torch), spaCy parser
-uv sync --extra neural   # optional: silero-stress (torch), more accurate and faster
-uv run airlint models download silero-v5-cis-base   # optional, needs the neural extra: level 2 (92 MB)
+uv sync                  # base install, includes English pronunciation and rule timing
+uv sync --extra english-neural   # optional Kokoro timing and pitch
+uv run airlint models download kokoro-en-v1
 ```
 
-Models download on first use: the stress models from Hugging Face (cached in
+For Russian checks with `--lang ru`, models can download on first use: the stress models from Hugging Face (cached in
 `~/.cache/huggingface`), and, for a pip install, the spaCy parser `ru_core_news_sm` (15 MB, into
 `~/.cache/airlint`; `AIRLINT_CACHE` overrides). On a machine without network, fetch it ahead
 with `airlint models download spacy-ru-core-news-sm`. If the parser is missing and cannot be
@@ -60,18 +60,20 @@ spaCy is the default. To use the CPU Stanza parser with SynTagRus weights, insta
 
 ```sh
 python -c "import stanza; stanza.download('ru', package=None, processors=dict.fromkeys(('pos', 'lemma', 'depparse'), 'syntagrus_nocharlm'))"
-airlint check --parser stanza draft.txt
+airlint check --lang ru --parser stanza draft.txt
 ```
 
-Set `parser: stanza` in YAML for the same behavior. Stanza uses airlint's existing tokens
+Set `lang: ru` and `parser: stanza` in YAML for the same behavior. Stanza uses airlint's existing tokens
 and sentence boundaries. Model loading during checks is offline. Set `STANZA_RESOURCES_DIR`
 to use the same custom model directory for download and analysis.
 
 ## US English
 
-Run `airlint check draft.md --lang en` or call `airlint.check_text(text, lang="en")`.
-Set `lang: en` in a YAML config to use English by default. Russian remains the default for an
-unconfigured invocation. US English supports TXT, Markdown and reStructuredText in prose, list and dialogue modes.
+US English is the default for `airlint check draft.md`, `airlint.check_text(text)` and
+`airlint.analyze_text(text)`. For Russian, pass `--lang ru` on the command line, set
+`lang="ru"` in Python or put `lang: ru` in the YAML file passed to `--config`. A language
+argument overrides the file. Existing Russian projects can keep their previous behavior
+by setting `lang: ru` once in that file. US English supports TXT, Markdown and reStructuredText in prose, list and dialogue modes.
 
 English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
 dictionary with primary and secondary lexical stress. Source positions always refer to the
@@ -106,7 +108,7 @@ CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airli
   Install `airlint[english-neural]` or run `uv sync --extra english-neural`, then run
   `airlint models download kokoro-en-v1` once (93 MB). The command verifies the graph,
   voice and vocabulary checksums. Checks run offline after download.
-- Run `airlint check draft.md --lang en --backend tts --explain` to inspect predicted
+- Run `airlint check draft.md --backend tts --explain` to inspect predicted
   timings. PRO001 compares vowel pitch contours across consecutive sentences. Unknown
   pronunciations interrupt that comparison. Inputs over 510 model symbols are split at
   word boundaries. Terminal pauses use the engine defaults. The duration and pitch
@@ -139,7 +141,7 @@ length and how much of the tank it uses (`!` = the reader runs out of air).
 [3.1s ▇▇▇▇▇▁▁▁▁▁] Он вошёл в комнату, огляделся и сел у окна; | [1.3s ▇▇▁▁▁▁▁▁▁▁] за окном шёл дождь.
 ```
 
-- `PATH` is a `.txt` or `.md` file, a directory (searched recursively for `.txt`/`.md`, skipping
+- `PATH` is a `.txt`, `.md` or `.rst` file, a directory (searched recursively for those extensions, skipping
   dot-directories such as `.git`/`.venv` and `node_modules`, `__pycache__`, `venv`),
   or `-` for stdin (read as plain text).
 - In plain text and default stdin, explicit HTTP and HTTPS addresses are silent.
@@ -192,11 +194,11 @@ and the orange bars mark groups where the reader ran out of air.
 import airlint
 from airlint.rules import REGISTRY
 
-diags = airlint.check_text("Текст.", lang="ru", mode="prose")  # -> list[airlint.Diagnostic]
+diags = airlint.check_text("The gate is open.", mode="prose")  # -> list[airlint.Diagnostic]
 for d in diags:
     print(d.rule_id, d.severity, d.start, d.end, d.message, d.metrics)
 
-reading = airlint.analyze_text("Он вошёл в комнату; за окном шёл дождь.")
+reading = airlint.analyze_text("She entered the room. Rain fell outside.")
 for g in reading.breath_groups:  # start/end offsets, duration (s), air_used (share of tank)
     print(g.start, g.end, g.duration, g.air_used, g.reset, g.ends_in_inhale)
 reading.summary  # breath_groups, speech_seconds, pause_seconds, duty_cycle
@@ -321,8 +323,8 @@ paragraph or quote ends with a full breath even without a full stop; a list item
 ends with a full stop. List items, table rows and headings are read in `list` mode (no
 RHY001–RHY003). Use `--stdin-format md` to read stdin as Markdown.
 
-For Sphinx documentation, run `airlint check --lang en docs/`. Airlint discovers
-`.rst` files recursively and skips Sphinx’s generated `_build` and `_sources` directories. To check a pipe, use `airlint check --lang en --stdin-format rst -`.
+For Sphinx documentation, run `airlint check docs/`. Airlint discovers
+`.rst` files recursively and skips Sphinx’s generated `_build` and `_sources` directories. To check a pipe, use `airlint check --stdin-format rst -`.
 Headings, paragraphs, bullets, admonitions and list-table cells keep their reading
 boundaries. Explicit link and role captions are read at their original source positions.
 Code, directive options, reference targets and generated API names are silent.

@@ -122,7 +122,8 @@ CASES = [
 
 
 def run(path: Path, args: list[str], fmt: str) -> tuple[int, str, str, float]:
-    cmd = [sys.executable, "-m", "airlint", "check", str(path), "--format", fmt, *args]
+    cmd = [sys.executable, "-m", "airlint", "check", "--lang", "ru"]
+    cmd.extend([str(path), "--format", fmt, *args])
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     return proc.returncode, proc.stdout, proc.stderr, time.perf_counter() - t0
