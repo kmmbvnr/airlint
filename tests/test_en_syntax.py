@@ -100,3 +100,37 @@ def test_english_air002_uses_predicted_duration_when_available(monkeypatch):
     )
     (d,) = [d for d in airlint.check_text(RELATIVE, config=cfg) if d.rule_id == "AIR002"]
     assert d.metrics["seconds"] == len(RELATIVE.split(",")[1].split())
+
+
+ASIDE = "in spite of the many written objections from the supervisors at the northern warehouse"
+ASIDE_TEXT = f"The agreement, {ASIDE}, expired."
+
+
+@pytest.mark.parametrize("parsed", [False, True])
+def test_prepositional_aside_delays_subject_but_attached_modifier_does_not(parsed, monkeypatch):
+    if not parsed:
+        monkeypatch.setattr(syntax, "_parser", lambda: None)
+    elif syntax._parser() is None:
+        pytest.skip("requires the English dependency parser")
+    (finding,) = warnings(ASIDE_TEXT)
+    assert (finding.start, finding.end) == (4, ASIDE_TEXT.index("expired") + len("expired"))
+    assert "after the main clause" in finding.message
+    for text in (
+        "The agreement expired.",
+        f"The agreement {ASIDE} expired.",
+        f"The agreement expired, {ASIDE}.",
+        f"The agreement, {ASIDE}, and the contract.",
+        "The agreement, despite objections, expired.",
+    ):
+        assert not warnings(text)
+
+
+@pytest.mark.usefixtures("model")
+def test_parsed_aside_after_complex_subject_and_irregular_main_predicate():
+    text = (
+        "The manager of the warehouse, with very little help from the members of the local "
+        "organizing committee and several visiting delegates, took the chair."
+    )
+    (finding,) = warnings(text)
+    assert (finding.metrics["subject"], finding.metrics["verb"]) == ("manager", "took")
+    assert (finding.start, finding.end) == (text.index("manager"), text.index("took") + 4)

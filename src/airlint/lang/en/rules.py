@@ -218,6 +218,9 @@ _FINITE = set(
 
 def _insertions(sentence: Sentence):
     """A sentence-initial nominal subject followed by a delimited modifier and a finite verb."""
+    from .syntax import prepositional_asides
+
+    yield from prepositional_asides(sentence)
     items = sentence.items
     if any(isinstance(x, Pause) and x.kind is PauseKind.QUESTION for x in items):
         return
@@ -259,6 +262,14 @@ def _insertions(sentence: Sentence):
         return
     if (
         first in _MODIFIERS
+        # Without dependencies, accept explicit adjunct introductions only.
+        or (
+            subject[-1].dep is None
+            and (
+                first in {"despite", "notwithstanding"}
+                or [w.norm for w in inserted[:3]] == ["in", "spite", "of"]
+            )
+        )
         or first.endswith("ing")
         or (
             first in {"after", "before", "while", "without"}

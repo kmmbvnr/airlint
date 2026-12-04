@@ -72,6 +72,39 @@ def _annotate(nlp, sentence: Sentence, source: str) -> None:
             token.dep = "advcl"
 
 
+def prepositional_asides(sentence: Sentence):
+    """Complete prepositional subtrees set off between a subject and its predicate."""
+    tokens = sentence.tokens
+    if not any(t.dep == "prep" for t in tokens):
+        return
+    tree = Tree(tokens)
+    # Keep source punctuation, ignoring any pauses inferred by the breath model.
+    items = [i for i in sentence.items if not isinstance(i, Pause) or i.kind != PauseKind.SYNTAX]
+    positions = {id(item): index for index, item in enumerate(items)}
+    for s, subject in enumerate(tokens):
+        v = subject.head
+        if subject.dep not in {"nsubj", "nsubj:pass"} or v is None or v <= s:
+            continue
+        if not tree.is_predicate(v):
+            continue
+        for child in tree.children[s] + tree.children[v]:
+            if tokens[child].dep != "prep" or tokens[child].pos != "ADP":
+                continue
+            span = tree.subtree(child)
+            first, last = span[0], span[-1]
+            if not (s < first <= last < v and tree.projective(child)):
+                continue
+            before = items[positions[id(tokens[first])] - 1]
+            after = items[positions[id(tokens[last])] + 1]
+            if (
+                isinstance(before, Pause)
+                and isinstance(after, Pause)
+                and before.kind == after.kind
+                and before.kind in {PauseKind.COMMA, PauseKind.DASH}
+            ):
+                yield subject, tokens[first : last + 1], tokens[v], after
+
+
 def _clause_ends(sentence: Sentence, tree: Tree, settings) -> None:
     """Allow a breath after a fronted or parenthetical clause, and between clauses."""
     tokens = tree.tokens
