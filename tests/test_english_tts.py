@@ -12,7 +12,7 @@ from airlint.sources import make_source
 class TimedVoice:
     def predict(self, symbols):
         assert 1 <= len(symbols) <= 510
-        return [(0.025, [100.0, 200.0]) for _ in symbols]
+        return [(0.025, [100.0, 200.0], [5.0, 5.0]) for _ in symbols]
 
 
 def test_english_timing_stays_on_source_tokens(monkeypatch, tmp_path):
@@ -75,4 +75,4 @@ def test_real_kokoro_accepts_maximum_length_when_cached():
     pytest.importorskip("onnx")
     model = tts._predictor(*(tts.models.require(name) for name in KOKORO_FILES))
     timings = model.predict("a" * 510)
-    assert len(timings) == 510 and all(seconds > 0 for seconds, _ in timings)
+    assert len(timings) == 510 and all(seconds > 0 for seconds, _, _ in timings)
