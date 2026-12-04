@@ -111,7 +111,7 @@ Interspeech 2021 "Sentence Speakability".
 
 ## Decisions log
 
-Decisions made by the PM during the project. They override the text above where they differ.
+These historical PM decisions explain changes to the original concept. For current behaviour, follow the linked GitHub issues and any superseding decisions under the [team workflow](WORKFLOW.md#scope-and-decisions).
 
 ### 2026-11-30 — QA read-aloud review (#11)
 
