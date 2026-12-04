@@ -230,18 +230,30 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 
 ## Scientific basis
 
-- Wang et al. measured 273 breath groups during passage reading. Their mean duration was 4.05 s,
-  with individual groups ranging from 0.93 to 9.36 s. These observations informed AIR001. Its
-  eight-second warning is an editorial default, and individual readers may breathe earlier or later.
-  [Breath Group Analysis for Reading and Spontaneous Speech in Healthy Adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274/?report=classic) (DOI 10.1159/000316976).
-- Kachkovskaia and Skrelin found that Russian speakers varied in how often a phrase boundary
-  coincided with silence. Airlint therefore treats eligible clause boundaries as opportunities
-  to breathe. Its timeline shows where the model took that opportunity.
+- **Breath duration (AIR001).** Wang et al. measured a mean of 4.05 seconds across 273 breath
+  groups during passage reading. In spontaneous speech, Székely et al. found a 95th percentile
+  of 7.9 seconds for single breath groups. These results informed two configurable defaults:
+  the tank holds eight seconds of neutral speech, and a group lasting over eight seconds
+  triggers a warning. A group can exhaust the simulated air earlier, depending on its sounds
+  and the preceding refill. [Breath Group Analysis for Reading and Spontaneous Speech in Healthy Adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274/?report=classic)
+  (DOI 10.1159/000316976) · [Breathing and Speech Planning in Spontaneous Speech Synthesis](https://www.speech.kth.se/tts-demos/szekely2020breathing.pdf)
+  (DOI 10.1109/ICASSP40776.2020.9054107).
+- **Pauses and punctuation.** Campione and Véronis measured longer silences at strong punctuation
+  than at weak punctuation in read speech. Airlint uses different pause durations at commas and
+  sentence endings when it builds the rhythm timeline.
+  [Étude des relations entre pauses et ponctuations pour la synthèse de la parole à partir de texte](https://aclanthology.org/2002.jeptalnrecital-long.15/).
+- **Russian breath placement.** Krivnova observed inhalations more often at sentence boundaries
+  than at clause boundaries in ten readers. Kachkovskaia and Skrelin found that speakers varied
+  in how often a phrase boundary coincided with silence. Airlint allows a breath at eligible
+  clause boundaries and uses the simulated air level to decide whether to take it.
+  [Дыхательные паузы в слитной речи: локализация и акустико-физиологические характеристики](https://narodnoe.org/downloads/states/16880) ·
   [Prosodic phrasing in Russian spontaneous and read speech: evidence from large speech corpora](https://www.isca-archive.org/speechprosody_2020/kachkovskaia20_speechprosody.html).
 - Goldstein et al. measured articulator movements during repeated word sequences and observed
   competing gestures in speech errors. This motivated the Russian ART002 check for alternating
   **р** and **л** around a recurring consonant. Airlint sets the repetition threshold.
   [Dynamic action units slip in speech production errors](https://doi.org/10.1016/j.cognition.2006.05.010).
+
+The [literature review](https://github.com/kmmbvnr/airlint/blob/main/docs/research/literature.md) and [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) document the measurements and editorial assumptions behind the defaults.
 
 ## Configuration
 
