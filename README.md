@@ -5,7 +5,7 @@
 Airlint finds phrases that may be hard to read aloud. Give it a script or a Markdown draft
 and it marks the words where you might stumble, run short of breath or fall into a repetitive rhythm.
 
-**Supported languages:** US English ([experimental](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/224-english-acceptance.md), select with `--lang en`) and Russian (the default).
+**Supported languages:** US English (select with `--lang en`) and Russian (the default).
 
 ## Try it on a sentence
 
@@ -67,7 +67,7 @@ Airlint defines the patterns for each language and sets the repetition threshold
 
 Airlint combines estimates of timing, breath and articulation to mark passages for an editor to read aloud.
 Our English evaluation found warnings in deliberately difficult passages that cleared after revision. How often such warnings help in ordinary drafts remains an open question.
-The [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) records the assumptions, and the [English evaluation](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/177-english-acceptance.md) describes the test passages and their limits.
+The [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) records the assumptions, and the [English acceptance report](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/224-english-acceptance.md) compares predictions with recorded pauses.
 
 ## Further reading
 
