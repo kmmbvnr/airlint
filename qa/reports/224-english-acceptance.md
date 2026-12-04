@@ -1,5 +1,7 @@
 # Independent US English read-aloud evaluation
 
+**Release verdict at 13cbd63: keep US English experimental.** All ten rules have localized positives and protected negatives. English syntax improved from zero to three of three targeted holdout hits, but missed both independently labelled syntax spans in the exhaustive family comparison. Neither duration backend recovered a 150 ms observed gap on the longer human recordings. Those results support an editing aid; they do not establish stable language parity. Specific follow-ups use new development examples in [#237](https://github.com/kmmbvnr/airlint/issues/237), [#238](https://github.com/kmmbvnr/airlint/issues/238) and [#239](https://github.com/kmmbvnr/airlint/issues/239).
+
 ## Sources and scoring
 
 The production baseline is 59565fab7ac4f193b0d7316062569de1f11a89ad. QA froze its [24 target controls](../controls/english/224-editorial.tsv) at 0e9e974 before running either backend. The [22 additional exhaustive passages](../controls/english/224-exhaustive.jsonl) were frozen at 5727924 before running them. Both panels use model editorial judgments in a neutral US reading. The [protocol](../controls/english/224-protocol.md) describes the scoring and human-source selection. Neither panel has human listener annotations.
@@ -82,3 +84,12 @@ Baseline FLEURS word MAE was 74.7 / 86.9 ms and clip MAE was 2.061 / 1.867 s. Ne
 The cutoff can hide a correctly located short pause. In FLEURS clip 9230849245336389657, “When you call someone who is thousands of miles away, you are using a satellite,” the aligned gap at “away, you” is 330 ms. Both backends recognize a breath-group boundary at the comma, but predict 145 ms and 125 ms respectively. This is a timing miss under the protocol. Conversely, one speaker's hesitation inside a phrase is weak evidence for a general editorial rule.
 
 The research energy-peak comparison agrees with lexical stress on 22/27 usable ARCTIC tokens and 23/37 FLEURS tokens. A first-syllable guess scores 20/27 and 35/37. Acoustic peaks cannot establish listener agreement with stress-clash or unstressed-run advice.
+
+
+## Release-like verification
+
+The wheel from 13cbd63771fcd58ca2f072cd1b7a25e38bad48af includes the syntax companion and automatic backend selection. I installed both neural extras offline in a new Python 3.12 environment and ran outside the checkout. English and Russian CLI and API defaults chose real TTS when cached, and rules in an empty cache. Explicit TTS returned exit 2 when its weights were absent. Setup instructions went to stderr and piped JSON remained parseable. The English syntax metadata identified the cached parser or the English rules fallback. The full suite passed 733 cases and the separate golden run passed 108. On 94 Russian defect files per forced backend every diagnostic and every pre-existing summary value matched the baseline; the new duration_backend field records the choice. [Runtime checks](https://github.com/kmmbvnr/airlint/pull/234#issuecomment-7403015626)
+
+On the 92 research holdout texts, the public check_text API and the installed CLI agreed on every rule and span. All 92 Markdown variants retained the same findings after translating the heading offset, with both engines. All editorial scores use explicit backend selection regardless of the new default.
+
+Final writer ratings on 1,357 words were 9 useful, 5 debatable and 1 false positive with rules; 10 useful, 5 debatable and 2 false positives with Kokoro. At baseline these counts were 13/5/9 and 13/6/12. Fewer false positives came at the cost of some useful warnings. The first Cather passage includes a footnote numeral adjoining Ántonia in the extracted text; its new Kokoro breath finding is rated debatable. [Per-finding final ratings](../ratings/224-english-writer-final.csv)

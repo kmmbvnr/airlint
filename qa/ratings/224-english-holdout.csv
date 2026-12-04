@@ -183,187 +183,187 @@ baseline,tts,extension,eval-extension-037,human,AIR002,negative,15,37,True,False
 baseline,tts,extension,eval-extension-038,human,RHY002,optional,0,28,True,False,"AIR001[0,123) AIR001[0,314) AIR001[315,455) AIR001[592,846) AIR001[847,986)"
 baseline,tts,extension,eval-extension-039,human,RHY003,negative,0,31,True,False,"AIR001[0,206) AIR001[207,443) AIR001[360,561)"
 baseline,tts,extension,eval-extension-040,human,AIR001,optional,42,63,True,True,"AIR001[42,235) AIR001[277,435) AIR001[586,763)"
-candidate,rules,eval,eval-001,draft,AIR001,positive,0,290,True,True,"AIR001[0,290)"
-candidate,rules,eval,eval-002,edit,AIR001,negative,0,156,True,False,
-candidate,rules,eval,eval-003,draft,AIR001,positive,0,284,True,True,"AIR001[0,284)"
-candidate,rules,eval,eval-004,edit,AIR001,negative,0,179,True,False,
-candidate,rules,eval,eval-005,draft,AIR002,positive,38,174,True,True,"AIR002[4,109) AIR001[40,208)"
-candidate,rules,eval,eval-006,edit,AIR002,negative,0,122,True,False,
-candidate,rules,eval,eval-007,draft,AIR002,positive,14,168,True,True,"AIR002[10,173) AIR001[15,168)"
-candidate,rules,eval,eval-008,edit,AIR002,negative,0,107,True,False,
-candidate,rules,eval,eval-009,draft,RHY001,positive,57,110,True,True,"RHY003[0,163) RHY001[57,110)"
-candidate,rules,eval,eval-010,edit,RHY001,negative,0,133,True,False,
-candidate,rules,eval,eval-011,draft,RHY001,positive,55,112,True,True,"RHY003[0,156) RHY001[55,112)"
-candidate,rules,eval,eval-012,edit,RHY001,negative,0,139,True,False,
-candidate,rules,eval,eval-013,draft,RHY002,positive,76,129,True,True,"RHY003[0,175) RHY002[27,174) RHY001[76,129)"
-candidate,rules,eval,eval-014,edit,RHY002,negative,0,139,True,False,
-candidate,rules,eval,eval-015,draft,RHY002,positive,64,114,True,True,"RHY003[0,160) RHY002[22,159) RHY001[64,114)"
-candidate,rules,eval,eval-016,edit,RHY002,negative,0,127,True,False,
-candidate,rules,eval,eval-017,draft,RHY003,positive,0,84,True,True,"RHY001[0,84) RHY003[0,84)"
-candidate,rules,eval,eval-018,edit,RHY003,negative,0,127,True,False,
-candidate,rules,eval,eval-019,draft,RHY003,positive,0,110,True,True,"RHY001[0,110) RHY003[0,110)"
-candidate,rules,eval,eval-020,edit,RHY003,negative,0,144,True,False,
-candidate,rules,eval,eval-021,draft,RHY004,positive,0,272,True,False,
-candidate,rules,eval,eval-022,edit,RHY004,negative,0,165,True,False,
-candidate,rules,eval,eval-023,draft,RHY004,positive,0,260,True,False,
-candidate,rules,eval,eval-024,edit,RHY004,negative,0,175,True,False,
-candidate,rules,eval,eval-025,draft,ART001,positive,33,50,True,True,"ART001[33,50)"
-candidate,rules,eval,eval-026,edit,ART001,negative,0,89,True,False,
-candidate,rules,eval,eval-027,draft,ART001,positive,33,49,True,False,
-candidate,rules,eval,eval-028,edit,ART001,negative,0,98,True,False,
-candidate,rules,eval,eval-029,draft,ART002,positive,49,79,True,True,"ART002[49,79)"
-candidate,rules,eval,eval-030,edit,ART002,negative,0,78,True,False,
-candidate,rules,eval,eval-031,draft,ART002,positive,34,70,True,True,"ART003[34,63) ART002[34,70)"
-candidate,rules,eval,eval-032,edit,ART002,negative,0,91,True,False,
-candidate,rules,eval,eval-033,draft,ART003,positive,37,56,True,True,"ART003[37,56)"
-candidate,rules,eval,eval-034,edit,ART003,negative,0,86,True,False,
-candidate,rules,eval,eval-035,draft,ART003,positive,30,49,True,False,
-candidate,rules,eval,eval-036,edit,ART003,negative,0,87,True,False,
-candidate,rules,eval,eval-037,draft,PRO001,positive,0,96,False,False,
-candidate,rules,eval,eval-038,edit,PRO001,negative,0,124,False,False,
-candidate,rules,eval,eval-039,draft,PRO001,positive,0,87,False,False,
-candidate,rules,eval,eval-040,edit,PRO001,negative,0,116,False,False,
-candidate,rules,eval,eval-041,human,AIR001,optional,178,207,True,True,"AIR001[0,208) AIR001[404,554)"
-candidate,rules,eval,eval-042,human,RHY001,negative,64,100,True,False,"AIR001[101,254) ART003[315,343) AIR001[473,685) AIR001[686,853)"
-candidate,rules,eval,eval-043,human,PRO001,negative,108,143,False,False,"AIR001[222,402) AIR001[477,701)"
-candidate,rules,eval,eval-044,human,RHY002,negative,168,204,True,False,
-candidate,rules,eval,eval-045,human,AIR002,optional,0,29,True,False,"AIR001[0,185) ART003[210,236) AIR001[311,526)"
-candidate,rules,eval,eval-046,human,ART002,optional,121,165,True,False,"AIR001[449,650)"
-candidate,rules,eval,eval-047,human,AIR001,optional,0,38,True,True,"AIR001[0,249) AIR001[134,474)"
-candidate,rules,eval,eval-048,human,RHY004,negative,0,41,True,False,
-candidate,rules,eval,eval-049,human,AIR002,optional,0,42,True,False,"AIR001[0,235) ART003[144,165) AIR001[236,383)"
-candidate,rules,eval,eval-050,human,RHY001,negative,262,301,True,False,"AIR001[62,261)"
-candidate,rules,eval,eval-051,human,RHY003,negative,329,337,True,False,"AIR001[0,119) AIR001[628,906) ART003[665,686)"
-candidate,rules,eval,eval-052,human,ART003,negative,0,30,True,False,
-candidate,tts,eval,eval-001,draft,AIR001,positive,0,290,True,True,"AIR001[0,290)"
-candidate,tts,eval,eval-002,edit,AIR001,negative,0,156,True,False,
-candidate,tts,eval,eval-003,draft,AIR001,positive,0,284,True,True,"AIR001[0,284)"
-candidate,tts,eval,eval-004,edit,AIR001,negative,0,179,True,False,
-candidate,tts,eval,eval-005,draft,AIR002,positive,38,174,True,True,"AIR002[4,109) AIR001[40,208)"
-candidate,tts,eval,eval-006,edit,AIR002,negative,0,122,True,False,
-candidate,tts,eval,eval-007,draft,AIR002,positive,14,168,True,True,"AIR002[10,173) AIR001[15,168)"
-candidate,tts,eval,eval-008,edit,AIR002,negative,0,107,True,False,
-candidate,tts,eval,eval-009,draft,RHY001,positive,57,110,True,True,"RHY003[0,163) RHY001[57,110)"
-candidate,tts,eval,eval-010,edit,RHY001,negative,0,133,True,False,
-candidate,tts,eval,eval-011,draft,RHY001,positive,55,112,True,True,"RHY003[0,156) RHY001[55,112)"
-candidate,tts,eval,eval-012,edit,RHY001,negative,0,139,True,False,
-candidate,tts,eval,eval-013,draft,RHY002,positive,76,129,True,True,"RHY003[0,175) RHY001[76,129) RHY002[76,136)"
-candidate,tts,eval,eval-014,edit,RHY002,negative,0,139,True,False,
-candidate,tts,eval,eval-015,draft,RHY002,positive,64,114,True,True,"RHY003[0,160) RHY001[64,114) RHY002[64,128)"
-candidate,tts,eval,eval-016,edit,RHY002,negative,0,127,True,False,
-candidate,tts,eval,eval-017,draft,RHY003,positive,0,84,True,True,"RHY001[0,84) RHY003[0,84)"
-candidate,tts,eval,eval-018,edit,RHY003,negative,0,127,True,False,
-candidate,tts,eval,eval-019,draft,RHY003,positive,0,110,True,True,"RHY001[0,110) RHY003[0,110)"
-candidate,tts,eval,eval-020,edit,RHY003,negative,0,144,True,False,"PRO001[52,143)"
-candidate,tts,eval,eval-021,draft,RHY004,positive,0,272,True,True,"PRO001[0,163) RHY004[0,272)"
-candidate,tts,eval,eval-022,edit,RHY004,negative,0,165,True,False,
-candidate,tts,eval,eval-023,draft,RHY004,positive,0,260,True,True,"RHY004[0,260)"
-candidate,tts,eval,eval-024,edit,RHY004,negative,0,175,True,False,
-candidate,tts,eval,eval-025,draft,ART001,positive,33,50,True,True,"ART001[33,50)"
-candidate,tts,eval,eval-026,edit,ART001,negative,0,89,True,False,
-candidate,tts,eval,eval-027,draft,ART001,positive,33,49,True,False,
-candidate,tts,eval,eval-028,edit,ART001,negative,0,98,True,False,
-candidate,tts,eval,eval-029,draft,ART002,positive,49,79,True,True,"ART002[49,79)"
-candidate,tts,eval,eval-030,edit,ART002,negative,0,78,True,False,
-candidate,tts,eval,eval-031,draft,ART002,positive,34,70,True,True,"ART003[34,63) ART002[34,70)"
-candidate,tts,eval,eval-032,edit,ART002,negative,0,91,True,False,
-candidate,tts,eval,eval-033,draft,ART003,positive,37,56,True,True,"ART003[37,56)"
-candidate,tts,eval,eval-034,edit,ART003,negative,0,86,True,False,
-candidate,tts,eval,eval-035,draft,ART003,positive,30,49,True,False,
-candidate,tts,eval,eval-036,edit,ART003,negative,0,87,True,False,
-candidate,tts,eval,eval-037,draft,PRO001,positive,0,96,True,True,"PRO001[0,95)"
-candidate,tts,eval,eval-038,edit,PRO001,negative,0,124,True,True,"PRO001[0,123)"
-candidate,tts,eval,eval-039,draft,PRO001,positive,0,87,True,True,"PRO001[0,86)"
-candidate,tts,eval,eval-040,edit,PRO001,negative,0,116,True,False,
-candidate,tts,eval,eval-041,human,AIR001,optional,178,207,True,True,"AIR001[0,208) AIR001[404,554)"
-candidate,tts,eval,eval-042,human,RHY001,negative,64,100,True,False,"AIR001[101,254) AIR001[255,399) ART003[315,343) AIR001[473,685) AIR001[686,853)"
-candidate,tts,eval,eval-043,human,PRO001,negative,108,143,True,False,"AIR001[222,402) AIR001[477,701)"
-candidate,tts,eval,eval-044,human,RHY002,negative,168,204,True,False,
-candidate,tts,eval,eval-045,human,AIR002,optional,0,29,True,False,"AIR001[0,185) ART003[210,236) AIR001[311,526)"
-candidate,tts,eval,eval-046,human,ART002,optional,121,165,True,False,"AIR001[449,622)"
-candidate,tts,eval,eval-047,human,AIR001,optional,0,38,True,True,"AIR001[0,249) AIR001[147,474)"
-candidate,tts,eval,eval-048,human,RHY004,negative,0,41,True,False,"AIR001[279,409)"
-candidate,tts,eval,eval-049,human,AIR002,optional,0,42,True,False,"AIR001[0,235) ART003[144,165) AIR001[236,383)"
-candidate,tts,eval,eval-050,human,RHY001,negative,262,301,True,False,"AIR001[62,261)"
-candidate,tts,eval,eval-051,human,RHY003,negative,329,337,True,False,"AIR001[172,328) AIR001[628,906) ART003[665,686)"
-candidate,tts,eval,eval-052,human,ART003,negative,0,30,True,False,"AIR001[146,281)"
-candidate,rules,extension,eval-extension-001,draft,AIR001,positive,0,296,True,True,"AIR001[0,296)"
-candidate,rules,extension,eval-extension-002,edit,AIR001,negative,0,180,True,False,
-candidate,rules,extension,eval-extension-003,draft,AIR002,positive,16,163,True,True,"AIR002[9,136)"
-candidate,rules,extension,eval-extension-004,edit,AIR002,negative,0,132,True,False,
-candidate,rules,extension,eval-extension-005,draft,RHY001,positive,50,100,True,True,"RHY003[0,170) RHY001[50,100)"
-candidate,rules,extension,eval-extension-006,edit,RHY001,negative,0,150,True,False,
-candidate,rules,extension,eval-extension-007,draft,RHY002,positive,59,104,True,True,"RHY003[0,158) RHY002[4,157) ART003[11,28) RHY001[59,104)"
-candidate,rules,extension,eval-extension-008,edit,RHY002,negative,0,174,True,False,
-candidate,rules,extension,eval-extension-009,draft,RHY003,positive,0,103,True,True,"RHY001[0,103) RHY003[0,103)"
-candidate,rules,extension,eval-extension-010,edit,RHY003,negative,0,142,True,False,
-candidate,rules,extension,eval-extension-011,draft,RHY004,positive,0,281,True,True,"RHY004[0,281)"
-candidate,rules,extension,eval-extension-012,edit,RHY004,negative,0,171,True,False,"ART003[149,170)"
-candidate,rules,extension,eval-extension-013,draft,ART001,positive,31,44,True,False,
-candidate,rules,extension,eval-extension-014,edit,ART001,negative,0,101,True,False,
-candidate,rules,extension,eval-extension-015,draft,ART002,positive,37,77,True,True,"ART002[37,77)"
-candidate,rules,extension,eval-extension-016,edit,ART002,negative,0,89,True,False,
-candidate,rules,extension,eval-extension-017,draft,ART003,positive,42,64,True,True,"ART003[42,64)"
-candidate,rules,extension,eval-extension-018,edit,ART003,negative,0,89,True,False,
-candidate,rules,extension,eval-extension-019,draft,PRO001,positive,0,99,False,False,
-candidate,rules,extension,eval-extension-020,edit,PRO001,negative,0,138,False,False,
-candidate,rules,extension,eval-extension-021,human,AIR001,optional,47,79,True,True,"AIR001[0,213) AIR001[342,498) AIR001[499,679)"
-candidate,rules,extension,eval-extension-022,human,ART003,negative,0,40,True,False,"AIR001[0,330) AIR001[332,698) AIR001[741,921)"
-candidate,rules,extension,eval-extension-023,human,AIR002,negative,0,35,True,False,"AIR001[114,436) AIR001[437,582) AIR001[583,779)"
-candidate,rules,extension,eval-extension-024,human,RHY001,negative,0,51,True,False,"AIR001[52,216) AIR001[217,587) ART002[563,578)"
-candidate,rules,extension,eval-extension-025,human,RHY002,optional,0,20,True,False,"AIR001[282,579)"
-candidate,rules,extension,eval-extension-026,human,ART002,optional,17,34,True,False,"AIR001[358,520)"
-candidate,rules,extension,eval-extension-027,human,RHY001,negative,1,30,True,False,
-candidate,rules,extension,eval-extension-028,human,RHY003,negative,89,115,True,False,"RHY003[306,502)"
-candidate,rules,extension,eval-extension-029,human,RHY004,negative,0,40,True,False,"AIR001[71,391) AIR002[97,177) AIR001[680,840)"
-candidate,rules,extension,eval-extension-030,human,AIR002,negative,0,58,True,False,
-candidate,rules,extension,eval-extension-031,human,RHY001,negative,0,42,True,False,
-candidate,rules,extension,eval-extension-032,human,RHY004,negative,0,45,True,False,"AIR001[147,349)"
-candidate,rules,extension,eval-extension-033,human,ART003,negative,63,88,True,False,"ART003[116,142) AIR002[215,330)"
-candidate,rules,extension,eval-extension-034,human,RHY001,negative,1,12,True,False,"RHY003[79,362)"
-candidate,rules,extension,eval-extension-035,human,PRO001,optional,0,48,False,False,"AIR001[109,281)"
-candidate,rules,extension,eval-extension-036,human,AIR002,negative,10,34,True,False,"AIR001[238,495) AIR001[544,762) AIR001[763,976)"
-candidate,rules,extension,eval-extension-037,human,AIR002,negative,15,37,True,False,"AIR001[39,283) AIR001[512,690) ART003[516,543)"
-candidate,rules,extension,eval-extension-038,human,RHY002,optional,0,28,True,False,"AIR001[0,314) AIR001[592,846)"
-candidate,rules,extension,eval-extension-039,human,RHY003,negative,0,31,True,False,"AIR001[0,206) AIR001[207,443)"
-candidate,rules,extension,eval-extension-040,human,AIR001,optional,42,63,True,True,"AIR001[42,235) AIR001[277,435)"
-candidate,tts,extension,eval-extension-001,draft,AIR001,positive,0,296,True,True,"AIR001[0,296)"
-candidate,tts,extension,eval-extension-002,edit,AIR001,negative,0,180,True,False,
-candidate,tts,extension,eval-extension-003,draft,AIR002,positive,16,163,True,True,"AIR001[0,211) AIR002[9,136)"
-candidate,tts,extension,eval-extension-004,edit,AIR002,negative,0,132,True,False,
-candidate,tts,extension,eval-extension-005,draft,RHY001,positive,50,100,True,True,"RHY003[0,170) RHY001[50,100)"
-candidate,tts,extension,eval-extension-006,edit,RHY001,negative,0,150,True,False,
-candidate,tts,extension,eval-extension-007,draft,RHY002,positive,59,104,True,True,"RHY003[0,158) ART003[11,28) RHY002[44,121) RHY001[59,104)"
-candidate,tts,extension,eval-extension-008,edit,RHY002,negative,0,174,True,False,
-candidate,tts,extension,eval-extension-009,draft,RHY003,positive,0,103,True,True,"RHY001[0,103) RHY003[0,103)"
-candidate,tts,extension,eval-extension-010,edit,RHY003,negative,0,142,True,False,
-candidate,tts,extension,eval-extension-011,draft,RHY004,positive,0,281,True,True,"RHY004[0,281) PRO001[57,280)"
-candidate,tts,extension,eval-extension-012,edit,RHY004,negative,0,171,True,False,"ART003[149,170)"
-candidate,tts,extension,eval-extension-013,draft,ART001,positive,31,44,True,False,
-candidate,tts,extension,eval-extension-014,edit,ART001,negative,0,101,True,False,
-candidate,tts,extension,eval-extension-015,draft,ART002,positive,37,77,True,True,"ART002[37,77)"
-candidate,tts,extension,eval-extension-016,edit,ART002,negative,0,89,True,False,
-candidate,tts,extension,eval-extension-017,draft,ART003,positive,42,64,True,True,"ART003[42,64)"
-candidate,tts,extension,eval-extension-018,edit,ART003,negative,0,89,True,False,
-candidate,tts,extension,eval-extension-019,draft,PRO001,positive,0,99,True,True,"PRO001[0,98)"
-candidate,tts,extension,eval-extension-020,edit,PRO001,negative,0,138,True,False,
-candidate,tts,extension,eval-extension-021,human,AIR001,optional,47,79,True,True,"AIR001[0,213) AIR001[143,341) AIR001[342,498) AIR001[499,679)"
-candidate,tts,extension,eval-extension-022,human,ART003,negative,0,40,True,False,"AIR001[0,330) AIR001[332,698) AIR001[741,921)"
-candidate,tts,extension,eval-extension-023,human,AIR002,negative,0,35,True,False,"AIR001[114,436) AIR001[437,582) AIR001[583,779)"
-candidate,tts,extension,eval-extension-024,human,RHY001,negative,0,51,True,False,"AIR001[52,216) AIR001[217,587) ART002[563,578)"
-candidate,tts,extension,eval-extension-025,human,RHY002,optional,0,20,True,False,"AIR001[282,579)"
-candidate,tts,extension,eval-extension-026,human,ART002,optional,17,34,True,False,"PRO001[0,519) AIR001[153,357) AIR001[358,520)"
-candidate,tts,extension,eval-extension-027,human,RHY001,negative,1,30,True,False,
-candidate,tts,extension,eval-extension-028,human,RHY003,negative,89,115,True,False,"RHY003[306,502)"
-candidate,tts,extension,eval-extension-029,human,RHY004,negative,0,40,True,False,"AIR001[71,391) AIR002[97,177) AIR001[680,840)"
-candidate,tts,extension,eval-extension-030,human,AIR002,negative,0,58,True,False,
-candidate,tts,extension,eval-extension-031,human,RHY001,negative,0,42,True,False,
-candidate,tts,extension,eval-extension-032,human,RHY004,negative,0,45,True,False,"AIR001[147,349)"
-candidate,tts,extension,eval-extension-033,human,ART003,negative,63,88,True,False,"ART003[116,142) AIR002[215,330)"
-candidate,tts,extension,eval-extension-034,human,RHY001,negative,1,12,True,False,
-candidate,tts,extension,eval-extension-035,human,PRO001,optional,0,48,True,False,"AIR001[109,281)"
-candidate,tts,extension,eval-extension-036,human,AIR002,negative,10,34,True,False,"AIR001[86,237) AIR001[238,495) AIR001[544,762) AIR001[763,976)"
-candidate,tts,extension,eval-extension-037,human,AIR002,negative,15,37,True,False,"AIR001[39,283) AIR001[512,690) ART003[516,543)"
-candidate,tts,extension,eval-extension-038,human,RHY002,optional,0,28,True,False,"AIR001[0,123) AIR001[0,314) AIR001[592,846) AIR001[847,986)"
-candidate,tts,extension,eval-extension-039,human,RHY003,negative,0,31,True,False,"AIR001[0,206) AIR001[207,443) AIR001[360,561)"
-candidate,tts,extension,eval-extension-040,human,AIR001,optional,42,63,True,True,"AIR001[42,235) AIR001[277,435)"
+integrated,rules,eval,eval-001,draft,AIR001,positive,0,290,True,True,"AIR001[0,290)"
+integrated,rules,eval,eval-002,edit,AIR001,negative,0,156,True,False,
+integrated,rules,eval,eval-003,draft,AIR001,positive,0,284,True,True,"AIR001[0,284)"
+integrated,rules,eval,eval-004,edit,AIR001,negative,0,179,True,False,
+integrated,rules,eval,eval-005,draft,AIR002,positive,38,174,True,True,"AIR002[4,109) AIR001[40,208)"
+integrated,rules,eval,eval-006,edit,AIR002,negative,0,122,True,False,
+integrated,rules,eval,eval-007,draft,AIR002,positive,14,168,True,True,"AIR002[10,173) AIR001[15,168)"
+integrated,rules,eval,eval-008,edit,AIR002,negative,0,107,True,False,
+integrated,rules,eval,eval-009,draft,RHY001,positive,57,110,True,True,"RHY003[0,163) RHY001[57,110)"
+integrated,rules,eval,eval-010,edit,RHY001,negative,0,133,True,False,
+integrated,rules,eval,eval-011,draft,RHY001,positive,55,112,True,True,"RHY003[0,156) RHY001[55,112)"
+integrated,rules,eval,eval-012,edit,RHY001,negative,0,139,True,False,
+integrated,rules,eval,eval-013,draft,RHY002,positive,76,129,True,True,"RHY003[0,175) RHY002[27,174) RHY001[76,129)"
+integrated,rules,eval,eval-014,edit,RHY002,negative,0,139,True,False,
+integrated,rules,eval,eval-015,draft,RHY002,positive,64,114,True,True,"RHY003[0,160) RHY002[22,159) RHY001[64,114)"
+integrated,rules,eval,eval-016,edit,RHY002,negative,0,127,True,False,
+integrated,rules,eval,eval-017,draft,RHY003,positive,0,84,True,True,"RHY001[0,84) RHY003[0,84)"
+integrated,rules,eval,eval-018,edit,RHY003,negative,0,127,True,False,
+integrated,rules,eval,eval-019,draft,RHY003,positive,0,110,True,True,"RHY001[0,110) RHY003[0,110)"
+integrated,rules,eval,eval-020,edit,RHY003,negative,0,144,True,False,
+integrated,rules,eval,eval-021,draft,RHY004,positive,0,272,True,False,
+integrated,rules,eval,eval-022,edit,RHY004,negative,0,165,True,False,
+integrated,rules,eval,eval-023,draft,RHY004,positive,0,260,True,False,
+integrated,rules,eval,eval-024,edit,RHY004,negative,0,175,True,False,
+integrated,rules,eval,eval-025,draft,ART001,positive,33,50,True,True,"ART001[33,50)"
+integrated,rules,eval,eval-026,edit,ART001,negative,0,89,True,False,
+integrated,rules,eval,eval-027,draft,ART001,positive,33,49,True,False,
+integrated,rules,eval,eval-028,edit,ART001,negative,0,98,True,False,
+integrated,rules,eval,eval-029,draft,ART002,positive,49,79,True,True,"ART002[49,79)"
+integrated,rules,eval,eval-030,edit,ART002,negative,0,78,True,False,
+integrated,rules,eval,eval-031,draft,ART002,positive,34,70,True,True,"ART003[34,63) ART002[34,70)"
+integrated,rules,eval,eval-032,edit,ART002,negative,0,91,True,False,
+integrated,rules,eval,eval-033,draft,ART003,positive,37,56,True,True,"ART003[37,56)"
+integrated,rules,eval,eval-034,edit,ART003,negative,0,86,True,False,
+integrated,rules,eval,eval-035,draft,ART003,positive,30,49,True,False,
+integrated,rules,eval,eval-036,edit,ART003,negative,0,87,True,False,
+integrated,rules,eval,eval-037,draft,PRO001,positive,0,96,False,False,
+integrated,rules,eval,eval-038,edit,PRO001,negative,0,124,False,False,
+integrated,rules,eval,eval-039,draft,PRO001,positive,0,87,False,False,
+integrated,rules,eval,eval-040,edit,PRO001,negative,0,116,False,False,
+integrated,rules,eval,eval-041,human,AIR001,optional,178,207,True,True,"AIR001[0,208) AIR001[404,554)"
+integrated,rules,eval,eval-042,human,RHY001,negative,64,100,True,False,"AIR001[101,254) ART003[315,343) AIR001[473,685) AIR001[686,853)"
+integrated,rules,eval,eval-043,human,PRO001,negative,108,143,False,False,"AIR001[222,402) AIR001[477,701)"
+integrated,rules,eval,eval-044,human,RHY002,negative,168,204,True,False,
+integrated,rules,eval,eval-045,human,AIR002,optional,0,29,True,False,"AIR001[0,185) ART003[210,236) AIR001[311,526)"
+integrated,rules,eval,eval-046,human,ART002,optional,121,165,True,False,"AIR001[449,650)"
+integrated,rules,eval,eval-047,human,AIR001,optional,0,38,True,True,"AIR001[0,249) AIR001[134,474)"
+integrated,rules,eval,eval-048,human,RHY004,negative,0,41,True,False,
+integrated,rules,eval,eval-049,human,AIR002,optional,0,42,True,False,"AIR001[0,235) ART003[144,165) AIR001[236,383)"
+integrated,rules,eval,eval-050,human,RHY001,negative,262,301,True,False,"AIR001[62,261)"
+integrated,rules,eval,eval-051,human,RHY003,negative,329,337,True,False,"AIR001[0,119) AIR001[628,906) ART003[665,686)"
+integrated,rules,eval,eval-052,human,ART003,negative,0,30,True,False,
+integrated,tts,eval,eval-001,draft,AIR001,positive,0,290,True,True,"AIR001[0,290)"
+integrated,tts,eval,eval-002,edit,AIR001,negative,0,156,True,False,
+integrated,tts,eval,eval-003,draft,AIR001,positive,0,284,True,True,"AIR001[0,284)"
+integrated,tts,eval,eval-004,edit,AIR001,negative,0,179,True,False,
+integrated,tts,eval,eval-005,draft,AIR002,positive,38,174,True,True,"AIR002[4,109) AIR001[40,208)"
+integrated,tts,eval,eval-006,edit,AIR002,negative,0,122,True,False,
+integrated,tts,eval,eval-007,draft,AIR002,positive,14,168,True,True,"AIR002[10,173) AIR001[15,168)"
+integrated,tts,eval,eval-008,edit,AIR002,negative,0,107,True,False,
+integrated,tts,eval,eval-009,draft,RHY001,positive,57,110,True,True,"RHY003[0,163) RHY001[57,110)"
+integrated,tts,eval,eval-010,edit,RHY001,negative,0,133,True,False,
+integrated,tts,eval,eval-011,draft,RHY001,positive,55,112,True,True,"RHY003[0,156) RHY001[55,112)"
+integrated,tts,eval,eval-012,edit,RHY001,negative,0,139,True,False,
+integrated,tts,eval,eval-013,draft,RHY002,positive,76,129,True,True,"RHY003[0,175) RHY001[76,129) RHY002[76,136)"
+integrated,tts,eval,eval-014,edit,RHY002,negative,0,139,True,False,
+integrated,tts,eval,eval-015,draft,RHY002,positive,64,114,True,True,"RHY003[0,160) RHY001[64,114) RHY002[64,128)"
+integrated,tts,eval,eval-016,edit,RHY002,negative,0,127,True,False,
+integrated,tts,eval,eval-017,draft,RHY003,positive,0,84,True,True,"RHY001[0,84) RHY003[0,84)"
+integrated,tts,eval,eval-018,edit,RHY003,negative,0,127,True,False,
+integrated,tts,eval,eval-019,draft,RHY003,positive,0,110,True,True,"RHY001[0,110) RHY003[0,110)"
+integrated,tts,eval,eval-020,edit,RHY003,negative,0,144,True,False,"PRO001[52,143)"
+integrated,tts,eval,eval-021,draft,RHY004,positive,0,272,True,True,"PRO001[0,163) RHY004[0,272)"
+integrated,tts,eval,eval-022,edit,RHY004,negative,0,165,True,False,
+integrated,tts,eval,eval-023,draft,RHY004,positive,0,260,True,True,"RHY004[0,260)"
+integrated,tts,eval,eval-024,edit,RHY004,negative,0,175,True,False,
+integrated,tts,eval,eval-025,draft,ART001,positive,33,50,True,True,"ART001[33,50)"
+integrated,tts,eval,eval-026,edit,ART001,negative,0,89,True,False,
+integrated,tts,eval,eval-027,draft,ART001,positive,33,49,True,False,
+integrated,tts,eval,eval-028,edit,ART001,negative,0,98,True,False,
+integrated,tts,eval,eval-029,draft,ART002,positive,49,79,True,True,"ART002[49,79)"
+integrated,tts,eval,eval-030,edit,ART002,negative,0,78,True,False,
+integrated,tts,eval,eval-031,draft,ART002,positive,34,70,True,True,"ART003[34,63) ART002[34,70)"
+integrated,tts,eval,eval-032,edit,ART002,negative,0,91,True,False,
+integrated,tts,eval,eval-033,draft,ART003,positive,37,56,True,True,"ART003[37,56)"
+integrated,tts,eval,eval-034,edit,ART003,negative,0,86,True,False,
+integrated,tts,eval,eval-035,draft,ART003,positive,30,49,True,False,
+integrated,tts,eval,eval-036,edit,ART003,negative,0,87,True,False,
+integrated,tts,eval,eval-037,draft,PRO001,positive,0,96,True,True,"PRO001[0,95)"
+integrated,tts,eval,eval-038,edit,PRO001,negative,0,124,True,True,"PRO001[0,123)"
+integrated,tts,eval,eval-039,draft,PRO001,positive,0,87,True,True,"PRO001[0,86)"
+integrated,tts,eval,eval-040,edit,PRO001,negative,0,116,True,False,
+integrated,tts,eval,eval-041,human,AIR001,optional,178,207,True,True,"AIR001[0,208) AIR001[404,554)"
+integrated,tts,eval,eval-042,human,RHY001,negative,64,100,True,False,"AIR001[101,254) AIR001[255,399) ART003[315,343) AIR001[473,685) AIR001[686,853)"
+integrated,tts,eval,eval-043,human,PRO001,negative,108,143,True,False,"AIR001[222,402) AIR001[477,701)"
+integrated,tts,eval,eval-044,human,RHY002,negative,168,204,True,False,
+integrated,tts,eval,eval-045,human,AIR002,optional,0,29,True,False,"AIR001[0,185) ART003[210,236) AIR001[311,526)"
+integrated,tts,eval,eval-046,human,ART002,optional,121,165,True,False,"AIR001[449,622)"
+integrated,tts,eval,eval-047,human,AIR001,optional,0,38,True,True,"AIR001[0,249) AIR001[147,474)"
+integrated,tts,eval,eval-048,human,RHY004,negative,0,41,True,False,"AIR001[279,409)"
+integrated,tts,eval,eval-049,human,AIR002,optional,0,42,True,False,"AIR001[0,235) ART003[144,165) AIR001[236,383)"
+integrated,tts,eval,eval-050,human,RHY001,negative,262,301,True,False,"AIR001[62,261)"
+integrated,tts,eval,eval-051,human,RHY003,negative,329,337,True,False,"AIR001[172,328) AIR001[628,906) ART003[665,686)"
+integrated,tts,eval,eval-052,human,ART003,negative,0,30,True,False,"AIR001[146,281)"
+integrated,rules,extension,eval-extension-001,draft,AIR001,positive,0,296,True,True,"AIR001[0,296)"
+integrated,rules,extension,eval-extension-002,edit,AIR001,negative,0,180,True,False,
+integrated,rules,extension,eval-extension-003,draft,AIR002,positive,16,163,True,True,"AIR002[9,136)"
+integrated,rules,extension,eval-extension-004,edit,AIR002,negative,0,132,True,False,
+integrated,rules,extension,eval-extension-005,draft,RHY001,positive,50,100,True,True,"RHY003[0,170) RHY001[50,100)"
+integrated,rules,extension,eval-extension-006,edit,RHY001,negative,0,150,True,False,
+integrated,rules,extension,eval-extension-007,draft,RHY002,positive,59,104,True,True,"RHY003[0,158) RHY002[4,157) ART003[11,28) RHY001[59,104)"
+integrated,rules,extension,eval-extension-008,edit,RHY002,negative,0,174,True,False,
+integrated,rules,extension,eval-extension-009,draft,RHY003,positive,0,103,True,True,"RHY001[0,103) RHY003[0,103)"
+integrated,rules,extension,eval-extension-010,edit,RHY003,negative,0,142,True,False,
+integrated,rules,extension,eval-extension-011,draft,RHY004,positive,0,281,True,True,"RHY004[0,281)"
+integrated,rules,extension,eval-extension-012,edit,RHY004,negative,0,171,True,False,"ART003[149,170)"
+integrated,rules,extension,eval-extension-013,draft,ART001,positive,31,44,True,False,
+integrated,rules,extension,eval-extension-014,edit,ART001,negative,0,101,True,False,
+integrated,rules,extension,eval-extension-015,draft,ART002,positive,37,77,True,True,"ART002[37,77)"
+integrated,rules,extension,eval-extension-016,edit,ART002,negative,0,89,True,False,
+integrated,rules,extension,eval-extension-017,draft,ART003,positive,42,64,True,True,"ART003[42,64)"
+integrated,rules,extension,eval-extension-018,edit,ART003,negative,0,89,True,False,
+integrated,rules,extension,eval-extension-019,draft,PRO001,positive,0,99,False,False,
+integrated,rules,extension,eval-extension-020,edit,PRO001,negative,0,138,False,False,
+integrated,rules,extension,eval-extension-021,human,AIR001,optional,47,79,True,True,"AIR001[0,213) AIR001[342,498) AIR001[499,679)"
+integrated,rules,extension,eval-extension-022,human,ART003,negative,0,40,True,False,"AIR001[0,330) AIR001[332,698) AIR001[741,921)"
+integrated,rules,extension,eval-extension-023,human,AIR002,negative,0,35,True,False,"AIR001[114,436) AIR001[437,582) AIR001[583,779)"
+integrated,rules,extension,eval-extension-024,human,RHY001,negative,0,51,True,False,"AIR001[52,216) AIR001[217,587) ART002[563,578)"
+integrated,rules,extension,eval-extension-025,human,RHY002,optional,0,20,True,False,"AIR001[282,579)"
+integrated,rules,extension,eval-extension-026,human,ART002,optional,17,34,True,False,"AIR001[358,520)"
+integrated,rules,extension,eval-extension-027,human,RHY001,negative,1,30,True,False,
+integrated,rules,extension,eval-extension-028,human,RHY003,negative,89,115,True,False,"RHY003[306,502)"
+integrated,rules,extension,eval-extension-029,human,RHY004,negative,0,40,True,False,"AIR001[71,391) AIR002[97,177) AIR001[680,840)"
+integrated,rules,extension,eval-extension-030,human,AIR002,negative,0,58,True,False,
+integrated,rules,extension,eval-extension-031,human,RHY001,negative,0,42,True,False,
+integrated,rules,extension,eval-extension-032,human,RHY004,negative,0,45,True,False,"AIR001[147,349)"
+integrated,rules,extension,eval-extension-033,human,ART003,negative,63,88,True,False,"ART003[116,142) AIR002[215,330)"
+integrated,rules,extension,eval-extension-034,human,RHY001,negative,1,12,True,False,"RHY003[79,362)"
+integrated,rules,extension,eval-extension-035,human,PRO001,optional,0,48,False,False,"AIR001[109,281)"
+integrated,rules,extension,eval-extension-036,human,AIR002,negative,10,34,True,False,"AIR001[238,495) AIR001[544,762) AIR001[763,976)"
+integrated,rules,extension,eval-extension-037,human,AIR002,negative,15,37,True,False,"AIR001[39,283) AIR001[512,690) ART003[516,543)"
+integrated,rules,extension,eval-extension-038,human,RHY002,optional,0,28,True,False,"AIR001[0,314) AIR001[592,846)"
+integrated,rules,extension,eval-extension-039,human,RHY003,negative,0,31,True,False,"AIR001[0,206) AIR001[207,443)"
+integrated,rules,extension,eval-extension-040,human,AIR001,optional,42,63,True,True,"AIR001[42,235) AIR001[277,435)"
+integrated,tts,extension,eval-extension-001,draft,AIR001,positive,0,296,True,True,"AIR001[0,296)"
+integrated,tts,extension,eval-extension-002,edit,AIR001,negative,0,180,True,False,
+integrated,tts,extension,eval-extension-003,draft,AIR002,positive,16,163,True,True,"AIR001[0,211) AIR002[9,136)"
+integrated,tts,extension,eval-extension-004,edit,AIR002,negative,0,132,True,False,
+integrated,tts,extension,eval-extension-005,draft,RHY001,positive,50,100,True,True,"RHY003[0,170) RHY001[50,100)"
+integrated,tts,extension,eval-extension-006,edit,RHY001,negative,0,150,True,False,
+integrated,tts,extension,eval-extension-007,draft,RHY002,positive,59,104,True,True,"RHY003[0,158) ART003[11,28) RHY002[44,121) RHY001[59,104)"
+integrated,tts,extension,eval-extension-008,edit,RHY002,negative,0,174,True,False,
+integrated,tts,extension,eval-extension-009,draft,RHY003,positive,0,103,True,True,"RHY001[0,103) RHY003[0,103)"
+integrated,tts,extension,eval-extension-010,edit,RHY003,negative,0,142,True,False,
+integrated,tts,extension,eval-extension-011,draft,RHY004,positive,0,281,True,True,"RHY004[0,281) PRO001[57,280)"
+integrated,tts,extension,eval-extension-012,edit,RHY004,negative,0,171,True,False,"ART003[149,170)"
+integrated,tts,extension,eval-extension-013,draft,ART001,positive,31,44,True,False,
+integrated,tts,extension,eval-extension-014,edit,ART001,negative,0,101,True,False,
+integrated,tts,extension,eval-extension-015,draft,ART002,positive,37,77,True,True,"ART002[37,77)"
+integrated,tts,extension,eval-extension-016,edit,ART002,negative,0,89,True,False,
+integrated,tts,extension,eval-extension-017,draft,ART003,positive,42,64,True,True,"ART003[42,64)"
+integrated,tts,extension,eval-extension-018,edit,ART003,negative,0,89,True,False,
+integrated,tts,extension,eval-extension-019,draft,PRO001,positive,0,99,True,True,"PRO001[0,98)"
+integrated,tts,extension,eval-extension-020,edit,PRO001,negative,0,138,True,False,
+integrated,tts,extension,eval-extension-021,human,AIR001,optional,47,79,True,True,"AIR001[0,213) AIR001[143,341) AIR001[342,498) AIR001[499,679)"
+integrated,tts,extension,eval-extension-022,human,ART003,negative,0,40,True,False,"AIR001[0,330) AIR001[332,698) AIR001[741,921)"
+integrated,tts,extension,eval-extension-023,human,AIR002,negative,0,35,True,False,"AIR001[114,436) AIR001[437,582) AIR001[583,779)"
+integrated,tts,extension,eval-extension-024,human,RHY001,negative,0,51,True,False,"AIR001[52,216) AIR001[217,587) ART002[563,578)"
+integrated,tts,extension,eval-extension-025,human,RHY002,optional,0,20,True,False,"AIR001[282,579)"
+integrated,tts,extension,eval-extension-026,human,ART002,optional,17,34,True,False,"PRO001[0,519) AIR001[153,357) AIR001[358,520)"
+integrated,tts,extension,eval-extension-027,human,RHY001,negative,1,30,True,False,
+integrated,tts,extension,eval-extension-028,human,RHY003,negative,89,115,True,False,"RHY003[306,502)"
+integrated,tts,extension,eval-extension-029,human,RHY004,negative,0,40,True,False,"AIR001[71,391) AIR002[97,177) AIR001[680,840)"
+integrated,tts,extension,eval-extension-030,human,AIR002,negative,0,58,True,False,
+integrated,tts,extension,eval-extension-031,human,RHY001,negative,0,42,True,False,
+integrated,tts,extension,eval-extension-032,human,RHY004,negative,0,45,True,False,"AIR001[147,349)"
+integrated,tts,extension,eval-extension-033,human,ART003,negative,63,88,True,False,"ART003[116,142) AIR002[215,330)"
+integrated,tts,extension,eval-extension-034,human,RHY001,negative,1,12,True,False,
+integrated,tts,extension,eval-extension-035,human,PRO001,optional,0,48,True,False,"AIR001[109,281)"
+integrated,tts,extension,eval-extension-036,human,AIR002,negative,10,34,True,False,"AIR001[86,237) AIR001[238,495) AIR001[544,762) AIR001[763,976)"
+integrated,tts,extension,eval-extension-037,human,AIR002,negative,15,37,True,False,"AIR001[39,283) AIR001[512,690) ART003[516,543)"
+integrated,tts,extension,eval-extension-038,human,RHY002,optional,0,28,True,False,"AIR001[0,123) AIR001[0,314) AIR001[592,846) AIR001[847,986)"
+integrated,tts,extension,eval-extension-039,human,RHY003,negative,0,31,True,False,"AIR001[0,206) AIR001[207,443) AIR001[360,561)"
+integrated,tts,extension,eval-extension-040,human,AIR001,optional,42,63,True,True,"AIR001[42,235) AIR001[277,435)"
