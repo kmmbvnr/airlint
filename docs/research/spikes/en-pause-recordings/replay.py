@@ -156,7 +156,7 @@ def compare(first, second):
         for key, ref_columns in (("words", 1), ("gaps", 2)):
             for site in eligible[key][c]:
                 assert left[key][site][:ref_columns] == right[key][site][:ref_columns]
-    for label, run in zip(("baseline", "candidate"), runs, strict=True):
+    for label, run in (("baseline", runs[0]), ("candidate", runs[1])):
         print(label)
         for model in range(2):
             print(

@@ -25,3 +25,14 @@ AIRLINT_OFFLINE=1 uv run --locked --extra english-neural \
 # Repeat the score command with the candidate engine and save its output as after.jsonl.
 python3 "$study/replay.py" compare before.jsonl after.jsonl
 ```
+
+## Development baseline
+
+At `6e7cc2a400f785b551e23dd91e01da69fb75993f`, both parser-enabled backends scored 1,961 words and 1,600 boundaries. The [development reference rows](dev-reference.jsonl) contain text and derived timing intervals. Use this frozen file when comparing revisions.
+
+| Backend | Clip MAE, s | Word MAE, ms | Plain space TP / FP / FN / TN | Punctuation TP / FP / FN / TN |
+|---|---:|---:|---|---|
+| Rules | 1.806 | 72.8 | 2 / 5 / 50 / 1438 | 6 / 6 / 27 / 66 |
+| Kokoro | 1.629 | 93.2 | 2 / 3 / 50 / 1440 | 6 / 6 / 27 / 66 |
+
+Of 600 whitespace sites scorable in both readings of a prompt, 564 had no ≥150 ms gap, 29 had one reading with a gap, and 7 had a gap in both. For 41 shared punctuation sites those counts were 22, 13 and 6. Across all recordings, the development panel contains 52 eligible whitespace events and 33 punctuation events. These are recording counts, so repeated readings of the same site can contribute twice.
