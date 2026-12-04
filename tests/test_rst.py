@@ -89,6 +89,10 @@ def test_cli_rst_stdin_directory_equivalence(tmp_path, capsys, monkeypatch, lang
     nested.mkdir()
     path = nested / "guide.RST"
     path.write_bytes(SAMPLE.replace("\n", "\r\n").encode())
+    generated = tmp_path / "_build" / "_sources" / "guide.rst.txt"
+    generated.parent.mkdir(parents=True)
+    generated.write_bytes(path.read_bytes())
+    assert expand_paths([str(generated)]) == [str(generated)]
     assert expand_paths([str(tmp_path)]) == [str(path)]
     args = ["check", "--backend", "rules", "--format", fmt, "--lang", lang]
     file_code = cli.main([*args, str(tmp_path)])
