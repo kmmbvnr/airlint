@@ -29,3 +29,56 @@ python qa/controls/english/score_224.py qa/controls/english/224-exhaustive.jsonl
 git show 80f918f:corpus/en-read-aloud/eval.jsonl > /tmp/224-eval.jsonl
 python qa/controls/english/score_224.py /tmp/224-eval.jsonl research-holdout.json
 ```
+
+## Research holdout
+
+The original 52 evaluation passages and the 40-passage extension total 92 (30 positives, 51 negatives, 11 optional). The extension was frozen at 896d95a. The two SHA-256 digests are 64f47857c8fd9958c74a5ab2d4cc6f1746e56538f6f65158ec7c7bbe6fd2e0e8 and 44effc6cab96a741e90bffa24b73816a8f69959a35dfe403526c7e33190746a2. Run the same scorer on both files and pool counts by backend. Per-case rows retain all other findings for inspection in the [holdout audit](../ratings/224-english-holdout.csv).
+
+| Target | Rules baseline hit | Rules candidate hit | Rules negative violations | Kokoro baseline hit | Kokoro candidate hit | Kokoro negative violations |
+|---|---:|---:|---:|---:|---:|---:|
+| AIR001 | 3/3 | 3/3 | 0/3 | 3/3 | 3/3 | 0/3 |
+| AIR002 | 0/3 | 3/3 | 0/7 | 0/3 | 3/3 | 0/7 |
+| ART001 | 1/3 | 1/3 | 0/3 | 1/3 | 1/3 | 0/3 |
+| ART002 | 2/3 | 3/3 | 0/3 | 2/3 | 3/3 | 0/3 |
+| ART003 | 2/3 | 2/3 | 0/6 | 2/3 | 2/3 | 0/6 |
+| RHY001 | 3/3 | 3/3 | 0/9 | 3/3 | 3/3 | 0/9 |
+| RHY002 | 3/3 | 3/3 | 0/4 | 3/3 | 3/3 | 0/4 |
+| RHY003 | 3/3 | 3/3 | 0/6 | 3/3 | 3/3 | 0/6 |
+| RHY004 | 0/3 | 1/3 | 0/6 | 0/3 | 3/3 | 0/6 |
+| PRO001 | n/a | n/a | n/a | 3/3 | 3/3 | 1/4 |
+
+Targeted precision and recall are 22/22 and 22/27 for rules, 27/28 and 27/30 for Kokoro. The one Kokoro negative violation also occurred at baseline. Both backends flagged four optional targets. Every rule has a demonstrated positive and a protected negative on an applicable backend. Three labelled positives per rule cannot establish robust coverage. The separate development set gave 17/18 target hits for rules and 19/20 for Kokoro with zero negative violations in either mode.
+
+## Exhaustive family comparison
+
+Each pair below gives precision (matched findings / findings), then recall (covered labels / labels). Here, unlike in the research table, every prediction in these four families counts. PRO001 is outside the published comparison. A dash means that no prediction was made. The six human passages and sixteen QA-authored passages total 15 labels. Small denominators, different languages, author mix and constructed difficulty limit any claim of comparable population performance.
+
+| Family | English baseline rules | English candidate rules | English baseline Kokoro | English candidate Kokoro | Russian 92 published rules |
+|---|---|---|---|---|---|
+| Breath | 5/7, 5/7 | 5/6, 5/7 | 6/10, 6/7 | 6/8, 6/7 | 9/15, 9/10 |
+| Syntax | —, 0/2 | —, 0/2 | —, 0/2 | —, 0/2 | 5/5, 5/10 |
+| Articulation | 4/5, 3/3 | 4/5, 3/3 | 4/5, 3/3 | 4/5, 3/3 | 40/58, 36/38 |
+| Rhythm | 4/4, 2/3 | 5/5, 3/3 | 5/5, 3/3 | 5/5, 3/3 | 12/13, 10/20 |
+
+The exhaustive syntax misses occur in the delayed vote and nested porter sentences. The contract reproduction developed separately for #233 now gives the correct span, with five protected controls on both backends. That repair did not recover either of these two labelled spans on the independent panel. In the 24-case panel, the shorter catalog repeat still misses RHY004, the weak run misses ART003, and Kokoro reports the repetitive announcements only from sentence two. The last case is a miss under the frozen first-sentence anchor despite useful feedback on five of six sentences. Conversely a metronome warning over the full 421-character longer clerk passage and a silent varied edit demonstrate RHY004 on both backends. [#233 retest](https://github.com/kmmbvnr/airlint/pull/232#issuecomment-7402894679)
+
+## Gap checks and published prose
+
+* **Stress and names.** “I am not quite sure where we left the spare key” is silent on both backends. “Stack black glass blocks flat” retains ART003 at [0,29). Siobhán, Nguyễn, Søren and Łukasz now have positive durations and correct character spans. Estimates range from 0.384–0.621 s with rules and 0.675–0.900 s with Kokoro. This tests accounting for speech; it cannot verify a particular speaker's pronunciation.
+* **Formatting and entry points.** The targeted QA panel runs through both TXT and Markdown CLI inputs. A two-line heading shifts locations by ten Unicode characters. TXT check_text agrees on rule, start, end and message for all 24 cases in both modes. Messages containing a line number refer to line three after the heading. Cached and missing English dependency models report the active parser.
+* **Published AI-assisted prose.** The original and revised project READMEs are genuine public editing artifacts. They include code, links and an intentional Russian rhythm example. Across the original and revised README respectively, the older English engine produced 17 and 2 findings with rules, 25 and 1 with Kokoro. The candidate produces 16 and 2, 24 and 1. The project history supports an AI-assisted editing workflow; it does not provide token-level authorship. [Original README](https://github.com/kmmbvnr/airlint/blob/eb60ec7/README.md) · [Published edit](https://github.com/kmmbvnr/airlint/pull/217)
+
+## Recorded speech
+
+QA replayed the #222 script on the installed 63d2a47 wheel, with the pinned English parser and real af_heart Kokoro. All model calls explicitly set the duration backend. ARCTIC contains 12 short prompts read by three identified speakers. FLEURS contains 20 longer prompts with unverified individual speaker identities. Vosk boundaries supply a reproducible reference with alignment uncertainty. [Research data and replay](https://github.com/kmmbvnr/airlint/blob/e64f716/docs/research/english-recorded-timing.md)
+
+| Sample | Recorded duration | Predicted duration, rules / Kokoro | Clip MAE, rules / Kokoro | Matched words | Word MAE, rules / Kokoro |
+|---|---:|---:|---:|---:|---:|
+| ARCTIC, 36 clips | 109.511 s | 121.205 / 128.403 s | 0.374 / 0.530 s | 330 | 56.5 / 73.3 ms |
+| FLEURS, 20 clips | 190.560 s | 158.445 / 171.869 s | 2.068 / 1.881 s | 318 | 75.8 / 86.8 ms |
+
+Baseline FLEURS word MAE was 74.7 / 86.9 ms and clip MAE was 2.061 / 1.867 s. Neither backend recovered any of the 12 FLEURS gaps at the prespecified 150 ms cutoff, spanning eight whitespace and four punctuation sites. The candidate predicts two unmatched whitespace gaps with rules and one with Kokoro. The ARCTIC comparison has zero qualifying observed gaps in 289 boundaries, so recall is undefined. A gap of this duration does not establish an inhalation.
+
+The cutoff can hide a correctly located short pause. In FLEURS clip 9230849245336389657, “When you call someone who is thousands of miles away, you are using a satellite,” the aligned gap at “away, you” is 330 ms. Both backends recognize a breath-group boundary at the comma, but predict 145 ms and 125 ms respectively. This is a timing miss under the protocol. Conversely, one speaker's hesitation inside a phrase is weak evidence for a general editorial rule.
+
+The research energy-peak comparison agrees with lexical stress on 22/27 usable ARCTIC tokens and 23/37 FLEURS tokens. A first-syllable guess scores 20/27 and 35/37. Acoustic peaks cannot establish listener agreement with stress-clash or unstressed-run advice.

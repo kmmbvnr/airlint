@@ -1,0 +1,20 @@
+id,rule,start,end,backend,rating,reason
+addams-1,AIR001,113,352,tts,useful,The two because clauses still compete before the sentence reaches its conclusion.
+addams-1,AIR001,113,426,rules,useful,The two because clauses delay closure; recast the explanation.
+addams-1,AIR001,427,656,rules+tts,debatable,The paired not only and but also clauses offer an audible division.
+addams-2,AIR001,431,583,rules+tts,false-positive,The asides offer several natural breaks between short units.
+addams-2,AIR001,584,838,tts,useful,The list and the complement delay the main verb considerably.
+addams-2,AIR001,692,838,rules,debatable,The appositions and final prepositional phrase make several short breaths defensible.
+addams-2,AIR001,1155,1447,rules+tts,useful,The semicolon is a defensible spoken sentence break.
+addams-2,AIR001,1536,1716,rules+tts,useful,Two quoted relative clauses make the comparison hard to carry.
+addams-2,AIR001,2063,2229,rules+tts,useful,The two trailing clauses suspend the purpose of showing the guest the picture.
+addams-2,AIR001,2590,2875,rules+tts,useful,The second half describes a new action after the semicolon.
+addams-2,AIR001,2876,3100,rules+tts,useful,Changing the semicolon into a stop gives the father his own sentence.
+addams-2,AIR001,3693,3913,rules+tts,useful,The long tail from windows to meadow can be recast.
+addams-2,AIR001,3981,4223,rules+tts,useful,The narrowed highlight still joins several events in a single long unit.
+addams-2,AIR002,592,703,rules+tts,debatable,The coordinated list delays the verb but the items name what constituted the initiation. Moving the whole list after the verb changes the focus.
+addams-2,ART003,843,869,rules+tts,debatable,"Great war is emphatic, but touched children need not take two further beats."
+cather-1,AIR001,0,119,tts,debatable,"The long tail could be split, but the editorial extraction also includes a note number after the name."
+cather-1,AIR001,287,458,rules+tts,debatable,The name and both appositives invite short pauses.
+cather-2,AIR001,0,140,tts,false-positive,The comma before after a drive separates the two parts cleanly.
+washington-2,AIR001,177,351,rules+tts,useful,The long second requirement can stand apart from the first.
