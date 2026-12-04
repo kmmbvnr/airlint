@@ -1,6 +1,6 @@
 # Independent US English read-aloud evaluation
 
-**Release verdict on integrated main 268fbaf: keep US English experimental.** All ten rules have localized positives and protected negatives. English syntax improved from zero to three of three targeted holdout hits, but missed both independently labelled syntax spans in the exhaustive family comparison. Neither duration backend recovered a 150 ms observed gap on the longer human recordings. Those results support an editing aid; they do not establish stable language parity. Specific follow-ups use new development examples in [#237](https://github.com/kmmbvnr/airlint/issues/237), [#238](https://github.com/kmmbvnr/airlint/issues/238) and [#239](https://github.com/kmmbvnr/airlint/issues/239).
+**Release verdict on merged main f8ecfbd. Keep US English experimental.** On the 92 target passages, rules found 22/27 required spans and flagged 0/47 protected negatives. Kokoro found 27/30 and flagged 1/51. Syntax recovered the restrictive-clause defect and three fresh substitutions, but both backends missed the two labelled syntax spans on the independent exhaustive panel. On 120 held-out recordings, Kokoro recovered 31/45 punctuation pauses at 50% precision and 4/53 whitespace pauses. These limits matter to writers deciding where to break a sentence or pause aloud. [Tested revision](https://github.com/kmmbvnr/airlint/commit/f8ecfbd98933f801a6d09dfeeb5ce0be2f9490e6)
 
 ## Sources and scoring
 
@@ -79,7 +79,7 @@ QA replayed the #222 script on the installed 63d2a47 wheel, with the pinned Engl
 | ARCTIC, 36 clips | 109.511 s | 121.205 / 128.403 s | 0.374 / 0.530 s | 330 | 56.5 / 73.3 ms |
 | FLEURS, 20 clips | 190.560 s | 158.445 / 171.869 s | 2.068 / 1.881 s | 318 | 75.8 / 86.8 ms |
 
-Baseline FLEURS word MAE was 74.7 / 86.9 ms and clip MAE was 2.061 / 1.867 s. Neither backend recovered any of the 12 FLEURS gaps at the prespecified 150 ms cutoff, spanning eight whitespace and four punctuation sites. The candidate predicts two unmatched whitespace gaps with rules and one with Kokoro. The ARCTIC comparison has zero qualifying observed gaps in 289 boundaries, so recall is undefined. A gap of this duration does not establish an inhalation.
+Baseline FLEURS word MAE was 74.7 / 86.9 ms and clip MAE was 2.061 / 1.867 s. At the pre-#237 checkpoint, neither backend recovered any of the 12 FLEURS gaps at the prespecified 150 ms cutoff, spanning eight whitespace and four punctuation sites. The candidate predicts two unmatched whitespace gaps with rules and one with Kokoro. The ARCTIC comparison has zero qualifying observed gaps in 289 boundaries, so recall is undefined. A gap of this duration does not establish an inhalation.
 
 The cutoff can hide a correctly located short pause. In FLEURS clip 9230849245336389657, “When you call someone who is thousands of miles away, you are using a satellite,” the aligned gap at “away, you” is 330 ms. Both backends recognize a breath-group boundary at the comma, but predict 145 ms and 125 ms respectively. This is a timing miss under the protocol. Conversely, one speaker's hesitation inside a phrase is weak evidence for a general editorial rule.
 
@@ -95,3 +95,32 @@ On the 92 research holdout texts, the public check_text API and the installed CL
 Final writer ratings on 1,357 words were 9 useful, 5 debatable and 1 false positive with rules; 10 useful, 5 debatable and 2 false positives with Kokoro. At baseline these counts were 13/5/9 and 13/6/12. Fewer false positives came at the cost of some useful warnings. The first Cather passage includes a footnote numeral adjoining Ántonia in the extracted text; its new Kokoro breath finding is rated debatable. [Per-finding final ratings](../ratings/224-english-writer-final.csv)
 
 On the merged [main revision 268fbaf](https://github.com/kmmbvnr/airlint/commit/268fbaf8d8e810b8dcdf3e234fb961dab65b2b0b), a freshly installed wheel reproduced the complete per-case output of both targeted panels and the exhaustive family panel byte for byte. The final README demonstration reproduces one ART001 at column 5 and a silent edit with either parser. [Demo and GIF verification](https://github.com/kmmbvnr/airlint/pull/234#issuecomment-7403069160)
+
+## Follow-up on five-consonant junctions (#239)
+
+QA applied the three frozen policies to six reserved phrases and ran the shipped rule in both backends. The six-phone cutoff caught 0/1 difficult phrases, flagged 0/4 easy phrases and left the one uncertain case silent. The blanket five-phone policy caught the difficult case but also flagged the easy “held strips” and the uncertain “gasped shrilly”. The narrower place/manner exception caught the difficult and uncertain phrases and protected all four easy cases. The difficult “grasped shredded” and the uncertain “gasped shrilly” share exactly S P T | SH R. These editorial readings give no general basis for changing the default. Retain the documented miss until listener evidence can distinguish which junctions merit a warning. [Independent QA on six reserved controls](https://github.com/kmmbvnr/airlint/pull/243#issuecomment-7403124925)
+
+## Fresh recorded-pause evaluation (#237)
+
+QA independently aligned the 120 held-out FLEURS recordings from 60 prompts and reproduced research's reference SHA-256, 5917b3825c4a969dd03545239b53543960a0574b0e7687ef5f22f0d6867daf96. Both wheels scored exactly 2,071 common words and 1,686 common boundaries. These prompts were excluded from the original 20-clip FLEURS evaluation. Scoring used the preregistered 150 ms cutoff, exact adjacent-word spans, and both recordings of each prompt. Different readers can phrase the same text differently. [Protocol and replay](https://github.com/kmmbvnr/airlint/tree/7f9e21a/docs/research/spikes/en-pause-recordings) · [Independent results](https://github.com/kmmbvnr/airlint/issues/237#issuecomment-7403201257)
+
+| Recording metric | Rules, both wheels | Kokoro before | Kokoro 9c21cc7 |
+|---|---:|---:|---:|
+| Punctuation precision | 7/13 (54%) | 7/8 (88%) | 31/62 (50%) |
+| Punctuation recall | 7/45 (16%) | 7/45 (16%) | 31/45 (69%) |
+| Whitespace precision | 4/14 (29%) | 4/13 (31%) | 4/13 (31%) |
+| Whitespace recall | 4/53 (8%) | 4/53 (8%) | 4/53 (8%) |
+| Word MAE | 71.4 ms | 92.1 ms | 88.6 ms |
+| Clip MAE | 1.672 s | 1.507 s | 1.510 s |
+
+At punctuation, Kokoro picked up 24 more recorded pauses and added 30 more false positives. For the earlier satellite sentence it now predicts 275 ms at the correct comma against the aligned 330 ms gap. Only nine of 41 punctuation sites scorable in both readings had a pause in both recordings; 16 had a pause in one. Both readings had a pause at just five of 620 whitespace sites. Treat the longer modeled punctuation pauses as estimates. Independent writer checks on the 92 target passages, exhaustive family scores, and six human-source documents found no change in target decisions, family counts or human-document finding spans between the checkpoint and 9c21cc7.
+
+## Final release check on merged main
+
+The installed wheel recovered the original delayed predicate “archivist … resigned” at [4,140) and the independent “curator … retired” at [4,112). Three further combinations recovered the full subject-to-verb span despite the parser attaching the verb inside the subordinate clause. Both backends agreed on “curator … blackout … wept”, “surveyor … hurricane … retired” and “surveyor … blackout … laughed”. They stayed silent when the council voted, the crew departed, the landslide subsided or the meeting ended. An unmapped subject, intervening noun or final verb each led to abstention. The frozen exhaustive syntax score remained 0/2. [Inputs, exact spans and reproduction](https://github.com/kmmbvnr/airlint/pull/244#issuecomment-7403322480)
+
+On the original 20 FLEURS recordings, Kokoro now finds 4/4 observed punctuation pauses and 0/8 observed whitespace pauses. Six unmatched predictions give 4/10 overall precision and 4/12 recall, up from 0/12 recall at the earlier checkpoint. Clip MAE was 1.887 s and word MAE was 82.3 ms. On the fresh 120 recordings the integrated wheel reproduced every count in the #237 table above. The six #239 controls still support keeping the current junction threshold.
+
+QA rebuilt merged main in a separate environment. Its wheel and the tested integrated PR wheel have identical SHA-256, `4ecd47e34824d376f66662ae63db0f0badf89e8c76cd0d666cc25b896e605687`. The full suite passed 763 tests and the golden suite passed 108. The 24 QA controls, 92 research holdout passages and 22 exhaustive passages reproduced the acoustic candidate's complete output. The 52 development rows retained the checkpoint's target counts. The six human-source passages retained every finding span and their writer ratings. All diagnostics and existing summary values matched the baseline on 94 Russian files in each forced backend.
+
+All 92 English inputs agreed on rule IDs and source spans across the API, TXT CLI and Markdown CLI after translating the heading offset, in both forced backends. In both languages the installed CLI and API selected TTS with cached weights and rules in an empty offline cache. Explicit TTS exited 2 with missing weights. The English syntax metadata identified spaCy with the cached parser and the English rules fallback without it.
