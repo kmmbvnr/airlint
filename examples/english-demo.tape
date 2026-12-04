@@ -12,11 +12,11 @@ Type "export PS1='$ ' && clear"
 Enter
 Wait@10s /^\$$/
 Show
-Type "echo 'The sixth strict test is over.' | airlint check --lang en --backend rules -"
+Type "echo 'The sixth strict test is over.' | airlint check -"
 Enter
 Wait@30s /^\$$/
 Sleep 4s
-Type "echo 'We finished the sixth of the strict tests.' | airlint check --lang en --backend rules -"
+Type "echo 'We finished the sixth of the strict tests.' | airlint check -"
 Enter
 Wait@30s /^\$$/
 Type "echo $?"
