@@ -32,7 +32,7 @@ def cache(monkeypatch, tmp_path):
 
 class Voice:
     def predict(self, symbols):
-        return [(0.05, [125.0, 130.0]) for _ in symbols]
+        return [(0.05, [125.0, 130.0] * 2, [5.0] * 4) for _ in symbols]
 
 
 @pytest.mark.parametrize("answer", ["yes\n", "n\n", "\n", ""])

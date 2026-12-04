@@ -273,6 +273,13 @@ def lint(source: SourceText, config: Config) -> LintResult:
             for t in ctx.analysis.text.tokens
             if t.pronunciation_source in {"unknown", "estimated", "variants", "inflection"}
         ]
+        if ctx.analysis.duration_backend == "tts":
+            summary["model_quiet_intervals"] = [
+                {"start": t.end, "end": end, "seconds": seconds}
+                for t in ctx.analysis.text.tokens
+                if t.following_model_quiet is not None
+                for end, seconds in [t.following_model_quiet]
+            ]
     return LintResult(
         path=source.path,
         diagnostics=diagnostics,

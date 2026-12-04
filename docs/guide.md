@@ -113,6 +113,18 @@ CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airli
   predictions describe this synthetic voice. The independent two-recording comparison
   and its limitations are in [the English acoustic report](https://github.com/kmmbvnr/airlint/blob/main/docs/research/english-acoustics.md).
 
+- With English TTS, JSON lists synthetic quiet intervals of at least 150 ms in
+  `texts[].summary.model_quiet_intervals`. Each entry spans the original text
+  between two words and gives the estimated silence in seconds. At a comma, colon,
+  semicolon or dash, at least 250 ms of continuous model quiet contributes to the
+  existing punctuation pause. At ordinary spaces the estimate is descriptive.
+  It cannot establish whether a reader will stop or inhale.
+- On 120 independent recordings, Kokoro found 31 of 45 punctuation gaps of at
+  least 150 ms and predicted 31 others that readers did not take. The previous
+  forecast found seven with one false positive. Both found four of 53 gaps at
+  ordinary spaces. Mean absolute word-duration error was 89 ms with Kokoro and
+  71 ms with rules. See the [independent evaluation](https://github.com/kmmbvnr/airlint/issues/237#issuecomment-7403186732).
+
 ## Usage
 
 ```sh
