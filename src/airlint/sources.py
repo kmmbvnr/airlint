@@ -29,7 +29,7 @@ from mdit_py_plugins.front_matter import front_matter_plugin
 
 STDIN = "-"
 STDIN_NAME = "<stdin>"
-SUPPORTED_SUFFIXES = {".txt": "text", ".md": "markdown", ".markdown": "markdown"}
+SUPPORTED_SUFFIXES = {".txt": "text", ".md": "markdown", ".markdown": "markdown", ".rst": "rst"}
 
 _SKIPPED_MARKDOWN_TOKENS = {"fence", "code_block", "front_matter"}
 
@@ -55,7 +55,7 @@ class SourceText:
     path: str
     text: str
     lint_text: str
-    kind: str  # "text" | "markdown"
+    kind: str  # "text" | "markdown" | "rst"
     boundaries: tuple[Boundary, ...] = ()
     # List items, table rows and headings: read in list mode by the rhythm rules (#16).
     list_spans: tuple[tuple[int, int], ...] = field(default=())
@@ -163,7 +163,7 @@ def _mask_inline(
 
 
 @dataclass(slots=True)
-class MarkdownLayout:
+class SourceLayout:
     lint_text: str
     boundaries: list[Boundary]
     list_spans: list[tuple[int, int]]
@@ -177,7 +177,7 @@ def mask_markdown(text: str) -> str:
     return markdown_layout(text).lint_text
 
 
-def markdown_layout(text: str) -> MarkdownLayout:
+def markdown_layout(text: str) -> SourceLayout:
     """Blank non-prose Markdown and block markers; collect block boundaries.
 
     Whole lines: fenced and indented code blocks, YAML front matter, HTML comment blocks,
@@ -317,7 +317,7 @@ def markdown_layout(text: str) -> MarkdownLayout:
             if block_end is not None:
                 kind = leaf if leaf == "heading" else (containers[-1] if containers else leaf)
                 boundaries.append(Boundary(block_end, kind))
-    return MarkdownLayout(
+    return SourceLayout(
         "".join(chars), sorted(set(boundaries), key=lambda b: b.offset), sorted(list_spans)
     )
 
@@ -383,13 +383,18 @@ def mask_identifiers(text: str) -> str:
 
 
 def make_source(path: str, text: str, kind: str) -> SourceText:
-    if kind != "markdown":
+    if kind not in {"markdown", "rst"}:
         from airlint.structure import plain_list
 
         lint_text = mask_identifiers(text)
         items = tuple(plain_list(lint_text).items)
         return SourceText(path=path, text=text, lint_text=lint_text, kind=kind, list_spans=items)
-    layout = markdown_layout(text)
+    if kind == "rst":
+        from airlint.rst import rst_layout
+
+        layout = rst_layout(text)
+    else:
+        layout = markdown_layout(text)
     return SourceText(
         path=path,
         text=text,
@@ -401,17 +406,17 @@ def make_source(path: str, text: str, kind: str) -> SourceText:
 
 
 def read_source(path: str, stdin_format: str = "text") -> SourceText:
-    """Read one file, or stdin for ``-`` (``stdin_format``: "text" or "md").
+    """Read one file, or stdin for ``-`` (``stdin_format``: "text", "md" or "rst").
 
     Line endings are kept as they are in the input.
     """
     if path == STDIN:
-        kind = "markdown" if stdin_format in ("md", "markdown") else "text"
+        kind = SUPPORTED_SUFFIXES.get("." + stdin_format, "text")
         return make_source(STDIN_NAME, _decode(sys.stdin.buffer.read(), STDIN_NAME), kind)
     p = Path(path)
     kind = SUPPORTED_SUFFIXES.get(p.suffix.lower())
     if kind is None:
-        raise SourceError(f"{path}: unsupported file type (expected .txt or .md)")
+        raise SourceError(f"{path}: unsupported file type (expected .txt, .md or .rst)")
     try:
         data = p.read_bytes()
     except OSError as exc:
@@ -421,7 +426,7 @@ def read_source(path: str, stdin_format: str = "text") -> SourceText:
 
 # Directories never searched when a PATH is a directory (they hold tooling, not prose).
 # Any directory whose name starts with "." (.git, .venv, .pytest_cache, ...) is skipped too.
-SKIPPED_DIRS = frozenset({"node_modules", "__pycache__", "venv"})
+SKIPPED_DIRS = frozenset({"node_modules", "__pycache__", "venv", "_build", "_sources"})
 
 
 def _skip_dir(name: str) -> bool:
