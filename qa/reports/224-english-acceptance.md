@@ -99,3 +99,18 @@ On the merged [main revision 268fbaf](https://github.com/kmmbvnr/airlint/commit/
 ## Follow-up on five-consonant junctions (#239)
 
 QA applied the three frozen policies to six reserved phrases and ran the shipped rule in both backends. The six-phone cutoff caught 0/1 difficult phrases, flagged 0/4 easy phrases and left the one uncertain case silent. The blanket five-phone policy caught the difficult case but also flagged the easy “held strips” and the uncertain “gasped shrilly”. The narrower place/manner exception caught the difficult and uncertain phrases and protected all four easy cases. The difficult “grasped shredded” and the uncertain “gasped shrilly” share exactly S P T | SH R. These editorial readings give no general basis for changing the default. Retain the documented miss until listener evidence can distinguish which junctions merit a warning. [Independent QA on six reserved controls](https://github.com/kmmbvnr/airlint/pull/243#issuecomment-7403124925)
+
+## Fresh recorded-pause evaluation (#237)
+
+QA independently aligned the 120 held-out FLEURS recordings from 60 prompts and reproduced research's reference SHA-256, 5917b3825c4a969dd03545239b53543960a0574b0e7687ef5f22f0d6867daf96. Both wheels scored exactly 2,071 common words and 1,686 common boundaries. These prompts were excluded from the original 20-clip FLEURS evaluation. Scoring used the preregistered 150 ms cutoff, exact adjacent-word spans, and both recordings of each prompt. Different readers can phrase the same text differently. [Protocol and replay](https://github.com/kmmbvnr/airlint/tree/7f9e21a/docs/research/spikes/en-pause-recordings) · [Independent results](https://github.com/kmmbvnr/airlint/issues/237#issuecomment-7403201257)
+
+| Recording metric | Rules, both wheels | Kokoro before | Kokoro 9c21cc7 |
+|---|---:|---:|---:|
+| Punctuation precision | 7/13 (54%) | 7/8 (88%) | 31/62 (50%) |
+| Punctuation recall | 7/45 (16%) | 7/45 (16%) | 31/45 (69%) |
+| Whitespace precision | 4/14 (29%) | 4/13 (31%) | 4/13 (31%) |
+| Whitespace recall | 4/53 (8%) | 4/53 (8%) | 4/53 (8%) |
+| Word MAE | 71.4 ms | 92.1 ms | 88.6 ms |
+| Clip MAE | 1.672 s | 1.507 s | 1.510 s |
+
+At punctuation, Kokoro picked up 24 more recorded pauses and added 30 more false positives. For the earlier satellite sentence it now predicts 275 ms at the correct comma against the aligned 330 ms gap. Only nine of 41 punctuation sites scorable in both readings had a pause in both recordings; 16 had a pause in one. Both readings had a pause at just five of 620 whitespace sites. Treat the longer modeled punctuation pauses as estimates. Independent writer checks on the 92 target passages, exhaustive family scores, and six human-source documents found no change in target decisions, family counts or human-document finding spans between the checkpoint and 9c21cc7.
