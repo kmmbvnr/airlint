@@ -62,6 +62,28 @@ jobs:
         run: |
           python -m venv /tmp/clean
           /tmp/clean/bin/pip install --quiet dist/*.whl
+      - name: US English rules from the installed wheel with an empty model cache
+        working-directory: /tmp
+        env:
+          AIRLINT_OFFLINE: '1'
+          AIRLINT_CACHE: /tmp/empty-english-cache
+        run: |
+          /tmp/clean/bin/python - <<'PYCODE'
+          import sys
+
+          def offline(event, args):
+              if event == "socket.connect":
+                  raise AssertionError("English rules attempted a network connection")
+
+          sys.addaudithook(offline)
+          from airlint import analyze_text, check_text
+
+          text = "Meet Siobhán at 9:05."
+          analysis = analyze_text(text, lang="en")
+          assert analysis.summary["speech_seconds"] > 0
+          assert all(text[t.start:t.end] == t.text for t in analysis.text.tokens)
+          assert check_text("The gate is open.", lang="en") == []
+          PYCODE
       - name: Without the parser model (offline fallback)
         run: |
           set +e

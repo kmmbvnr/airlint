@@ -73,25 +73,24 @@ def test_failed_download_is_parser_unavailable(no_parser, monkeypatch):
         parse.locate_model()
 
 
-def test_download_unpacks_only_the_model_directory(monkeypatch, tmp_path):
-    prefix = models.MODELS["spacy-ru-core-news-sm"].unpack
+@pytest.mark.parametrize("name", ["spacy-ru-core-news-sm", "spacy-en-core-web-sm"])
+def test_download_unpacks_only_the_model_directory(monkeypatch, tmp_path, name):
+    prefix = models.MODELS[name].unpack
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
         z.writestr(prefix + "config.cfg", "[nlp]\n")
         z.writestr(prefix + "parser/model", b"\0\1")
-        z.writestr("ru_core_news_sm/__init__.py", "")
+        z.writestr(prefix.split("/")[0] + "/__init__.py", "")
     data = buf.getvalue()
-    info = dataclasses.replace(
-        models.MODELS["spacy-ru-core-news-sm"], sha256=hashlib.sha256(data).hexdigest()
-    )
+    info = dataclasses.replace(models.MODELS[name], sha256=hashlib.sha256(data).hexdigest())
     monkeypatch.setitem(models.MODELS, info.name, info)
     monkeypatch.setenv("AIRLINT_CACHE", str(tmp_path))
     monkeypatch.setattr(models.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(data))
     path = models.download(info.name)
-    assert path == tmp_path / "ru_core_news_sm-3.8.0"
+    assert path == tmp_path / info.filename
     files = sorted(p.relative_to(path).as_posix() for p in path.rglob("*") if p.is_file())
     assert files == ["config.cfg", "parser/model"]
-    assert [p.name for p in tmp_path.iterdir()] == ["ru_core_news_sm-3.8.0"]  # no .part left
+    assert [p.name for p in tmp_path.iterdir()] == [info.filename]  # no .part left
 
 
 @pytest.mark.parametrize("text", ["", "   ", "..."])
