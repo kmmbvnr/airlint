@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A prose linter that reads aloud: breath, articulation and rhythm checks for Russian and US English text"
 readme = "README.md"
 license = "MIT"
-license-files = ["LICENSE", "src/airlint/lang/en/CMUdict-LICENSE"]
+license-files = ["LICENSE", "src/airlint/lang/en/CMUdict-LICENSE", "src/airlint/lang/en/WordNet-LICENSE"]
 authors = [{ name = "Mikhail Podgurskiy" }]
 requires-python = ">=3.12"
 dependencies = [

@@ -90,6 +90,7 @@ class Token:
 
     # Source end and duration of Kokoro quiet at the following word boundary.
     following_model_quiet: tuple[int, float] | None = None
+    lemma: str | None = None  # English parser lemma for lexical subject/verb evidence
 
     @property
     def stressed_form(self) -> str:
