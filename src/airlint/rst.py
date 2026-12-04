@@ -21,7 +21,7 @@ _PY_OBJECTS = frozenset(
 _INLINE = re.compile(
     r"(?P<literal>``[\s\S]*?``)"
     r"|(?P<reference>(?P<role>:(?:[\w-]+:)*[\w-]+:)?`(?P<label>[^`]+)`_{0,2})"
-    r"|(?P<sub>\|[\w][^|\n]*?\|_{0,2})"
+    r"|(?P<sub>(?<!\w)\|[\w][^|\n]*?(?<!\s)\|_{0,2}(?!\w))"
     r"|(?P<emphasis>(?<!\w)\*{1,2}(?=\S)|(?<=\S)\*{1,2}(?!\w))"
     r"|(?P<suffix>(?<=\w)_{1,2}(?!\w))"
 )
