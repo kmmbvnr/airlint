@@ -234,7 +234,7 @@ def markdown_layout(text: str) -> MarkdownLayout:
     for lines in sorted(ranges):
         _mask_inline(text, chars, *line_span(*lines), md, env, citations)
     # Mask bare URLs after Markdown links so destinations cannot consume adjacent prose.
-    chars = list(mask_plain_urls("".join(chars)))
+    chars = list(mask_identifiers("".join(chars)))
     for token in tokens:
         t = token.type
         if t in ("list_item_close", "blockquote_close"):
@@ -335,9 +335,23 @@ _URL_DELIMITERS = frozenset('<>"«»“”‘’')
 _CLOSING = {")": "(", "]": "[", "}": "{"}
 
 
-def mask_plain_urls(text: str) -> str:
-    """Blank explicit web addresses, retaining terminal punctuation and outer brackets."""
-    match = _HTTP_SCHEME.search(text)
+# Recognize the registry prefix before scanning the suffix. Ordinary decimal numbers
+# have neither the required registrant length nor the slash and nonempty suffix.
+_DOI_PREFIX = r"10\.[0-9]{4,9}(?:\.[0-9]+)*/(?=[^\s.,;!?)>])"
+_DOI_ANGLE = re.compile(r"<[^<>\s]+>")  # Legacy SICI suffixes can contain angle brackets.
+_CITATION_SEPARATOR = re.compile(r"[)\]]?[ \t]+(?P<dot>·)[ \t]+")
+_ADDRESS = re.compile(
+    rf"(?<!\w)(?:"
+    rf"(?P<doi>(?:doi[ \t]*:[ \t]*|doi[ \t]+)?"
+    rf"(?:(?:https?://)?(?:dx\.)?doi\.org/)?{_DOI_PREFIX})"
+    rf"|https?://(?=[\w\[]))",
+    re.IGNORECASE,
+)
+
+
+def mask_identifiers(text: str) -> str:
+    """Blank web addresses and DOI identifiers at their original offsets."""
+    match = _ADDRESS.search(text)
     if match is None:
         return text
     chars = list(text)
@@ -346,6 +360,11 @@ def mask_plain_urls(text: str) -> str:
         opened = []
         while end < len(text):
             char = text[end]
+            if match["doi"] and char == "<":
+                angle = _DOI_ANGLE.match(text, end)
+                if angle:
+                    end = angle.end()
+                    continue
             if char.isspace() or char in _URL_DELIMITERS:
                 break
             # Keep balanced paths like /wiki/Title_(film), but leave an outer ')' in prose.
@@ -356,7 +375,10 @@ def mask_plain_urls(text: str) -> str:
             end += 1
         address = text[match.start() : end].rstrip(".,;:!?…'")
         _blank(chars, match.start(), match.start() + len(address))
-        match = _HTTP_SCHEME.search(text, end)
+        if match["doi"] and (separator := _CITATION_SEPARATOR.match(text, end)):
+            # A middle dot separates citation titles that are read as independent entries.
+            chars[separator.start("dot")] = "."
+        match = _ADDRESS.search(text, end)
     return "".join(chars)
 
 
@@ -364,7 +386,7 @@ def make_source(path: str, text: str, kind: str) -> SourceText:
     if kind != "markdown":
         from airlint.structure import plain_list
 
-        lint_text = mask_plain_urls(text)
+        lint_text = mask_identifiers(text)
         items = tuple(plain_list(lint_text).items)
         return SourceText(path=path, text=text, lint_text=lint_text, kind=kind, list_spans=items)
     layout = markdown_layout(text)

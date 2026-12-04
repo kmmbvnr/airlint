@@ -238,3 +238,37 @@ def test_markdown_dotted_captions_are_spoken_unless_they_repeat_the_web_host():
     )
     for label in ("README.md", "settings.py", "ASP.NET", "other.org"):
         assert masked.index(label) == text.index(label)
+
+
+@pytest.mark.parametrize("kind", ["text", "markdown"])
+@pytest.mark.parametrize(
+    "identifier",
+    [
+        "10.1159/000316976",
+        "dOi:10.1016/j.cognition.2006.05.010",
+        "DOI 10.1002/(SICI)1234-5678(1999)1:2<3::AID-X>3.0.CO;2-A",
+        "doi.org/10.12345.67/a_(b)",
+        "HTTPS://DX.DOI.ORG/10.1234/A.B",
+    ],
+)
+def test_doi_preserves_punctuation_and_offsets(identifier, kind):
+    text = f"Title ({identifier}).\r\nNext."
+    source = make_source("input", text, kind)
+    assert source.lint_text == f"Title ({' ' * len(identifier)}).\r\nNext."
+
+
+def test_citation_titles_keep_labels_and_separate_at_the_middle_dot():
+    text = "[First study](a) (DOI 10.1234/x) · [Second study](b)."
+    masked = mask_markdown(text)
+    assert masked.split() == ["First", "study", "(", ")", ".", "Second", "study", "."]
+    assert masked.index("Second") == text.index("Second")
+    assert make_source("input", "A · B", "text").lint_text == "A · B"
+
+
+@pytest.mark.parametrize("kind", ["text", "markdown"])
+def test_version_context_preserves_measurements_dates_and_ordinary_numbers(kind):
+    text = "Python 3.12, KOKORO V1.0, версия 2.1.0-rc.1. In 2020 release 1.5 kg at 3.12 cm."
+    source = make_source("input", text, kind)
+    assert source.lint_text == text
+    control = "10.123/42, 10.1234/, 10.1159 percent and 01.02.2024."
+    assert make_source("input", control, kind).lint_text == control
