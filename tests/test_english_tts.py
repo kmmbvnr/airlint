@@ -67,3 +67,12 @@ def test_real_kokoro_pitch_controls_when_cached(kind):
     assert pitch_spans(arrows) == []
     assert pitch_spans(positive) == [(0, len(positive) - 1)]
     assert pitch_spans("→ " + positive + "\n→ Check the file.") == [(2, len(positive) + 1)]
+
+
+def test_real_kokoro_accepts_maximum_length_when_cached():
+    if not all(tts.models.model_path(name).is_file() for name in KOKORO_FILES):
+        pytest.skip("requires the optional downloaded Kokoro model")
+    pytest.importorskip("onnx")
+    model = tts._predictor(*(tts.models.require(name) for name in KOKORO_FILES))
+    timings = model.predict("a" * 510)
+    assert len(timings) == 510 and all(seconds > 0 for seconds, _ in timings)

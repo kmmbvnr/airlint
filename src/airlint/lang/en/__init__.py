@@ -18,7 +18,14 @@ class EnglishBackend(LanguageBackend):
         return segment(text)
 
     def stress(self, segmented: Text) -> Text:
-        from .pronunciation import dictionary, guess, select_readings
+        from .pronunciation import (
+            dictionary,
+            folded_spelling,
+            guess,
+            regular_plural,
+            select_readings,
+            unknown_seconds,
+        )
 
         entries = dictionary()
         for sentence in segmented.sentences:
@@ -47,10 +54,16 @@ class EnglishBackend(LanguageBackend):
                         t.pronunciation_source = "initialism"
                     elif readings:
                         t.pronunciation_source = "cmudict" if len(readings) == 1 else "variants"
+                    elif t.text.islower() and (readings := regular_plural(lookup)):
+                        t.pronunciation_source = "inflection"
                     else:
-                        prediction = guess(lookup)
-                        readings = (prediction,) if prediction else ()
-                        t.pronunciation_source = "estimated" if prediction else "unknown"
+                        folded = folded_spelling(lookup)
+                        readings = entries.get(folded, ())
+                        if not readings and (prediction := guess(folded)):
+                            readings = (prediction,)
+                        t.pronunciation_source = "estimated" if readings else "unknown"
+                        if not readings:
+                            t.estimated_seconds = unknown_seconds(word)
                     t.pronunciations = readings
                 previous = word
         return segmented
@@ -64,5 +77,7 @@ class EnglishBackend(LanguageBackend):
         return stressed
 
     def parse(self, segmented: Text) -> Text:
-        # English AIR002 checks tightly delimited insertions in the original text.
+        from .syntax import parse
+
+        parse(segmented)
         return segmented

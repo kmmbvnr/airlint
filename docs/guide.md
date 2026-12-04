@@ -50,21 +50,30 @@ unconfigured invocation. US English supports TXT, Markdown and reStructuredText 
 
 English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
 dictionary with primary and secondary lexical stress. Source positions always refer to the
-original spelling, including contractions, initials, numbers and amounts. The rules backend uses
+original spelling, including contractions, initials, amounts and clock times such as `9:05`. The rules backend uses
 the provisional US phone-class durations recorded in [English stack research](https://github.com/kmmbvnr/airlint/blob/main/docs/research/stack-en.md).
 CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airlint/blob/main/src/airlint/lang/en/CMUdict-LICENSE).
 
-- AIR001 estimates breath demand. AIR002 times a comma- or dash-delimited modifier after a simple
-  subject and before a recognizable finite verb. This conservative English pattern covers a
-  subset of suspended predicates. `--no-syntax` disables it.
+- AIR001 estimates breath demand. AIR002 measures speech inserted between the subject and its
+  predicate. The base install recognizes delimited modifiers. For dependency-based checks,
+  run `airlint models download spacy-en-core-web-sm` once (13 MB). The parser recognizes
+  relative clauses and appositives, and allows a breath at complete subject and clause
+  boundaries. Both syntax modes run offline. Use `--explain` or the JSON summary field
+  `syntax_backend` to see which ran. `--no-syntax` disables both.
 - RHY001–004 examine voiced prose timing. English RHY001 requires four short groups. RHY003
-  treats clause-initial wh-questions as possible falls and leaves polar questions out.
-- ART001 highlights a dense coda–onset junction across two words. ART002 checks repeated stressed
-  onsets. ART003 checks adjacent primary lexical stresses. The thresholds are provisional.
-  English unstressed runs and Russian-specific consonant weights lack English validation.
+  treats clause-initial wh-questions as possible falls and leaves polar questions out. RHY004
+  looks for five breath groups with a mean duration of 2.8–4.8 seconds and under 10% variation.
+  The English band is provisional. Two marked passages in the 52-passage development set
+  averaged about three seconds per group with both rules and Kokoro.
+- ART001 highlights a dense coda–onset junction across two words. ART002 checks repeated initial consonants
+  when a majority begin stressed syllables, and dense sequences that switch between sibilants, as in “she sells seashells.”
+  ART003 checks adjacent primary stresses and long runs of lexically unstressed syllables
+  across words. Secondary stress interrupts a weak run. The thresholds are provisional.
 - The JSON summary lists variant, estimated and unknown pronunciations. A local `espeak-ng`
-  executable can estimate timings for an unknown Latin spelling. Without it, the unknown word
-  has no timed phones and passage duration can be underestimated. English articulation checks
+  executable can estimate a reading for an unknown Latin spelling. When a pronunciation is
+  unavailable, a spelling-based time estimate keeps the word in the breath budget. The JSON
+  entry reports this estimate. It supplies no phoneme or pitch evidence. For unresolved
+  dictionary variants the entry lists the timed reading and possible syllable counts. English articulation checks
   abstain on guessed/unknown words and initialisms. Dictionary variants contribute only findings
   supported by every reading. Supply a known reading under `pronunciations` in the YAML config,
   for example `pronunciations: {qelvyn: "K EH1 L V IH0 N"}`.
