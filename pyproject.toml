@@ -20,6 +20,10 @@ dependencies = [
     "spacy>=3.8.18",
 ]
 
+[project.urls]
+Repository = "https://github.com/kmmbvnr/airlint"
+Issues = "https://github.com/kmmbvnr/airlint/issues"
+
 [project.scripts]
 airlint = "airlint.cli:main"
 

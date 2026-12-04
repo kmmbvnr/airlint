@@ -6,22 +6,29 @@ stretches without a breath, awkward consonant clusters, and repetitive rhythms.
 **Language support.** Russian (`ru`) is the default. US English (`en`) has experimental rules and neural backends.
 The CLI displays its help and diagnostics in English.
 
-- Concept: [docs/CONCEPT.md](docs/CONCEPT.md)
-- How the team works: [docs/WORKFLOW.md](docs/WORKFLOW.md)
+- Concept: [docs/CONCEPT.md](https://github.com/kmmbvnr/airlint/blob/main/docs/CONCEPT.md)
+- How the team works: [docs/WORKFLOW.md](https://github.com/kmmbvnr/airlint/blob/main/docs/WORKFLOW.md)
 
 Level 1 checks breathing, syntax, rhythm, and articulation with the default rules backend
 (AIR001–AIR002, RHY001–RHY004, ART001–ART003). Experimental Russian level 2 adds neural
 durations and pitch analysis (PRO001) with `--backend tts`, the `neural` extra, and the
 Silero model.
 
-[![Terminal demo showing the before and after checks on an AI-written landing page](examples/demo.gif)](examples/demo.gif)
+[![Terminal demo showing the before and after checks on an AI-written landing page](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/demo.gif)](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/demo.gif)
 
 The demo shows four findings in the original landing page, the breath timeline for three
-short slogans, and one finding after editing. [Regenerate the recording](examples/README.md#record-the-terminal-demo).
+short slogans, and one finding after editing. [Regenerate the recording](https://github.com/kmmbvnr/airlint/blob/main/examples/README.md#record-the-terminal-demo).
 
 ## Install
 
-Requires Python 3.12+. From a checkout, with [uv](https://docs.astral.sh/uv/):
+Requires Python 3.12 or newer. Install in a virtual environment:
+
+```sh
+python -m pip install airlint
+echo "The gate is open." | airlint check --lang en -
+```
+
+From a source checkout, use [uv](https://docs.astral.sh/uv/):
 
 ```sh
 git clone https://github.com/kmmbvnr/airlint.git
@@ -29,13 +36,6 @@ cd airlint
 uv sync                  # base install: RUAccent stress model (onnxruntime, no torch), spaCy parser
 uv sync --extra neural   # optional: silero-stress (torch), more accurate and faster
 uv run airlint models download silero-v5-cis-base   # optional, needs the neural extra: level 2 (92 MB)
-```
-
-Or from a wheel with pip (the package is not on PyPI yet):
-
-```sh
-pip install airlint-0.1.0-py3-none-any.whl
-echo 'Текст.' | airlint check -
 ```
 
 Models download on first use: the stress models from Hugging Face (cached in
@@ -68,8 +68,8 @@ unconfigured invocation. US English supports TXT and Markdown in prose, list and
 English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
 dictionary with primary and secondary lexical stress. Source positions always refer to the
 original spelling, including contractions, initials, numbers and amounts. The rules backend uses
-the provisional US phone-class durations recorded in [English stack research](docs/research/stack-en.md).
-CMUdict is bundled under its [upstream license](src/airlint/lang/en/CMUdict-LICENSE).
+the provisional US phone-class durations recorded in [English stack research](https://github.com/kmmbvnr/airlint/blob/main/docs/research/stack-en.md).
+CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airlint/blob/main/src/airlint/lang/en/CMUdict-LICENSE).
 
 - AIR001 estimates breath demand. AIR002 times a comma- or dash-delimited modifier after a simple
   subject and before a recognizable finite verb. This conservative English pattern covers a
@@ -94,7 +94,7 @@ CMUdict is bundled under its [upstream license](src/airlint/lang/en/CMUdict-LICE
   pronunciations interrupt that comparison. Inputs over 510 model symbols are split at
   word boundaries. Terminal pauses use the engine defaults. The duration and pitch
   predictions describe this synthetic voice. The independent two-recording comparison
-  and its limitations are in [the English acoustic report](docs/research/english-acoustics.md).
+  and its limitations are in [the English acoustic report](https://github.com/kmmbvnr/airlint/blob/main/docs/research/english-acoustics.md).
 
 ## Usage
 
@@ -149,14 +149,14 @@ breath groups and underlined findings. Hover to read timing, tank levels and mes
 For the timeline alone, use `--format svg`. Bar width shows duration, height shows air use,
 and the orange bars mark groups where the reader ran out of air.
 
-![Breath timeline of the sample landing-page paragraph](examples/breath-map.svg)
+![Breath timeline of the sample landing-page paragraph](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/breath-map.svg)
 
 ## Before / after
 
 A landing page written by Claude (claude-opus-5-5, prompt in
-[`qa/user-texts/MANIFEST.yaml`](qa/user-texts/MANIFEST.yaml)), checked as is and after a human
+[`qa/user-texts/MANIFEST.yaml`](https://github.com/kmmbvnr/airlint/blob/main/qa/user-texts/MANIFEST.yaml)), checked as is and after a human
 edit. The output below is real, unedited. Full texts, timelines and a second case (a
-bureaucratic letter) are in [`examples/`](examples/).
+bureaucratic letter) are in [`examples/`](https://github.com/kmmbvnr/airlint/tree/main/examples/).
 
 Before (excerpt):
 
@@ -228,9 +228,24 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 | ART003 | stress-rhythm | Long unstressed run or stress clash |
 | PRO001 | pitch-monotony | Same pitch melody across sentences (needs `--backend tts`) |
 
+## Scientific basis
+
+- Wang et al. measured 273 breath groups during passage reading. Their mean duration was 4.05 s,
+  with individual groups ranging from 0.93 to 9.36 s. These observations informed AIR001. Its
+  eight-second warning is an editorial default, and individual readers may breathe earlier or later.
+  [Breath Group Analysis for Reading and Spontaneous Speech in Healthy Adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274/?report=classic) (DOI 10.1159/000316976).
+- Kachkovskaia and Skrelin found that Russian speakers varied in how often a phrase boundary
+  coincided with silence. Airlint therefore treats eligible clause boundaries as opportunities
+  to breathe. Its timeline shows where the model took that opportunity.
+  [Prosodic phrasing in Russian spontaneous and read speech: evidence from large speech corpora](https://www.isca-archive.org/speechprosody_2020/kachkovskaia20_speechprosody.html).
+- Goldstein et al. measured articulator movements during repeated word sequences and observed
+  competing gestures in speech errors. This motivated the Russian ART002 check for alternating
+  **р** and **л** around a recurring consonant. Airlint sets the repetition threshold.
+  [Dynamic action units slip in speech production errors](https://doi.org/10.1016/j.cognition.2006.05.010).
+
 ## Configuration
 
-Defaults ship in [`src/airlint/defaults.yaml`](src/airlint/defaults.yaml); every numeric
+Defaults ship in [`src/airlint/defaults.yaml`](https://github.com/kmmbvnr/airlint/blob/main/src/airlint/defaults.yaml); every numeric
 threshold is there. Pass `--config FILE` with only the keys you want to change:
 
 ```yaml
@@ -313,4 +328,4 @@ uv run ruff check . && uv run ruff format --check .
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/kmmbvnr/airlint/blob/main/LICENSE).
