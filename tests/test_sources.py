@@ -222,3 +222,19 @@ def test_markdown_address_captions_autolinks_and_adjacent_prose():
     masked = mask_markdown(text)
     assert masked.split() == "By The Editor , subscribe: . Compare and ( ). Next.".split()
     assert masked.index("Next") == text.index("Next")
+
+
+def test_markdown_dotted_captions_are_spoken_unless_they_repeat_the_web_host():
+    text = (
+        "Read [README.md](./README.md) and [settings.py](./src/settings.py).\n"
+        "Use [ASP.NET][docs] and [other.org](https://example.org), then "
+        "visit [EXAMPLE.org](https://example.org:443/news) or [example.org][news].\n"
+        "\n[docs]: https://learn.example.org/dotnet\n[news]: http://example.org/archive\n"
+    )
+    masked = mask_markdown(text)
+    assert (
+        masked.split()
+        == ("Read README.md and settings.py . Use ASP.NET and other.org , then visit or .").split()
+    )
+    for label in ("README.md", "settings.py", "ASP.NET", "other.org"):
+        assert masked.index(label) == text.index(label)

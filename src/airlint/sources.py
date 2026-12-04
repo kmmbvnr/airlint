@@ -19,6 +19,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from markdown_it import MarkdownIt
 from markdown_it.common.html_re import HTML_TAG_RE
@@ -96,6 +97,19 @@ _NOTES_POINTER = re.compile(
 )
 
 
+def _caption_matches_host(spelling: str, label: str, md: MarkdownIt, env: dict) -> bool:
+    """Resolve inline and reference destinations with the same Markdown parser."""
+    tokens = []
+    md.inline.parse(spelling, md, env, tokens)
+    href = tokens[0].attrs.get("href", "")
+    try:
+        destination = urlsplit(href)
+        caption_host = urlsplit(md.normalizeLink("https://" + label)).hostname
+        return destination.scheme in {"http", "https"} and destination.hostname == caption_host
+    except ValueError:  # A malformed authority has no comparable hostname.
+        return False
+
+
 def _mask_inline(
     text: str,
     chars: list[str],
@@ -134,7 +148,11 @@ def _mask_inline(
         if rule(state, silent=True):
             close = md.helpers.parseLinkLabel(state, bracket, marker == "[")
             label = source[bracket + 1 : close]
-            if marker == "[" and _DOMAIN.fullmatch(label):
+            if (
+                marker == "["
+                and _DOMAIN.fullmatch(label)
+                and _caption_matches_host(source[pos : state.pos], label, md, env)
+            ):
                 _blank(chars, start + bracket + 1, start + close)
             _blank(chars, start + pos, start + bracket + 1)
             _blank(chars, start + close, start + state.pos)
