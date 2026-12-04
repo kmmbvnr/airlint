@@ -1,0 +1,20 @@
+split	judgment	span	text
+dev	difficult	clasped shredded	She clasped shredded paper in both hands.
+dev	easy	held shredded	She held shredded paper in both hands.
+dev	easy	clasped a	She clasped a folded note in both hands.
+dev	difficult	grasped splintered	He grasped splintered strips of wood.
+dev	difficult	rasped shrilly	The hinge rasped shrilly as it opened.
+dev	easy	last spring	We moved here last spring.
+dev	easy	first grade	She teaches first grade.
+dev	easy	asked friends	I asked friends for advice.
+dev	easy	next flight	We caught the next flight home.
+dev	easy	mixed greens	Serve the rice with mixed greens.
+dev	easy	helped bring	They helped bring the boxes upstairs.
+dev	easy	first prize	The quilt won first prize.
+dev	uncertain	masked shrimp	A masked shrimp emerged from the sand.
+qa	difficult	grasped shredded	He grasped shredded strips of bark.
+qa	easy	held strips	He held strips of bark.
+qa	easy	next train	We took the next train home.
+qa	easy	asked Fred	She asked Fred for a pencil.
+qa	easy	last Friday	The office closed last Friday.
+qa	uncertain	gasped shrilly	The child gasped shrilly at the noise.

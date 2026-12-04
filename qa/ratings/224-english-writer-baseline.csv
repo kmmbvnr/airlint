@@ -1,0 +1,32 @@
+id,rule,start,end,backend,rating,reason
+addams-1,AIR001,113,426,rules+tts,useful,The two because clauses delay closure; recast the explanation.
+addams-1,AIR001,427,656,rules+tts,debatable,The paired not only and but also clauses offer an audible division.
+addams-2,AIR001,0,146,tts,debatable,The Civil War relative clause can be phrased independently.
+addams-2,AIR001,147,319,rules+tts,false-positive,The introductory Lincoln clause gives a clear inhalation point.
+addams-2,AIR001,431,583,rules+tts,false-positive,The asides offer several natural breaks between short units.
+addams-2,AIR001,584,838,rules+tts,useful,The list and the complement delay the main verb considerably.
+addams-2,AIR001,884,1090,rules+tts,useful,Several modifiers pile up between the roster and the last relative clause.
+addams-2,AIR001,1155,1447,rules+tts,useful,The semicolon is a defensible spoken sentence break.
+addams-2,AIR001,1536,1716,rules+tts,useful,Two quoted relative clauses make the comparison hard to carry.
+addams-2,AIR001,1717,1998,rules+tts,useful,The semicolon separates two complete memories.
+addams-2,AIR001,2000,2229,rules+tts,useful,The clause about the window postpones the reason for showing the picture.
+addams-2,AIR001,2230,2481,rules+tts,debatable,The and-clause and the listening aside can each start a new breath.
+addams-2,AIR001,2590,2875,rules+tts,useful,The second half describes a new action after the semicolon.
+addams-2,AIR001,2876,3100,rules+tts,useful,Changing the semicolon into a stop gives the father his own sentence.
+addams-2,AIR001,3693,3913,rules+tts,useful,The long tail from windows to meadow can be recast.
+addams-2,AIR001,3914,4318,rules+tts,useful,Several episodes compete for attention in one sentence.
+addams-2,AIR001,4319,4529,rules+tts,debatable,The three time frames also provide plausible recovery points.
+addams-2,ART003,843,869,rules+tts,debatable,"Great war is emphatic, but touched children need not take two further beats."
+addams-2,ART003,1413,1437,rules+tts,false-positive,Might reduces in neutral reading.
+addams-2,ART003,2269,2289,rules+tts,false-positive,Seemed is naturally subordinate to the following complement.
+addams-2,ART003,3800,3820,rules+tts,false-positive,Might and the second syllable of over relieve the run.
+addams-2,PRO001,1717,2480,tts,false-positive,"The quoted request, conditional sentence and last narrative sentence have different contours in a plausible reading."
+cather-1,AIR001,146,286,rules+tts,false-positive,The displayed group already starts beyond the recommended semicolon and the clause about Virginia provides recovery.
+cather-1,AIR001,287,458,rules+tts,debatable,The name and both appositives invite short pauses.
+cather-2,AIR001,0,140,tts,false-positive,The comma before after a drive separates the two parts cleanly.
+cather-2,AIR001,173,313,tts,false-positive,The room aside and the new subject after and give natural recovery points.
+washington-1,AIR001,65,206,rules+tts,false-positive,The contrasting but clause introduces its own breath.
+washington-1,AIR001,207,338,rules+tts,false-positive,The year is a separate coordinated clause.
+washington-1,ART003,67,84,rules+tts,false-positive,In neutral narration am is weak and sure takes the main beat.
+washington-2,AIR001,0,176,rules+tts,useful,The first unit builds several qualifications before reaching agreed.
+washington-2,AIR001,177,351,rules+tts,useful,The long second requirement can stand apart from the first.

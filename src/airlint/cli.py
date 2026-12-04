@@ -28,7 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     check = sub.add_parser(
         "check",
-        help="lint .txt/.md files, directories, or stdin (-)",
+        help="lint .txt/.md/.rst files, directories, or stdin (-)",
         epilog="For English dependency parsing, run: airlint models download spacy-en-core-web-sm. "
         "Without the model, English uses built-in syntax rules.",
     )
@@ -40,9 +40,9 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--parser", choices=("spacy", "stanza"), help="Russian dependency parser")
     check.add_argument(
         "--stdin-format",
-        choices=("text", "md"),
+        choices=("text", "md", "rst"),
         default="text",
-        help="how to read stdin (-): plain text or Markdown (#16)",
+        help="how to read stdin (-): plain text, Markdown or reStructuredText",
     )
     check.add_argument(
         "--no-syntax",
@@ -114,7 +114,7 @@ def run_check(args: argparse.Namespace) -> int:
 
     paths = expand_paths(args.paths)
     if not paths:
-        _error("no .txt or .md files found")
+        _error("no .txt, .md or .rst files found")
         return EXIT_ERROR
 
     interactive = (

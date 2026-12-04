@@ -84,7 +84,7 @@ def monotone_windows(
 
 def check_pitch_monotony(ctx: LintContext) -> Iterator[Diagnostic]:
     # Source boundaries survive Markdown masking, including gaps with no spoken sentence.
-    if ctx.source.kind == "markdown":
+    if ctx.source.kind in {"markdown", "rst"}:
         cuts = {b.offset for b in ctx.source.boundaries}
         if ctx.config.lang == "en":
             from airlint.structure import plain_list

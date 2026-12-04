@@ -1,0 +1,25 @@
+id	rule	expect	anchor	text
+permit	AIR001	positive	the inspection of every individual component	Before issuing the final certificate the regional compliance administrator must complete the inspection of every individual component supplied by the original manufacturer under the emergency procurement agreement for the replacement of the entire municipal refrigeration system.
+permit-edit	AIR001	negative		Inspect each part before you issue the certificate. Use the original supplier's list. The emergency order covers the town's refrigeration system.
+custodian	AIR002	positive	after counting each sealed envelope	The custodian, after counting each sealed envelope in the vault and checking its contents against the handwritten inventory from the county office, unlocked the door.
+custodian-edit	AIR002	negative		The custodian checked the envelopes against the county inventory. Then she unlocked the door.
+workers	AIR002	positive	who had waited on the frozen platform	The workers who had waited on the frozen platform through the night while the last rescue train crawled across the mountain finally cheered.
+workers-edit	AIR002	negative		The workers cheered when the rescue train arrived. They had spent the night on the frozen platform.
+notices	RHY001	positive	More forms.	New plans. More forms. Late fees. More calls. Long waits. Dead phones. Lost files. Closed doors.
+signal	RHY001	negative		Stop. Drop. Roll.
+ledger	RHY002	positive	Then, a bag.	A box. Then, a bag. A tag. Then, a seal. A slip. Then, a stamp. A mark. Then, a date. Done.
+ledger-edit	RHY002	negative		They packed the box and marked the seal. Before the last truck left, the clerk stamped the shipping slip.
+pitch-falls	RHY003	positive	We rang.	We came. We knocked. We rang. We called. We stayed. We asked. We tried. We left.
+evacuate	RHY003	negative		Stay low. Crawl out. Call for help.
+catalog	RHY004	positive	We catalog the green folders.	We catalog the blue folders. We catalog the green folders. We catalog the gray folders. We catalog the red folders. We catalog the white folders. We catalog the black folders.
+vow	RHY004	negative		For richer, for poorer. In sickness and in health. As long as we both shall live.
+handclasp	ART001	positive	clasped straps	She found the clasped straps too tight to undo with her gloves on.
+handclasp-edit	ART001	negative		She loosened the straps and took off her gloves.
+hiss	ART002	positive	fresh sheets	She shifts fresh sheets past six silver shelves.
+hiss-edit	ART002	negative		She carries clean linen to the rack.
+stress	ART003	positive	black glass blocks	Stack black glass blocks flat.
+stress-edit	ART003	negative		Put the glass on the table.
+weak	ART003	positive	would have been in the	There would have been in the vicinity of a dozen of them.
+name	ART003	negative		Qelvaru went to the market on a Tuesday.
+announcements	PRO001	positive	We have processed your order.	We have processed your order. We have processed your payment. We have processed your ticket. We have processed your booking. We have processed your refund. We have processed your voucher.
+announcements-edit	PRO001	negative		Your order is ready. Paid by check? It can take a few days before the refund appears in your account.
