@@ -41,7 +41,7 @@ def format_explain(results: list[LintResult]) -> str:
     for r in results:
         if r.analysis is None:
             continue
-        out.append(f"== {r.path}")
+        out.append(f"== {r.path} (duration backend: {r.analysis.duration_backend})")
         parser = r.analysis.syntax_backend
         if parser is not None:
             detail = (
