@@ -13,13 +13,21 @@ _READABLE = frozenset(
     "note warning caution tip important hint danger error attention admonition "
     "seealso list-table topic sidebar versionadded versionchanged deprecated".split()
 )
+# Sphinx Python domain object descriptions take a signature, then a prose body.
+_PY_OBJECTS = frozenset(
+    "py:attribute py:class py:classmethod py:data py:decorator py:decoratormethod "
+    "py:exception py:function py:method py:property py:staticmethod".split()
+)
 _INLINE = re.compile(
-    r"(?P<literal>``[^\n]*?``)"
-    r"|(?P<reference>(?P<role>:(?:[\w-]+:)*[\w-]+:)?`(?P<label>[^`\n]+)`_{0,2})"
+    r"(?P<literal>``[\s\S]*?``)"
+    r"|(?P<reference>(?P<role>:(?:[\w-]+:)*[\w-]+:)?`(?P<label>[^`]+)`_{0,2})"
     r"|(?P<sub>\|[\w][^|\n]*?\|_{0,2})"
     r"|(?P<emphasis>(?<!\w)\*{1,2}(?=\S)|(?<=\S)\*{1,2}(?!\w))"
     r"|(?P<suffix>(?<=\w)_{1,2}(?!\w))"
 )
+
+
+_PATH = re.compile(r"(?:[^\s<>]+/[^\s<>]+|(?:[.~]/|/|[A-Za-z]:\\)[^\s<>]+)")
 
 
 def _mask_inline(chars: list[str], line: str, start: int) -> None:
@@ -30,7 +38,7 @@ def _mask_inline(chars: list[str], line: str, start: int) -> None:
             destination = re.search(r"\s*<[^<>]+>\s*$", label)
             if (
                 destination
-                or not match["role"]
+                or (not match["role"] and not _PATH.fullmatch(label.strip()))
                 or match["role"] in {":emphasis:", ":strong:", ":title:"}
             ):
                 label_start = match.start("label")
@@ -61,9 +69,13 @@ def rst_layout(text: str) -> SourceLayout:
         nonlocal block
         if block:
             start, end, kind = block
-            boundaries.append(Boundary(end, kind))
-            if kind in {"heading", "list_item"}:
-                spans.append((start, end))
+            _mask_inline(chars, "".join(chars[start:end]), start)
+            remaining = "".join(chars[start:end]).rstrip()
+            if remaining.strip():
+                end = start + len(remaining)
+                boundaries.append(Boundary(end, kind))
+                if kind in {"heading", "list_item"}:
+                    spans.append((start, end))
             block = None
 
     def body_end(i):
@@ -86,7 +98,12 @@ def rst_layout(text: str) -> SourceLayout:
             continue
         if _COMMENT.match(content) or _OPTION.match(content):
             finish()
-            if not directive or directive["name"].lower() not in _READABLE:
+            name = directive["name"].lower() if directive else ""
+            if name in _PY_OBJECTS:
+                _blank(chars, starts[i], starts[i + 1])
+                i += 1
+                continue
+            if name not in _READABLE:
                 end = body_end(i)
                 _blank(chars, starts[i], starts[end])
                 i = end
@@ -103,7 +120,6 @@ def rst_layout(text: str) -> SourceLayout:
             content = content[bullet.end() :]
         if kind != "paragraph":
             finish()
-        _mask_inline(chars, content, first)
         next_line = i + 1
         if content.rstrip().endswith("::"):
             # A paragraph ending in :: introduces an indented literal, after a blank line.

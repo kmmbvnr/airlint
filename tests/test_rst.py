@@ -18,6 +18,11 @@ Read this
 .. autoclass:: private.Symbol
    :members:
 
+.. py:data:: private.SIGNATURE
+   :type: str
+
+   Human description.
+
 .. note::
    :class: hidden_option
 
@@ -69,7 +74,8 @@ def test_source_positions_and_reading_blocks():
     assert (
         masked.split()
         == (
-            "Read this Read the visible words and caption . Skip and . Public caption First cell "
+            "Read this Human description. Read the visible words and caption . Skip and . "
+            "Public caption First cell "
             "Next cell Related material First item Second item Example: Résumé after the blocks."
         ).split()
     )
@@ -104,3 +110,14 @@ def test_cli_rst_stdin_directory_equivalence(tmp_path, capsys, monkeypatch, lang
     assert pipe == stdout.replace(str(path), "<stdin>")
     if fmt == "json":
         assert len(json.loads(pipe)["texts"]) == 1
+
+
+def test_wrapped_roles_links_literals_and_standalone_path():
+    text = (
+        "Open `$BASE_DIR/templates/readme.html` and follow :doc:`the first\r\n"
+        "caption <dest>`. Use ``some\r\ncode`` or `two\r\nwords <https://example.org>`_."
+    )
+    masked = make_source("x.rst", text, "rst").lint_text
+    assert masked.split() == "Open and follow the first caption . Use or two words .".split()
+    for caption in ("caption", "words"):
+        assert masked.index(caption) == text.index(caption)
