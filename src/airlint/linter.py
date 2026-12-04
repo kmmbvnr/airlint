@@ -24,7 +24,8 @@ class Analysis:
 
     text: Text
     reading: Reading
-    duration_backend: str
+    syntax_backend: str | None = None
+    duration_backend: str = "rules"
 
     @property
     def breath_groups(self) -> list[BreathGroup]:
@@ -32,7 +33,10 @@ class Analysis:
 
     @property
     def summary(self) -> dict[str, Any]:
-        return {**self.reading.summary(), "duration_backend": self.duration_backend}
+        summary = {**self.reading.summary(), "duration_backend": self.duration_backend}
+        if self.syntax_backend is not None:
+            summary["syntax_backend"] = self.syntax_backend
+        return summary
 
 
 def structure_breaks(source: SourceText) -> list[tuple[int, PauseKind]]:
@@ -61,6 +65,7 @@ def analyze(
     backend = backend or _backend(config)
     doc = backend.analyze(text, breaks)
     engine = EngineConfig.from_dict(config.engine)
+    syntax_backend = "disabled" if config.lang == "en" else None
     syntax = config.raw.get("syntax") or {}
     if syntax.get("enabled") and config.lang == "ru":
         from airlint import syntax as syntax_pass
@@ -74,7 +79,7 @@ def analyze(
     elif syntax.get("enabled") and config.lang == "en":
         from airlint.lang.en.rules import syntax_pauses
 
-        syntax_pauses(doc, syntax)
+        syntax_backend = syntax_pauses(doc, syntax, engine)
     duration_backend = resolve_duration_backend(config)
     if duration_backend == "tts":
         if config.lang == "en":
@@ -85,7 +90,12 @@ def analyze(
             from airlint.lang.ru import tts
 
             tts.annotate(doc, tts_predictor(config), config.raw["tts"])
-    return Analysis(text=doc, reading=simulate(doc, engine), duration_backend=duration_backend)
+    return Analysis(
+        text=doc,
+        reading=simulate(doc, engine),
+        duration_backend=duration_backend,
+        syntax_backend=syntax_backend,
+    )
 
 
 _warned: set[str] = set()
@@ -256,10 +266,12 @@ def lint(source: SourceText, config: Config) -> LintResult:
     diagnostics.sort(key=lambda d: (d.start, d.end, d.rule_id))
     summary = {**ctx.analysis.summary, **ctx.summary}
     if config.lang == "en":
+        from airlint.lang.en.pronunciation import uncertainty
+
         summary["pronunciation_uncertainties"] = [
-            {"text": t.text, "start": t.start, "end": t.end, "source": t.pronunciation_source}
+            uncertainty(t)
             for t in ctx.analysis.text.tokens
-            if t.pronunciation_source in {"unknown", "estimated", "variants"}
+            if t.pronunciation_source in {"unknown", "estimated", "variants", "inflection"}
         ]
     return LintResult(
         path=source.path,

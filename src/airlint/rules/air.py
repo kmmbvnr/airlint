@@ -197,7 +197,9 @@ INSERTED_SUBJECT_DEPS = frozenset({"acl", "acl:relcl", "appos", "parataxis"})
 INSERTED_VERB_DEPS = frozenset({"advcl", "parataxis"})
 
 
-def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
+def check_suspended_predicate(
+    ctx: LintContext, *, predict_duration: bool = False
+) -> Iterator[Diagnostic]:
     """D8: the speech time of material inserted between the subject group and its verb.
 
     Fires only on a confident pattern (#2 parser accuracy): a noun or pronoun subject of a
@@ -272,7 +274,12 @@ def check_suspended_predicate(ctx: LintContext) -> Iterator[Diagnostic]:
                 inserted = [i for i in inserted if i > subject_end]
             if not inserted:
                 continue
-            seconds = sum(token_seconds(tokens[i], cfg) for i in inserted)
+            seconds = sum(
+                token.tts_seconds
+                if predict_duration and token.tts_seconds is not None
+                else token_seconds(token, cfg)
+                for token in (tokens[i] for i in inserted)
+            )
             if seconds <= max_seconds:
                 continue
             a, b = tokens[inserted[0]].start, tokens[inserted[-1]].end

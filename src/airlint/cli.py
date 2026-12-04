@@ -26,7 +26,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="airlint", description="A prose linter that reads aloud.")
     parser.add_argument("--version", action="version", version=f"airlint {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
-    check = sub.add_parser("check", help="lint .txt/.md files, directories, or stdin (-)")
+    check = sub.add_parser(
+        "check",
+        help="lint .txt/.md files, directories, or stdin (-)",
+        epilog="For English dependency parsing, run: airlint models download spacy-en-core-web-sm. "
+        "Without the model, English uses built-in syntax rules.",
+    )
     check.add_argument("paths", nargs="+", metavar="PATH")
     check.add_argument("--format", choices=("text", "json", "html", "svg"), default="text")
     check.add_argument("--config", metavar="FILE", help="YAML file merged over the defaults")

@@ -84,6 +84,17 @@ MODELS: dict[str, ModelInfo] = {
         license="MIT (silero-models LICENSE_CIS)",
         purpose="level-2 durations and pitch for --backend tts (#10)",
     ),
+    "spacy-en-core-web-sm": ModelInfo(
+        name="spacy-en-core-web-sm",
+        url="https://github.com/explosion/spacy-models/releases/download/"
+        "en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+        filename="en_core_web_sm-3.8.0",
+        sha256="1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+        size_mb=13,
+        license="MIT (explosion/spacy-models)",
+        purpose="US English subject and clause boundaries for syntax-aware breathing",
+        unpack="en_core_web_sm/en_core_web_sm-3.8.0/",
+    ),
     "spacy-ru-core-news-sm": ModelInfo(
         name="spacy-ru-core-news-sm",
         url="https://github.com/explosion/spacy-models/releases/download/"
