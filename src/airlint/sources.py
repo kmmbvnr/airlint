@@ -19,10 +19,11 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from markdown_it import MarkdownIt
 from markdown_it.common.html_re import HTML_TAG_RE
-from markdown_it.rules_inline import StateInline, image, link
+from markdown_it.rules_inline import StateInline, autolink, image, link
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 
@@ -83,7 +84,41 @@ _INLINE_MARKER = re.compile(r"\\.|<|!?\[")
 _FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\]")
 
 
-def _mask_inline(text: str, chars: list[str], start: int, end: int, md: MarkdownIt, env: dict):
+_CITATION = re.compile(r"\[(\d+)\]")
+# A numbered bibliography line has publication metadata and ends in a web address.
+_BIBLIOGRAPHY = re.compile(
+    r"^ {0,3}\[(\d+)\][ \t]+[^\r\n]+?[,.;][ \t]+(?:1[5-9]|20)\d{2}"
+    r"[.,;)]?[ \t]+<?https?://[^\s>]+>?[ \t]*\r?$",
+    re.MULTILINE | re.IGNORECASE,
+)
+_DOMAIN = re.compile(r"(?:[\w-]+\.)+[^\W\d_]{2,}\.?", re.IGNORECASE)
+_NOTES_POINTER = re.compile(
+    r"[*_]{0,2}notes:[ \t]+(?:see[ \t]+)?\.{1,2}/[^\s*]+\.md[*_]{0,2}", re.IGNORECASE
+)
+
+
+def _caption_matches_host(spelling: str, label: str, md: MarkdownIt, env: dict) -> bool:
+    """Resolve inline and reference destinations with the same Markdown parser."""
+    tokens = []
+    md.inline.parse(spelling, md, env, tokens)
+    href = tokens[0].attrs.get("href", "")
+    try:
+        destination = urlsplit(href)
+        caption_host = urlsplit(md.normalizeLink("https://" + label)).hostname
+        return destination.scheme in {"http", "https"} and destination.hostname == caption_host
+    except ValueError:  # A malformed authority has no comparable hostname.
+        return False
+
+
+def _mask_inline(
+    text: str,
+    chars: list[str],
+    start: int,
+    end: int,
+    md: MarkdownIt,
+    env: dict,
+    citations: set[str],
+):
     """Use markdown-it's link rules on the original spelling, preserving label offsets."""
     for match in _INLINE_SKIP.finditer(text, start, end):
         _blank(chars, match.start(), match.end())
@@ -95,6 +130,10 @@ def _mask_inline(text: str, chars: list[str], start: int, end: int, md: Markdown
         if chars[start + pos] == " " or marker.startswith("\\"):
             continue
         if marker == "<":
+            state.pos = pos
+            if _HTTP_SCHEME.match(source, pos + 1) and autolink(state, silent=True):
+                _blank(chars, start + pos, start + state.pos)
+                continue
             tag = HTML_TAG_RE.match(source, pos)
             if tag:
                 _blank(chars, start + pos, start + tag.end())
@@ -108,8 +147,19 @@ def _mask_inline(text: str, chars: list[str], start: int, end: int, md: Markdown
         rule = image if marker == "![" else link
         if rule(state, silent=True):
             close = md.helpers.parseLinkLabel(state, bracket, marker == "[")
+            label = source[bracket + 1 : close]
+            if (
+                marker == "["
+                and _DOMAIN.fullmatch(label)
+                and _caption_matches_host(source[pos : state.pos], label, md, env)
+            ):
+                _blank(chars, start + bracket + 1, start + close)
             _blank(chars, start + pos, start + bracket + 1)
             _blank(chars, start + close, start + state.pos)
+        elif marker == "[":
+            citation = _CITATION.match(source, pos)
+            if citation and citation[1] in citations:
+                _blank(chars, start + pos, start + citation.end())
 
 
 @dataclass(slots=True)
@@ -172,8 +222,19 @@ def markdown_layout(text: str) -> MarkdownLayout:
     for ref in (*env.get("references", {}).values(), *env.get("duplicate_refs", [])):
         _blank(chars, *line_span(*ref["map"]))
     ranges = {tuple(t.map) for t in tokens if t.map and t.type in ("inline", "html_block")}
+    citations: set[str] = set()
+    for token in tokens:
+        if token.type == "inline" and token.map:
+            start, end = line_span(*token.map)
+            for entry in _BIBLIOGRAPHY.finditer(text, start, end):
+                citations.add(entry[1])
+                _blank(chars, entry.start(), entry.end())
+            if _NOTES_POINTER.fullmatch(text[start:end].strip()):
+                _blank(chars, start, end)
     for lines in sorted(ranges):
-        _mask_inline(text, chars, *line_span(*lines), md, env)
+        _mask_inline(text, chars, *line_span(*lines), md, env, citations)
+    # Mask bare URLs after Markdown links so destinations cannot consume adjacent prose.
+    chars = list(mask_plain_urls("".join(chars)))
     for token in tokens:
         t = token.type
         if t in ("list_item_close", "blockquote_close"):

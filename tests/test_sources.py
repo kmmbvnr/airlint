@@ -177,3 +177,64 @@ def test_txt_url_keeps_original_coordinates_and_delimiters(prefix, address, suff
     source = make_source("input.txt", text, "text")
     assert source.text == text
     assert source.lint_text == prefix + " " * len(address) + suffix
+
+
+def test_markdown_bibliography_only_silences_confirmed_markers_and_entries():
+    lines = [
+        "The results [1] support this. The other value [9] matters.",
+        "",
+        "---",
+        "",
+        "[1] Rowan et al., *Timing in speech*, 2024. https://example.org/1",
+        "",
+        "1. Keep this instruction.",
+        "",
+        "[2] Open the archive at https://example.org/data",
+        "",
+        "Notes: see ./research_notes.md",
+        "",
+        "Notes: see the revised instructions.",
+        "",
+        "Read [the original report](https://example.org/report).",
+    ]
+    text = "\r\n".join(lines)
+    masked = mask_markdown(text)
+    assert (
+        masked.split()
+        == (
+            "The results support this. The other value [9] matters. Keep this instruction. "
+            "[2] Open the archive at Notes: see the revised instructions. "
+            "Read the original report ."
+        ).split()
+    )
+    for word in ["support", "Keep", "Open", "revised", "original"]:
+        assert masked.index(word) == text.index(word)
+    assert len(masked) == len(text)
+    assert masked.count("\r\n") == len(lines) - 1
+
+
+def test_markdown_address_captions_autolinks_and_adjacent_prose():
+    text = (
+        "By [The Editor](https://example.org), subscribe: [news.example.org][site].\n"
+        "Compare <https://example.org/one> and (https://example.org/a_(b)). Next.\n"
+        "\n[site]: https://news.example.org\n"
+    )
+    masked = mask_markdown(text)
+    assert masked.split() == "By The Editor , subscribe: . Compare and ( ). Next.".split()
+    assert masked.index("Next") == text.index("Next")
+
+
+def test_markdown_dotted_captions_are_spoken_unless_they_repeat_the_web_host():
+    text = (
+        "Read [README.md](./README.md) and [settings.py](./src/settings.py).\n"
+        "Use [ASP.NET][docs] and [other.org](https://example.org), then "
+        "visit [EXAMPLE.org](https://example.org:443/news) or [example.org][news].\n"
+        "\n[docs]: https://learn.example.org/dotnet\n[news]: http://example.org/archive\n"
+    )
+    masked = mask_markdown(text)
+    assert (
+        masked.split()
+        == ("Read README.md and settings.py . Use ASP.NET and other.org , then visit or .").split()
+    )
+    for label in ("README.md", "settings.py", "ASP.NET", "other.org"):
+        assert masked.index(label) == text.index(label)
