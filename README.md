@@ -5,7 +5,7 @@
 Airlint finds phrases that may be hard to read aloud. Give it a script or a Markdown draft
 and it marks the words where you might stumble, run short of breath or fall into a repetitive rhythm.
 
-**Supported languages:** US English ([experimental](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/224-english-acceptance.md), select with `--lang en`) and Russian (the default).
+**Supported languages:** US English (the default) and Russian (select with `--lang ru`).
 
 ## Try it on a sentence
 
@@ -13,7 +13,7 @@ Install Airlint in a virtual environment with Python 3.12 or newer.
 
 ```sh
 python -m pip install airlint
-echo "The sixth strict test is over." | airlint check --lang en --backend rules -
+echo "The sixth strict test is over." | airlint check -
 ```
 
 ```text
@@ -30,10 +30,10 @@ This edit clears the warning.
 To see where a narrator might pause, check a script with the breath timeline turned on.
 
 ```sh
-airlint check draft.md --lang en --explain
+airlint check draft.md --explain
 ```
 
-Airlint uses the installed speech model when available. Otherwise it estimates timing from pronunciation rules.
+Airlint uses the installed speech model when available. Otherwise it prints a warning and estimates timing from pronunciation rules.
 For timing and pitch from a synthetic voice, follow the [English setup guide for Kokoro](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md#us-english).
 
 ## Scientific foundations
@@ -67,7 +67,7 @@ Airlint defines the patterns for each language and sets the repetition threshold
 
 Airlint combines estimates of timing, breath and articulation to mark passages for an editor to read aloud.
 Our English evaluation found warnings in deliberately difficult passages that cleared after revision. How often such warnings help in ordinary drafts remains an open question.
-The [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) records the assumptions, and the [English evaluation](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/177-english-acceptance.md) describes the test passages and their limits.
+The [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) records the assumptions, and the [English acceptance report](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/224-english-acceptance.md) compares predictions with recorded pauses.
 
 ## Further reading
 
