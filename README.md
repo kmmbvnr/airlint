@@ -13,18 +13,17 @@ Install Airlint in a virtual environment with Python 3.12 or newer.
 
 ```sh
 python -m pip install airlint
-echo "The sixth strict test starts at six." | airlint check --lang en --backend rules -
+echo "The sixth strict test is over." | airlint check --lang en --backend rules -
 ```
 
 ```text
 <stdin>:1:5: ART001 Hard junction: at least 6 consecutive consonants in “sixth strict”. Try reordering or replacing one word.
-<stdin>:1:5: ART003 Stress clash: 4 adjacent primary lexical stresses in “sixth strict test starts”. Read the sequence aloud.
 ```
 
-Read the original line aloud, then try moving the time to the front: “At six we begin the sixth of the strict tests.”
-This edit clears both warnings.
+Read the original line aloud, then try separating “sixth” and “strict”: “We finished the sixth of the strict tests.”
+This edit clears the warning.
 
-![Terminal recording of the original English line, its two warnings and the edit that clears them](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/english-demo.gif)
+![Terminal recording of the original English line, the consonant warning and the edit that clears them](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/english-demo.gif)
 
 ## Check your draft
 
