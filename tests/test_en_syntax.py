@@ -134,3 +134,60 @@ def test_parsed_aside_after_complex_subject_and_irregular_main_predicate():
     (finding,) = warnings(text)
     assert (finding.metrics["subject"], finding.metrics["verb"]) == ("manager", "took")
     assert (finding.start, finding.end) == (text.index("manager"), text.index("took") + 4)
+
+
+ARCHIVIST = (
+    "The archivist whose staff had carefully cataloged the correspondence of the "
+    "previous three administrations before the flood"
+)
+
+
+@pytest.mark.usefixtures("model")
+@pytest.mark.parametrize(
+    ("sentence", "subject", "verb"),
+    [
+        (ARCHIVIST + " finally resigned.", "archivist", "resigned"),
+        (ARCHIVIST + " resigned.", "archivist", "resigned"),
+        (ARCHIVIST + " finally retired.", "archivist", "retired"),
+        (ARCHIVIST + " finally wept.", "archivist", "wept"),
+        (ARCHIVIST.replace("flood", "blackout") + " finally resigned.", "archivist", "resigned"),
+        (
+            "The journalist whose editors had published the original accounts of the "
+            "emergency response before the hurricane finally testified.",
+            "journalist",
+            "testified",
+        ),
+        (
+            "The supervisors who had examined the safety records for dozens of industrial "
+            "contractors after the earthquake eventually resigned.",
+            "supervisors",
+            "resigned",
+        ),
+    ],
+)
+def test_restrictive_relative_releases_the_outer_predicate(sentence, subject, verb):
+    text = "Intro.\r\n\r\n" + sentence
+    (finding,) = warnings(text)
+    assert (finding.metrics["subject"], finding.metrics["verb"]) == (subject, verb)
+    assert (finding.start, finding.end) == (text.index(subject), text.index(verb) + len(verb))
+
+
+@pytest.mark.usefixtures("model")
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        ARCHIVIST + ".",
+        ARCHIVIST + " finally subsided.",
+        ARCHIVIST.replace("flood", "mayor") + " finally retired.",
+        ARCHIVIST.replace("flood", "power outage") + " finally ended.",
+        ARCHIVIST.replace("flood", "committee") + " finally voted.",
+        ARCHIVIST + " victims finally resigned.",
+        ARCHIVIST + " and resigned.",
+        ARCHIVIST.replace("the flood", "the deputy") + " finally resigned.",
+        ARCHIVIST.replace("before", "because of") + ".",
+        "The archivist whose staff had left before the flood resigned.",
+        "The archivist resigned. The staff had spent months cataloging the correspondence.",
+    ],
+)
+def test_restrictive_recovery_abstains_on_fragments_and_short_insertions(sentence):
+    assert not warnings(sentence)
