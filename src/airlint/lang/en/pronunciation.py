@@ -6,6 +6,7 @@ import gzip
 import re
 import shutil
 import subprocess
+import unicodedata
 from collections import defaultdict
 from functools import cache, lru_cache
 from importlib.resources import files
@@ -91,6 +92,75 @@ def dictionary() -> dict[str, tuple[Reading, ...]]:
 
 
 @lru_cache(maxsize=4096)
+def regular_plural(word: str) -> tuple[Reading, ...]:
+    """An unlisted, transparent -s plural of a uniquely pronounced dictionary stem."""
+    if not word.isascii() or not word.isalpha() or not word.endswith("s"):
+        return ()
+    from .segment import _numbers
+
+    stem = word[:-1]
+    entries = dictionary().get(stem, ())
+    if len(entries) != 1:
+        return ()
+    inflector = _numbers()
+    if inflector.singular_noun(word) != stem or inflector.plural_noun(stem) != word:
+        return ()
+    if inflector.singular_noun(stem):
+        return ()  # The base was itself already a plural.
+    base = entries[0]
+    final = base[-1]
+    # A final fricative after a vowel can voice or change in a plural (leaf, mouth).
+    if final in {"F", "TH"} and (len(base) < 2 or base[-2][-1].isdigit()):
+        return ()
+    if final in {"S", "Z", "SH", "ZH", "CH", "JH"}:
+        return ()  # An extra written -es or an ambiguous final -e needs other evidence.
+    suffix = "S" if final in {"P", "T", "K", "F", "TH"} else "Z"
+    full = (*base, suffix)
+    if base[-2:] == ("F", "TH"):
+        # CMU lists both /fθs/ and /fs/ in "fifths". Keep both possible cluster sizes.
+        return (full, (*base[:-1], suffix))
+    return (full,)
+
+
+def folded_spelling(word: str) -> str:
+    """A possible dictionary key for a Latin spelling. Its reading remains estimated."""
+    folded = unicodedata.normalize("NFKD", word.casefold()).translate(
+        str.maketrans({"ø": "o", "ł": "l", "æ": "ae", "œ": "oe", "đ": "d"})
+    )
+    return "".join(c for c in folded if not unicodedata.combining(c))
+
+
+def unknown_seconds(word: str) -> float:
+    """Duration only, for a word for which we could not establish any phones.
+
+    Linear fit of unlengthened US rule times against letter count in the bundled CMU
+    dictionary (87,750 training words). The one-letter floor uses the observed median.
+    The longest training word had 28 letters.
+    """
+    letters = sum(c.isalpha() for c in word)
+    return max(0.16, 0.016 + 0.0625 * min(letters, 28))
+
+
+def syllable_counts(token: Token) -> list[int]:
+    return sorted({sum(p[-1].isdigit() for p in reading) for reading in token.pronunciations})
+
+
+def uncertainty(token: Token) -> dict:
+    result = {
+        "text": token.text,
+        "start": token.start,
+        "end": token.end,
+        "source": token.pronunciation_source,
+    }
+    if token.estimated_seconds is not None:
+        result["spelling_estimate_seconds"] = round(token.estimated_seconds, 3)
+    elif token.pronunciation_source in {"variants", "inflection"}:
+        result["timed_reading"] = " ".join(token.pronunciations[0])
+        result["possible_syllable_counts"] = syllable_counts(token)
+    return result
+
+
+@lru_cache(maxsize=4096)
 def guess(word: str) -> Reading:
     """A local OOV guess supplies timing only. Never launch a shell or send text off-device."""
     executable = shutil.which("espeak-ng")
@@ -99,7 +169,7 @@ def guess(word: str) -> Reading:
     try:
         result = subprocess.run(
             [executable, "-q", "-v", "en-us", "--ipa", "--sep=|", "--stdin"],
-            input=word,
+            input=word + "\n",  # eSpeak stdin consumes a complete line, including its terminator.
             text=True,
             capture_output=True,
             timeout=2,
@@ -110,7 +180,7 @@ def guess(word: str) -> Reading:
     phones = []
     for symbol in re.split(r"[|\s]+", result.stdout.strip()):
         stress = "1" if "ˈ" in symbol else "2" if "ˌ" in symbol else "0"
-        symbol = symbol.strip("ˈˌː")
+        symbol = symbol.strip("ˈˌ").replace("ː", "")
         if symbol in {"əl", "ən", "əm"}:
             phones.extend(("AH" + stress, {"əl": "L", "ən": "N", "əm": "M"}[symbol]))
             continue

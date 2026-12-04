@@ -42,6 +42,14 @@ def format_explain(results: list[LintResult]) -> str:
         if r.analysis is None:
             continue
         out.append(f"== {r.path}")
+        parser = r.analysis.syntax_backend
+        if parser is not None:
+            detail = (
+                " (install with: airlint models download spacy-en-core-web-sm)"
+                if parser == "english-rules"
+                else ""
+            )
+            out.append(f"English syntax: {parser}{detail}")
         line: list[str] = []
         for g in r.analysis.breath_groups:
             text = " ".join(g.text.split())
