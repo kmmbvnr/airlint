@@ -199,7 +199,7 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 | ART001 | consonant-cluster | Hard consonant cluster at a word junction |
 | ART002 | consonant-repeat | Repeated same-place consonants |
 | ART003 | stress-rhythm | Long unstressed run or stress clash |
-| PRO001 | pitch-monotony | Same pitch melody across sentences (needs `--backend tts`) |
+| PRO001 | pitch-monotony | Same pitch melody across sentences (requires an active TTS model) |
 
 ## Scientific basis
 

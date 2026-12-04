@@ -16,6 +16,7 @@ import shutil
 import urllib.request
 import zipfile
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -156,7 +157,7 @@ def _fetch(info: ModelInfo, path: Path, directory: Path) -> Path:
         with urllib.request.urlopen(info.url, timeout=60) as response, part.open("wb") as out:
             while chunk := response.read(1 << 20):
                 out.write(chunk)
-    except OSError as exc:
+    except (OSError, HTTPException) as exc:
         raise ModelError(f"download of {name} failed: {exc}") from exc
     digest = _sha256(part)
     if digest != info.sha256:
