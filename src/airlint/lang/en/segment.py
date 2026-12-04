@@ -4,12 +4,17 @@ from __future__ import annotations
 
 import itertools
 import re
+import unicodedata
 from decimal import Decimal
 from functools import cache
 
 from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text, Token
 
-_WORD = r"[^\W\d_]+(?:['’][^\W\d_]+)*"
+_LETTERS = r"(?:[^\W\d_][\u0300-\u036f]*)+"
+_WORD = rf"{_LETTERS}(?:['’]{_LETTERS})*"
+_CLOCK = re.compile(r"(?<![\w:])(?:[01]?[0-9]|2[0-3]):[0-5][0-9](?![0-9:])")
+_TIME_SUFFIX = re.compile(r"[ \t]*(?:[ap]\.?m)\b", re.I)
+_CLOCK_CUES = {"at", "by", "from", "until", "around", "before", "after", "between"}
 _NUMBER = r"\d+(?:,\d{3})*(?:\.\d+)?"
 _DOTTED_VERSION = re.compile(r"[0-9]+(?:\.[0-9]+)+\b")
 _VERSION_CONTEXT = {"python", "version", "release"}
@@ -70,7 +75,15 @@ def _cardinal(digits: str) -> list[str]:
 
 
 def _expanded(form: str, preceding: str, *, version: bool) -> list[str]:
-    word = form.lower()
+    word = unicodedata.normalize("NFC", form.lower())
+    if ":" in form and _CLOCK.fullmatch(form):
+        hours, minutes = form.split(":")
+        words = _cardinal(str(int(hours)))
+        if int(minutes):
+            if minutes.startswith("0"):
+                words.append("oh")
+            words.extend(_cardinal(str(int(minutes))))
+        return words
     if version:
         parts = word.removeprefix("v").split(".")
         words = ["version"] if word.startswith("v") else []
@@ -146,6 +159,13 @@ def _sentence(text: str, start: int, end: int) -> Sentence:
             ):
                 match = dotted
                 version = True
+        clock = _CLOCK.match(text, match.start(), end)
+        if clock and (
+            preceding.lower() in _CLOCK_CUES
+            or _TIME_SUFFIX.match(text, clock.end(), end)
+            or (not items and not text[clock.end() : end].strip(" .!?"))
+        ):
+            match = clock
         cursor = match.end()
         form = match[0]
         a, b = match.span()
@@ -155,7 +175,13 @@ def _sentence(text: str, start: int, end: int) -> Sentence:
         if kind is not None:
             items.append(Pause(kind, a, b))
         elif form[0].isalnum() or (form.startswith("$") and len(form) > 1):
-            for norm in _expanded(form, preceding, version=version):
+            # At a clock time AM/PM denotes the initials, even without written dots.
+            norm_form = form
+            if form.lower() in {"am", "pm"} and (
+                _CLOCK.fullmatch(preceding) or re.fullmatch(r"(?:0?[1-9]|1[0-2])", preceding)
+            ):
+                norm_form = ".".join(form.lower()) + "."
+            for norm in _expanded(norm_form, preceding, version=version):
                 items.append(
                     Token(
                         form,

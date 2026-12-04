@@ -16,7 +16,9 @@ import shutil
 import urllib.request
 import zipfile
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 @dataclass(frozen=True, slots=True)
@@ -82,6 +84,17 @@ MODELS: dict[str, ModelInfo] = {
         license="MIT (silero-models LICENSE_CIS)",
         purpose="level-2 durations and pitch for --backend tts (#10)",
     ),
+    "spacy-en-core-web-sm": ModelInfo(
+        name="spacy-en-core-web-sm",
+        url="https://github.com/explosion/spacy-models/releases/download/"
+        "en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+        filename="en_core_web_sm-3.8.0",
+        sha256="1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+        size_mb=13,
+        license="MIT (explosion/spacy-models)",
+        purpose="US English subject and clause boundaries for syntax-aware breathing",
+        unpack="en_core_web_sm/en_core_web_sm-3.8.0/",
+    ),
     "spacy-ru-core-news-sm": ModelInfo(
         name="spacy-ru-core-news-sm",
         url="https://github.com/explosion/spacy-models/releases/download/"
@@ -143,23 +156,27 @@ def download(name: str, *, force: bool = False) -> Path:
     if path.exists() and not force:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    part = path.with_name(path.name + ".part")
+    # Concurrent CLI processes can accept the same download. Publish only a complete asset.
+    with TemporaryDirectory(dir=path.parent) as directory:
+        return _fetch(info, path, Path(directory))
+
+
+def _fetch(info: ModelInfo, path: Path, directory: Path) -> Path:
+    name = info.name
+    part = directory / "download.part"
     try:
         with urllib.request.urlopen(info.url, timeout=60) as response, part.open("wb") as out:
             while chunk := response.read(1 << 20):
                 out.write(chunk)
-    except OSError as exc:
-        part.unlink(missing_ok=True)
+    except (OSError, HTTPException) as exc:
         raise ModelError(f"download of {name} failed: {exc}") from exc
     digest = _sha256(part)
     if digest != info.sha256:
-        part.unlink(missing_ok=True)
         raise ModelError(f"{name}: SHA-256 mismatch (got {digest}, expected {info.sha256})")
     if info.unpack is None:
         part.replace(path)
         return path
-    staging = path.with_name(path.name + ".unpack")
-    shutil.rmtree(staging, ignore_errors=True)
+    staging = directory / "unpack"
     with zipfile.ZipFile(part) as archive:
         for member in archive.namelist():
             if member.startswith(info.unpack) and not member.endswith("/"):
@@ -168,7 +185,6 @@ def download(name: str, *, force: bool = False) -> Path:
                     raise ModelError(f"{name}: unsafe path in archive: {member}")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(archive.read(member))
-    part.unlink()
     if not staging.is_dir():
         raise ModelError(f"{name}: {info.unpack} not found in the archive")
     shutil.rmtree(path, ignore_errors=True)

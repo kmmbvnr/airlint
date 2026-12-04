@@ -62,7 +62,9 @@ class Kokoro:
             {
                 "input_ids": np.array([[0, *ids, 0]], dtype=np.int64),
                 "speed": np.ones(1, dtype=np.float32),
-                "style": self.voices[len(ids)],
+                # The pinned ONNX recipe indexes by length. Its 510-row voice
+                # table ends at row 509 even though the encoder accepts 510 symbols.
+                "style": self.voices[min(len(ids), len(self.voices) - 1)],
             },
         )
         frames = durations.reshape(-1).astype(int)
@@ -112,8 +114,12 @@ def _annotate_chunk(predictor, chunk):
             owner.tts_seconds = float(seconds)
 
 
+def predictor():
+    return _predictor(*(models.require(name) for name in models.KOKORO_FILES))
+
+
 def annotate(doc: Text):
-    predictor = _predictor(*(models.require(name) for name in models.KOKORO_FILES))
+    voice = predictor()
     for sentence in doc.sentences:
         chunk = []
         for item in sentence.items:
@@ -123,7 +129,7 @@ def annotate(doc: Text):
             else:
                 unit = [(c, item, v) for c, v in _word_symbols(item)] if item.pronunciations else []
                 if not unit or len(unit) > 510:
-                    _annotate_chunk(predictor, chunk)
+                    _annotate_chunk(voice, chunk)
                     chunk = []
                     continue
                 if chunk:
@@ -131,9 +137,9 @@ def annotate(doc: Text):
                         0, (" ", chunk[-1][1] if isinstance(chunk[-1][1], Token) else None, False)
                     )
             if len(chunk) + len(unit) > 510:
-                _annotate_chunk(predictor, chunk)
+                _annotate_chunk(voice, chunk)
                 chunk = []
                 if unit and unit[0][0] == " ":
                     unit.pop(0)
             chunk.extend(unit)
-        _annotate_chunk(predictor, chunk)
+        _annotate_chunk(voice, chunk)

@@ -57,7 +57,6 @@ class SileroPredictor:
     def __init__(self, path: str, speaker: str = "ru_dmitriy") -> None:
         import torch
 
-        torch.set_grad_enabled(False)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             model = torch.package.PackageImporter(path).load_pickle("tts_models", "model")
@@ -79,9 +78,10 @@ class SileroPredictor:
         ids = [self._bos, *(self._ids[c] for c in text), self._eos]
         seq = torch.tensor([ids], dtype=torch.long)
         mask = seq == 0
-        log_dur = self._net.dur_predictor(seq, self._speaker, mask, 1.0, None)
-        frames = torch.clamp(torch.round(torch.exp(log_dur) - 1), min=0).reshape(-1)
-        pitch = self._net.pitch_predictor(seq, self._speaker, mask, 1.0).reshape(-1)
+        with torch.inference_mode():
+            log_dur = self._net.dur_predictor(seq, self._speaker, mask, 1.0, None)
+            frames = torch.clamp(torch.round(torch.exp(log_dur) - 1), min=0).reshape(-1)
+            pitch = self._net.pitch_predictor(seq, self._speaker, mask, 1.0).reshape(-1)
         # Drop the bos/eos symbols; the model's own forward() caps the first one at 5 frames.
         seconds = [float(f) * FRAME_SECONDS for f in frames.tolist()[1:-1]]
         return seconds, [float(p) for p in pitch.tolist()[1:-1]]

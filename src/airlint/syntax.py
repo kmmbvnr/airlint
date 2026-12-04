@@ -180,7 +180,9 @@ def _closed(tree: Tree, lo: int, boundary: int, v: int) -> bool:
 
 
 def _token_seconds(token: Token, cfg: EngineConfig) -> float:
-    return sum(phoneme_duration(p, cfg, final=False) for p in token.phonemes)
+    return token.estimated_seconds or sum(
+        phoneme_duration(p, cfg, final=False) for p in token.phonemes
+    )
 
 
 def apply_to_sentence(sentence: Sentence, cfg: EngineConfig, params: dict[str, Any]) -> None:

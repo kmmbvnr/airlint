@@ -13,18 +13,17 @@ Install Airlint in a virtual environment with Python 3.12 or newer.
 
 ```sh
 python -m pip install airlint
-echo "The sixth strict test starts at six." | airlint check --lang en -
+echo "The sixth strict test is over." | airlint check --lang en --backend rules -
 ```
 
 ```text
 <stdin>:1:5: ART001 Hard junction: at least 6 consecutive consonants in “sixth strict”. Try reordering or replacing one word.
-<stdin>:1:5: ART003 Stress clash: 4 adjacent primary lexical stresses in “sixth strict test starts”. Read the sequence aloud.
 ```
 
-Read the original line aloud, then try moving the time to the front: “At six we begin the sixth of the strict tests.”
-This edit clears both warnings.
+Read the original line aloud, then try separating “sixth” and “strict”: “We finished the sixth of the strict tests.”
+This edit clears the warning.
 
-![Terminal recording of the original English line, its two warnings and the edit that clears them](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/english-demo.gif)
+![Terminal recording of the original English line, the consonant warning and the edit that clears them](https://raw.githubusercontent.com/kmmbvnr/airlint/main/examples/english-demo.gif)
 
 ## Check your draft
 
@@ -34,29 +33,45 @@ To see where a narrator might pause, check a script with the breath timeline tur
 airlint check draft.md --lang en --explain
 ```
 
-The default check estimates timing from pronunciation rules. For timing and pitch from a synthetic voice,
-follow the [English setup guide for Kokoro](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md#us-english).
+Airlint uses the installed speech model when available. Otherwise it estimates timing from pronunciation rules.
+For timing and pitch from a synthetic voice, follow the [English setup guide for Kokoro](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md#us-english).
 
-## What the estimates are based on
+## Scientific foundations
 
-Wang and colleagues found that readers spoke for about four seconds between breaths on average.
-In spontaneous speech, Székely and colleagues measured a 95th percentile of 7.9 seconds. Airlint gives a warning
-when a stretch exceeds eight seconds, or sooner if the model predicts that the reader has run out of air.
-[Reading study](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274/?report=classic) · [Spontaneous speech study](https://www.speech.kth.se/tts-demos/szekely2020breathing.pdf)
+### Speech between breaths
 
-Campione and Véronis found that pause length varies with punctuation. Krivnova observed that
-the ten readers in her study were more likely to breathe between sentences than between clauses.
-Kachkovskaia and Skrelin also found variation among speakers. Airlint allows a breath at some
-clause boundaries when the reader may need one.
-[Pauses and punctuation](https://aclanthology.org/2002.jeptalnrecital-long.15/) · [Breath placement](https://narodnoe.org/downloads/states/16880) · [Phrasing across speakers](https://www.isca-archive.org/speechprosody_2020/kachkovskaia20_speechprosody.html)
+Wang et al. (2010) measured airflow during passage reading. Across 273 breath groups, the mean duration was 4.05 seconds.
+In spontaneous speech, Székely et al. (2020) found that 95 percent of single breath groups lasted at most 7.9 seconds.
+Airlint uses eight seconds as a configurable warning threshold. It can flag a shorter passage if the sounds in it exhaust the simulated air supply.
+The threshold is an editorial choice informed by these distributions. [Breath group analysis in healthy adults](https://pmc.ncbi.nlm.nih.gov/articles/PMC2945274/) · [Breathing and speech planning in spontaneous speech synthesis](https://www.speech.kth.se/tts-demos/szekely2020breathing.pdf)
 
-Goldstein and colleagues observed competing movements of the mouth when speakers stumbled over repeated words.
-Their work informed a check for repeated consonant patterns. The patterns depend on the language,
-and Airlint sets the repetition threshold. [Speech production study](https://doi.org/10.1016/j.cognition.2006.05.010)
+### Punctuation and phrasing
+
+Campione and Véronis (2002) compared readings in five languages. Readers often continued through weak punctuation without pausing.
+Airlint assigns different pause durations to commas and sentence endings. [Pauses and punctuation in speech synthesis](https://aclanthology.org/2002.jeptalnrecital-long.15/)
+
+Krivnova (2010) analyzed ten readings of the same passage. Within paragraphs, readers inhaled at 94 percent of sentence boundaries.
+Within sentences, they inhaled at 65 percent of clause boundaries. [Breathing pauses in connected speech](https://narodnoe.org/downloads/states/16880)
+
+Kachkovskaia and Skrelin (2020) found that silence at a phrase boundary depends in part on the speaker.
+Airlint allows a breath at certain clause boundaries when its simulated air supply runs low.
+[Prosodic phrasing in spontaneous and read speech](https://www.isca-archive.org/speechprosody_2020/kachkovskaia20_speechprosody.html)
+
+### Articulation
+
+Goldstein et al. (2007) tracked tongue movements as speakers repeated word pairs with alternating initial consonants.
+In some errors, the movement for one consonant intruded on the other. This observation motivated a check for recurring consonant patterns.
+Airlint defines the patterns for each language and sets the repetition threshold. [Dynamic action units slip in speech production errors](https://pmc.ncbi.nlm.nih.gov/articles/PMC2394196/)
+
+### Model and validation
+
+Airlint combines estimates of timing, breath and articulation to mark passages for an editor to read aloud.
+Our English evaluation found warnings in deliberately difficult passages that cleared after revision. How often such warnings help in ordinary drafts remains an open question.
+The [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) records the assumptions, and the [English evaluation](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/177-english-acceptance.md) describes the test passages and their limits.
 
 ## Further reading
 
 The [user guide](https://github.com/kmmbvnr/airlint/blob/main/docs/guide.md) covers the rules, report formats, optional speech models and Python API.
-The [research notes](https://github.com/kmmbvnr/airlint/blob/main/docs/research/literature.md) and [parameter table](https://github.com/kmmbvnr/airlint/blob/main/docs/research/parameters.yaml) explain how the defaults were chosen.
+The [literature review](https://github.com/kmmbvnr/airlint/blob/main/docs/research/literature.md) documents the evidence behind the model.
 
 Airlint is available under the [MIT license](https://github.com/kmmbvnr/airlint/blob/main/LICENSE).

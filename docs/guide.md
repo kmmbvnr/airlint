@@ -26,7 +26,32 @@ Models download on first use: the stress models from Hugging Face (cached in
 `~/.cache/airlint`; `AIRLINT_CACHE` overrides). On a machine without network, fetch it ahead
 with `airlint models download spacy-ru-core-news-sm`. If the parser is missing and cannot be
 downloaded, airlint prints one warning and runs as with `--no-syntax`. `AIRLINT_OFFLINE=1`
-turns the first-use download off. The level-2 model is never downloaded during `check`.
+turns the first-use download off.
+
+### Choosing a timing backend
+
+The default `--backend auto` uses Kokoro for US English or Silero for Russian when the
+matching runtime and cached model are available. Otherwise it prints setup instructions
+to stderr and uses rules. To prepare an installation:
+
+```sh
+python -m pip install 'airlint[english-neural]'
+airlint models download kokoro-en-v1
+# Russian:
+python -m pip install 'airlint[neural]'
+airlint models download silero-v5-cis-base
+```
+
+When checking files at an interactive terminal, Airlint can offer to download the missing
+model if the runtime is installed. Press Enter to continue with rules or type `y` to
+download. Piped input, stdin documents (`-`), redirected output, CI, library calls and
+offline runs skip the prompt. A failed automatic download or model load falls back to rules.
+
+Choose `--backend rules` to force rule timing. Choose `--backend tts` to require a working
+speech model and receive an error when it is unavailable. The same values work under
+`duration_backend` in a YAML config. CLI flags override the file. JSON reports the effective
+backend in each text's `summary.duration_backend`; the Python analysis summary and the
+`--explain` timeline also identify it.
 
 ## Optional Russian parser
 
@@ -50,21 +75,30 @@ unconfigured invocation. US English supports TXT and Markdown in prose, list and
 
 English uses pySBD sentence spans, inflect numeral expansion and the upstream CMU pronunciation
 dictionary with primary and secondary lexical stress. Source positions always refer to the
-original spelling, including contractions, initials, numbers and amounts. The rules backend uses
+original spelling, including contractions, initials, amounts and clock times such as `9:05`. The rules backend uses
 the provisional US phone-class durations recorded in [English stack research](https://github.com/kmmbvnr/airlint/blob/main/docs/research/stack-en.md).
 CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airlint/blob/main/src/airlint/lang/en/CMUdict-LICENSE).
 
-- AIR001 estimates breath demand. AIR002 times a comma- or dash-delimited modifier after a simple
-  subject and before a recognizable finite verb. This conservative English pattern covers a
-  subset of suspended predicates. `--no-syntax` disables it.
+- AIR001 estimates breath demand. AIR002 measures speech inserted between the subject and its
+  predicate. The base install recognizes delimited modifiers. For dependency-based checks,
+  run `airlint models download spacy-en-core-web-sm` once (13 MB). The parser recognizes
+  relative clauses and appositives, and allows a breath at complete subject and clause
+  boundaries. Both syntax modes run offline. Use `--explain` or the JSON summary field
+  `syntax_backend` to see which ran. `--no-syntax` disables both.
 - RHY001–004 examine voiced prose timing. English RHY001 requires four short groups. RHY003
-  treats clause-initial wh-questions as possible falls and leaves polar questions out.
-- ART001 highlights a dense coda–onset junction across two words. ART002 checks repeated stressed
-  onsets. ART003 checks adjacent primary lexical stresses. The thresholds are provisional.
-  English unstressed runs and Russian-specific consonant weights lack English validation.
+  treats clause-initial wh-questions as possible falls and leaves polar questions out. RHY004
+  looks for five breath groups with a mean duration of 2.8–4.8 seconds and under 10% variation.
+  The English band is provisional. Two marked passages in the 52-passage development set
+  averaged about three seconds per group with both rules and Kokoro.
+- ART001 highlights a dense coda–onset junction across two words. ART002 checks repeated initial consonants
+  when a majority begin stressed syllables, and dense sequences that switch between sibilants, as in “she sells seashells.”
+  ART003 checks adjacent primary stresses and long runs of lexically unstressed syllables
+  across words. Secondary stress interrupts a weak run. The thresholds are provisional.
 - The JSON summary lists variant, estimated and unknown pronunciations. A local `espeak-ng`
-  executable can estimate timings for an unknown Latin spelling. Without it, the unknown word
-  has no timed phones and passage duration can be underestimated. English articulation checks
+  executable can estimate a reading for an unknown Latin spelling. When a pronunciation is
+  unavailable, a spelling-based time estimate keeps the word in the breath budget. The JSON
+  entry reports this estimate. It supplies no phoneme or pitch evidence. For unresolved
+  dictionary variants the entry lists the timed reading and possible syllable counts. English articulation checks
   abstain on guessed/unknown words and initialisms. Dictionary variants contribute only findings
   supported by every reading. Supply a known reading under `pronunciations` in the YAML config,
   for example `pronunciations: {qelvyn: "K EH1 L V IH0 N"}`.
@@ -82,7 +116,7 @@ CMUdict is bundled under its [upstream license](https://github.com/kmmbvnr/airli
 ## Usage
 
 ```sh
-uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend rules|tts] [--stdin-format text|md]
+uv run airlint check PATH... [--format text|json|html|svg] [--config FILE] [--lang ru|en] [--mode prose|dialogue|list] [--explain] [--no-syntax] [--backend auto|rules|tts] [--stdin-format text|md]
 uv run airlint models download|list
 ```
 
@@ -174,7 +208,7 @@ REGISTRY["AIR001"].implemented  # True; reserved rules are False until implement
 | ART001 | consonant-cluster | Hard consonant cluster at a word junction |
 | ART002 | consonant-repeat | Repeated same-place consonants |
 | ART003 | stress-rhythm | Long unstressed run or stress clash |
-| PRO001 | pitch-monotony | Same pitch melody across sentences (needs `--backend tts`) |
+| PRO001 | pitch-monotony | Same pitch melody across sentences (requires an active TTS model) |
 
 ## Scientific basis
 
@@ -267,9 +301,8 @@ silero when the `neural` extra is installed, otherwise RUAccent.
    by the rule proportions, scaled by `tts.time_scale` to the tempo the tank is calibrated
    on), commas take their predicted length, and a long silence the model puts between two
    words becomes an optional breath. PRO001 then compares the pitch melody of 3 sentences in a
-   row and fires when shape, pitch range and length are all alike. The model is never
-   downloaded during `check`; it lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
-   With the default `rules` backend, PRO001 finds nothing.
+   row and fires when shape, pitch range and length are all alike. The cached model lives in `~/.cache/airlint` (`AIRLINT_CACHE` overrides).
+   With the `rules` backend, PRO001 finds nothing.
 
 In Markdown, code and block markers (`#`, `-`, `1.`, `>`, table pipes) are not read. A heading,
 paragraph or quote ends with a full breath even without a full stop; a list item or table cell

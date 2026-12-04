@@ -19,13 +19,21 @@ rules:
     params:
       max_falls_per_10s: 4
       question_words: [who, whom, whose, what, which, where, when, why, how]
+  RHY004:
+    # #223: five low-variance groups near 3 s in the frozen English development split.
+    params: {band: [2.8, 4.8]}
   ART001:
     severity: info
     params: {junction_threshold: 6}
   ART002:
     severity: info
-    params: {min_onset_run: 5}
+    params: {min_onset_run: 5, sibilant_window: 6, min_sibilants: 5, min_place_changes: 3}
   ART003:
     severity: info
-    params: {clash_chain: 4, chain_weak_words: []}
+    params:
+      clash_chain: 4
+      max_unstressed_run: 7
+      # In neutral clauses these forms can lack sentence accent even when their
+      # dictionary entry contains a primary stress. Keep their speech durations.
+      chain_weak_words: [am, being, may, might, must, shall, not, when, where, why, how, what, while, me, him, them, us]
   PRO001: {enabled: true}
