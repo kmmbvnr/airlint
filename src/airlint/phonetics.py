@@ -88,6 +88,8 @@ class Token:
     pronunciation_source: str | None = None
     estimated_seconds: float | None = None  # duration-only fallback when no phones are known
 
+    lemma: str | None = None  # English parser lemma for lexical subject/verb evidence
+
     @property
     def stressed_form(self) -> str:
         """``norm`` with "+" before the stressed vowel, e.g. "зам+ок"."""

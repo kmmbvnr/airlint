@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import gzip
+import json
 from functools import lru_cache
+from importlib.resources import files
 from importlib.util import find_spec
 
 from airlint import models
@@ -16,7 +19,7 @@ def _load(location: str):
     import spacy
 
     try:
-        return spacy.load(location, exclude=["lemmatizer", "ner", "senter"])
+        return spacy.load(location, exclude=["ner", "senter"])
     except (OSError, ValueError):
         return None
 
@@ -64,6 +67,7 @@ def _annotate(nlp, sentence: Sentence, source: str) -> None:
             head = head.head
         token.head = word_indices.get(head.i) if head.i != i else None
         token.pos = node.pos_
+        token.lemma = node.lemma_
         token.dep = _RELATIONS.get(node.dep_, node.dep_.lower())
         token.feats = node.morph.to_dict()
         # "after reviewing the invoices" is prep+pcomp in this model and a
@@ -105,25 +109,20 @@ def prepositional_asides(sentence: Sentence):
                 yield subject, tokens[first : last + 1], tokens[v], after
 
 
-# These event heads can end a temporal PP but cannot literally perform the personal
-# actions below. Unknown heads and verbs keep the original (ambiguous) parse.
-_EVENT_HEADS = frozenset(
-    (
-        "blizzard ceremony drought earthquake eclipse election eruption fire flood hearing "
-        "hurricane outage referendum storm tornado"
-    ).split()
-)
-_PERSONAL_VERBS = frozenset(
-    "apologize apologizes apologized apologise apologises apologised "
-    "confess confesses confessed resign resigns resigned testify testifies testified "
-    "volunteer volunteers volunteered".split()
-)
+@lru_cache(maxsize=1)
+def _subject_frames() -> dict[str, frozenset[str]]:
+    """WordNet noun classes and intransitive frames, built by build_english_subject_frames.py."""
+    with (
+        files(__package__).joinpath("subject-frames.json.gz").open("rb") as stream,
+        gzip.open(stream, "rt", encoding="utf-8") as data,
+    ):
+        return {key: frozenset(lemmas) for key, lemmas in json.load(data).items()}
 
 
 def restrictive_relative_insertion(sentence: Sentence):
     """Recover a stranded nominal root in 'the author who … before the storm resigned'."""
     tokens = sentence.tokens
-    if not tokens or tokens[-1].dep != "advcl" or tokens[-1].norm not in _PERSONAL_VERBS:
+    if not tokens or tokens[-1].dep != "advcl":
         return
     verb = tokens[-1]
     if verb.feats.get("VerbForm") != "Fin" or verb.head is None:
@@ -140,6 +139,9 @@ def restrictive_relative_insertion(sentence: Sentence):
         or tokens[s + 1].norm not in {"who", "whose"}
         or any(isinstance(i, Pause) and subject.end <= i.start < verb.start for i in sentence.items)
     ):
+        return
+    cues = _subject_frames()
+    if subject.lemma not in cues["person"] or verb.lemma not in cues["personal_predicate"]:
         return
     tree = Tree(tokens)
     v = len(tokens) - 1
@@ -159,7 +161,7 @@ def restrictive_relative_insertion(sentence: Sentence):
     if not (
         verb.head < marker < event < v
         and tokens[marker].norm in {"after", "before", "since"}
-        and tokens[event].norm in _EVENT_HEADS
+        and tokens[event].lemma in cues["event"]
         and tokens[event].pos == "NOUN"
         and tree.deps(event) <= {"det", "amod"}
     ):

@@ -148,6 +148,9 @@ ARCHIVIST = (
     [
         (ARCHIVIST + " finally resigned.", "archivist", "resigned"),
         (ARCHIVIST + " resigned.", "archivist", "resigned"),
+        (ARCHIVIST + " finally retired.", "archivist", "retired"),
+        (ARCHIVIST + " finally wept.", "archivist", "wept"),
+        (ARCHIVIST.replace("flood", "blackout") + " finally resigned.", "archivist", "resigned"),
         (
             "The journalist whose editors had published the original accounts of the "
             "emergency response before the hurricane finally testified.",
@@ -175,6 +178,9 @@ def test_restrictive_relative_releases_the_outer_predicate(sentence, subject, ve
     [
         ARCHIVIST + ".",
         ARCHIVIST + " finally subsided.",
+        ARCHIVIST.replace("flood", "mayor") + " finally retired.",
+        ARCHIVIST.replace("flood", "power outage") + " finally ended.",
+        ARCHIVIST.replace("flood", "committee") + " finally voted.",
         ARCHIVIST + " victims finally resigned.",
         ARCHIVIST + " and resigned.",
         ARCHIVIST.replace("the flood", "the deputy") + " finally resigned.",
