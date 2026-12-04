@@ -53,7 +53,7 @@ def test_read_md_is_masked(tmp_path):
 
 
 def test_unsupported_extension(tmp_path):
-    p = tmp_path / "a.rst"
+    p = tmp_path / "a.bin"
     p.write_text("x")
     with pytest.raises(SourceError, match="unsupported file type"):
         read_source(str(p))

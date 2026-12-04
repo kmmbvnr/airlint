@@ -277,7 +277,7 @@ ends with a full stop. List items, table rows and headings are read in `list` mo
 RHY001–RHY003). Use `--stdin-format md` to read stdin as Markdown.
 
 For Sphinx documentation, run `airlint check --lang en docs/`. Airlint discovers
-`.rst` files recursively and skips Sphinx’s generated `_build` directories. To check a pipe, use `airlint check --lang en --stdin-format rst -`.
+`.rst` files recursively and skips Sphinx’s generated `_build` and `_sources` directories. To check a pipe, use `airlint check --lang en --stdin-format rst -`.
 Headings, paragraphs, bullets, admonitions and list-table cells keep their reading
 boundaries. Explicit link and role captions are read at their original source positions.
 Code, directive options, reference targets and generated API names are silent.

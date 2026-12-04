@@ -426,7 +426,7 @@ def read_source(path: str, stdin_format: str = "text") -> SourceText:
 
 # Directories never searched when a PATH is a directory (they hold tooling, not prose).
 # Any directory whose name starts with "." (.git, .venv, .pytest_cache, ...) is skipped too.
-SKIPPED_DIRS = frozenset({"node_modules", "__pycache__", "venv", "_build"})
+SKIPPED_DIRS = frozenset({"node_modules", "__pycache__", "venv", "_build", "_sources"})
 
 
 def _skip_dir(name: str) -> bool:
