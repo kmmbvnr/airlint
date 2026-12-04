@@ -355,7 +355,8 @@ _ADDRESS = re.compile(
 _TEMPLATE_STRING = r"""(?:"(?:\\[^\r\n]|[^"\\\r\n])*"|'(?:\\[^\r\n]|[^'\\\r\n])*')"""
 _TEMPLATE_LOOKUP = r"[^\W\d]\w*(?:\.\w+)*"
 _TEMPLATE_NUMBER = r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?"
-_TEMPLATE_ATOM = rf"(?:{_TEMPLATE_STRING}|{_TEMPLATE_NUMBER}|{_TEMPLATE_LOOKUP})"
+_TEMPLATE_LITERAL = rf"(?:{_TEMPLATE_STRING}|_\({_TEMPLATE_STRING}\))"
+_TEMPLATE_ATOM = rf"(?:{_TEMPLATE_LITERAL}|{_TEMPLATE_NUMBER}|{_TEMPLATE_LOOKUP})"
 _TEMPLATE_VARIABLE = re.compile(
     r"\{\{[ \t]*"
     + _TEMPLATE_ATOM

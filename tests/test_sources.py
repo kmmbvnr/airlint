@@ -282,3 +282,15 @@ def test_template_dots_preserve_surrounding_punctuation_and_ignore_unclosed_inpu
     )
     expected = text.replace("entrée.0.nom", "entrée 0 nom").replace("{{ a.b }}", "{{ a b }}")
     assert make_source("sample.txt", text, "text").lint_text == expected
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ('_("Use the default.")|default:page.title', '_("Use the default.")|default:page title'),
+        ('page.title|default:_("Use the default.")', 'page title|default:_("Use the default.")'),
+    ],
+)
+def test_translated_django_literals_retain_their_punctuation(expression, expected):
+    text = "{{ " + expression + " }}."
+    assert make_source("sample.txt", text, "text").lint_text == "{{ " + expected + " }}."
