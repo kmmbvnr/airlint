@@ -116,7 +116,10 @@ length and how much of the tank it uses (`!` = the reader runs out of air).
 - In plain text and default stdin, explicit HTTP and HTTPS addresses are silent.
   Surrounding punctuation is retained, and line and column numbers refer to the original text.
 - In Markdown, code blocks, inline code spans, HTML comments and YAML front matter are
-  skipped. Offsets, lines and columns still refer to the original file.
+  skipped. Bare HTTP(S) addresses and domain-only link captions are silent. A numbered
+  bibliography entry such as `[1] Author, Title, 2024. https://example.org/paper` and
+  its `[1]` markers are silent too. Other link captions and numbered instructions are read.
+  Offsets, lines and columns still refer to the original file.
 - `--mode dialogue` / `--mode list` relaxes the rhythm rules for dialogue and short lists.
 
 Exit codes: `0` no findings, `1` findings, `2` error (bad config, unreadable file, usage).
