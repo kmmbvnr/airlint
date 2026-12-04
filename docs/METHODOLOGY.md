@@ -1,69 +1,65 @@
-# Методология: PM-агент и параллельные Claude-исполнители через GitHub issues
+# How the Airlint team works
 
-На проекте airlint один Claude-PM координирует работу нескольких исполнителей Claude.
-У каждого исполнителя своя роль, и все работают параллельно. Для связи они используют только git и GitHub issues. Эту методологию можно перенести в другой проект.
-В разделе «Уроки airlint» описан опыт, из которого выросли правила.
+The project manager (PM) coordinates development, QA, research and marketing. Each executor has a role session and a Git worktree. A direct message can start or redirect work. The issue and its linked PR contain enough evidence for someone else to resume it. [Current workflow](WORKFLOW.md)
 
-## Принципы работы
+## Working principles
 
-- **Issue — это и задача, и журнал.** Всё, что нужно для работы, лежит в issue и в репозитории,
-   а не в чате. Любая сессия (или человек) восстанавливает контекст по треду: план, шаги со ссылками
-   на коммиты, решения с причинами, ошибки с командами.
-- **У каждой задачи есть один результат**, список шагов и условие «готово, когда…».
-  Так исполнитель может закрыть задачу и взять следующую. Поручение «следить за PR» такого условия не даёт.
-- **PM пополняет очереди**, чтобы у каждой роли всегда была хотя бы одна задача с меткой `status:ready`.
-- **PM принимает решения и записывает их.** Спорные места решает PM, решения попадают
-   в журнал решений (`docs/CONCEPT.md → Decisions log`) с номером (D1, D2…) и источником данных.
-   Решение в журнале важнее исходного текста задачи.
-- **Тестировщик работает как конечный пользователь.** PM сам проверяет код, результаты CI и критерии
-  задачи перед мержем. После мержа тестировщик оценивает фичу на реальных данных и заводит задачи
-  на исправление ошибок и подстройку параметров.
-- **Данные важнее мнений.** Для изменения порога или параметра нужно измерение из отчёта тестировщика
-  или источника, который проверил исследователь.
+- **Use the issue as the log.** Record the plan, commits, decisions and reasons. When a command fails, give the command and the relevant error.
+- **Give each issue one deliverable and a completion condition.** For example, ask QA to replay a reported bug on a named PR and post a verdict. The PM adds work to the ready queue when there is a concrete assignment.
+- **Record decisions where people will find them.** The PM answers questions in the issue. For a change to the product design, record the decision and its evidence in the [concept decision log](CONCEPT.md#decisions-log) and link the affected issues.
+- **Separate the author's experience from the implementation claim.** A green test can establish that a rule fired at the specified span. QA reads the passage and asks whether the warning helps the author. Use those observations or a verified research source when changing thresholds.
 
-## Обязанности исполнителей
+## Roles and handoffs
 
-- **PM** ведёт задачи и журнал решений, отвечает за документы верхнего уровня в `docs/`.
-  В этой сессии он принимает решения, создаёт задачи, проводит ревью и мержит PR.
-- **Разработчик** (`role:dev`) отвечает за `src/`, модульные тесты в `tests/`, CI и пакет.
-  Результат его работы — PR с кодом и тестами.
-- **Тестировщик** (`role:qa`) готовит эталонные кейсы в `tests/golden/`, пишет отчёты в `qa/`
-  и заводит задачи по найденным ошибкам.
-- **Исследователь** (`role:research`) проверяет источники и указывает их для каждого параметра
-  в `docs/research/`, а тексты для корпуса собирает в `corpus/`.
-- **Маркетолог** (`role:marketing`) работает как субагент PM. Он готовит план продвижения и хранит черновики
-  в `docs/marketing/`. Все материалы остаются внутри репозитория.
+| Role | Responsibilities |
+|---|---|
+| PM | Sets priorities, assigns issues, reviews the diff, CI and acceptance evidence, and decides when to merge. Maintains the top-level project documents. |
+| Developer (`role:dev`) | Owns `src/`, unit tests in `tests/`, CI and packaging. Supplies a tested implementation and reproduction commands. |
+| QA (`role:qa`) | Prepares controls in `tests/golden/`, tests the CLI or API as a user, records findings in `qa/`, and files bugs. Can independently check a reproducible fix before merge. Evaluates integrated features on real texts after merge. |
+| Researcher (`role:research`) | Verifies sources and parameter choices in `docs/research/`. Maintains licensed texts, provenance and expected outcomes in `corpus/`. |
+| Marketing (`role:marketing`) | Works in a separate session and `.worktrees/marketing`. Prepares drafts in `docs/marketing/` and assigned public-facing copy in a PR. The owner controls external publication. |
 
-Готовую задачу помечают `status:ready`. Когда исполнитель берёт её в работу, он ставит
-`status:in-progress`, а при передаче на ревью — `status:review`. Для заблокированных задач
-используют `status:blocked`. Метка `question` означает, что нужен ответ PM, а `bug` обозначает ошибку.
+An available issue carries `status:ready`. Claim it by switching to `status:in-progress` and commenting `Taking this (<role>)` with a plan. Use `status:blocked` for a blocked dependency and `question` when a PM decision is needed. After the final push, set the issue to `status:review` and link the PR. Read any review feedback before taking another task.
 
-## Работа с Git
+### Reproducing a bug and checking the fix
 
-- **Один репозиторий, git worktree на роль.** PM сидит в корне на `main`; исполнители в
-  `.worktrees/<role>` (в `.git/info/exclude` добавлено `.worktrees/`):
-  ```sh
-  git worktree add --detach .worktrees/dev origin/main   # и так же qa, research, marketing
-  ```
-  Для каждой задачи исполнитель создаёт ветку от `origin/main`, поскольку PM работает в корне на `main`.
-  ```sh
-  git fetch && git switch -c <role>/<N>-<slug> origin/main
-  ```
-- В имени ветки `<role>/<issue>-<slug>` указывают роль и номер задачи, а сообщение коммита
-  пишут в формате `#N: что изменилось`.
-- На каждую задачу открывают отдельный PR и добавляют `Closes #N` в описание. Только PM выполняет squash-мерж.
-- **Нельзя:** пушить в `main` исполнителям; force-push чужой ветки; мержить свой PR.
-  Свою ветку после ребейза — только `--force-with-lease`.
-- **Ребейз после каждого мержа зависимостей.** Если задача опирается на ещё не смерженный PR,
-  исполнитель ответвляется от его ветки и ребейзится на `main` после мержа.
-- PM ревьюит PR в отдельном временном worktree (`git worktree add --detach <scratch>/prN origin/<branch>`),
-  гоняет тесты и проверяет фичу руками, потом удаляет worktree.
+1. Record the failing input, revision, public entry point, relevant language/backend and observable result. Freeze the original text before editing either it or the implementation. For a published or private document, record its revision or checksum and use a redistributable regression fixture in the repo.
+2. Run the same input on the proposed fix. Include a control for behaviour that should survive. For example, suppressing a spoken URL should remove the false alarm on the URL while preserving a genuine warning and its original offsets in the prose that follows. [TXT URL fix, #208](https://github.com/kmmbvnr/airlint/issues/208)
+3. For an independent pre-merge check, QA names the exact PR head SHA, command and verdict. A failure on an already claimed fix returns the issue to `status:in-progress`. The developer updates the same PR and QA retests the new SHA. An unclaimed actionable bug gets `role:dev`, `bug` and `status:ready`. In #210 the original article passed, but QA caught a regression that silenced ordinary filename captions. The retest checked both the captions and the article. [Rework and retest, #210](https://github.com/kmmbvnr/airlint/issues/210)
+4. After merge, QA assesses user-visible changes on real texts using the [writer's rubric](../qa/RUBRIC.md). Report useful findings, false alarms, misleading messages and misses. File follow-ups with the exact text and expected behaviour.
 
-## Цикл PM
+When marketing rewrites the same file developers use for a regression test, identify the two inputs explicitly. For #215 QA captured the release README on commit `eb60ec7` and recorded its English rules and Kokoro findings. The #214 before/after comparison measures editorial changes on the actual Markdown. Freezing the first input lets the team attribute a change to the parser or to the wording. [Parser regression, #215](https://github.com/kmmbvnr/airlint/issues/215) · [README revision, #214](https://github.com/kmmbvnr/airlint/issues/214)
 
-Мой повторяющийся промпт (каждые 10 минут через cron в сессии, плюс Monitor на новые комментарии и PR):
+### Accepting work and publishing a release
 
+The PM can accept a packaging or documentation PR after checking the artifacts. Uploading a package or publishing an announcement requires the owner's direction. For Airlint 0.1.0, research checked the primary citations, built the wheel and source distribution, rendered the packaged README, fetched its demo anonymously, and installed the wheel in a clean environment. A live install from the index belongs to the publication step. The same distinction applies to reviewing marketing copy and sending it to an external audience. [Release preparation, #211](https://github.com/kmmbvnr/airlint/issues/211) · [GitHub release](https://github.com/kmmbvnr/airlint/releases/tag/v0.1.0) · [PyPI release](https://pypi.org/project/airlint/0.1.0/)
+
+## Working with Git
+
+The PM uses the root checkout on `main`. During setup the PM creates a worktree per role and adds `.worktrees/` to `.git/info/exclude`. For example, from the root:
+
+```sh
+git worktree add --detach .worktrees/dev origin/main
 ```
+
+Executors keep their assigned worktree between issues. Check its status before switching branches so pending edits stay with the right task. From the developer worktree, for example:
+
+```sh
+git status --short --branch
+git fetch && git switch -c dev/208-skip-urls origin/main
+# After editing, testing and committing:
+git push -u origin dev/208-skip-urls
+```
+
+Use `<role>/<issue>-<slug>` branch names and start commit messages with `#N:`. Push the named role branch. Leave the root checkout and other roles' worktrees to their owners. Executors never push to `main`, merge their PRs or force-push another person's branch. If an agreed stacked change depends on an unmerged PR, record the dependency and rebase the dependent branch after merge. Use `--force-with-lease` when updating your own rebased branch.
+
+Open a focused PR with `Closes #N` when it completes the issue. The PM can inspect a branch in a separate temporary worktree, run tests and check the feature manually. Remove the temporary review worktree afterwards. The PM squash-merges when the issue is ready for review and its acceptance criteria are met.
+
+## Historical PM loop
+
+The first Airlint sessions used Claude, a ten-minute cron prompt and a one-minute Monitor poll. The example below records that setup, including the **original** post-merge-only QA policy, queue-filling rule and inactivity timeout. Current assignments can run in Codex or Claude and arrive directly from the PM. Use the roles and review procedure above for current work.
+
+```text
 PM check-in for <owner>/<repo> (you are the project manager; see docs/WORKFLOW.md).
 Run `gh issue list --state all --json number,title,labels,state,updatedAt` and
 `gh pr list --state all --json number,title,state,isDraft,headRefName,updatedAt`, then read new
@@ -84,7 +80,7 @@ comments on recently updated issues/PRs. Then:
 Finish with a 3–5 line summary for the user. If nothing changed, say so in one line.
 ```
 
-Monitor (опрос раз в минуту, без собственных комментариев PM):
+The Monitor example polled for new PRs and comments. The PM used a `PM:` prefix so the filter could skip its own comments. Run this shell example from the repo with its GitHub slug substituted for `<owner>/<repo>`.
 
 ```sh
 last=$(date -u +%Y-%m-%dT%H:%M:%SZ); seenpr=" $(gh pr list --state all --limit 200 --json number --jq '[.[].number|tostring]|join(" ")') "
@@ -94,107 +90,70 @@ while true; do now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
   last=$now; sleep 60; done
 ```
 
-Комментарии PM всегда начинаются с `PM:`. Так их видно в треде, и Monitor их пропускает.
+## Executor prompts
 
-## Промпты исполнителей
+Start the role session in its worktree. The original Claude example used `cd <repo>/.worktrees/<role> && claude` followed by `/loop 5m <prompt>`. A Codex session can instead continue when the PM sends its next assignment.
 
-Запуск: `cd <repo>/.worktrees/<role> && claude`, затем `/loop 5m <промпт>`. Без явного интервала
-`/loop` сам выбирает паузу (20–30 минут), когда очередь пуста.
+### Shared prompt
 
-### Общий блок (вставляется в каждый промпт)
-
-```
-Setup: you work in the git worktree <repo>/.worktrees/<role>. It shares one repository with the
-other roles through git worktrees. Do not run `git checkout main` here: main is checked out in the
-PM's folder. Start every issue with `git fetch && git switch -c <role>/<N>-<slug> origin/main`.
-Never touch other worktrees or the root folder.
-Read docs/CONCEPT.md and docs/WORKFLOW.md first and follow WORKFLOW.md exactly.
-Loop: `gh issue list --label role:<role> --label status:ready` → take the lowest number whose
-"Depends on" issues are closed. Claim: status:ready → status:in-progress, comment "Taking this
-(<role>)" plus your plan. Work on branch <role>/<N>-<slug>; commit messages start with `#N:`; push
-after every meaningful step. The issue thread is the log: after each step comment what changed,
-links to commits (https://github.com/<owner>/<repo>/commit/<sha>), decisions and reasons, failures
-with exact commands and errors. Someone else must be able to resume from the thread alone. Done:
-PR with "Closes #N", issue → status:review, final report comment (summary, PR link, how to verify,
-what's left out). Review comments from the PM take priority over new issues. Questions for the
-PM: comment + `question` label, continue with something else meanwhile. Never push to main, never
-merge. Write everything in English.
+```text
+Read docs/CONCEPT.md and docs/WORKFLOW.md. Work in <repo>/.worktrees/<role>.
+Main is checked out in the PM's folder. Leave other worktrees alone.
+Check review feedback on your claimed PR first. For new work, list the queue:
+gh issue list --label role:<role> --label status:ready
+Take the lowest-numbered issue whose dependencies are closed. Claim it and post your plan.
+Start a branch with git fetch && git switch -c <role>/<N>-<slug> origin/main.
+Prefix commits with #N: and push your named branch. Log meaningful steps on the issue:
+commit links, decisions with reasons, exact commands and failures.
+When done, open a PR, set the issue to status:review and comment with the result, PR link,
+verification commands and remaining limitations. Direct questions to the PM with the
+question label. Never push to main or merge. Write in the language of the assignment.
 ```
 
-### Добавки по ролям
+### Role-specific instructions
 
-- **Разработчик:** «Never edit other roles' folders (docs/research, corpus, tests/golden, qa).
-  If none ready, take `status:in-progress` dev issues where the PM requested changes, then `bug` issues.»
-- **Тестировщик:** «You are the END USER. You do not test PRs before merge. Each issue is concrete:
-  do exactly its checklist. Read every text aloud; if a result sounds wrong even though the rule
-  "passes", say so — that's the most valuable signal. File `bug` (role:dev) and tuning
-  (role:research) issues with the exact input and expected behaviour.»
-- **Исследователь:** «Never cite a source you haven't opened; mark unverified claims; paraphrase, don't
-  copy. Every corpus text needs a source and license; for AI texts record model, date and prompt.
-  Publish drafts early: other roles wait on your parameters. If a finding changes the design,
-  open an issue labelled role:research + question.»
-- **Маркетолог** работает в фоне как субагент PM. Его промпт ограничивает работу подготовкой черновиков:
-  «Keep drafts inside the repository. Never publish, post, sign up or send anything outside it.
-  Use only public professional contact information and describe only features that already exist.»
+- **Developer:** Address requested changes in the existing PR, then return to the ready queue. Keep changes within the assignment.
+- **QA:** Test as an end user. On a bug-fix PR, check the original failure and a case that must keep working. On integrated real texts, read each finding in context and explain when complying would make the writing worse.
+- **Researcher:** Open sources before citing them, paraphrase, and mark unverified claims. Give each corpus text a source and license. For generated samples record the model, date and prompt. Share useful drafts early. Raise design-changing findings as `role:research` issues with the `question` label.
+- **Marketing:** For a draft assignment, keep drafts in the repository. Describe features that exist and use public professional contact information. Leave posting, sending and account registration to the owner unless explicitly authorized.
 
-## Шаблон задачи
+## Issue template
 
 ```markdown
-Depends on: #A, #B.            ← PM снимает status:blocked, когда они закрыты
+Depends on: #A, #B
 
 ## Goal
-Зачем это нужно и кому (1–3 предложения).
+Who needs the result and why?
 
 ## Tasks / Checklist
-1. Конкретные шаги, имена файлов, команды, пороги.
-2. …
+1. Give concrete steps, files, commands or thresholds.
+2. ...
 
 ## Deliverables
-- файлы/артефакты
+- Files or artifacts
 
 ## Done when
-Проверяемое условие: тест, команда, отчёт, PR с `Closes #N`.
+State the test, command, report or PR that demonstrates completion.
 
----
 Read first: docs/CONCEPT.md, docs/WORKFLOW.md.
 ```
 
-Типовые задачи PM после событий:
-- после мержа фичи: «[qa] Evaluate <feature> on real texts» (рубрика, точность, ложные, пропуски, баги);
-- после отчёта QA: баги разработчику и задачи на подстройку исследователю, с его данными;
-- после выводов исследователя: решение в журнал (D-номер) и комментарий в затронутые задачи.
+Typical follow-ups include a real-text QA evaluation after a feature merge, a developer bug or research calibration issue after a QA report, and a numbered design decision with links back to the affected work.
 
-## Старт нового проекта
+## Starting another project
 
-- Прочитать исходную идею, задать владельцу 3–4 вопроса: исполнители, объём MVP, языки, частота проверок.
-- `gh repo create <owner>/<repo> --private`; коммит в `main`: README, `docs/CONCEPT.md` (идея +
-   пустой журнал решений), `docs/WORKFLOW.md` (роли, метки, git, правила).
-- Создать метки ролей и статусов.
-- Подготовить каждой роли задачу с меткой `status:ready`. Разработчик собирает каркас проекта,
-   исследователь выбирает стек и проверяет источники. Тестировщик пишет эталонные кейсы по концепции
-   и собирает тексты для пользовательской оценки.
-- Создать worktree, выдать владельцу промпты, включить cron и Monitor.
+1. Read the concept and ask the owner about roles, MVP scope, languages and check-in cadence.
+2. Agree on visibility. The original private-repo setup used `gh repo create <owner>/<repo> --private` and started with a README, concept and decisions log, and a workflow document.
+3. Create role and status labels. Give each initial assignment an outcome. In Airlint the developer scaffolded the project, research checked the stack and sources, and QA built reference cases before implementation.
+4. Create the role worktrees, give the owner the prompts and choose how sessions receive assignments.
 
-## Уроки airlint
+## Lessons from Airlint
 
-- **Бессрочная задача «проверять каждый PR» мешала.** Исполнитель закапывался. Заменили на
-  конкретные задачи, которые PM создаёт сам.
-- **Проверка перед мержем** задерживала работу и дублировала ревью PM. Принцип о роли тестировщика
-  появился, когда тот начал читать тексты вслух и пробовать необычные примеры.
-
-- **Чтение кейсов вслух нашло 11 изъянов концепции** до первой строки кода. Эталонные кейсы
-  из концепции нужно писать до реализации.
-- **Ответ PM и отчёт исполнителя разминулись** (PR сдан одновременно с ревью). Правило: исполнитель
-  перед переходом к новой задаче читает комментарии к своему PR; PM, увидев гонку, явно возвращает
-  issue в `in-progress`.
-- **Источники от LLM нужно проверять.** Исследователь открывал каждую ссылку. Часть параметров
-  осталась «assumption», и это честно отмечено.
-- **Лицензии проверять на уровне весов моделей и данных**, а не только кода. GPL-движок вызывается
-  только как внешний процесс.
-- **Пороги, привязанные к одному параметру, ломаются при его подстройке.** Ритм держим в секундах,
-  объём лёгких отдельно (D14).
-- **API-ключи агентам не передаём.** Если нужен внешний сервис, его запускает владелец.
-- **Лимиты и перезапуски прерывают сессии исполнителей.** После 30 минут молчания
-  PM просит владельца перезапустить сессию. Если мелкая правка блокирует других, PM может внести её в ветку исполнителя.
-  Например, он сам исправляет форматирование для CI и отмечает правку в issue.
-- **PM смержил PR, пока исполнитель ещё дописывал исправления.** У задачи стояла метка `in-progress`, а не `review`. В итоге два коммита пришлось переносить отдельным PR. Правило: PM мержит, только когда у задачи метка `status:review`, а исполнитель ставит её после последнего пуша.
+- An open-ended task to check every PR duplicated the PM's review and delayed work. Focused investigations and real-text evaluations gave QA a concrete result to deliver.
+- Reading the reference cases aloud exposed eleven problems in the concept before implementation started.
+- A PM reply once crossed an executor's final report. Checking PR comments before taking new work and explicitly returning the issue to `status:in-progress` made ownership clear.
+- Some model-suggested citations failed verification. Research marked unsupported parameter values as assumptions. Code, model weights and training data needed separate license checks; the project used a subprocess boundary for the GPL engine.
+- Tying rhythm thresholds to tank capacity changed two behaviours whenever capacity was tuned. Decision D14 kept rhythm in seconds and tank capacity separately configurable.
+- The owner retained API keys and ran external services when needed. Preparing a release or a draft did not transfer those credentials.
+- Session limits and restarts interrupted work. In the early loop, thirty minutes of silence prompted the PM to ask the owner to restart the executor. When a small formatting fix blocked CI, the PM could fix the branch and record the change in the issue.
+- One PR merged while the executor was still pushing changes and the issue was `in-progress`. Two commits needed a second PR. Set `status:review` after the final push, and check the status and head SHA before merging.
