@@ -2,6 +2,7 @@
 
 import io
 import json
+import os
 import re
 import sys
 import tarfile
@@ -57,7 +58,11 @@ def prediction(text, backend):
     cfg = load_config(
         known_rules=set(REGISTRY), overrides={"lang": "en", "duration_backend": backend}
     )
-    segments = analyze_text(text, lang="en", config=cfg).reading.timeline
+    analysis = analyze_text(text, lang="en", config=cfg)
+    required_parser = os.environ.get("AIRLINT_REPLAY_PARSER")
+    if required_parser and getattr(analysis, "syntax_backend", None) != required_parser:
+        raise RuntimeError(f"Required parser {required_parser} was unavailable")
+    segments = analysis.reading.timeline
     by_span = defaultdict(list)
     for i, s in enumerate(segments):
         if s.pause is None:

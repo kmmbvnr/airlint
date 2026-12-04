@@ -71,3 +71,31 @@ Verify the three parquet files in the order above and then the Vosk ZIP by SHA-2
 9f76b0da2b34679c65b4d55014377a9f6a04f8f9a73dc8af9134f9481a4d6ad7
 30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498
 ```
+
+## Candidate replay for #224
+
+We repeated all 56 clips offline on [candidate 63d2a47](https://github.com/kmmbvnr/airlint/commit/63d2a47cb577751c0e5fe0c85de57028210067e8), forcing rules and Kokoro in separate analyses. Every analysis reported the registered `spacy-en-core-web-sm` parser (English model 3.8.0). Clip order, recordings, ASR matches and stress-proxy observations matched the baseline throughout. All recorded and predicted measurements for the 36 ARCTIC clips were identical. The following FLEURS results show baseline → candidate.
+
+| Measure | Rules | Kokoro |
+|---|---:|---:|
+| Total predicted time, s (recorded 190.560 s) | 156.882 → 158.445 | 171.079 → 171.869 |
+| Mean absolute clip error, s (20 clips) | 2.061 → 2.068 | 1.867 → 1.881 |
+| Mean absolute word error, ms (318 words) | 74.7 → 75.8 | 86.9 → 86.8 |
+| Whitespace gaps ≥150 ms, TP / FP / FN | 0 / 0 / 8 → 0 / 2 / 8 | 0 / 0 / 8 → 0 / 1 / 8 |
+| Punctuation gaps ≥150 ms, TP / FP / FN | 0 / 0 / 4 → 0 / 0 / 4 | 0 / 0 / 4 → 0 / 0 / 4 |
+
+The candidate added pauses at different sites from the readers' measured pauses. Both backends missed all 12 observable FLEURS events again. Whole-clip error grew slightly for both. Word-level error grew by 1.1 ms for rules and fell by 0.1 ms for Kokoro at the displayed precision. This sample gives no consistent evidence that the candidate improved acoustic timing. Independent editorial accuracy is measured separately in [#224](https://github.com/kmmbvnr/airlint/issues/224).
+
+For a paired replay, retain the baseline outputs and run the following commands in the same shell as the baseline protocol. The environment check aborts if either analysis falls back to a different parser.
+
+```sh
+mkdir "$d/candidate"
+git archive 63d2a47cb577751c0e5fe0c85de57028210067e8 src | tar -x -C "$d/candidate"
+export PYTHONPATH="$d/candidate/src"
+uv run --locked airlint models download spacy-en-core-web-sm
+export AIRLINT_REPLAY_PARSER=spacy-en-core-web-sm AIRLINT_OFFLINE=1
+measure "$d" > "$d/arctic-candidate.jsonl"
+measure "$d" "$d" > "$d/fleurs-candidate.jsonl"
+measure --summary < "$d/arctic-candidate.jsonl"
+measure --summary < "$d/fleurs-candidate.jsonl"
+```
