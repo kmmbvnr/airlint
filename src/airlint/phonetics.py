@@ -88,6 +88,8 @@ class Token:
     pronunciation_source: str | None = None
     estimated_seconds: float | None = None  # duration-only fallback when no phones are known
 
+    # Source end and duration of Kokoro quiet at the following word boundary.
+    following_model_quiet: tuple[int, float] | None = None
     lemma: str | None = None  # English parser lemma for lexical subject/verb evidence
 
     @property
