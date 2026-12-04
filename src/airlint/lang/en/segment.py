@@ -11,8 +11,11 @@ from airlint.phonetics import Item, Paragraph, Pause, PauseKind, Sentence, Text,
 
 _WORD = r"[^\W\d_]+(?:['’][^\W\d_]+)*"
 _NUMBER = r"\d+(?:,\d{3})*(?:\.\d+)?"
+_DOTTED_VERSION = re.compile(r"[0-9]+(?:\.[0-9]+)+\b")
+_VERSION_CONTEXT = {"python", "version", "release"}
+_VERSION = rf"v{_DOTTED_VERSION.pattern}"
 _TOKEN = re.compile(
-    rf"\$?{_NUMBER}(?:st|nd|rd|th|%|km|cm|mm|kg|mg|mph)?\b%?|"
+    rf"{_VERSION}|\$?{_NUMBER}(?:st|nd|rd|th|%|km|cm|mm|kg|mg|mph)?\b%?|"
     rf"(?:[a-z]\.){{2,}}|(?:mr|mrs|ms|dr|prof|sr|jr|st)\.|(?-i:[A-Z]\.)(?=\s+(?-i:[A-Z]))|{_WORD}|\.{{3}}|[!?]+|[^\w\s]",
     re.I,
 )
@@ -33,6 +36,7 @@ _UNITS = {
     "mg": "milligram",
     "mph": "miles per hour",
 }
+_MEASURE = re.compile(r"\s*(?:%|(?:seconds?|percent|" + "|".join(_UNITS) + r")\b)", re.I)
 _PAUSE = {
     ".": PauseKind.FULL_STOP,
     ",": PauseKind.COMMA,
@@ -65,8 +69,19 @@ def _cardinal(digits: str) -> list[str]:
     return re.findall("[a-z]+", _numbers().number_to_words(digits, andword=""))
 
 
-def _expanded(form: str, preceding: str) -> list[str]:
+def _expanded(form: str, preceding: str, *, version: bool) -> list[str]:
     word = form.lower()
+    if version:
+        parts = word.removeprefix("v").split(".")
+        words = ["version"] if word.startswith("v") else []
+        for i, part in enumerate(parts):
+            if i:
+                words.append("point")
+            if len(part) > 1 and part.startswith("0"):
+                words.extend(_numbers().number_to_words(n) for n in part)
+            else:
+                words.extend(_cardinal(part))
+        return words
     if word in _TITLES:
         return [_TITLES[word]]
     if word in _UNITS and re.fullmatch(_NUMBER, preceding):
@@ -119,7 +134,19 @@ def _expanded(form: str, preceding: str) -> list[str]:
 def _sentence(text: str, start: int, end: int) -> Sentence:
     items: list[Item] = []
     preceding = ""
-    for match in _TOKEN.finditer(text, start, end):
+    cursor = start
+    while match := _TOKEN.search(text, cursor, end):
+        version = bool(re.fullmatch(_VERSION, match[0], re.I))
+        if preceding.lower() in _VERSION_CONTEXT:
+            dotted = _DOTTED_VERSION.match(text, match.start(), end)
+            if (
+                dotted
+                and dotted.end() >= match.end()
+                and not _MEASURE.match(text, dotted.end(), end)
+            ):
+                match = dotted
+                version = True
+        cursor = match.end()
         form = match[0]
         a, b = match.span()
         kind = _PAUSE.get(form)
@@ -128,7 +155,7 @@ def _sentence(text: str, start: int, end: int) -> Sentence:
         if kind is not None:
             items.append(Pause(kind, a, b))
         elif form[0].isalnum() or (form.startswith("$") and len(form) > 1):
-            for norm in _expanded(form, preceding):
+            for norm in _expanded(form, preceding, version=version):
                 items.append(
                     Token(
                         form,

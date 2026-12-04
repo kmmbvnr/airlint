@@ -80,6 +80,13 @@ def onsets(ctx):
 def stress_clashes(ctx):
     # A warning describes robust primary lexical stress, never an initialism or unverified OOV.
     for phrase in _phrases(ctx):
+        # Several timing tokens may represent one written number. Their dictionary
+        # stresses are not independent lexical choices. A single spoken numeral is.
+        numeric_expansions = {
+            a.start
+            for a, b in itertools.pairwise(phrase)
+            if a.start == b.start and a.expanded and any(ch.isdecimal() for ch in a.text)
+        }
         run = []
         for token in [*phrase, None]:
             patterns = (
@@ -87,7 +94,7 @@ def stress_clashes(ctx):
                     tuple(p[-1] for p in reading if p[-1].isdigit())
                     for reading in token.pronunciations
                 }
-                if token
+                if token and token.start not in numeric_expansions
                 else set()
             )
             if not patterns or token.is_function_word:

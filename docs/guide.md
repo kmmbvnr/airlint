@@ -98,6 +98,9 @@ length and how much of the tank it uses (`!` = the reader runs out of air).
   or `-` for stdin (read as plain text).
 - In plain text and default stdin, explicit HTTP and HTTPS addresses are silent.
   Surrounding punctuation is retained, and line and column numbers refer to the original text.
+- In TXT and Markdown, a DOI such as `10.1159/000316976` is silent. Linked paper titles
+  remain readable. Software versions count toward speech time. For example, English reads
+  `Python 3.12.2` as “Python three point twelve point two.”
 - In Markdown, code blocks, inline code spans, HTML comments and YAML front matter are
   skipped. Bare HTTP(S) addresses and link captions that repeat the destination hostname are silent. A numbered
   bibliography entry such as `[1] Author, Title, 2024. https://example.org/paper` and
