@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
+from airlint import models
 from airlint.config import Config, RuleConfig
 from airlint.diagnostics import Diagnostic, LineIndex
 from airlint.engine import BreathGroup, EngineConfig, Reading, simulate
@@ -24,6 +25,7 @@ class Analysis:
     text: Text
     reading: Reading
     syntax_backend: str | None = None
+    duration_backend: str = "rules"
 
     @property
     def breath_groups(self) -> list[BreathGroup]:
@@ -31,7 +33,7 @@ class Analysis:
 
     @property
     def summary(self) -> dict[str, Any]:
-        summary = self.reading.summary()
+        summary = {**self.reading.summary(), "duration_backend": self.duration_backend}
         if self.syntax_backend is not None:
             summary["syntax_backend"] = self.syntax_backend
         return summary
@@ -78,7 +80,8 @@ def analyze(
         from airlint.lang.en.rules import syntax_pauses
 
         syntax_backend = syntax_pauses(doc, syntax, engine)
-    if config.raw.get("duration_backend") == "tts":
+    duration_backend = resolve_duration_backend(config)
+    if duration_backend == "tts":
         if config.lang == "en":
             from airlint.lang.en.tts import annotate
 
@@ -87,7 +90,12 @@ def analyze(
             from airlint.lang.ru import tts
 
             tts.annotate(doc, tts_predictor(config), config.raw["tts"])
-    return Analysis(text=doc, reading=simulate(doc, engine), syntax_backend=syntax_backend)
+    return Analysis(
+        text=doc,
+        reading=simulate(doc, engine),
+        duration_backend=duration_backend,
+        syntax_backend=syntax_backend,
+    )
 
 
 _warned: set[str] = set()
@@ -101,15 +109,62 @@ def _warn_once(message: str) -> None:
         print(f"airlint: warning: {message}", file=sys.stderr)
 
 
+def resolve_duration_backend(
+    config: Config,
+    *,
+    offer_download: Callable[[str], bool] | None = None,
+    warn: Callable[[str], None] = _warn_once,
+) -> str:
+    """Choose the duration provider. Only the CLI supplies an interactive download callback."""
+    requested = config.raw["duration_backend"]
+    if requested != "auto":
+        return requested
+
+    from importlib.util import find_spec
+
+    english = config.lang == "en"
+    model = config.raw["tts"]["model"]
+    assets = models.KOKORO_FILES if english else (model,)
+    modules = ("onnx", "onnxruntime", "numpy") if english else ("torch",)
+    extra = "english-neural" if english else "neural"
+    setup = f"pip install 'airlint[{extra}]' and run: airlint models download {model}"
+
+    def fallback(reason: str) -> str:
+        warn(f"{model} unavailable ({reason}); using rules. To enable TTS: {setup}")
+        return "rules"
+
+    if not all(find_spec(module) is not None for module in modules):
+        return fallback("optional runtime unavailable")
+    if not all(models.model_path(name).is_file() for name in assets):
+        if offer_download is None or not offer_download(model):
+            return fallback("model files missing")
+        try:
+            models.download(model)
+        except (OSError, models.ModelError) as exc:
+            return fallback(str(exc))
+    try:
+        # A file can be present but unreadable, incomplete, or incompatible with this runtime.
+        if english:
+            from airlint.lang.en.tts import predictor
+
+            predictor()
+        else:
+            tts_predictor(config)
+    except Exception as exc:
+        # Backends use different third-party exceptions when an asset cannot be opened.
+        # Only startup is recoverable here; prediction failures are never silently retried.
+        setup += " --force"
+        return fallback(str(exc))
+    return "tts"
+
+
 _predictors: dict[tuple[str, str], Any] = {}
 
 
 def tts_predictor(config: Config) -> Any:
     """The level-2 predictor for ``config``, loaded once per process (#10)."""
-    from airlint import models
-
     params = config.raw["tts"]
-    key = (params["model"], params["speaker"])
+    key = (str(models.model_path(params["model"])), params["speaker"])
     if key not in _predictors:
         path = models.require(params["model"])
         try:
@@ -218,7 +273,7 @@ def lint(source: SourceText, config: Config) -> LintResult:
             for t in ctx.analysis.text.tokens
             if t.pronunciation_source in {"unknown", "estimated", "variants", "inflection"}
         ]
-        if config.raw.get("duration_backend") == "tts":
+        if ctx.analysis.duration_backend == "tts":
             summary["model_quiet_intervals"] = [
                 {"start": t.end, "end": end, "seconds": seconds}
                 for t in ctx.analysis.text.tokens

@@ -1,0 +1,74 @@
+phase,backend,id,rule,start,end,message
+baseline,rules,addams-3,AIR001,0,260,"Sentence «The school at Rockford in 1877 had not …» takes 14.9 s of speech. Rewrite the passage before «faculty» (line 1, column 112) as shorter sentences. Model: air runs out at «faculty»."
+baseline,rules,addams-3,AIR001,261,425,"Sentence «The school was one of the earliest effo…» takes 8.3 s of speech. Rewrite the passage before «West» (line 1, column 421) as shorter sentences. Model: air runs out at «West»."
+baseline,rules,addams-4,AIR001,0,211,"Sentence «Before I returned to America I had disc…» takes 11.2 s of speech. Rewrite the passage before «and» (line 1, column 155) as shorter sentences. Model: air runs out at «and»."
+baseline,rules,washington-3,AIR001,147,308,"Sentence «This was the first time that I had ever…» takes 8.2 s of speech. Rewrite the passage before «in» (line 1, column 297) as shorter sentences. Model: air runs out at «in»."
+baseline,rules,washington-4,ART003,27,43,Stress clash: 4 adjacent primary lexical stresses in “gave up all hope”. Read the sequence aloud.
+baseline,rules,cather-4,AIR001,99,259,"Sentence «After that Dude and I went twice a week…» takes 8.4 s of speech. Rewrite the passage before «our» (line 1, column 246) as shorter sentences. Model: air runs out at «our»."
+baseline,rules,canal,AIR001,0,210,"Sentence «The new canal will carry water from the…» takes 11.1 s of speech. Rewrite the passage before «temporary» (line 1, column 146) as shorter sentences. Model: air runs out at «temporary»."
+baseline,rules,motion,AIR001,0,150,"Sentence «The motion, despite six consecutive att…» takes 8.6 s of speech. Rewrite the passage before «reached» (line 1, column 113) as shorter sentences. Model: air runs out at «reached»."
+baseline,rules,cart,ART001,0,12,Hard junction: at least 6 consecutive consonants in “Sixth Street”. Try reordering or replacing one word.
+baseline,rules,cart,ART002,0,31,Repeated onset: 5 consecutive words begin with S in “Sixth Street stocks small steel”. Try varying one word.
+baseline,rules,cart,ART003,0,31,Stress clash: 5 adjacent primary lexical stresses in “Sixth Street stocks small steel”. Read the sequence aloud.
+baseline,rules,ads,RHY001,0,90,"Telegraph: 8 short sentences in a row, each under 0.7 s, reset the breath every time: «Less mess. Less fuss. Less waste. More room. More…»"
+baseline,rules,ads,RHY003,0,90,Cadence hammering: 8 sentence-final falls within 4.2 s of speech (more than 4 per 10 s): «Less mess. Less fuss. Less waste. More room. More…»
+baseline,rules,drums,RHY001,0,95,"Telegraph: 7 short sentences in a row, each under 1.1 s, reset the breath every time: «Drums throb. Brass blasts. Strings screech. Wind …»"
+baseline,rules,drums,RHY003,0,95,Cadence hammering: 7 sentence-final falls within 5.2 s of speech (more than 4 per 10 s): «Drums throb. Brass blasts. Strings screech. Wind …»
+baseline,rules,stress,ART003,0,34,Stress clash: 6 adjacent primary lexical stresses in “Cold black rocks scraped bare skin”. Read the sequence aloud.
+baseline,tts,addams-3,AIR001,0,260,"Sentence «The school at Rockford in 1877 had not …» takes 16.4 s of speech. Rewrite the passage before «faculty» (line 1, column 112) as shorter sentences. Model: air runs out at «faculty»."
+baseline,tts,addams-3,AIR001,261,425,"Sentence «The school was one of the earliest effo…» takes 9.2 s of speech. Rewrite the passage before «Holyoke» (line 1, column 406) as shorter sentences. Model: air runs out at «Holyoke»."
+baseline,tts,addams-4,AIR001,0,211,"Sentence «Before I returned to America I had disc…» takes 13.5 s of speech. Rewrite the passage before «practicing» (line 1, column 124) as shorter sentences. Model: air runs out at «practicing»."
+baseline,tts,washington-3,AIR001,0,146,"Sentence «One day, while at work in the coal-mine…» takes 8.5 s of speech. Rewrite the passage before «Virginia» (line 1, column 138) as shorter sentences. Model: air runs out at «Virginia»."
+baseline,tts,washington-3,AIR001,147,308,"Sentence «This was the first time that I had ever…» takes 9.4 s of speech. Rewrite the passage before «coloured» (line 1, column 281) as shorter sentences. Model: air runs out at «coloured»."
+baseline,tts,washington-4,PRO001,0,379,Pitch monotony: 3 sentences in a row with the same melody (contour correlation 0.82) and similar length; vary sentence shape
+baseline,tts,washington-4,ART003,27,43,Stress clash: 4 adjacent primary lexical stresses in “gave up all hope”. Read the sequence aloud.
+baseline,tts,washington-4,AIR001,104,249,"Sentence «I wanted very much to go where I might …» takes 8.6 s of speech. Rewrite the passage before «necessities» (line 1, column 238) as shorter sentences. Model: air runs out at «necessities»."
+baseline,tts,cather-4,AIR001,99,259,"Sentence «After that Dude and I went twice a week…» takes 10.0 s of speech. Rewrite the passage before «riding» (line 1, column 225) as shorter sentences. Model: air runs out at «riding»."
+baseline,tts,cather-4,AIR001,260,395,"Sentence «When we had to borrow anything, or to s…» takes 7.9 s of speech. Split this passage into shorter sentences. This breath group is longer than 8 s."
+baseline,tts,canal,AIR001,0,210,"Sentence «The new canal will carry water from the…» takes 13.1 s of speech. Rewrite the passage before «district» (line 1, column 130) as shorter sentences. Model: air runs out at «district»."
+baseline,tts,motion,AIR001,0,150,"Sentence «The motion, despite six consecutive att…» takes 9.2 s of speech. Rewrite the passage before «agreement» (line 1, column 103) as shorter sentences. Model: air runs out at «agreement»."
+baseline,tts,cart,ART001,0,12,Hard junction: at least 6 consecutive consonants in “Sixth Street”. Try reordering or replacing one word.
+baseline,tts,cart,ART002,0,31,Repeated onset: 5 consecutive words begin with S in “Sixth Street stocks small steel”. Try varying one word.
+baseline,tts,cart,ART003,0,31,Stress clash: 5 adjacent primary lexical stresses in “Sixth Street stocks small steel”. Read the sequence aloud.
+baseline,tts,ads,RHY001,0,90,"Telegraph: 8 short sentences in a row, each under 1.0 s, reset the breath every time: «Less mess. Less fuss. Less waste. More room. More…»"
+baseline,tts,ads,RHY003,0,90,Cadence hammering: 8 sentence-final falls within 6.4 s of speech (more than 4 per 10 s): «Less mess. Less fuss. Less waste. More room. More…»
+baseline,tts,record,RHY004,0,352,Metronome: 5 breath groups in a row of 3.6–4.1 s (variation 5%); vary sentence length: «We folded the last sheet into the envelope before…»
+baseline,tts,record,PRO001,72,351,Pitch monotony: 4 sentences in a row with the same melody (contour correlation 0.91) and similar length; vary sentence shape
+baseline,tts,drums,RHY001,0,95,"Telegraph: 7 short sentences in a row, each under 1.1 s, reset the breath every time: «Drums throb. Brass blasts. Strings screech. Wind …»"
+baseline,tts,drums,RHY003,0,95,Cadence hammering: 7 sentence-final falls within 6.2 s of speech (more than 4 per 10 s): «Drums throb. Brass blasts. Strings screech. Wind …»
+baseline,tts,stress,ART003,0,34,Stress clash: 6 adjacent primary lexical stresses in “Cold black rocks scraped bare skin”. Read the sequence aloud.
+integrated,rules,addams-3,AIR001,0,201,"Sentence «The school at Rockford in 1877 had not …» takes 14.9 s of speech. Rewrite the passage before «faculty» (line 1, column 112) as shorter sentences. Model: air runs out at «faculty»."
+integrated,rules,addams-3,AIR001,261,425,"Sentence «The school was one of the earliest effo…» takes 8.3 s of speech. Rewrite the passage before «West» (line 1, column 421) as shorter sentences. Model: air runs out at «West»."
+integrated,rules,addams-4,AIR001,0,211,"Sentence «Before I returned to America I had disc…» takes 11.2 s of speech. Rewrite the passage before «and» (line 1, column 155) as shorter sentences. Model: air runs out at «and»."
+integrated,rules,washington-3,AIR001,147,308,"Sentence «This was the first time that I had ever…» takes 8.2 s of speech. Rewrite the passage before «in» (line 1, column 297) as shorter sentences. Model: air runs out at «in»."
+integrated,rules,washington-4,ART003,27,43,Stress clash: 4 adjacent primary lexical stresses in “gave up all hope”. Read the sequence aloud.
+integrated,rules,canal,AIR001,0,210,"Sentence «The new canal will carry water from the…» takes 11.1 s of speech. Rewrite the passage before «temporary» (line 1, column 146) as shorter sentences. Model: air runs out at «temporary»."
+integrated,rules,motion,AIR001,0,150,"Sentence «The motion, despite six consecutive att…» takes 8.6 s of speech. Rewrite the passage before «reached» (line 1, column 113) as shorter sentences. Model: air runs out at «reached»."
+integrated,rules,cart,ART001,0,12,Hard junction: at least 6 consecutive consonants in “Sixth Street”. Try reordering or replacing one word.
+integrated,rules,cart,ART003,0,31,Stress clash: 5 adjacent primary lexical stresses in “Sixth Street stocks small steel”. Read the sequence aloud.
+integrated,rules,cart,ART002,0,39,Repeated onset: 6 consecutive words begin with S in “Sixth Street stocks small steel springs”. Try varying one word.
+integrated,rules,ads,RHY001,0,90,"Telegraph: 8 short sentences in a row, each under 0.7 s, reset the breath every time: «Less mess. Less fuss. Less waste. More room. More…»"
+integrated,rules,ads,RHY003,0,90,Cadence hammering: 8 sentence-final falls within 4.2 s of speech (more than 4 per 10 s): «Less mess. Less fuss. Less waste. More room. More…»
+integrated,rules,record,RHY004,0,352,Metronome: 5 breath groups in a row of 3.3–3.8 s (variation 4%); vary sentence length: «We folded the last sheet into the envelope before…»
+integrated,rules,drums,RHY001,0,95,"Telegraph: 7 short sentences in a row, each under 1.1 s, reset the breath every time: «Drums throb. Brass blasts. Strings screech. Wind …»"
+integrated,rules,drums,RHY003,0,95,Cadence hammering: 7 sentence-final falls within 5.2 s of speech (more than 4 per 10 s): «Drums throb. Brass blasts. Strings screech. Wind …»
+integrated,rules,stress,ART003,0,34,Stress clash: 6 adjacent primary lexical stresses in “Cold black rocks scraped bare skin”. Read the sequence aloud.
+integrated,tts,addams-3,AIR001,0,201,"Sentence «The school at Rockford in 1877 had not …» takes 16.4 s of speech. Rewrite the passage before «faculty» (line 1, column 112) as shorter sentences. Model: air runs out at «faculty»."
+integrated,tts,addams-3,AIR001,261,425,"Sentence «The school was one of the earliest effo…» takes 9.2 s of speech. Rewrite the passage before «Holyoke» (line 1, column 406) as shorter sentences. Model: air runs out at «Holyoke»."
+integrated,tts,addams-4,AIR001,0,211,"Sentence «Before I returned to America I had disc…» takes 13.5 s of speech. Rewrite the passage before «practicing» (line 1, column 124) as shorter sentences. Model: air runs out at «practicing»."
+integrated,tts,washington-3,AIR001,0,146,"Sentence «One day, while at work in the coal-mine…» takes 8.5 s of speech. Rewrite the passage before «Virginia» (line 1, column 138) as shorter sentences. Model: air runs out at «Virginia»."
+integrated,tts,washington-3,AIR001,147,308,"Sentence «This was the first time that I had ever…» takes 9.4 s of speech. Rewrite the passage before «coloured» (line 1, column 281) as shorter sentences. Model: air runs out at «coloured»."
+integrated,tts,washington-4,ART003,27,43,Stress clash: 4 adjacent primary lexical stresses in “gave up all hope”. Read the sequence aloud.
+integrated,tts,washington-4,AIR001,104,249,"Sentence «I wanted very much to go where I might …» takes 8.6 s of speech. Rewrite the passage before «necessities» (line 1, column 238) as shorter sentences. Model: air runs out at «necessities»."
+integrated,tts,canal,AIR001,0,210,"Sentence «The new canal will carry water from the…» takes 13.1 s of speech. Rewrite the passage before «district» (line 1, column 130) as shorter sentences. Model: air runs out at «district»."
+integrated,tts,motion,AIR001,0,150,"Sentence «The motion, despite six consecutive att…» takes 9.2 s of speech. Rewrite the passage before «agreement» (line 1, column 103) as shorter sentences. Model: air runs out at «agreement»."
+integrated,tts,cart,ART001,0,12,Hard junction: at least 6 consecutive consonants in “Sixth Street”. Try reordering or replacing one word.
+integrated,tts,cart,ART003,0,31,Stress clash: 5 adjacent primary lexical stresses in “Sixth Street stocks small steel”. Read the sequence aloud.
+integrated,tts,cart,ART002,0,39,Repeated onset: 6 consecutive words begin with S in “Sixth Street stocks small steel springs”. Try varying one word.
+integrated,tts,ads,RHY001,0,90,"Telegraph: 8 short sentences in a row, each under 1.0 s, reset the breath every time: «Less mess. Less fuss. Less waste. More room. More…»"
+integrated,tts,ads,RHY003,0,90,Cadence hammering: 8 sentence-final falls within 6.4 s of speech (more than 4 per 10 s): «Less mess. Less fuss. Less waste. More room. More…»
+integrated,tts,record,RHY004,0,352,Metronome: 5 breath groups in a row of 3.6–4.1 s (variation 5%); vary sentence length: «We folded the last sheet into the envelope before…»
+integrated,tts,record,PRO001,72,351,Pitch monotony: 4 sentences in a row with the same melody (contour correlation 0.91) and similar length; vary sentence shape
+integrated,tts,drums,RHY001,0,95,"Telegraph: 7 short sentences in a row, each under 1.1 s, reset the breath every time: «Drums throb. Brass blasts. Strings screech. Wind …»"
+integrated,tts,drums,RHY003,0,95,Cadence hammering: 7 sentence-final falls within 6.2 s of speech (more than 4 per 10 s): «Drums throb. Brass blasts. Strings screech. Wind …»
+integrated,tts,stress,ART003,0,34,Stress clash: 6 adjacent primary lexical stresses in “Cold black rocks scraped bare skin”. Read the sequence aloud.

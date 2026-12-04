@@ -64,7 +64,7 @@ def fake(monkeypatch):
 
     def install(predictor):
         cfg = tts_config()
-        key = (cfg.raw["tts"]["model"], cfg.raw["tts"]["speaker"])
+        key = (str(models.model_path(cfg.raw["tts"]["model"])), cfg.raw["tts"]["speaker"])
         monkeypatch.setitem(linter._predictors, key, predictor)
         return predictor
 
@@ -94,9 +94,10 @@ def test_token_time_is_its_letters_plus_following_space(fake):
 
 def test_engine_uses_predicted_token_time():
     text = "Кошка спит на окне."
-    rules = airlint.analyze_text(text).breath_groups[0].duration
+    rules_config = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    rules = airlint.analyze_text(text, config=rules_config).breath_groups[0].duration
     cfg = tts_config()
-    key = (cfg.raw["tts"]["model"], cfg.raw["tts"]["speaker"])
+    key = (str(models.model_path(cfg.raw["tts"]["model"])), cfg.raw["tts"]["speaker"])
     slow = FakePredictor()
     slow.predict = lambda s: ([0.2] * len(s), [0.0] * len(s))  # type: ignore[method-assign]
     linter._predictors[key] = slow
@@ -214,7 +215,8 @@ def test_pro001_short_sentence_breaks_windows_and_highlights(fake):
 
 
 def test_pro001_silent_under_rules_backend():
-    assert [d for d in airlint.check_text(MONOTONE) if d.rule_id == "PRO001"] == []
+    config = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    assert [d for d in airlint.check_text(MONOTONE, config=config) if d.rule_id == "PRO001"] == []
     rule = REGISTRY["PRO001"]
     assert rule.check is not None and rule.backend == "tts"
     assert not rule.implemented  # not in the default configuration
@@ -334,7 +336,8 @@ def test_optional_inhale_cannot_split_source_expansion(fake, source):
 
     fake(LongSpaces())
     text = f"Исх. № 147 от {source}."
-    for cfg in (None, tts_config()):
+    rules = load_config(known_rules=set(REGISTRY), overrides={"duration_backend": "rules"})
+    for cfg in (rules, tts_config()):
         analysis = airlint.analyze_text(text, config=cfg)
         for sentence in analysis.text.sentences:
             for i, item in enumerate(sentence.items):
@@ -342,7 +345,7 @@ def test_optional_inhale_cannot_split_source_expansion(fake, source):
                     prev = sentence.items[i - 1]
                     next_word = sentence.items[i + 1]
                     assert prev.end <= next_word.start
-        if cfg is None and source == "25.11.2026":
+        if cfg is rules and source == "25.11.2026":
             assert len(analysis.breath_groups) == 1
 
 

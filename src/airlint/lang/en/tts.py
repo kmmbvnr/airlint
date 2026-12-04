@@ -128,8 +128,12 @@ def _annotate_chunk(predictor, chunk, pauses):
         apply_quiet_intervals(chunk, predictions, pauses)
 
 
+def predictor():
+    return _predictor(*(models.require(name) for name in models.KOKORO_FILES))
+
+
 def annotate(doc: Text):
-    predictor = _predictor(*(models.require(name) for name in models.KOKORO_FILES))
+    voice = predictor()
     for sentence in doc.sentences:
         chunk = []
         pauses = word_pauses(sentence.items)
@@ -140,7 +144,7 @@ def annotate(doc: Text):
             else:
                 unit = [(c, item, v) for c, v in _word_symbols(item)] if item.pronunciations else []
                 if not unit or len(unit) > 510:
-                    _annotate_chunk(predictor, chunk, pauses)
+                    _annotate_chunk(voice, chunk, pauses)
                     chunk = []
                     continue
                 if chunk:
@@ -148,9 +152,9 @@ def annotate(doc: Text):
                         0, (" ", chunk[-1][1] if isinstance(chunk[-1][1], Token) else None, False)
                     )
             if len(chunk) + len(unit) > 510:
-                _annotate_chunk(predictor, chunk, pauses)
+                _annotate_chunk(voice, chunk, pauses)
                 chunk = []
                 if unit and unit[0][0] == " ":
                     unit.pop(0)
             chunk.extend(unit)
-        _annotate_chunk(predictor, chunk, pauses)
+        _annotate_chunk(voice, chunk, pauses)

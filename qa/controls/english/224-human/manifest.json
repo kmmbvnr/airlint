@@ -1,0 +1,44 @@
+[
+  {
+    "id": "addams-1",
+    "url": "https://raw.githubusercontent.com/standardebooks/jane-addams_twenty-years-at-hull-house/d31fd799e7f1b12c5fb118115d8b9e57db3b5b2e/src/epub/text/chapter-1.xhtml",
+    "paragraph": 3,
+    "words": 117,
+    "sha256": "68eea7f4fd1a37097d91becab88c37517f2ad790ff7709b129db7deab099b592"
+  },
+  {
+    "id": "addams-2",
+    "url": "https://raw.githubusercontent.com/standardebooks/jane-addams_twenty-years-at-hull-house/d31fd799e7f1b12c5fb118115d8b9e57db3b5b2e/src/epub/text/chapter-2.xhtml",
+    "paragraph": 2,
+    "words": 836,
+    "sha256": "275d6aadcf78f72b1316ae7091a0e8cb4bf450fd8d8ecaf576c7eb4a73c2f99d"
+  },
+  {
+    "id": "washington-1",
+    "url": "https://raw.githubusercontent.com/standardebooks/booker-t-washington_up-from-slavery/199eff4264acb3d0f97fccd55d8b9e2e4ebae794/src/epub/text/chapter-1.xhtml",
+    "paragraph": 2,
+    "words": 106,
+    "sha256": "62465468b79417d2b1f57a30a6675cc40da5ec20704000ad75d398dd476b9dd5"
+  },
+  {
+    "id": "washington-2",
+    "url": "https://raw.githubusercontent.com/standardebooks/booker-t-washington_up-from-slavery/199eff4264acb3d0f97fccd55d8b9e2e4ebae794/src/epub/text/chapter-2.xhtml",
+    "paragraph": 2,
+    "words": 65,
+    "sha256": "85424cdb54c51b9c501619e6fb2cc87dc1de8a619faebfcbb5c973d61ff9e70a"
+  },
+  {
+    "id": "cather-1",
+    "url": "https://raw.githubusercontent.com/standardebooks/willa-cather_my-antonia/e9968a5447b1b986587dfcfbd7d2dcaa2dafeb6e/src/epub/text/chapter-1-1.xhtml",
+    "paragraph": 1,
+    "words": 122,
+    "sha256": "f6fae1714dab2938894884dc7385466f684714fd93da84100c0b23c4cf7664db"
+  },
+  {
+    "id": "cather-2",
+    "url": "https://raw.githubusercontent.com/standardebooks/willa-cather_my-antonia/e9968a5447b1b986587dfcfbd7d2dcaa2dafeb6e/src/epub/text/chapter-1-2.xhtml",
+    "paragraph": 1,
+    "words": 108,
+    "sha256": "6ecdec7deeb1917f8df2a702b205f76ca86c77c09fff8fe76ded7299aec99912"
+  }
+]
