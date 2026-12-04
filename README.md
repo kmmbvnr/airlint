@@ -5,7 +5,7 @@
 Airlint finds phrases that may be hard to read aloud. Give it a script or a Markdown draft
 and it marks the words where you might stumble, run short of breath or fall into a repetitive rhythm.
 
-**Supported languages:** US English (experimental, select with `--lang en`) and Russian (the default).
+**Supported languages:** US English ([experimental](https://github.com/kmmbvnr/airlint/blob/main/qa/reports/224-english-acceptance.md), select with `--lang en`) and Russian (the default).
 
 ## Try it on a sentence
 
